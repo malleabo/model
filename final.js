@@ -117,7 +117,7 @@ passed.push(report('pages and the sidebar', await pool(readFileSync('data/demo/p
 /* Where tiles go, how wide they are, and the order of the pages, with requests written by someone who hadn't seen how it works. */
 const tile = (id, type, props) => ({ op: 'insert', id, type, ...(props && { props }) }), WIDTH = { s: 3, m: 6, l: 12 };
 const tiled = [{ id: 'a', base: 1, why: 'x', page: 'home', ops: [...['overview', 'orders', 'stock', 'marketing'].map(page => ({ op: 'pin', page })), tile('rev', 'Kpi', { metric: 'revenue' }), tile('best', 'TopProducts'), tile('chart', 'TrendChart', { metric: 'orders' }), tile('map', 'WorldMap'), tile('low', 'LowStock'), tile('list', 'OrdersTable')] }];
-const cells = nodes => { let row = 0, used = 0; return Object.fromEntries(nodes.map(n => { if (used + WIDTH[n.size] > 12) { row++; used = 0; } const at = [row, used]; used += WIDTH[n.size]; return [n.id, at]; })); };
+const cells = ns => { const g = []; return Object.fromEntries(ns.map(n => { for (let r = 0; ; r++) { g[r] ??= Array(12).fill(0); for (let c = 0; c + WIDTH[n.size] <= 12; c++) if (!g[r].slice(c, c + WIDTH[n.size]).some(Boolean)) { g[r].fill(1, c, c + WIDTH[n.size]); return [n.id, [r, c]]; } } })); };
 passed.push(report('places, sizes and the order of pages', await pool(readFileSync('data/demo/layout.txt', 'utf8').trim().split('\n').map(l => l.split('|')), async ([action, a, detail, text]) => {
   const catalog = openPage(catalogs[1], 'home'), wants = { quarter: 's', half: 'm', full: 'l' }[detail], down = detail === 'down' || detail === 'quarter';
   // Something to make smaller has to be larger first.
