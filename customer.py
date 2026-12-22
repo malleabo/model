@@ -24,7 +24,7 @@ if __name__ == '__main__':
     def score():
         g, _, s = judge(net, tok, [(cat, sampler.dev)]); cut = scoring.pick_cut(g, s, .03); return scoring.report('  dev, every prop exact', g, s, cut)[0], cut
     cut, state = fit(net, tok, sampler, near, index, a.steps, a.lr, a.shape, 100, score)
-    net, tok = build(state, base['vocab'], base['settings'], cat, cut, f'{out}/model.bin'); shutil.copy('../website/public/reader.js', out)
+    net, tok = build(state, base['vocab'], base['settings'], cat, cut, f'{out}/model.bin'); shutil.copy('./reader.js', out)
     if test:
         # The 72 KB kind of model, trained on the same phrases, for comparison.
         def rows(rs): return [(t, act, w if isinstance(w, str) else w[0]) if act != 'other' and w != '?' else (t, 'other', 'other') for t, act, w, *_ in rs]

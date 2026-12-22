@@ -6,10 +6,10 @@
 */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { reader } from '../website/public/reader.js';
+import { reader } from './reader.js';
 
 const [app = 'shop', list] = process.argv.slice(2), here = new URL('.', import.meta.url);
-const path = new URL(app === 'shop' ? '../website/public/reader.bin' : `out/${app}/model.bin`, here);
+const path = new URL(app === 'shop' ? 'models/shop.bin' : `out/${app}/model.bin`, here);
 if (!existsSync(path)) {
   const out = new URL('out/', here), trained = existsSync(out) ? readdirSync(out).filter(d => existsSync(new URL(`${d}/model.bin`, out))) : [];
   console.error(`No model for "${app}". Try: ${['shop', ...trained].join(', ')}`);

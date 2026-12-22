@@ -1,5 +1,18 @@
 # Malleabo model
 
+**The product now uses a hosted decision model, so nothing here ships.** This repo holds the tests that model is scored on, and the earlier approach: training a small model per app that runs in the browser. `RESEARCH.md` compares them.
+
+## Score a decision model
+
+```sh
+export CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=...
+node bench.js dev clef-flash --errors   # tune on this
+node bench.js test clef-flash           # three hidden apps: look once, at the end
+node bench.js shop clef-flash
+```
+
+It stops before Workers AI's free daily allowance runs out. A full run uses about 3,000 of the 10,000 free neurons. `decide.py` is the first draft it replaced.
+
 Trains a small model that turns a request ("what do i need to ship") into an action, a widget and its props. It runs in the customer's frontend as one weights file and `reader.js`, with no server.
 
 ## Train one for a customer
@@ -44,7 +57,7 @@ node try.js marina phrases.txt   # one request per line
 | `train.py` | Trains the base model on the demo shop and 60 made-up apps. `--general` keeps the weights that do best on new apps. |
 | `customer.py` | Adapts the base to one app, compares it with the alternatives, and packs it |
 | `evaluate.py` | Scores a base model on apps it never saw, with and without a manifest |
-| `export.py` | Packs the shop's model for the website |
+| `export.py` | Packs the shop's model |
 | `tiny.py` | The older 72 KB kind of model, kept as a baseline |
 | `net.py`, `data.py`, `scoring.py`, `check.py` | The network, the training examples, the yardstick, the data checker |
 
@@ -55,7 +68,7 @@ uv sync
 uv run train.py --general --steps 1200 --every 300 --lr 8e-5 --out out/general.pt
 uv run evaluate.py out/general.pt --save
 uv run train.py --start out/general.pt --steps 600 --every 150 --lr 6e-5 --shape 4 12 110 --out out/shop.pt
-uv run export.py out/shop.pt ../website/public/reader.bin ../website/test/reader.json
+uv run export.py out/shop.pt models/shop.bin test/reader.json
 ```
 
 ## Results

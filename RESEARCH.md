@@ -91,8 +91,8 @@ By app, the 7 MB custom model handled 15 of 31 (marina), 19 (auction) and 16 (wi
 
 Two things stand out:
 
-- **The custom transformer's edge is knowing when it is right.** Its best guess was correct on 85 of 120 requests. The tiny model's was correct on 84, but its confidence was too unreliable to act on.
-- **The cutoff leaves a lot on the table.** Best guesses were right about 71% of the time, yet only 54% of doable requests were handled. With 90 development requests, one or two mistakes move the cutoff a long way.
+- **Correction.** An earlier version of this report said the custom model's best guess was right on 85 of 120 requests. The script counted correct refusals as mistakes. The real figure is about 92%.
+- **The cutoff was far too strict.** With 90 development requests, one or two mistakes move it a long way. At a cutoff of 0.5 instead of about 0.9, the custom models handle 80 of 93 with 4 wrong. That cutoff was found on the test itself, so read it as what is possible.
 
 ### 5. The shop model that shipped
 
@@ -140,6 +140,39 @@ Decision models ("System One" models, such as TypeSafe's Jev, Google's Gemini De
 | Clef-flash, with manifest | 65 (70%) | 11 | 289 ms median |
 
 It handles more than a model trained for the app, but makes more mistakes at the cutoff chosen for it. The manifest did not help. A request used about 1,400 tokens, or $0.05 per 1,000 requests. These were first-draft questions.
+
+### 8. Redesigning the questions
+
+The first draft copied our own model's labels. Its mistakes came from the questions, not from the model, so we rebuilt them around the user's actual screen. `bench.js` tests the real `@malleabo/ai` package, and counts "add" and "change" as one action, because both mean "make sure this is on the screen, like so".
+
+| Change | Development apps, handled at about 4% wrong |
+| --- | --- |
+| Asks about widgets on the screen, so "that one" means something | 62 of 93 |
+| Splits one question of 12 actions into two | 87 of 93 |
+| Leaves out details it isn't sure of | 90 of 93 |
+| Lists every value as its own option, on another half of the requests | 85 of 90 |
+| Weighs "that isn't on the screen" against the other answers | 89 of 90 |
+
+| Hidden tests, Clef-flash, no training | Handled | Wrong | Which version |
+| --- | --- | --- | --- |
+| Three new apps | 87 of 93 (94%) | 3 | Before values were listed as options |
+| Demo shop | 96 of 146 (66%) | 12 | Before values were listed as options |
+
+The shop did badly for a clear reason: its number widget was described as "one big number", so the model could not know that it shows conversion. On the question that did list values, it chose "conversion" with 89% certainty. That led to listing values as options, and to better descriptions. **The final version has not been scored on the hidden tests yet.** The free allowance for the day ran out.
+
+A request takes about 240 ms and 1,700 tokens, or $0.07 per 1,000.
+
+### Where that leaves us
+
+| | Hosted decision model | Model trained for the app |
+| --- | --- | --- |
+| Training data | None | About 500 phrases |
+| Works on a new app | At once | After training |
+| Three new apps | 87 of 93, 3 wrong | 80 of 93, 4 wrong at its best cutoff |
+| Time per request | About 240 ms | About 25 ms |
+| What users type | Sent to the model's company | Stays on the device |
+
+The product now uses a hosted model. A trained model still makes sense for customers who can't send text out, or need it offline.
 
 ## Why to be careful with these numbers
 
