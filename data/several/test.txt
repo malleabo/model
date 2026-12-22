@@ -1,0 +1,60 @@
+marina|remove:FuelSales + add:LiftCalendar|get rid of the diesel and petrol sales and show me when the hoist is booked
+marina|bigger:BerthMap + smaller:TideCard|make the pontoon plan bigger, high and low water can shrink a bit
+marina|first:SecurityFeed + remove:OccupancyNumber|gate alarms should be the first thing at the top. lose the percent full number
+marina|add:BerthFees + last:FuelSales|show me just the owners who havent paid, then stick fuel at the very bottom
+marina|last:LiftCalendar + bigger:ArrivalsBoard|hoist bookings can go right down the bottom, also blow up the list of boats due in
+marina|add:FuelSales + remove:SecurityFeed|can i get petrol sold over the last month plus take off the gate stuff
+marina|smaller:WindGauge + first:TideCard|wind thingy is hogging space so shrink it n move the tides to the top
+marina|remove:LiftCalendar + add:ArrivalsBoard|nobody looks at the hoist bookings, bin them. i do want to see which boats are leaving tho
+marina|bigger:OccupancyNumber + last:BerthFees|cant read how full we are, make that larger and shove the mooring fees down to the end
+marina|remove:WindGauge + first:BerthMap + bigger:SecurityFeed|take the wind off, free berths map up top, and make the gate log bigger
+marina|add:TideCard + remove:FuelSales + last:OccupancyNumber|need the next high tide on here, fuel can go away, and put the percentage of berths used last
+marina|first:ArrivalsBoard + smaller:BerthFees + remove:LiftCalendar|boats in n out at the top pls, whos paid their mooring can be smaller, and scrap the boat hoist
+marina|bigger:WindGauge + bigger:TideCard|wind and tides are both too tiny, make em bigger
+marina|remove:FuelSales + remove:SecurityFeed + remove:LiftCalendar|i dont need fuel, gate entries or the hoist bookings on here
+marina|first:BerthMap + first:OccupancyNumber|put the plan of free berths and the percent in use up at the top
+marina|smaller:BerthFees + smaller:FuelSales|shrink both the mooring fees and the fuel sales
+marina|add:SecurityFeed|whos been through the gate, and any alarms going off
+marina|add:WindGauge|how hard is it blowing right now, and from which way
+marina|remove:TideCard|high and low tide times, dont need them thanks
+marina|bigger:BerthFees|my eyes are bad, can the list of owners and what they owe be larger
+auction|remove:BidderMap + add:SellerPayouts|dont care where bidders live, show me what we still owe the sellers
+auction|first:LiveBids + smaller:CategoryChart|bids coming in need to be right at the top and the category breakdown can be smaller
+auction|add:LotTable + remove:HammerTotal|show me the lots that didnt sell. also ditch the total hammer figure
+auction|bigger:SaleCalendar + last:TopBuyers|make the upcoming auction dates bigger then drop the big spenders to the bottom
+auction|add:CategoryChart + first:HammerTotal|can i have sales by category as a pie, plus move the hammer total to the very top
+auction|remove:ConditionReports + bigger:LotTable|condtion reports can go. lot list needs to be way bigger
+auction|last:SaleCalendar + add:TopBuyers|viewing days to the bottom please, and id like to see our top 10 buyers
+auction|smaller:LiveBids + remove:SellerPayouts|the bid feed is taking over my screen, shrink it, also get rid of seller payouts
+auction|first:ConditionReports + last:BidderMap|condition reports we havent sent yet go up top, map of bidders goes right at the bottom
+auction|remove:CategoryChart + bigger:HammerTotal + first:LotTable|lose the category chart, make the hammer total huge and get the lots to the top
+auction|add:SaleCalendar + smaller:TopBuyers + remove:LiveBids|id like to see whats on sale next, make the biggest spenders smaller and take the live bids away
+auction|last:SellerPayouts + remove:BidderMap + bigger:ConditionReports|seller money at the bottom, bidder map gone, condition reports bigger. cheers
+auction|remove:TopBuyers + remove:BidderMap|take off the big spenders and the map of where bidders are from
+auction|bigger:HammerTotal + bigger:CategoryChart|hammer total and the sales by category both need to be bigger
+auction|last:SaleCalendar + last:ConditionReports + last:SellerPayouts|viewing days, condition reports and seller payouts can all sit at the bottom
+auction|first:LotTable + first:LiveBids|on sale day i want the lots and the incoming bids up top
+auction|add:SaleCalendar|when are the next auctions, and the viewing days
+auction|add:LotTable|every lot with its estimate and what it went for
+auction|remove:ConditionReports|those reports buyers ask for and we havent sent, take them off
+auction|smaller:SellerPayouts|what we owe sellers, paid and pending, is way too big on my screen
+wind|remove:PartsTable + add:WindForecast|spare parts can go, show me how windy its gonna be the next 3 days
+wind|first:AlarmFeed + last:ServiceCalendar|alarms right at the top and planned maintenance down the bottom
+wind|bigger:TurbineMap + remove:TurbineRanking|make the site map bigger. also bin the best and worst turbines list
+wind|add:TurbineRanking + smaller:OutputChart|which 5 turbines are doing worst? and make the electricity over time graph smaller
+wind|add:OutputChart + remove:LiveReading|give me electricity generated this month as bars then get rid of the single live number
+wind|smaller:WindForecast + bigger:AlarmFeed|forecast is too big, shrink it, plus make the alarms easier to read by making them bigger
+wind|last:PartsTable + first:TurbineMap|stick the spares at the bottom, map of the turbines goes to the top
+wind|remove:ServiceCalendar + bigger:LiveReading|i never check the maintenace visits so remove them, and the live reading should be larger
+wind|add:AlarmFeed + last:TurbineRanking|only show me critical alarms, also move the turbine league table to the bottom
+wind|first:OutputChart + remove:WindForecast + smaller:TurbineMap|power over time chart up top, lose the forecast and make the site map a bit smaller
+wind|add:ServiceCalendar + remove:AlarmFeed + bigger:PartsTable|when are the engineers next due out? drop the alarms, and make the spare parts list bigger
+wind|smaller:LiveReading + first:WindForecast + last:OutputChart|shrink the live reading, put the coming days wind first and the generation graph last
+wind|remove:ServiceCalendar + remove:PartsTable|not my job to do maintenance visits or spare parts, take both off
+wind|bigger:OutputChart + bigger:TurbineRanking|the generation graph and the turbine ranking are too small, bigger pls
+wind|first:TurbineMap + first:AlarmFeed|site map and alarms at the top of the page
+wind|last:WindForecast + last:PartsTable + last:TurbineRanking|move the forecast, the spares and the turbine ranking all to the bottom
+wind|add:PartsTable|have we got any spare blades, bolts and bearings in the store
+wind|add:TurbineMap|where on site are the stopped ones, on a map
+wind|remove:AlarmFeed|all that beeping and moaning from the turbines, get the alarms off my screen
+wind|first:ServiceCalendar|planned visits, can they go at the very top

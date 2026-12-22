@@ -1,0 +1,85 @@
+/* The last check before a release: runs what ships, end to end, and compares it with a bar set beforehand.
+
+     node final.js         needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and uses about 4,000 neurons
+     node final.js --dry   checks the scoring itself, with made-up perfect answers
+
+   It calls `interpret` with the shipped limits and the website's own shop catalog, applies the result, and
+   looks at what changed on the screen. */
+import { readFileSync } from 'node:fs';
+import { interpret } from '../malleabo/packages/ai/dist/index.js';
+import { propose } from '../malleabo/packages/core/dist/index.js';
+import { catalogs } from '../website/public/shop.js';
+import { app, asker, shop, times, tokens, used } from './tests.js';
+
+const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 5500), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
+/* Set on 22 December 2026, before any of these numbers were known. */
+const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 } };
+
+/** What an outcome did, as a list of { action, type, props }. */
+function changes(out, { catalog, tree }) {
+  if (out.kind === 'same') { // nothing to apply, so go by the words
+    const head = [['Show ', 'add'], ['Change ', 'add'], ['Make bigger: ', 'bigger'], ['Make smaller: ', 'smaller'], ['Move to the top: ', 'first'], ['Move to the bottom: ', 'last']].find(([h]) => out.label.startsWith(h));
+    if (!head) return [{ action: out.label === 'Make everything more compact' ? 'compact' : 'roomy' }];
+    const rest = out.label.slice(head[0].length), type = Object.keys(catalog.widgets).filter(t => rest.startsWith(catalog.widgets[t].name ?? words(t))).sort((a, b) => b.length - a.length)[0], said = rest.split(', ').slice(1);
+    return [{ action: head[1], type, props: Object.fromEntries(Object.entries(catalog.widgets[type].props).flatMap(([p, s]) => Array.isArray(s) ? s.filter(v => said.includes(words(String(v)))).map(v => [p, v]) : [])) }];
+  }
+  if (out.kind !== 'do') return [];
+  if (out.undo) return [{ action: 'undo' }];
+  const after = propose(catalog, [], out.ops, tree), done = new Map(), size = n => 'sml'.indexOf(n.size);
+  if (!after.nodes.length) return [{ action: 'clear' }];
+  for (const op of out.ops) {
+    if (op.op === 'density') { done.set('screen', { action: op.value === 'compact' ? 'compact' : 'roomy' }); continue; }
+    const was = tree.nodes.find(n => n.id === op.id), now = after.nodes.find(n => n.id === op.id), node = now ?? was;
+    const action = op.op === 'remove' ? 'remove' : op.op === 'move' ? op.after === 'start' ? 'first' : 'last' : op.op === 'resize' ? size(now) > size(was) ? 'bigger' : 'smaller' : 'add';
+    done.set(action + op.id, { action, type: node.type, id: op.id, props: node.props });
+  }
+  return [...done.values()];
+}
+
+/** right, wrong, asked (offered guesses) or declined */
+function judge(row, out, a, last) {
+  const can = row.action !== 'other' && row.names[0] !== '?', did = changes(out, a);
+  if (!did.length) return can ? out.kind === 'ask' ? 'asked' : 'declined' : 'right';
+  if (!can || did.length > 1) return 'wrong';
+  const [d] = did, action = row.action === 'change' ? 'add' : row.action;
+  if (d.action !== action) return 'wrong';
+  if (row.names[0] === '-') return 'right';
+  if (row.names[0] === 'it') return d.id === last[0] || !d.id && d.type === a.tree.nodes.find(n => n.id === last[0]).type ? 'right' : 'wrong';
+  return row.names.includes(d.type) && Object.entries(row.want ?? {}).every(([k, v]) => v === 'all' ? (d.props[k] ?? 'all') === 'all' : String(d.props[k]) === v) ? 'right' : 'wrong';
+}
+
+/** Answers that are right by construction, to test the scoring. */
+const perfect = (row, a, last) => async (state, qs) => {
+  const pick = { intent: 'other' }, act = row.action === 'change' ? 'add' : row.action, node = a.tree.nodes.find(n => n.id === last[0]) ?? a.tree.nodes.find(n => row.names.includes(n.type) && Object.entries(row.want ?? {}).every(([k, v]) => String(n.props[k]) === v));
+  if (['compact', 'roomy', 'undo', 'clear'].includes(act)) Object.assign(pick, { intent: 'screen', screen: act });
+  else if (row.names[0] === '?') pick.intent = 'show';
+  else if (act === 'add') { const type = node.type, value = Object.values(row.want ?? {}).find(v => `${type}: ${v}` in qs.widget.criteria) ?? Object.values(row.props).find(v => `${type}: ${v}` in qs.widget.criteria); Object.assign(pick, { intent: 'show', widget: value ? `${type}: ${value}` : type, target: node.id }); for (const [k, v] of Object.entries(row.props)) pick[`${type}.${k}`] = v; }
+  else if (act !== 'other') Object.assign(pick, { intent: act, target: node.id });
+  return Object.fromEntries(Object.entries(qs).map(([k, q]) => { if (q.type === 'noul') return [k, { type: 'noul', noul: .05 }]; const c = pick[k] in q.criteria ? pick[k] : ['(unsaid)', '(absent)', 'missing'].find(o => o in q.criteria) ?? Object.keys(q.criteria)[0]; return [k, { type: 'choice', choice: c, probabilities: { [c]: .95 } }]; }));
+};
+
+async function pool(items, f) { const out = []; let next = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (next < items.length) { const i = next++; out[i] = await f(items[i]); } })); return out; }
+const singles = (a, name) => pool(a.rows, async row => {
+  const last = row.names[0] === 'it' ? [a.tree.nodes.find(n => Object.keys(row.props).every(p => p in n.props)).id] : [];
+  const out = await interpret({ text: row.text, catalog: a.catalog, tree: a.tree, last, about: a.about }, dry ? perfect(row, a, last) : decide);
+  return { name, text: row.text, can: row.action !== 'other' && row.names[0] !== '?', want: `${row.action} ${row.names}`, got: out.label ?? out.kind, verdict: judge(row, out, a, last) };
+});
+function report(name, rows, bar) {
+  const can = rows.filter(r => r.can), n = v => rows.filter(r => r.verdict === v).length, right = can.filter(r => r.verdict === 'right').length, wrong = n('wrong'), pass = right >= bar.right * can.length && wrong <= bar.wrong;
+  console.log(`${pass ? 'PASS' : 'FAIL'}  ${name.padEnd(34)} right ${right}/${can.length} (${(right / can.length * 100).toFixed()}%, needs ${bar.right * 100}%) | wrong ${wrong} (at most ${bar.wrong}) | offered guesses ${n('asked')} | declined ${n('declined')}`);
+  for (const r of rows) if (r.verdict !== 'right') console.log(`        ${r.verdict.padEnd(8)} ${r.text.slice(0, 70).padEnd(70)} | want ${r.want} | got ${r.got}`);
+  return pass;
+}
+
+const apps = Object.fromEntries(APPS.map(n => [n, app(`data/heldout/test_${n}.txt`)])), passed = [];
+passed.push(report('three hidden apps', (await Promise.all(APPS.map(n => singles(apps[n], n)))).flat(), BAR.apps));
+passed.push(report('shop, requests never used here', await singles(shop('dev', catalogs[1]), 'shop'), BAR.shop));
+const lines = readFileSync('data/several/test.txt', 'utf8').trim().split('\n').map(l => l.split('|'));
+passed.push(report('several changes at once', await pool(lines, async ([name, list, text]) => {
+  const a = apps[name], want = list.split(' + ').sort(), out = dry ? null : await interpret({ text, catalog: a.catalog, tree: a.tree, about: a.about }, decide);
+  const got = dry ? want : [...new Set(changes(out, a).map(c => `${c.action}:${c.type}`))].sort(), extra = got.filter(g => !want.includes(g));
+  return { name, text, can: true, want: want.join(' + '), got: got.join(' + ') || out.kind, verdict: extra.length ? 'wrong' : got.length === want.length ? 'right' : got.length ? 'partly' : out.kind === 'ask' ? 'asked' : 'declined' };
+}), BAR.several));
+const old = await singles(shop('test', catalogs[1]), 'shop'); report('for information: shop, seen before', old, BAR.shop);
+if (times.length) { times.sort((x, y) => x - y); console.log(`${times[times.length >> 1].toFixed()} ms median a call, ${times[Math.floor(times.length * .95)].toFixed()} ms 95th; ${(tokens.reduce((x, y) => x + y, 0) / tokens.length).toFixed()} tokens; ${used().toFixed()} neurons used today`); }
+console.log(passed.every(Boolean) ? 'RESULT: good enough to release' : 'RESULT: not good enough to release');
