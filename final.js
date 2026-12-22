@@ -14,7 +14,7 @@ import { app, asker, shop, times, tokens, used } from './tests.js';
 
 const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 7500), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
 /* Set on 22 December 2026, before any of these numbers were known. */
-const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 }, demo: { right: .80, wrong: 7 } };
+const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 }, demo: { right: .80, wrong: 7 }, followups: { right: .85, wrong: 2 } };
 
 /** What an outcome did, as a list of { action, type, props }. */
 function changes(out, { catalog, tree }) {
@@ -61,6 +61,9 @@ const perfect = (row, a, last) => async (state, qs) => {
   return Object.fromEntries(Object.entries(qs).map(([k, q]) => { if (q.type === 'noul') return [k, { type: 'noul', noul: .05 }]; const c = pick[k] in q.criteria ? pick[k] : ['(unsaid)', '(absent)', 'missing'].find(o => o in q.criteria) ?? Object.keys(q.criteria)[0]; return [k, { type: 'choice', choice: c, probabilities: { [c]: .95 } }]; }));
 };
 
+/** The name a widget goes by in labels, without its values. */
+const changesName = (tree, id) => site.catalog.widgets[tree.nodes.find(n => n.id === id).type].name;
+
 async function pool(items, f) { const out = []; let next = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (next < items.length) { const i = next++; out[i] = await f(items[i]); } })); return out; }
 const singles = (a, name) => pool(a.rows, async row => {
   const last = row.names[0] === 'it' ? [a.tree.nodes.find(n => Object.keys(row.props).every(p => p in n.props)).id] : [];
@@ -96,6 +99,12 @@ passed.push(report('the new demo', await pool(readFileSync('data/demo/test.txt',
   else verdict = (did[0].action === want || !on && did[0].action === 'add') && (widget === '-' || types.includes(did[0].type)) && (value === '-' || did[0].props[key[did[0].type]] === value) ? 'right' : 'wrong';
   return { name: 'demo', text, can, want: `${action} ${widget} ${value}`, got: out?.label ?? out?.kind, verdict };
 }), BAR.demo));
+/* A second request, right after something was added. These were used to fix a mistake, so they only guard against it coming back. */
+passed.push(report('follow-up requests', await pool(readFileSync('data/demo/followups.txt', 'utf8').trim().split('\n').slice(1).map(l => l.split('|')), async ([type, text, want]) => {
+  const tree = propose(site.catalog, [], [{ op: 'insert', id: 'new', type, after: 'start' }]), out = dry ? null : await interpret({ text, ...site, tree, last: ['new'], place: 'start' }, decide);
+  const verdict = dry ? 'right' : out.kind === 'do' ? out.ops.every(op => op.id === want) ? 'right' : 'wrong' : out.kind === 'same' ? out.label.endsWith(changesName(tree, want)) ? 'right' : 'wrong' : out.kind === 'ask' ? 'asked' : 'declined';
+  return { name: 'follow-up', text, can: true, want, got: out?.label ?? out?.kind, verdict };
+}), BAR.followups));
 const old = await singles(shop('test', oldShop), 'shop'); report('for information: shop, seen before', old, BAR.shop);
 if (times.length) { times.sort((x, y) => x - y); console.log(`${times[times.length >> 1].toFixed()} ms median a call, ${times[Math.floor(times.length * .95)].toFixed()} ms 95th; ${(tokens.reduce((x, y) => x + y, 0) / tokens.length).toFixed()} tokens; ${used().toFixed()} neurons used today`); }
 console.log(passed.every(Boolean) ? 'RESULT: good enough to release' : 'RESULT: not good enough to release');

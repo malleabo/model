@@ -1,0 +1,19 @@
+# What was just added | what they ask next | the widget it should change (new: the one just added)
+TopCustomers|put products first|products
+LowStock|orders at the top please|orders-list
+Reviews|hide the map|map
+Goal|make the map bigger|map
+Funnel|get rid of channels|channels
+LiveNow|move conversion to the bottom|conversion
+BusyHours|sales chart to the top|trend
+Goal|drop the visits number|visits
+Reviews|i want the map first|map
+LowStock|shrink the orders|orders-list
+Funnel|make that bigger|new
+Reviews|actually remove it|new
+TopCustomers|a bit bigger|new
+Goal|no, get rid of that|new
+BusyHours|put it at the bottom|new
+TrendChart|make it a bar chart|new
+LowStock|bigger please|new
+Reviews|move this down to the end|new
