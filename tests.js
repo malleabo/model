@@ -1,7 +1,7 @@
 /* The test requests, and a decision model to ask, shared by bench.js and final.js. */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { readAnswers } from '../malleabo/packages/ai/dist/index.js';
+import { readAnswers } from '../malleabo/packages/ai/dist/server.js';
 import { defineCatalog } from '../malleabo/packages/core/dist/index.js';
 
 const NEURONS = { 'clef-flash': 3455, clef: 21818, 'clef-2': 21818 };
