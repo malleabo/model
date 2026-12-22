@@ -89,7 +89,7 @@ passed.push(report('several changes at once', await pool(lines, async ([name, li
   return { name, text, can: true, want: want.join(' + '), got: got.join(' + ') || out.kind, verdict: extra.length ? 'wrong' : got.length === want.length ? 'right' : got.length ? 'partly' : out.kind === 'ask' ? 'asked' : 'declined' };
 }), BAR.several));
 /* The website's dashboard as it is now, with requests written by someone who hadn't seen how it works. */
-const shopPage = page => { const catalog = openPage(catalogs[1], page); return { catalog, tree: resolve(catalog, []).tree }; };
+const shopPage = page => { const catalog = openPage(catalogs.before, page); return { catalog, tree: resolve(catalog, []).tree }; };
 const site = { ...shopPage('overview'), about: 'Dashboard of an online shop' };
 passed.push(report('the new demo', await pool(readFileSync('data/demo/test.txt', 'utf8').trim().split('\n').map(l => l.split('|')), async ([action, widget, value, text]) => {
   const types = widget.split('/'), want = { show: 'add', none: 'other' }[action] ?? action, can = action !== 'none', key = { Kpi: 'metric', TrendChart: 'metric', OrdersTable: 'status', TopProducts: 'by' };
