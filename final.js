@@ -105,7 +105,7 @@ passed.push(report('the new demo', await pool(readFileSync('data/demo/test.txt',
 /* A second request, right after something was added. These were used to fix a mistake, so they only guard against it coming back. */
 passed.push(report('follow-up requests', await pool(readFileSync('data/demo/followups.txt', 'utf8').trim().split('\n').slice(1).map(l => l.split('|')), async ([type, text, want]) => {
   const tree = propose(site.catalog, [], [{ op: 'insert', id: 'new', type, after: 'start' }]), out = dry ? null : await interpret({ text, ...site, tree, last: ['new'], place: 'start' }, decide);
-  const verdict = dry ? 'right' : out.kind === 'do' ? out.ops.every(op => op.id === want) ? 'right' : 'wrong' : out.kind === 'same' ? out.label.endsWith(changesName(tree, want)) ? 'right' : 'wrong' : out.kind === 'ask' ? 'asked' : 'declined';
+  const verdict = dry ? 'right' : want === 'none' ? out.kind === 'do' ? 'wrong' : 'right' : out.kind === 'do' ? out.ops.every(op => op.id === want) ? 'right' : 'wrong' : out.kind === 'same' ? out.label.endsWith(changesName(tree, want)) ? 'right' : 'wrong' : out.kind === 'ask' ? 'asked' : 'declined';
   return { name: 'follow-up', text, can: true, want, got: out?.label ?? out?.kind, verdict };
 }), BAR.followups));
 /* Pages and the sidebar, with requests written by someone who hadn't seen how it works. */

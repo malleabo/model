@@ -1,4 +1,4 @@
-# What was just added | what they ask next | the widget it should change (new: the one just added)
+# What was just added | what they ask next | the widget it should change (new: the one just added, none: it isn't there, so nothing)
 TopCustomers|put products first|products
 LowStock|orders at the top please|orders-list
 Reviews|hide the map|map
@@ -17,3 +17,6 @@ BusyHours|put it at the bottom|new
 TrendChart|make it a bar chart|new
 LowStock|bigger please|new
 Reviews|move this down to the end|new
+Reviews|hide the goal|none
+LowStock|get rid of the live visitors|none
+BusyHours|remove the reviews|none
