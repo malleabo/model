@@ -111,6 +111,23 @@ More phrases fixed both, and each has a test in the website repo.
 
 It answers in roughly 10–55 ms in a desktop browser. Phones have not been measured. The JavaScript version gives the same answers as the training code on the sample checked by the website's tests.
 
+### 6. One model for every role
+
+Can the shop model respect what a user may have, without retraining? We gave it a smaller catalog and replayed the 340 development and test requests:
+
+| Taken away | Requests for it | Refused or unsure | Acted anyway |
+| --- | --- | --- | --- |
+| Low stock | 20 | 20 | 0 |
+| Top products | 20 | 20 | 0 |
+| Overview | 20 | 20 | 0 |
+| Revenue and average order figures | 45 | 45 | 0 |
+| Orders waiting to ship | 18 | 17 | 1 |
+| Everything but orders and stock | 145 | 145 | 0 |
+
+The one it acted on, it misread as a different, allowed widget. In the first five cases 1 of 1,235 other requests was affected, and it became unsure. In the last, some order counts moved from a chart to the number tile, because charts were taken away.
+
+The first version had a flaw: asked for a "revenue chart" with revenue off limits, it offered a chart of something else. The model now also works out what was asked for in full, and refuses if any part isn't allowed.
+
 ## Why to be careful with these numbers
 
 - **No real users.** The same family of AI wrote training and test text, which probably flatters every trained model here.

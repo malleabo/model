@@ -23,6 +23,12 @@ model.understand("who still owes us for mooring");
 
 Act on an answer only when `p` is at least `model.cut`.
 
+If users may have different widgets, pass the manifest from the server. Nothing is retrained:
+
+```js
+const mine = model.restrict({ BerthFees: true, BerthMap: { size: ["small", "medium"] } });
+```
+
 ## Try one
 
 ```sh
