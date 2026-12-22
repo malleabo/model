@@ -23,6 +23,14 @@ model.understand("who still owes us for mooring");
 
 Act on an answer only when `p` is at least `model.cut`.
 
+## Try one
+
+```sh
+node try.js                      # the demo shop
+node try.js marina               # a customer in out/
+node try.js marina phrases.txt   # one request per line
+```
+
 ## Files
 
 | File | What it does |
