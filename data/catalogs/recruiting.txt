@@ -1,0 +1,82 @@
+# Recruiting pipeline
+W PipelineBoard: Candidates in columns by hiring stage
+P PipelineBoard.team: all, engineering, sales, operations, design
+W StageFunnel: How many candidates reach each hiring stage
+W CandidateList: Candidates filterable by stage
+P CandidateList.stage: all, applied, screening, interview, offer, hired, rejected
+P CandidateList.sort: newest, rating, waiting_longest
+W InterviewCalendar: Scheduled interviews
+P InterviewCalendar.view: day, week, month
+W OpenRoles: Jobs that are currently open
+P OpenRoles.team: all, engineering, sales, operations, design
+W TimeToHire: Average number of days from application to hire
+W SourceChart: Where applicants come from
+P SourceChart.style: pie, bar
+W FeedbackQueue: Interviews still missing written feedback
+N PipelineBoard||hiring board
+N PipelineBoard|team=sales|sales hires in progress
+N PipelineBoard|team=engineering|dev candidates by column
+N StageFunnel||where people drop out
+N StageFunnel||hiring funnel
+N CandidateList||applicants
+N CandidateList|stage=applied|fresh CVs
+N CandidateList|stage=offer|people we've made offers to
+N CandidateList|stage=rejected|the no pile
+N CandidateList|stage=hired|people who said yes and are joining
+N CandidateList|stage=screening|phone screens
+N CandidateList|sort=rating|strongest applicants
+N CandidateList|sort=waiting_longest|people we've left hanging
+N InterviewCalendar||interview schedule
+N InterviewCalendar|view=day|today's interviews
+N InterviewCalendar|view=week|interviews this week
+N OpenRoles||vacancies
+N OpenRoles|team=design|design openings
+N OpenRoles|team=operations|ops jobs going
+N TimeToHire||how long hiring takes
+N TimeToHire||days to fill a job
+N SourceChart||linkedin vs referrals
+N SourceChart|style=pie|applicant source pie
+N FeedbackQueue||missing interview notes
+N FeedbackQueue||scorecards nobody filled in
+R add|CandidateList|stage=applied;sort=newest|any new cvs in
+R add|InterviewCalendar|view=day|who am i interviewing today
+R add|InterviewCalendar|view=week|this weeks interviews
+R add|OpenRoles||what are we hiring for
+R add|OpenRoles|team=engineering|how many dev jobs are still unfilled
+R add|TimeToHire||it takes us forever to get someone in the door
+R add|StageFunnel||at what point do we lose most people
+R add|SourceChart||is linkedin worth it or do referrals work better
+R add|FeedbackQueue||interviewers never write up their notes
+R add|CandidateList|stage=offer|whos sitting on an offer
+R add|PipelineBoard|team=sales|sales hiring, everybody in their columns
+R add|CandidateList|sort=rating|best rated applicants first in a list
+R add|CandidateList|sort=waiting_longest|i feel bad, some of these poor folks have been waiting weeks for a reply and i cant tell which ones
+R add|PipelineBoard,CandidateList||where is each candidate at
+R add|StageFunnel,PipelineBoard||how many are in each stage
+R add|CandidateList|stage=rejected|ppl we turned down
+R add|OpenRoles|team=design|designer vacancies
+R add|?||what salaries are other companies offering
+R add|?||staff turnover this year
+R add|?||how much have we spent on job ads
+R add|?||onboarding tasks for the new joiners
+R remove|SourceChart||i know where they come from, dont need that
+R remove|TimeToHire||days to hire number is depressing, remove
+R remove|FeedbackQueue||scorecard reminders off my page thanks
+R remove|StageFunnel||funnel = useless
+R remove|it||scrap this
+R bigger|PipelineBoard||stretch the board out so all the columns fit
+R bigger|it||make it bigger pls
+R smaller|OpenRoles||vacancies dont need that much space
+R smaller|SourceChart||tone down the size of the referral vs linkedin graph
+R first|InterviewCalendar||my interviews go on top of the page
+R first|it||bring that to the front
+R last|CandidateList|stage=rejected|the rejects can live at the bottom
+R last|OpenRoles||job openings after everything else
+R change|InterviewCalendar|view=month|let me see a full month of interviews on the calendar
+R change|SourceChart|style=bar|sources in bars, pies confuse me
+R change|PipelineBoard|team=operations|filter the board to ops people only
+R change|it|team=all|show every team on that one
+R other|-||reject everyone without a degree
+R other|-||write me a job ad for a warehouse manager
+R other|-||what questions should i ask a junior accountant
+R other|-||hello?

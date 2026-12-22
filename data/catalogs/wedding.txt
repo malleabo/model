@@ -1,0 +1,87 @@
+# Wedding planner studio
+W Countdown: Days left until the next wedding
+W GuestList: Guests with replies and meal choices
+P GuestList.rsvp: all, yes, no, waiting
+P GuestList.side: both, bride, groom
+W RsvpChart: Chart of guest replies
+P RsvpChart.style: donut, bar
+W BudgetTracker: Budget against actual spend by category
+P BudgetTracker.view: total, category
+W VendorTable: Vendors with contact, contract and payment details
+P VendorTable.type: all, catering, flowers, music, photo
+P VendorTable.payment: any, deposit, unpaid, settled
+W PlanningChecklist: Tasks to finish before the day
+P PlanningChecklist.show: all, todo, late
+P PlanningChecklist.limit: 3..30
+W WeddingCalendar: All booked weddings, tastings and fittings
+P WeddingCalendar.view: week, month, year
+W SeatingPlan: Table layout with assigned guests
+W InspirationBoard: Photos and ideas saved for the couple
+N Countdown||days to go
+N Countdown||how long till the big day
+N GuestList||who's invited
+N GuestList|rsvp=waiting|people who haven't replied to the invite
+N GuestList|rsvp=yes|everyone attending
+N GuestList|rsvp=no|those who can't make it
+N GuestList|side=bride|her family and friends
+N GuestList|side=groom|his lot
+N RsvpChart||replies at a glance
+N RsvpChart|style=donut|yes and no ring
+N BudgetTracker||what we've spent
+N BudgetTracker|view=category|costs split by dress, venue, food
+N BudgetTracker|view=total|overall spend so far
+N VendorTable||suppliers
+N VendorTable|type=music|bands and DJs
+N VendorTable|type=flowers|florists
+N VendorTable|payment=unpaid|vendor bills to settle
+N VendorTable|payment=deposit|suppliers with only a deposit down
+N PlanningChecklist||things left to sort
+N PlanningChecklist|show=late|jobs that slipped
+N WeddingCalendar||my bookings
+N WeddingCalendar|view=year|the whole season
+N SeatingPlan||who sits where
+N SeatingPlan||table chart
+N InspirationBoard||mood board
+N InspirationBoard||pretty pictures the bride sent
+R add|Countdown||how many days have we got left
+R add|GuestList|rsvp=waiting|who still hasn't rsvp'd
+R add|GuestList|rsvp=yes;side=groom|grooms side, only the ones coming
+R add|GuestList||the caterer is asking who is vegetarian and i have it all in whatsapp messages
+R add|GuestList,RsvpChart|rsvp=yes|whos coming
+R add|RsvpChart|style=donut|donut of yes no maybe
+R add|BudgetTracker||are we over budget
+R add|BudgetTracker|view=category|where is all the money going, flowers? venue?
+R add|VendorTable|payment=unpaid|which suppliers do we still need to pay
+R add|VendorTable|type=photo|photographer contacts
+R add|VendorTable||suppliers
+R add|PlanningChecklist|show=late|what am i behind on
+R add|PlanningChecklist|show=todo;limit=5|next 5 jobs on the to do
+R add|WeddingCalendar|view=month|what weddings do i have this month
+R add|WeddingCalendar||when is the cake tasting again?
+R add|SeatingPlan||aunt carol cannot be anywhere near uncle jim, need to look at the tables
+R add|InspirationBoard||colours and ideas the couple liked
+R add|?||weather forecast for the 14th
+R add|?||gift registry
+R add|?||hotel rooms blocked for out of town guests
+R add|?||where are the shuttle buses
+R remove|InspirationBoard||moodboard is done with, clear it off
+R remove|Countdown||the days to go thing is giving the bride anxiety, remove it
+R remove|RsvpChart||we've got the guest names so the replies chart is redundant
+R remove|SeatingPlan||its a standing reception, no tables needed on here
+R remove|it||oh no not that, take it off
+R bigger|SeatingPlan||table layout much bigger please, i cant make out the names
+R bigger|it||bigger!
+R smaller|BudgetTracker||make the money section smaller before the client sees it
+R smaller|InspirationBoard||photos are taking over, reduce them
+R first|Countdown||days left should be the very first thing
+R first|PlanningChecklist||my to dos on top
+R last|VendorTable||supplier details down at the bottom
+R last|it||this can go last
+R change|GuestList|side=bride|just her side in the guest list
+R change|WeddingCalendar|view=year|let me see the entire year on the bookings calendar
+R change|VendorTable|type=catering|only caterers in the supplier table
+R change|it|style=bar|i'd rather have that as bars
+R other|-||whats a polite way to say no kids allowed
+R other|-||email the florist and ask for more peonies
+R other|-||do you think 150 people is too many for a barn
+R other|-||thank you so much, you're a star

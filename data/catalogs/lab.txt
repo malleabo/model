@@ -1,0 +1,84 @@
+# Research lab manager
+W FreezerTemperature: Current temperature of the sample freezer
+W SensorChart: Lab conditions recorded over time
+P SensorChart.metric: temperature, humidity, co2
+P SensorChart.hours: 1..168
+W SampleTable: Stored samples with location and state
+P SampleTable.state: all, queued, processing, analysed, discarded
+P SampleTable.type: blood, tissue, dna
+W InstrumentCalendar: Bookings for shared instruments
+P InstrumentCalendar.instrument: microscope, centrifuge, sequencer
+W ExperimentList: Experiments with lead researcher and progress
+P ExperimentList.status: planned, running, finished, failed
+W ReagentTable: Chemicals and consumables in stock
+P ReagentTable.show: all, low, expired
+W GrantBudget: Grant money spent against money remaining
+P GrantBudget.style: gauge, bar
+W LabNotesFeed: Newest notebook entries from the team
+N FreezerTemperature||how cold the freezer is
+N FreezerTemperature||minus eighty reading
+N SensorChart|metric=temperature|room temperature history
+N SensorChart|metric=humidity|moisture in the air
+N SensorChart|metric=co2|incubator CO2 levels
+N SensorChart|hours=24|lab conditions over the past 24 hours
+N SampleTable||what's in the freezer boxes
+N SampleTable|type=blood|blood tubes
+N SampleTable|type=dna|DNA extracts
+N SampleTable|state=queued|samples waiting to be run
+N SampleTable|state=discarded|samples we threw out
+N InstrumentCalendar||equipment bookings
+N InstrumentCalendar|instrument=microscope|scope time
+N InstrumentCalendar|instrument=sequencer|sequencing slots
+N ExperimentList||our projects
+N ExperimentList|status=running|experiments under way
+N ExperimentList|status=failed|runs that didn't work
+N ReagentTable||chemical cupboard
+N ReagentTable|show=low|reagents to reorder
+N ReagentTable|show=expired|out of date chemicals
+N GrantBudget||what's left of the grant
+N GrantBudget|style=gauge|funding dial
+N LabNotesFeed||notebook updates
+N LabNotesFeed||what everyone wrote up
+N ExperimentList|status=planned|studies we haven't begun
+R add|FreezerTemperature||is the -80 ok
+R add|FreezerTemperature,SensorChart||i worry about the freezer warming up
+R add|SensorChart|metric=humidity;hours=48|humidity for the last 48 hours
+R add|SensorChart|metric=co2|did the co2 drop overnight
+R add|SampleTable|type=tissue|where did we put the tissue samples
+R add|SampleTable|state=queued|tubes still waiting for their turn
+R add|SampleTable|state=analysed;type=dna|dna thats already been analyzed
+R add|InstrumentCalendar|instrument=microscope|when can i get on the microscope
+R add|InstrumentCalendar|instrument=centrifuge|who has reserved the centrifuge
+R add|InstrumentCalendar||two students turned up for the same machine this morning and it got awkward
+R add|ExperimentList|status=running|what is cooking at the moment, experiment wise
+R add|ExperimentList|status=failed|which runs went wrong
+R add|ReagentTable|show=low|what chemicals do we need to re-order
+R add|ReagentTable|show=expired|safety inspector is coming, i have to find anything past its date
+R add|GrantBudget||how much grant money do we have left
+R add|GrantBudget|style=gauge|burn of our funding on a dial
+R add|LabNotesFeed||what did the others write in there notebooks
+R add|?||papers that cited us
+R add|?||which phd students finished the safety training
+R add|?||mouse colony numbers
+R add|?||gpu cluster queue
+R remove|LabNotesFeed||nobody writes notes in here so drop them
+R remove|GrantBudget||visitors must not see our funding, please delete
+R remove|SensorChart||conditions graph off
+R remove|InstrumentCalendar||we book machines on paper, this one is useless
+R remove|it||no thanks, remove
+R bigger|SampleTable||more space for the tubes list, i am scrolling forever
+R bigger|FreezerTemperature||freezer reading should be readable from the door
+R smaller|ExperimentList||make our projects less wide
+R smaller|it||a bit smaller if possible
+R first|FreezerTemperature||freezer degrees at the top of the page, its the critical one
+R first|it||bring this up to the beginning
+R last|LabNotesFeed||notebook entries can come after everything
+R last|ReagentTable||chemicals to the bottom
+R change|SensorChart|metric=temperature|plot temperature on the conditions graph instead of humidity
+R change|ExperimentList|status=finished|now only completed studies in the experiments list
+R change|GrantBudget|style=bar|the funding thing as a bar
+R change|it|hours=72|go back 72 hours on it
+R other|-||what molarity is 5g nacl in 200ml
+R other|-||why did my western blot come out blank
+R other|-||write the abstract for our paper
+R other|-||turn the freezer down two degrees

@@ -1,0 +1,86 @@
+# Rental property management
+W RentRoll: Table of tenants with rent amount and payment state
+P RentRoll.status: all, paid, late, partial
+P RentRoll.limit: 5..60
+W RentCollected: Rent received this month as a single figure
+P RentCollected.unit: amount, percent
+W VacancyMap: Map of properties showing occupied and empty units
+P VacancyMap.show: all, vacant, occupied
+W VacantUnits: Empty units with asking rent and days on market
+P VacantUnits.sort: rent, days, bedrooms
+W RepairRequests: Maintenance requests from tenants
+P RepairRequests.priority: any, emergency, routine
+P RepairRequests.state: open, scheduled, done
+W LeaseCalendar: Lease start and end dates
+P LeaseCalendar.event: all, ending, starting
+W IncomeExpenses: Income compared with expenses by month
+P IncomeExpenses.months: 3..24
+P IncomeExpenses.style: bar, line
+W TenantMessages: Recent messages from tenants
+N RentRoll||the tenant ledger
+N RentRoll|status=late|people behind on rent
+N RentRoll|status=partial|tenants who only paid some of it
+N RentRoll|status=paid|the good payers
+N RentCollected||what's landed in the bank so far
+N RentCollected|unit=percent|collection rate
+N RentCollected|unit=amount|dollars of rent in
+N VacancyMap||all my buildings on a map
+N VacancyMap|show=vacant|pins for the empties
+N VacancyMap|show=occupied|where the let flats are
+N VacantUnits||apartments sitting empty
+N VacantUnits|sort=days|the ones that wont rent
+N VacantUnits|sort=bedrooms|empties by size
+N RepairRequests||fix it list
+N RepairRequests|priority=emergency|burst pipes and no heat
+N RepairRequests|state=scheduled|jobs the handyman has booked
+N RepairRequests|state=done|finished repairs
+N LeaseCalendar||tenancy dates
+N LeaseCalendar|event=ending|renewals coming up
+N LeaseCalendar|event=starting|move ins
+N IncomeExpenses||profit and loss picture
+N IncomeExpenses|style=line|money in and out lines
+N IncomeExpenses|months=12|a year of income vs costs
+N TenantMessages||notes from renters
+N TenantMessages||tenant inbox
+R add|RentRoll|status=late|who hasnt paid rent
+R add|RentRoll|status=partial|did anyone pay just part of it this month
+R add|RentRoll||every tenant and what they pay
+R add|RentCollected||how much rent has come in
+R add|RentCollected|unit=percent|% collected
+R add|VacancyMap||map of my buildings
+R add|VacantUnits,VacancyMap||whats empty right now
+R add|VacancyMap|show=vacant|see the empty flats on a map
+R add|VacantUnits|sort=days|which places have been sitting the longest without a renter
+R add|RepairRequests|priority=emergency;state=open|any urgent repairs nobody has dealt with
+R add|RepairRequests||tenants ring me about leaks and i write it on post-its and then the post-its vanish
+R add|RepairRequests|state=scheduled|when is the plumber going out, whats booked
+R add|LeaseCalendar|event=ending|whose lease is up soon
+R add|LeaseCalendar|event=starting|new tenants moving in dates
+R add|IncomeExpenses||am i even making money on these places
+R add|IncomeExpenses|months=6;style=bar|6 months of money in vs money out, bars
+R add|TenantMessages||has unit 3B written back
+R add|?||property tax deadlines
+R add|?||need see the electric and water meter readings
+R add|?||applicants credit checks
+R add|?||security deposits we're holding
+R remove|IncomeExpenses||my accountant does the profit side so remove that chart
+R remove|VacancyMap||i know where my own buildings are lol, ditch the map
+R remove|TenantMessages||stop showing me tenant msgs
+R remove|LeaseCalendar||don't want lease dates on this page
+R remove|it||that one's no use to me, off it goes
+R bigger|RentRoll||widen the tenant table, the names are cut off
+R bigger|it||make this bigger
+R smaller|VacantUnits||empties list can be smaller, theres only two
+R smaller|RentCollected||tone down the size of that collected figure
+R first|RepairRequests||maintenance jobs at the top of the page
+R first|RentCollected||lead with how much rent came in
+R last|TenantMessages||messages can go underneath everything
+R last|it||push it to the end
+R change|RepairRequests|state=done|show finished jobs in the repairs list instead
+R change|VacantUnits|sort=rent|sort the empty units by price
+R change|IncomeExpenses|months=24|take the income chart back 24 months
+R change|it|style=line|lines not bars
+R other|-||how much notice do i have to give before raising the rent
+R other|-||evict the guy in 7
+R other|-||write a listing for the two bed on Harcourt Road
+R other|-||is now a good time to buy another duplex

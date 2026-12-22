@@ -1,0 +1,60 @@
+add|overview|give me a quick rundown of the shop
+add|revenue|how much cash did we bring in
+add|visits|do we get many people on the site
+add|stock|am i about to sell out of anything
+add|products|what are folks buying the most
+add|aov|how big is a typical order
+add|ship|which parcels haven't left yet
+add|orders|who bought something recently
+add|refunds|how much is being returned
+add|conversion|do visitors actually buy
+add|revenue|total income past week
+add|orderscount|graph the number of orders
+add|visits|plot visits for 90 days
+add|stock|i'd like to keep tabs on inventory
+add|aov|show aov
+add|products|best sellers please
+add|orders|can i have a list of recent orders
+add|refunds|show returns by day
+add|conversion|i want conversion on here too
+add|ship|show unfulfilled
+remove|refunds|trash the refunds widget
+remove|visits|the traffic thing can go away
+remove|products|we can lose the best sellers
+remove|stock|please remove low stock
+remove|orders|take the orders table off the page
+remove|revenue|don't need revenue
+bigger|revenue|revenue chart should span the whole page
+bigger|orders|make the orders table wider
+bigger|stock|widen inventory
+smaller|products|make best sellers less wide
+smaller|revenue|shrink the revenue graph
+first|stock|inventory goes at the very top
+first|orders|bump orders to the top
+first|conversion|put conversion up front
+last|refunds|move refunds to the very bottom
+last|revenue|revenue can sit at the bottom
+bars|none|turn the chart into bars
+bars|visits|show visits as bars
+line|none|back to a line chart
+compact|none|too much white space
+compact|none|tighter please
+roomy|none|it feels cramped
+roomy|none|give things more room
+undo|none|undo please
+undo|none|put it back how it was
+clear|none|start fresh
+clear|none|delete all the widgets
+other|other|what's the meaning of life
+other|other|order me a pizza
+other|other|who are my vip customers
+other|other|make a logo for me
+other|other|why did orders dip on tuesday
+other|other|give everyone 10 percent off
+other|other|show sales tax owed
+other|other|add a map
+other|other|how do i set up shipping
+other|other|break revenue down by state
+other|other|remind me tomorrow
+other|other|change the mug price to 20
+other|other|what's a good conversion rate

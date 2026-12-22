@@ -1,0 +1,84 @@
+# Construction site manager
+W JobTimeline: Building tasks drawn as bars on a timeline
+P JobTimeline.zoom: weeks, months, quarters
+W JobTable: Building tasks in a table with trade and due date
+P JobTable.status: all, late, active, done
+P JobTable.trade: any, electrical, plumbing, roofing, concrete
+W CrewList: Workers signed in on site
+W DropoffCalendar: Material deliveries by day
+P DropoffCalendar.days: 3..30
+W BudgetChart: Money spent compared with the budget
+P BudgetChart.split: total, labour, materials, hire
+P BudgetChart.style: bar, line, donut
+W IncidentLog: Accidents and near misses
+P IncidentLog.severity: all, minor, serious
+W PhotoFeed: Newest photos taken on site
+W PermitTable: Permits and inspections with their expiry dates
+W WindTile: Current wind speed at crane height
+N JobTimeline||the gantt
+N JobTimeline||programme of works
+N JobTimeline|zoom=quarters|the big long-range plan
+N JobTimeline|zoom=weeks|close up plan week by week
+N JobTable||job list
+N JobTable|status=late|whats behind schedule
+N JobTable|status=done|finished work
+N JobTable|trade=electrical|sparky jobs
+N JobTable|trade=plumbing|pipework still on the list
+N JobTable|trade=roofing|roof jobs
+N JobTable|trade=concrete|pours
+N CrewList||lads on site
+N CrewList||headcount this morning
+N DropoffCalendar||when materials turn up
+N DropoffCalendar|days=7|a week of drop offs
+N BudgetChart||spend vs budget
+N BudgetChart|split=labour|wages against what we allowed
+N BudgetChart|split=materials|timber and brick costs
+N BudgetChart|split=hire|digger and scaffold rental
+N IncidentLog||safety book
+N IncidentLog|severity=serious|bad accidents
+N PhotoFeed||progress pics
+N PermitTable||paperwork from the council
+N PermitTable||inspection dates
+N WindTile||wind up at the crane
+R add|JobTimeline||when will we be done with the whole thing
+R add|JobTimeline|zoom=months|can i get the gantt month by month
+R add|JobTable|status=late|what are we running behind on
+R add|JobTable|trade=electrical|anything left for the electricians?
+R add|JobTable|trade=roofing;status=done|roofing work thats been ticked off
+R add|JobTable,JobTimeline||everything we still have to build
+R add|CrewList||whos in today
+R add|CrewList||fire drill, need to know exactly who is inside the fence
+R add|DropoffCalendar||i keep losing track of deliveries
+R add|DropoffCalendar|days=14|bricks, rebar, whatever is arriving over the next 14 days
+R add|BudgetChart|split=total|have we blown the budget yet
+R add|BudgetChart|split=hire|what is all this rented kit costing us
+R add|IncidentLog||anyone hurt themselves lately
+R add|IncidentLog|severity=serious|only the major accidents, inspector is asking
+R add|PhotoFeed||client wants to see how the place looks
+R add|PermitTable||which permits run out soon
+R add|WindTile||too gusty to lift?
+R add|?||rain forecast for thursday
+R add|?||subcontractor invoices i havnt paid
+R add|?||tools that have gone missing
+R add|?||list of snags from the walk round
+R remove|PhotoFeed||pics slow the page down, ditch them
+R remove|JobTimeline||nobody understands the gantt, take it away
+R remove|WindTile||crane has left so wind speed isnt needed
+R remove|PermitTable||permits are all sorted, clear them off my page
+R remove|it||get shot of that
+R bigger|JobTimeline||the schedule bars are tiny, widen them
+R bigger|it||bigger pls
+R smaller|PhotoFeed||site photos could be thumbnails really
+R smaller|CrewList||sign-in list is too tall
+R first|IncidentLog||accidents go at the top, head office rule
+R first|it||move this up to the start
+R last|BudgetChart||keep the money chart out of sight at the bottom, visitors look at my screen
+R last|DropoffCalendar||deliveries underneath the rest
+R change|JobTable|trade=concrete|make the task table just concrete
+R change|BudgetChart|split=labour|budget chart but wages only
+R change|JobTimeline|zoom=weeks|zoom the plan in to weeks
+R change|it|style=donut|I'd rather have that as a donut
+R other|-||call the skip company and get it emptied
+R other|-||how thick should a garage slab be
+R other|-||why do plasterers never show up on mondays
+R other|-||print the drawings for level 3

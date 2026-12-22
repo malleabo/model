@@ -1,0 +1,88 @@
+# Customer support help desk
+W OpenTickets: Number of tickets not yet resolved
+P OpenTickets.priority: any, low, high, critical
+W TicketTable: Tickets with subject, owner and age
+P TicketTable.status: open, pending, solved, unassigned
+P TicketTable.channel: any, email, chat, phone
+P TicketTable.limit: 5..100
+W VolumeChart: New tickets received over time
+P VolumeChart.period: day, week, month, quarter
+P VolumeChart.style: line, bar
+W ResponseTime: How long customers wait for an answer
+P ResponseTime.metric: first, resolution
+W SatisfactionScore: Average customer rating after a ticket closes
+P SatisfactionScore.display: number, gauge, trend
+W AgentLeaderboard: Agents ranked by performance
+P AgentLeaderboard.rank: solved, speed, rating
+W TopicBreakdown: Tickets grouped by subject area
+P TopicBreakdown.chart: donut, bar
+W ActivityFeed: Live stream of replies and status changes
+W SlaBreaches: Tickets past or near their deadline
+N OpenTickets||backlog size
+N OpenTickets|priority=critical|sev 1 count
+N OpenTickets|priority=high|number of important ones left
+N TicketTable||the queue
+N TicketTable|status=unassigned|tickets with nobody on them
+N TicketTable|status=pending|waiting on the customer
+N TicketTable|channel=chat|live chat conversations
+N TicketTable|channel=phone|calls logged
+N TicketTable|status=solved|closed cases
+N VolumeChart||inflow
+N VolumeChart|period=day|new cases hour by hour today
+N VolumeChart|period=quarter|a quarter of incoming tickets
+N ResponseTime||customer wait
+N ResponseTime|metric=first|time till someone says hello
+N ResponseTime|metric=resolution|how long to fix things start to finish
+N SatisfactionScore||CSAT
+N SatisfactionScore|display=gauge|happiness dial
+N SatisfactionScore|display=trend|are customers getting happier
+N AgentLeaderboard||team ranking
+N AgentLeaderboard|rank=speed|fastest repliers
+N AgentLeaderboard|rank=rating|agents customers love
+N TopicBreakdown||what people contact us about
+N TopicBreakdown|chart=donut|ring of contact reasons
+N ActivityFeed||what the team is doing live
+N SlaBreaches||blown deadlines
+N SlaBreaches||cases about to go over time
+R add|OpenTickets||how deep is the backlog
+R add|OpenTickets|priority=critical|critical ones, just the number
+R add|TicketTable|status=unassigned|stuff nobody has picked up
+R add|TicketTable|channel=email;limit=25|25 email tickets in a table
+R add|TicketTable|status=pending|what are we waiting to hear back on
+R add|VolumeChart|period=week|did we get slammed this week or does it just feel like it
+R add|VolumeChart|style=bar;period=month|incoming per month in bars
+R add|ResponseTime|metric=first|how long before a customer gets their first reply
+R add|ResponseTime|metric=resolution|avg time to close
+R add|SatisfactionScore||r customers happy with us
+R add|SatisfactionScore|display=trend|csat over time
+R add|AgentLeaderboard|rank=solved|whos closing the most
+R add|AgentLeaderboard||bonus time is coming and i have to decide who on the team deserves it
+R add|TopicBreakdown||what do people moan about most
+R add|TopicBreakdown|chart=donut|contact reasons as a donut
+R add|SlaBreaches||anything about to breach?
+R add|ActivityFeed||let me watch replies going out in real time
+R add|?||is the website up
+R add|?||which help articles get read the most
+R add|?||shift roster for the night team
+R add|?||refunds given out by support
+R remove|AgentLeaderboard||ranking people is bad for morale, take it down
+R remove|ActivityFeed||too much scrolling stuff, kill the live stream
+R remove|TopicBreakdown||contact reasons no longer needed
+R remove|SatisfactionScore||hide csat
+R remove|it||i dont want this
+R bigger|TicketTable||cant see enough of the queue, make it taller
+R bigger|it||double the size of it
+R smaller|ResponseTime||wait time box is oversized
+R smaller|VolumeChart||tickets graph should take up less space
+R first|SlaBreaches||overdue cases right at the top so no one misses them
+R first|OpenTickets||start the page with the backlog number
+R last|TopicBreakdown||topics to the very end
+R last|it||move it all the way down
+R change|SatisfactionScore|display=gauge|show the customer score as a dial
+R change|AgentLeaderboard|rank=speed|rank the team on how quick they are
+R change|TicketTable|channel=phone|i only care about phone cases in that queue table
+R change|it|style=line|can you do it as a line
+R other|-||reply to that angry guy and say sorry
+R other|-||how do i calm down a customer whos shouting at me
+R other|-||make everything dark mode
+R other|-||close all tickets older than a month

@@ -1,0 +1,86 @@
+# Cloud cost monitor
+W MonthToDate: Cloud spend so far this month
+W ForecastNumber: Predicted bill at the end of the month
+W CostTrend: Daily cloud cost over time
+P CostTrend.provider: all, aws, azure, google
+P CostTrend.days: 7..365
+P CostTrend.style: line, area, bar
+W ServiceCosts: Cost by type of service
+P ServiceCosts.service: all, compute, storage, database, network
+P ServiceCosts.style: donut, table
+W TeamCosts: Cost by team
+P TeamCosts.limit: 3..20
+W IdleResources: Servers and disks that are paid for but unused
+W AnomalyFeed: Sudden jumps in cost
+P AnomalyFeed.severity: all, high
+W RegionMap: Cost by data center region
+W CommitmentCalendar: Expiry dates of reserved discounts
+N MonthToDate||cloud bill so far
+N MonthToDate||what we've spent this month
+N ForecastNumber||expected bill
+N ForecastNumber||where the month will end up
+N CostTrend||daily spend
+N CostTrend|provider=aws|amazon costs
+N CostTrend|provider=azure|microsoft cloud spend
+N CostTrend|provider=google|gcp bill
+N CostTrend|days=90|90 days of spend
+N CostTrend|style=area|filled cost graph
+N ServiceCosts||what we're paying for
+N ServiceCosts|service=storage|file storage cost
+N ServiceCosts|service=compute|server costs
+N ServiceCosts|service=database|database spend
+N ServiceCosts|service=network|data transfer fees
+N ServiceCosts|style=donut|service donut
+N TeamCosts||spend per department
+N TeamCosts||who is spending the most
+N IdleResources||unused servers
+N IdleResources||wasted money
+N AnomalyFeed||cost spikes
+N AnomalyFeed|severity=high|serious cost jumps
+N RegionMap||spend by location
+N CommitmentCalendar||reserved instance expiry
+N CommitmentCalendar||discounts running out
+R add|MonthToDate||whats the cloud bill at so far
+R add|ForecastNumber||what will we end up paying by the 31st
+R add|ForecastNumber||are we on track to go over this month
+R add|CostTrend|provider=aws;days=30|aws over the last 30 days
+R add|CostTrend|provider=azure|how much is microsoft costing us day to day
+R add|CostTrend|days=180;style=area|180 days of spending, shaded graph
+R add|CostTrend||is the bill creeping up?
+R add|CostTrend|provider=google;style=bar|gcp spend in bars
+R add|ServiceCosts|service=storage|storage is killing us i think, what does it cost
+R add|ServiceCosts||what exactly are we paying for
+R add|ServiceCosts|service=database;style=table|database costs in table form
+R add|TeamCosts|limit=5|5 teams that spend the most
+R add|TeamCosts||finance wants to know which department is responsible for what
+R add|IdleResources||machines we pay for and nobody uses
+R add|IdleResources||where are we wasting money
+R add|AnomalyFeed||any weird spikes
+R add|AnomalyFeed|severity=high|only tell me about the really bad cost jumps
+R add|RegionMap||which data centres cost most, on a map
+R add|CommitmentCalendar||when do our reserved discounts run out
+R add|?||our carbon footprint from the servers
+R add|?||is the website down
+R add|?||software licence costs like slack and zoom
+R remove|RegionMap||dont need geography here
+R remove|CommitmentCalendar||reservation dates, bin them
+R remove|ServiceCosts||kill the service breakdown
+R remove|TeamCosts||managers got upset, take the team ranking off
+R remove|it||nope, remove
+R bigger|CostTrend||stretch the daily cost graph across the page
+R bigger|it||too small, increase it
+R smaller|AnomalyFeed||spikes list can be tiny
+R smaller|IdleResources||squash the unused servers bit down
+R first|MonthToDate||spend this month goes in the top spot
+R first|AnomalyFeed||cost jumps first, i need to notice them quick
+R last|RegionMap||region map at the end of the page
+R last|it||push that below the others
+R change|CostTrend|provider=google|look at google only on the daily costs
+R change|TeamCosts|limit=12|allow 12 teams in the ranking
+R change|ServiceCosts|style=donut|service costs would read nicer as a donut
+R change|it|days=365|widen that to 365 days
+R other|-||turn off the staging servers
+R other|-||why did our bill double in march
+R other|-||is aws cheaper than azure for a small company
+R other|-||set the background to dark
+R add|?||number of support tickets open with amazon

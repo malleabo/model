@@ -1,0 +1,85 @@
+# Vet practice front desk
+W AppointmentCalendar: Booked consultations and operations on a calendar
+P AppointmentCalendar.view: day, week, month
+P AppointmentCalendar.kind: all, checkup, surgery
+W WaitingRoomFeed: Live feed of animals arriving, being seen and leaving
+W VaccineDueTable: Animals whose vaccinations are due soon
+P VaccineDueTable.species: all, dog, cat, rabbit
+P VaccineDueTable.days: 7..90
+W VisitsChart: Number of visits or income over time
+P VisitsChart.metric: visits, income
+P VisitsChart.period: week, month, year
+P VisitsChart.style: line, bar
+W UnpaidTotal: Total amount owed by pet owners
+W InvoiceTable: Invoices with owner, amount and payment status
+P InvoiceTable.status: all, paid, unpaid
+W InpatientList: Animals staying overnight with cage number and notes
+W MedicineStock: Medicines on the shelf and how many are left
+P MedicineStock.show: all, low, expiring
+N AppointmentCalendar||the diary
+N AppointmentCalendar|view=day|today's bookings
+N AppointmentCalendar|view=week|this week's schedule
+N AppointmentCalendar|kind=surgery|the ops list
+N AppointmentCalendar|kind=checkup|routine consults
+N WaitingRoomFeed||who's in reception
+N WaitingRoomFeed||arrivals
+N VaccineDueTable||boosters coming up
+N VaccineDueTable|species=cat|cats needing their jabs
+N VaccineDueTable|species=dog|dogs due a shot
+N VaccineDueTable|species=rabbit|bunny vaccinations
+N VisitsChart|metric=visits|how many patients we see
+N VisitsChart|metric=income|takings
+N VisitsChart|metric=income;period=year|earnings over the past year
+N VisitsChart|style=line|visits trend line
+N UnpaidTotal||money outstanding
+N UnpaidTotal||what we're owed altogether
+N InvoiceTable||bills
+N InvoiceTable|status=unpaid|clients who haven't settled up
+N InvoiceTable|status=paid|settled bills
+N InpatientList||overnight stays
+N InpatientList||animals in the kennels
+N MedicineStock||pharmacy shelf
+N MedicineStock|show=low|meds running out
+N MedicineStock|show=expiring|drugs going out of date
+R add|AppointmentCalendar|view=day|whos booked in today
+R add|AppointmentCalendar|kind=surgery;view=week|what operations have we got this week
+R add|AppointmentCalendar||diary pls
+R add|WaitingRoomFeed||is anyone sat in reception right now
+R add|WaitingRoomFeed||I'm stuck in the back room all day and never know when the next patient has turned up
+R add|VaccineDueTable|species=cat|which cats need there boosters
+R add|VaccineDueTable|days=30|jabs due in the next 30 days
+R add|VaccineDueTable|species=dog;days=14|dogs that will need a shot within 14 days
+R add|VisitsChart|metric=income;period=month|how much did we take this month
+R add|VisitsChart|metric=visits;period=year|have we been seeing more animals over the year or less
+R add|UnpaidTotal,InvoiceTable||how much are people owing us
+R add|InvoiceTable|status=unpaid|names of owners who havent paid their bill
+R add|InpatientList||who's staying the night
+R add|InpatientList||Dr Patel wants to see every animal in the cages before she goes home, with the notes if possible
+R add|MedicineStock|show=low|are we short on anything in the pharmacy
+R add|MedicineStock|show=expiring|drugs about to go off
+R add|UnpaidTotal||one big number for the outstanding debt
+R add|?||which vets are on holiday next week
+R add|?||our google reviews
+R add|?||pet insurance claims still pending
+R add|?||can i see lab results that came back
+R remove|VaccineDueTable||get rid of the booster thing, Karen handles that now
+R remove|VisitsChart||no need for that graph of visits
+R remove|MedicineStock||we dont track meds here anymore so take it off
+R remove|InvoiceTable||hide bills
+R remove|it||nah bin that
+R bigger|AppointmentCalendar||cant read the diary from across the room, blow it up
+R bigger|it||can this be wider please
+R smaller|UnpaidTotal||the amount owed is taking up too much space
+R smaller|InpatientList||shrink the overnight animals a bit
+R first|WaitingRoomFeed||arrivals should be the very first thing i see
+R first|it||stick that up top
+R last|InvoiceTable||put invoices right down the bottom
+R last|MedicineStock||medicines can go underneath everything else
+R change|VisitsChart|style=bar|i'd rather have columns than a line for the visits
+R change|AppointmentCalendar|view=month|zoom the calendar out to a whole month
+R change|VaccineDueTable|species=rabbit|only rabbits in the vaccine list
+R change|it|status=paid|switch it to the paid ones
+R other|-||what dose of worming tablet for a 4kg kitten
+R other|-||ring mrs hughes and tell her bella is ready
+R other|-||good morning :)
+R other|-||why did so many people cancel on tuesday

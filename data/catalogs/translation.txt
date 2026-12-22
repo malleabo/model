@@ -1,0 +1,84 @@
+# Translation agency project desk
+W JobBoard: Translation jobs grouped in columns by stage
+P JobBoard.stage: all, quoting, translating, proofreading, delivered
+W JobTable: Translation jobs as rows with client, languages and deadline
+P JobTable.status: all, active, late, delivered
+P JobTable.limit: 5..50
+W DeadlineCalendar: Delivery dates on a calendar
+P DeadlineCalendar.view: week, month
+W WordCountChart: Words translated over time
+P WordCountChart.group: total, language, translator
+P WordCountChart.days: 7..180
+W LanguageMix: Share of work by target language
+P LanguageMix.style: pie, bar
+W TranslatorList: Freelance translators and their availability
+P TranslatorList.availability: all, free, busy
+W QuoteTotal: Combined value of quotes waiting for approval
+W ClientMessages: Latest messages from clients
+N JobBoard||kanban of projects
+N JobBoard|stage=proofreading|texts being proofread
+N JobBoard|stage=quoting|projects at quote stage
+N JobTable||list of projects
+N JobTable|status=late|jobs past their deadline
+N JobTable|status=active|open jobs
+N JobTable|status=delivered|finished work
+N DeadlineCalendar||due dates
+N DeadlineCalendar|view=week|what's due this week
+N WordCountChart||our word output
+N WordCountChart|group=translator|words per linguist
+N WordCountChart|group=language|volume for each language
+N LanguageMix||which languages we do most
+N LanguageMix|style=pie|language pie
+N LanguageMix|style=bar|languages as bars
+N TranslatorList||our freelancers
+N TranslatorList|availability=free|linguists with spare time
+N TranslatorList|availability=busy|people who are fully loaded
+N QuoteTotal||value of pending offers
+N QuoteTotal||money sitting in quotes
+N ClientMessages||customer inbox
+N ClientMessages||what clients are writing
+N DeadlineCalendar|view=month|deliveries this month
+N JobBoard|stage=translating|files with the translators
+N WordCountChart|days=30|words done in the last 30 days
+R add|JobTable,JobBoard||what are we working on
+R add|JobTable|status=late|anything overdue?
+R add|JobTable|status=active;limit=20|20 open projects in a list
+R add|JobBoard||id like cards i can follow from quote to delivery
+R add|JobBoard|stage=proofreading|which texts are with the proofreader now
+R add|DeadlineCalendar|view=week|what must we send out this week
+R add|DeadlineCalendar||i always forget when things are due
+R add|WordCountChart|days=30|how many words did we do in the last 30 days
+R add|WordCountChart|group=translator|who is translating the most words
+R add|LanguageMix||is german still our biggest language
+R add|LanguageMix|style=pie|languages in a pie chart
+R add|TranslatorList|availability=free|i have an urgent contract into Polish, who can take it
+R add|TranslatorList||all freelancers we use
+R add|QuoteTotal||how much is in quotes that nobody approved yet
+R add|QuoteTotal||value of offers waiting for a yes
+R add|ClientMessages||did the client from Lyon answer already
+R add|ClientMessages||latest msgs
+R add|?||how much do we owe the freelancers
+R add|?||glossary for the medical client
+R add|?||complaints about quality this quarter
+R add|?||cost of our CAT tool licences
+R remove|JobBoard||cards are too messy, remove them
+R remove|WordCountChart||word volumes are of no interest to me
+R remove|QuoteTotal||please take away the pending quote sum
+R remove|LanguageMix||kill the language split
+R remove|it||that can go
+R bigger|JobTable||project rows are cut off, make that list wider
+R bigger|DeadlineCalendar||due dates calendar must be more large
+R smaller|ClientMessages||messages from customers in a smaller box
+R smaller|it||reduce this
+R first|JobTable||list of projects on top, before the rest
+R first|ClientMessages||when a customer writes i need to see it before all else
+R last|TranslatorList||freelancers down below everything
+R last|LanguageMix||language breakdown can be the last thing
+R change|WordCountChart|group=language|divide the word count per language please
+R change|TranslatorList|availability=busy|show busy translators there instead of all
+R change|it|view=month|expand it to the full month
+R change|it|style=bar|bars would be clearer for this
+R other|-||translate "invoice attached" into dutch
+R other|-||what is a fair rate per word for japanese
+R other|-||send the finished file to Bauer GmbH
+R other|-||can i download all this as excel

@@ -1,0 +1,84 @@
+# Grocery chain back office
+W StoreSalesChart: Chart comparing sales across stores
+P StoreSalesChart.period: today, week, month
+P StoreSalesChart.style: bar, line
+W StoreSalesTable: Table of sales figures for each store
+P StoreSalesTable.period: today, week, month
+W SpoilageChart: Value of food thrown away by day
+P SpoilageChart.department: all, produce, dairy, bakery, meat
+W OutOfStockList: Products currently missing from shelves
+P OutOfStockList.limit: 5..40
+W DeliveryCalendar: Supplier deliveries by date
+P DeliveryCalendar.view: day, week, month
+W ShiftRoster: Staff shifts and gaps in cover
+P ShiftRoster.show: everyone, unfilled, absent
+W ExpiryTable: Products close to their best before date
+P ExpiryTable.days: 1..14
+W BasketTile: Average amount spent per shopper
+N StoreSalesChart||shops side by side
+N StoreSalesChart|period=today|todays takings by branch, drawn out
+N StoreSalesChart|style=line|branch sales lines
+N StoreSalesTable||sales per shop in rows
+N StoreSalesTable|period=month|monthly figures for each branch
+N SpoilageChart||waste
+N SpoilageChart||what ends up in the bin
+N SpoilageChart|department=produce|rotten fruit and veg
+N SpoilageChart|department=bakery|bread we chuck out
+N SpoilageChart|department=meat|butcher counter waste
+N SpoilageChart|department=dairy|milk and yoghurt losses
+N OutOfStockList||empty shelves
+N OutOfStockList||things weve run out of
+N OutOfStockList|limit=10|ten missing products
+N DeliveryCalendar||lorry schedule
+N DeliveryCalendar|view=day|trucks due in today
+N DeliveryCalendar|view=month|a month of supplier drops
+N ShiftRoster||the rota
+N ShiftRoster|show=unfilled|holes in the schedule
+N ShiftRoster|show=absent|sickies and no shows
+N ExpiryTable||short dated stock
+N ExpiryTable|days=1|goes off tomorrow
+N ExpiryTable|days=7|one week left to sell
+N BasketTile||average spend at the till
+N BasketTile||basket size
+R add|StoreSalesChart|period=week|which branch is winning this week
+R add|StoreSalesChart,StoreSalesTable||hows leeds doing against the other shops
+R add|StoreSalesTable|period=today|give me a table of what each store has taken so far today
+R add|StoreSalesTable|period=month|need monthly numbers by location in columns, for my meeting with the regional guy
+R add|SpoilageChart|department=all|how much food are we binning across the board
+R add|SpoilageChart|department=produce|we throw away so many bananas and lettuces, show me how bad
+R add|SpoilageChart|department=meat|wasted mince and chicken
+R add|OutOfStockList||customers keep asking for stuff we havent got
+R add|OutOfStockList|limit=15|15 gaps on the shelf
+R add|DeliveryCalendar|view=day|whos dropping off today
+R add|DeliveryCalendar|view=week|i never know when the milk lorry comes, put the weeks deliveries up
+R add|ShiftRoster|show=unfilled|do we still need bodies for any shifts
+R add|ShiftRoster|show=absent|who called in sick
+R add|ShiftRoster|show=everyone|full staff rota
+R add|ExpiryTable|days=3|what has to be sold in 3 days
+R add|ExpiryTable||stuff we should put yellow stickers on
+R add|BasketTile||how much does the average shopper spend with us
+R add|?||queue times at the checkouts
+R add|?||loyalty card signups
+R add|?||fridge temperatures in every store
+R add|?||shoplifting incidents pls
+R remove|BasketTile||average spend isnt useful, bin it
+R remove|StoreSalesChart||i have the table so the store graph can go
+R remove|ShiftRoster||HR does the rota now, i dont need to see it
+R remove|DeliveryCalendar||no more deliveries on my screen thanks
+R remove|it||scrap this one
+R bigger|OutOfStockList||make missing products larger, my eyes are bad
+R bigger|it||stretch that out
+R smaller|SpoilageChart||waste graph is hogging the page
+R smaller|it||half the size would do
+R first|ExpiryTable||put whats about to go off above everything
+R first|ShiftRoster||staffing needs to be up top
+R last|BasketTile||average basket can sit at the end
+R last|StoreSalesTable||move the branch figures table to the foot of the page
+R change|DeliveryCalendar|view=month|let me see deliveries for a whole month instead
+R change|SpoilageChart|department=bakery|only bread and cakes in the waste chart
+R change|ExpiryTable|days=2|expiry list should only go 2 days ahead
+R change|it|period=today|just todays figures on that
+R other|-||order 40 crates of tomatoes from the usual supplier
+R other|-||should we open on boxing day
+R other|-||why is Croydon always losing money
+R other|-||email this to my boss as a spreadsheet

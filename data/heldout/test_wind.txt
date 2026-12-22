@@ -1,0 +1,57 @@
+# Wind farm
+W TurbineMap: Site map of turbines coloured by state
+P TurbineMap.state: all, running, stopped, fault
+W OutputChart: Electricity generated over time
+P OutputChart.period: day, week, month, year
+P OutputChart.style: line, area, bar
+W LiveReading: One current reading from the site
+P LiveReading.metric: power, windspeed, availability
+W AlarmFeed: Alarms raised by turbines
+P AlarmFeed.severity: all, critical
+W ServiceCalendar: Planned maintenance visits
+W TurbineRanking: Turbines ordered by output
+P TurbineRanking.order: best, worst
+P TurbineRanking.limit: 3..15
+W WindForecast: Expected wind over the next days
+P WindForecast.days: 1..7
+W PartsTable: Spare parts in the store
+R add|TurbineMap|state=stopped|which ones arent turning
+R add|TurbineMap||whereabouts on the site is T14
+R add|OutputChart|period=month|how much juice did we make this month
+R add|OutputChart|period=year|generation, whole year
+R add|LiveReading|metric=windspeed|how windy is it up there right now
+R add|LiveReading|metric=power|megawatts this second
+R add|AlarmFeed|severity=critical|are there any really serious warnings from the machines
+R add|AlarmFeed||what alerts went off overnight
+R add|ServiceCalendar||when are the engineers coming out next
+R add|ServiceCalendar||i always forget which machine is due its service
+R add|TurbineRanking|order=worst;limit=5|5 weakest performers
+R add|TurbineRanking|order=best|star turbines, the ones that produce most
+R add|WindForecast|days=4|will it blow in the coming 4 days
+R add|PartsTable||have we a spare gearbox in the store
+R add|?||what price are we getting per megawatt hour
+R add|?||dead birds and bats found near the towers
+R add|?||noise complaints from the village
+R add|?||technicians on site with their safety certificates
+R add|?||how many tonnes of co2 we saved
+R remove|PartsTable||the stores guy looks after spares, i dont need them on here
+R remove|WindForecast||wind prediction is never right, get it off my screen
+R remove|TurbineRanking||stop showing the turbine league table
+R remove|ServiceCalendar||maintenance visits not necessary for me, please to remove
+R remove|it||i'm done with this one
+R bigger|TurbineMap||the turbine map wants to be way larger for the control room wall
+R bigger|it||give that some more room
+R smaller|AlarmFeed||alarms panel takes too much place
+R smaller|OutputChart||generation graph a notch smaller
+R first|AlarmFeed||alarms on top of everything
+R first|it||put this in pole position
+R last|PartsTable||spares go to the end
+R last|ServiceCalendar||service visits below all the other stuff
+R change|TurbineMap|state=fault|on the map only leave the turbines with a fault
+R change|WindForecast|days=7|make the wind outlook 7 days long
+R change|OutputChart|style=area|generation graph as filled area rather than line
+R change|it|period=week|make that cover a week
+R other|-||shut down T7 now
+R other|-||why does T3 make that whining noise
+R other|-||is it worth putting in batteries
+R other|-||write the monthly report for the landowners

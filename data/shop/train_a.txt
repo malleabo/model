@@ -1,0 +1,701 @@
+add|overview|how are we doing
+add|overview|hows business
+add|overview|give me the quick version of how things are going
+add|overview|big picture pls
+add|overview|just the headline figures thanks
+add|overview|i've got 2 minutes before a meeting, what do i need to know about the shop
+add|overview|main kpis
+add|overview|is the shop healthy right now?
+add|overview|are we having a good month or a bad one
+add|overview|what's the state of play
+add|overview|snapshot of the store
+add|overview|i want all my important numbers in one spot
+add|overview|been on holiday for a week, catch me up
+add|overview|everything at a glance
+add|overview|summary for this month so far
+add|overview|my partner always asks how the shop is going and i never know what to say
+add|overview|key stats plz
+add|overview|can i see general performance of store
+add|overview|top level numbers for the last 30 days
+add|overview|whats the vibe this week, good or bad
+add|overview|i need a scoreboard sort of thing
+add|overview|how did last week go overall
+add|overview|give us the lay of the land
+add|overview|please to show me the total situation of my shop
+add|overview|morning! how's the store looking today
+add|overview|the numbers that matter, nothing fancy
+add|overview|i dont want details i just want to know if we're ok
+add|overview|vital signs
+add|revenue|how much did we make this week
+add|revenue|whats come in today
+add|revenue|show me the money
+add|revenue|takings since monday
+add|revenue|total sales in dollars for november
+add|revenue|did we hit 10k yet
+add|revenue|cash coming in, day by day
+add|revenue|how much have i earned
+add|revenue|i want to watch our turnover
+add|revenue|income chart for the past 3 months
+add|revenue|are sales up or down lately
+add|revenue|earnings this yr
+add|revenue|what was our best day moneywise
+add|revenue|can you plot sales over time for me
+add|revenue|quanto we sold this month, in money
+add|revenue|gross sales pls
+add|revenue|i keep opening the bank app to see what the shop made, put it here instead
+add|revenue|how much £££ did the weekend bring
+add|revenue|monthly takings graph
+add|revenue|what did we pull in yesterday
+add|revenue|revenu last 7 days
+add|revenue|need to see how much we're bringing in each week
+add|revenue|sales figures, last quarter
+add|revenue|how many quid are we up to since the 1st
+add|revenue|wheres the bit that shows what weve made
+add|revenue|a line showing money in would be great
+add|revenue|have we made more than 500 bucks today
+add|revenue|my accountant wants to know sales totals so stick that up
+add|orderscount|how many orders today
+add|orderscount|number of sales made this week, not the value just the count
+add|orderscount|how many people bought something yesterday
+add|orderscount|order volume
+add|orderscount|count of purchases since friday
+add|orderscount|are we getting more orders than before
+add|orderscount|how many times did the till ring this month
+add|orderscount|did we pass 100 orders yet?
+add|orderscount|orders per day graph
+add|orderscount|total no. of orders
+add|orderscount|hw many ordrs did we get
+add|orderscount|i want to know how many checkouts went through this morning
+add|orderscount|what's our daily order tally
+add|orderscount|chart how many orders come in each day for the last fortnight
+add|orderscount|how busy were we with orders over the weekend
+add|orderscount|is the number of orders going up
+add|orderscount|just a number: orders this month
+add|orderscount|how much orders we have received in this week
+add|orderscount|give me a running count of orders
+add|orderscount|quantity of orders in december so far
+add|orderscount|how many did we sell to today, like how many separate orders
+add|orderscount|which day had the most orders
+add|orderscount|weekly order numbers please
+add|orderscount|bar chart of order counts
+add|orderscount|im trying to work out if 40 orders a day is normal for us
+add|orderscount|how many orders are we averaging a day
+add|orderscount|orders so far this year, how many
+add|aov|how much does a typical customer spend
+add|aov|average basket
+add|aov|avg order value
+add|aov|what do people usually spend in one go
+add|aov|are folks spending more per order than they used to
+add|aov|size of the average cart
+add|aov|spend per order over the last month
+add|aov|aov trend
+add|aov|when someone buys, how much is it normally
+add|aov|mean order size in dollars
+add|aov|i want to know if the bundles made people's baskets bigger
+add|aov|whats the usual bill at checkout
+add|aov|how big are orders on average
+add|aov|typical order total this week
+add|aov|avrage sale amount
+add|aov|how much is each order worth to us roughly
+add|aov|do people buy one cheap thing or load up, whats the average
+add|aov|graph what customers spend each time
+add|aov|basket size pls
+add|aov|value per order since october
+add|aov|the average ticket, thats what we call it in my restaurant
+add|aov|how much one client pays in one order, the medium
+add|aov|average transaction this quarter
+add|aov|has the free shipping over $50 pushed up what each order comes to
+add|aov|i'd like to keep an eye on spend per checkout
+add|aov|dollars per order
+add|aov|is our average sale over 30 quid yet
+add|conversion|how many visitors actually buy
+add|conversion|conversion rate
+add|conversion|what percentage of people end up ordering
+add|conversion|loads of people look and nobody buys, show me how bad it is
+add|conversion|browsers vs buyers
+add|conversion|out of 100 people on the site how many purchase
+add|conversion|cvr last 30 days
+add|conversion|are people buying or just looking
+add|conversion|share of traffic that turns into a sale
+add|conversion|convertion %
+add|conversion|is the site any good at turning lookers into customers
+add|conversion|what % checked out this week
+add|conversion|did the new homepage get more of the visitors to buy
+add|conversion|how well do we convert
+add|conversion|the rate of visitors who become customers please
+add|conversion|plot our buy rate by day
+add|conversion|how many leave without buying anything
+add|conversion|window shoppers compared to real shoppers
+add|conversion|i want to track how good we are at closing the sale online
+add|conversion|success rate of visits
+add|conversion|do most people bounce off or purchase
+add|conversion|whats our hit rate
+add|conversion|chart showing conversions for the last 8 weeks
+add|conversion|how often does a visit end in an order
+add|conversion|percent of ppl who buy
+add|conversion|my nephew says i should look at conversion so lets see it
+add|conversion|has the purchase rate dropped since we changed the checkout
+add|visits|how many people came to the site today
+add|visits|web traffic
+add|visits|is anyone even looking at my shop
+add|visits|visitor numbers for the past week
+add|visits|site hits
+add|visits|did the newsletter bring more people to the website
+add|visits|how many eyeballs are we getting
+add|visits|footfall but for the website
+add|visits|daily visitors as a graph
+add|visits|how much trafic we have
+add|visits|are more people finding us lately
+add|visits|page views or visits or whatever its called
+add|visits|when do people come on the site most
+add|visits|i posted on instagram last night, did people click through to the shop
+add|visits|unique visitors this month
+add|visits|whats our busiest day for browsing
+add|visits|how many sessions yesterday
+add|visits|has the site gone quiet
+add|visits|people on the website, over time
+add|visits|number of folks who dropped by since saturday
+add|visits|show visits
+add|visits|can i see how popular the website is
+add|visits|we got mentioned on the radio, want to see if there was a spike in visitors
+add|visits|traffic for the last 90 days please
+add|visits|how many clicks to the store are we getting each day
+add|visits|audience numbers
+add|visits|do we get more than a thousand visitors a week?
+add|refunds|how many things got sent back
+add|refunds|returns
+add|refunds|who wants their money back
+add|refunds|how much have we refunded this month
+add|refunds|are we getting a lot of returns lately
+add|refunds|stuff coming back from customers
+add|refunds|money we've had to give back
+add|refunds|i feel like everyone is returning the blue jumpers
+add|refunds|refund rate
+add|refunds|show me the retruns for last week
+add|refunds|any new refund requests?
+add|refunds|unhappy customers who returned their order
+add|refunds|what did we lose to refunds in q3
+add|refunds|items sent back since black friday
+add|refunds|is the number of returned parcels growing
+add|refunds|chart the refunds by week
+add|refunds|how many customers we gave money back
+add|refunds|did anybody return anything today
+add|refunds|i need to stay on top of returns, theyre killing me
+add|refunds|cancelled and refunded, how many
+add|refunds|january is always return season so let me see that
+add|refunds|which orders were refunded
+add|refunds|cost of returns this year
+add|refunds|keep tabs on people sending stuff back
+add|refunds|how bad are refunds
+add|refunds|money going back out to buyers, last 14 days
+add|refunds|what came back
+add|products|whats selling best
+add|products|top sellers
+add|products|our most popular items
+add|products|which candle do people like the most
+add|products|what's flying off the shelves
+add|products|top 5 things we sold this month
+add|products|best selling stuff in order
+add|products|what are people actually buying
+add|products|rank my products by sales
+add|products|is the green mug still number one
+add|products|what's hot right now
+add|products|bestsellers since summer
+add|products|which items make us the most
+add|products|i need to know our winners before i place the next supplier order
+add|products|wich product is the most sold
+add|products|show the ten biggest sellers
+add|products|what do customers love
+add|products|favourites this week
+add|products|leaderboard of items
+add|products|whats our star product
+add|products|which designs are doing well
+add|products|bar chart of top products
+add|products|what sold the most over christmas
+add|products|hit items list
+add|products|did the new hoodie make it into the top ten
+add|products|the stuff that sells
+add|products|i always guess what's popular and i'm always wrong, show me the real list
+add|orders|show me the latest orders
+add|orders|who just bought something
+add|orders|recent purchases
+add|orders|list of orders from today
+add|orders|what was the last order we got
+add|orders|i want to scroll through the orders as they come in
+add|orders|last 20 orders
+add|orders|did mrs patel's order come through
+add|orders|a customer is on the phone, i need to find her order
+add|orders|order list
+add|orders|new orders with names and amounts
+add|orders|pull up everything people ordered yesterday
+add|orders|who bought from us this morning
+add|orders|log of sales, one per row
+add|orders|see each individual order please
+add|orders|the most recent 5 purchases
+add|orders|anything new come in overnight
+add|orders|i want see the last commands of my clients
+add|orders|order history
+add|orders|what did people order in the last hour
+add|orders|latest customers and what they got
+add|orders|let me look up an order
+add|orders|table with all the new orders
+add|orders|incoming orders feed
+add|orders|just had a cha-ching on my phone, who was it
+add|orders|recnt orders pls
+add|orders|details of orders placed since lunch
+add|ship|what do i need to post today
+add|ship|orders waiting to go out
+add|ship|unshipped
+add|ship|i keep forgetting to send parcels
+add|ship|whats left to pack
+add|ship|which ones havent been dispatched yet
+add|ship|how many boxes do i have to get out the door
+add|ship|to-do list for the packing table
+add|ship|who is still waiting for me to send their stuff
+add|ship|unfulfilled orders
+add|ship|courier comes at 4, what needs to be ready
+add|ship|anything late going out?
+add|ship|pending deliveries we havent sent
+add|ship|orders not sended yet
+add|ship|parcels to send
+add|ship|backlog of stuff to mail
+add|ship|a lady emailed asking where her package is, i think i missed some, show me whats not gone out
+add|ship|shipping queue
+add|ship|what has to go to the post office
+add|ship|oldest orders still sat here
+add|ship|need to ship list
+add|ship|are we behind on dispatch
+add|ship|things to wrap and send this afternoon
+add|ship|how many are awaiting fulfilment
+add|ship|paid but not shipped
+add|ship|have we sent everything from the weekend
+add|ship|i lose track of what's been posted and what hasn't
+add|stock|what are we running out of
+add|stock|low stock
+add|stock|what do i need to reorder
+add|stock|which things are almost gone
+add|stock|i keep selling stuff i dont have
+add|stock|inventory thats getting low
+add|stock|do we have enough candles left
+add|stock|anything about to sell out
+add|stock|whats nearly finished on the shelves
+add|stock|sold out items
+add|stock|warn me before we run dry
+add|stock|stok levels
+add|stock|how many blue tshirts are left
+add|stock|items with less than 5 remaining
+add|stock|calling the supplier in 10 min, what should be restocked
+add|stock|which products need topping up
+add|stock|what's short in the storeroom
+add|stock|products that finish soon
+add|stock|do i have to order more boxes of anything
+add|stock|running low list
+add|stock|embarrassing, had to tell a customer we'd run out again. can i see that stuff coming
+add|stock|only a few left of what?
+add|stock|whats out of stock
+add|stock|inventory alerts
+add|stock|gaps on the shelf
+add|stock|how are we for supplies of the popular sizes
+add|stock|which sizes are down to the last couple
+remove|overview|i dont need the summary bit
+remove|overview|take the key numbers off
+remove|overview|lose the overview
+remove|overview|that at-a-glance thing can go
+remove|overview|get rid of the box with all the general stats
+remove|overview|kpis are just noise to me, bin them
+remove|revenue|hide the money chart
+remove|revenue|staff can see this screen so take our takings off it
+remove|revenue|delete revenue
+remove|revenue|i'd rather not see earnings every time i log in
+remove|revenue|no more sales graph please
+remove|revenue|stop showing how much we make
+remove|revenue|income doesnt need to be on here
+remove|orderscount|remove the number of orders
+remove|orderscount|dont need to know how many orders we had
+remove|orderscount|ditch the order counter
+remove|orderscount|the orders per day chart, can u remove it
+remove|orderscount|order total count is pointless, off it goes
+remove|orderscount|take away the count of orders
+remove|aov|bin the average basket one
+remove|aov|average spend isnt useful to me
+remove|aov|get aov out of here
+remove|aov|please to delete the average order
+remove|aov|i never look at spend per customer, drop it
+remove|aov|hide typical order size
+remove|conversion|conversion rate begone
+remove|conversion|that percentage of buyers thing stresses me out, take it down
+remove|conversion|remove convertion
+remove|conversion|dont care what share of visitors buy
+remove|conversion|scrap the buy rate
+remove|conversion|we can live without the visitors-to-customers figure
+remove|visits|traffic can go
+remove|visits|kill the visitors chart
+remove|visits|don't show me site hits anymore
+remove|visits|i check visitors in google already so no need for it here
+remove|visits|take out website visits pls
+remove|visits|get shot of the traffic graph
+remove|refunds|hide returns, its depressing
+remove|refunds|refunds off the page please
+remove|refunds|we dont do returns so that box is useless
+remove|refunds|pls remove the money back section
+remove|refunds|i don't want to see what people sent back
+remove|refunds|stop tracking refunds on here
+remove|products|lose the bestsellers
+remove|products|i know what sells already, get rid of that list
+remove|products|top products away
+remove|products|take down the popular items ranking
+remove|products|dont need the leaderboard of stuff we sell
+remove|products|unpin best selling products
+remove|orders|remove the list of recent orders
+remove|orders|customer names shouldnt be on display, take the orders table off
+remove|orders|latest purchases can disappear
+remove|orders|hide the order feed
+remove|orders|i've no use for the order list
+remove|orders|get the recent sales table off my screen
+remove|orders|clear away the order history box
+remove|ship|the warehouse does the posting now so i dont need the shipping list
+remove|ship|take off things to ship
+remove|ship|remove unsent orders
+remove|ship|packing list - delete
+remove|ship|no longer need to see what's waiting to go out
+remove|ship|dispatch box out please
+remove|stock|get rid of low stock
+remove|stock|everything we sell is made to order, stock is irrelevant, hide it
+remove|stock|running low warnings are annoying, turn them off
+remove|stock|drop the inventory panel
+remove|stock|can the stock thing go away
+remove|stock|dont show whats selling out any more
+remove|none|get rid of that
+remove|none|delete this one
+remove|none|nah take it off
+remove|none|i dont like that, remove
+remove|none|hide it
+remove|none|that last one can go
+remove|none|dont need this
+remove|none|bin it
+remove|none|lose that box
+remove|none|not useful, take it away please
+remove|none|yeah no, drop it
+remove|none|can you make that one disappear
+bigger|overview|make the summary larger
+bigger|overview|key numbers are tiny, blow them up
+bigger|revenue|i want the sales chart much bigger
+bigger|revenue|stretch the takings graph across the screen
+bigger|revenue|give revenue more space
+bigger|orderscount|order count should be wider
+bigger|orderscount|enlarge how many orders we got
+bigger|aov|can the average basket be a bit larger
+bigger|aov|widen avg order value
+bigger|conversion|cant read the conversion one, scale it up
+bigger|conversion|bigger buy rate chart plz
+bigger|visits|make visitors full width
+bigger|visits|expand the traffic graph
+bigger|refunds|returns needs to be bigger
+bigger|refunds|more room for the refunds box
+bigger|products|the bestseller list is squashed, make it wider
+bigger|products|top items larger please
+bigger|orders|recent orders should take up more of the page
+bigger|orders|names are cut off in the orders table, widen it
+bigger|ship|grow the to-send list
+bigger|ship|i need the shipping bit big enough to read from the packing bench
+bigger|stock|make low stock huge
+bigger|stock|increase size of the inventory box
+bigger|none|make that wider
+bigger|none|bigger
+bigger|none|a bit larger pls
+bigger|none|this one is too small
+bigger|none|can you stretch it out
+bigger|none|i need my glasses for that, enlarge it
+bigger|none|double the size of this
+smaller|overview|shrink the summary
+smaller|overview|overview takes half the page, cut it down
+smaller|revenue|make the money graph smaller
+smaller|revenue|sales chart doesnt have to be that massive
+smaller|revenue|reduce the income one
+smaller|orderscount|orders number can be tiny
+smaller|orderscount|narrower order count please
+smaller|aov|average spend is way too big
+smaller|aov|squeeze the basket size box down a bit
+smaller|conversion|conversion could be half the width
+smaller|conversion|scale down the visitors who buy chart
+smaller|visits|traffic smaller
+smaller|visits|why is site visits so huge, shrink it
+smaller|refunds|refunds dont deserve that much space
+smaller|refunds|make returns little
+smaller|products|cut the top sellers down in size
+smaller|products|best sellers less wide pls
+smaller|orders|recent orders is hogging the screen, make it smaller
+smaller|orders|can the order list take less room
+smaller|ship|shipping list a bit narrower
+smaller|ship|make the parcels to send box small
+smaller|stock|low stock too large
+smaller|stock|reduce the running out list to a small box
+smaller|none|smaller please
+smaller|none|thats too big
+smaller|none|shrink it down
+smaller|none|make this one narrower
+smaller|none|whoa, half that size
+smaller|none|it doesnt need so much space
+smaller|none|can that be more little
+first|overview|summary at the top
+first|overview|i want to see the general numbers before anything else
+first|overview|overview should be first
+first|revenue|put the money first
+first|revenue|sales go up top please
+first|revenue|move takings to the start
+first|revenue|first thing i wanna see when i open this is what we made
+first|orderscount|order count to the top
+first|orderscount|start with how many orders we got
+first|orderscount|bring number of orders up to the front
+first|aov|average order at the very top pls
+first|aov|lead with basket size
+first|aov|pull the avg spend up above everything
+first|conversion|conversion rate first
+first|conversion|stick the buyers percentage at the top of the page
+first|conversion|move conversion above the rest
+first|visits|traffic on top
+first|visits|visitors should come before everything else
+first|visits|shift website visits up to the top
+first|refunds|returns to the top, i need to sort them out
+first|refunds|refunds is my priority, put it first
+first|refunds|can refunds be the first box
+first|products|bestsellers up first
+first|products|have the popular items right at the top
+first|products|top products in the number one spot please
+first|orders|i'm always scrolling down to the order list, move it up top
+first|orders|recent orders first
+first|orders|latest purchases should be the top thing
+first|ship|what needs posting should be the first thing i see
+first|ship|shipping at the top
+first|ship|bump the unsent orders up to the top
+first|stock|low stock goes first
+first|stock|put whats running out in top position
+first|stock|move inventory to the beginning
+first|none|put that at the top
+first|none|move it up first
+first|none|this one is most important, top of the page
+first|none|bring it to the front
+first|none|top please
+first|none|i want this before all the others
+last|overview|summary can sit at the bottom
+last|overview|push the key figures to the end
+last|overview|overview last
+last|revenue|move revenue down to the bottom
+last|revenue|sales graph at the end please
+last|revenue|i dont want earnings in my face, stick it right down the bottom
+last|orderscount|order count goes last
+last|orderscount|drop the number of orders to the bottom of the page
+last|orderscount|how many orders can be at the end
+last|aov|average basket to the bottom
+last|aov|put avg order underneath everything
+last|aov|spend per order should be the last one
+last|conversion|conversion down the bottom
+last|conversion|send the buy rate to the end
+last|conversion|conversion rate isnt urgent, last place
+last|visits|visitors at the very bottom
+last|visits|traffic can come last
+last|visits|shove site visits below the rest
+last|refunds|returns to the bottom of the list
+last|refunds|have refunds at the end, i only check it once a month
+last|refunds|move refunds under all the other stuff
+last|products|best sellers at the bottom pls
+last|products|top products should go after everything else
+last|products|put popular items last
+last|orders|order list all the way down
+last|orders|the recent orders table is long so keep it at the bottom
+last|orders|latest orders to the end
+last|ship|shipping list last
+last|ship|move things to post down to the bottom
+last|stock|stock warnings can be at the foot of the page
+last|stock|low stock to the end
+last|none|put it at the bottom
+last|none|move that to the end
+last|none|stick this one last
+last|none|down the bottom with it
+bars|revenue|show sales as bars
+bars|revenue|can the money chart be a bar graph
+bars|revenue|swap the revenue line for columns
+bars|orderscount|orders per day in bars please
+bars|orderscount|i'd prefer blocks instead of a squiggle for the order count
+bars|visits|turn traffic into a bar chart
+bars|visits|visitors with bars not a line
+bars|conversion|make conversion a column chart
+bars|aov|bars for average basket
+bars|refunds|refunds would read better as a bar chart
+bars|none|make it bars
+bars|none|bar chart instead
+bars|none|can you do that one with columns
+bars|none|switch this to a bar graph
+bars|none|i dont get wavy lines, use bars
+line|revenue|make takings a line
+line|revenue|sales as a line graph please
+line|revenue|change the income bars to a curve
+line|orderscount|line chart for the order numbers
+line|orderscount|draw the daily order count as one line
+line|visits|visitors as a line instead of bars
+line|visits|i want traffic to be a smooth line
+line|conversion|put conversion on a line graph
+line|aov|average order value, line style
+line|refunds|show returns with a line not blocks
+line|none|line instead
+line|none|turn that into a line chart
+line|none|no bars, a line pls
+line|none|can this be one of those up and down line things
+line|none|go back to a line for that one
+compact|none|squeeze everything together
+compact|none|too much white space
+compact|none|make it all tighter
+compact|none|compact view
+compact|none|i want to fit more on the screen
+compact|none|less gaps between boxes
+compact|none|so much scrolling, can everything be packed in closer
+compact|none|denser please
+compact|none|cram it all onto one page
+compact|none|close up the spacing
+compact|none|theres loads of wasted space here
+compact|none|my laptop is small, tighten the layout up
+compact|none|can the boxes sit nearer to each other
+compact|none|reduce the padding
+compact|none|everything is too spread out
+compact|none|bunch it up
+compact|none|condensed layout
+compact|none|i'd like to see it all without scrolling
+compact|none|more dense, like a spreadsheet
+compact|none|it's very airy, i dont like airy
+compact|none|snugger
+compact|none|use the space better, stuff is miles apart
+compact|none|please to make the distances more short between things
+compact|none|less empty space all round
+compact|none|pack things in a bit
+roomy|none|give it some breathing room
+roomy|none|its too cramped
+roomy|none|more space between everything
+roomy|none|spread things out
+roomy|none|feels really crowded in here
+roomy|none|roomier pls
+roomy|none|looser layout
+roomy|none|everything is on top of each other
+roomy|none|add some white space
+roomy|none|my eyes hurt, too much crammed together
+roomy|none|let it breathe
+roomy|none|bigger gaps
+roomy|none|can you space the boxes apart more
+roomy|none|i keep tapping the wrong thing because its all so close together
+roomy|none|comfortable spacing
+roomy|none|loosen it up a little
+roomy|none|more air
+roomy|none|it's so tight i can't tell where one box ends
+roomy|none|increase the padding
+roomy|none|a more relaxed layout would be nice
+roomy|none|too squished
+roomy|none|please separate more the things
+roomy|none|less dense
+roomy|none|open it up a bit, its claustrophobic
+roomy|none|put some distance between the panels
+undo|none|undo
+undo|none|go back
+undo|none|oops
+undo|none|put it back how it was
+undo|none|no not that, revert
+undo|none|i didnt mean to do that
+undo|none|wait that was wrong, change it back
+undo|none|undo the last thing
+undo|none|it was better before
+undo|none|ctrl z
+undo|none|nope, previous version please
+undo|none|take that back
+undo|none|bring back what you just removed
+undo|none|scratch that
+undo|none|whoops wrong one
+undo|none|one step back
+undo|none|reverse what you did
+undo|none|hmm i liked the old way more
+undo|none|cancel that change
+undo|none|return to before
+undo|none|argh no, undo undo
+undo|none|sorry my mistake, can you restore it
+undo|none|not what i asked for, go back to how it looked a second ago
+undo|none|un-do that pls
+undo|none|rewind
+clear|none|clear everything
+clear|none|start over
+clear|none|wipe the whole page
+clear|none|empty dashboard please
+clear|none|get rid of all of it
+clear|none|blank slate
+clear|none|remove all the boxes
+clear|none|i want to begin again from nothing
+clear|none|delete everything on here
+clear|none|this is a mess, lets start fresh
+clear|none|take it all down
+clear|none|clean the screen
+clear|none|nothing on the page, thanks
+clear|none|scrap the lot
+clear|none|clear the board
+clear|none|throw it all out and we'll go again
+clear|none|empty it
+clear|none|i dont want any of these
+clear|none|everything off
+clear|none|make it totally blank
+other|other|whats a healthy conversion rate
+other|other|refund order 1042
+other|other|why are sales down
+other|other|how much tax do i owe
+other|other|should i do a discount for easter
+other|other|email everyone who hasnt bought in a while
+other|other|change the price of the red scarf to 19.99
+other|other|how do i get more traffic
+other|other|which country do most of our buyers live in
+other|other|make it dark mode
+other|other|export the orders to excel
+other|other|how old are my customers
+other|other|what will we sell next month
+other|other|order 50 more mugs from the supplier
+other|other|print shipping labels
+other|other|what did we spend on facebook ads
+other|other|thank you!
+other|other|hello
+other|other|tell me a joke
+other|other|is 5% returns normal for clothes
+other|other|why do people keep sending the shoes back
+other|other|mark all of these as shipped
+other|other|cancel the order from john smith
+other|other|write a description for my new soap
+other|other|how are we doing compared to etsy sellers
+other|other|whats our profit after costs
+other|other|tips to get people to spend more per order
+other|other|add a new product called winter candle
+other|other|can you change the colours to pink
+other|other|which courier is cheapest for heavy parcels
+other|other|are you a real person
+other|other|send me this report every monday by email
+other|other|will the blue dress run out before christmas
+other|other|how many staff do i need for december
+other|other|set up free shipping over 40 pounds
+other|other|do men or women buy more from us
+other|other|whats the weather tomorrow
+other|other|download a pdf of the sales
+other|other|how do i calculate average order value
+other|other|put my logo in the corner
+other|other|reply to the customer who complained
+other|other|what should i stock for summer
+other|other|did google rank us higher this week
+other|other|bigger font please
+other|other|why did so few visitors buy on tuesday
+other|other|translate the shop to spanish
+other|other|is my best seller priced too low
+other|other|where did my parcel from the wholesaler get to
+other|other|how many followers have we got on instagram
+other|other|pause the shop while im on holiday
+other|other|what were people's reviews like
+other|other|how long should a refund take to reach the customer
+other|other|create a coupon code for 10 percent off
+other|other|which staff member packed the most
+other|other|can i afford to hire someone
+other|other|forecast revenue for q2
+other|other|share this screen with my business partner
+other|other|what does conversion even mean
+other|other|do competitors charge less for candles
+other|other|how much vat did we collect
+other|other|you're pretty slow today
+other|other|update the stock count for the large tees to 30

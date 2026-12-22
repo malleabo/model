@@ -1,0 +1,86 @@
+# Plumbing company dispatch
+W JobQueue: List of jobs waiting, underway or finished
+P JobQueue.status: waiting, underway, done
+P JobQueue.urgency: any, emergency, routine
+W JobMap: Map of job addresses
+P JobMap.show: all, emergency, today
+W VanTracker: Live positions of the vans
+W CrewSchedule: Which plumber is on which job across the day or week
+P CrewSchedule.span: day, week
+W CallFeed: Incoming customer calls as they are logged
+W ArrivalTime: Average minutes from call to arrival
+W JobsChart: Completed jobs over time by kind of work
+P JobsChart.kind: all, leak, drain, boiler, install
+P JobsChart.weeks: 1..52
+P JobsChart.style: line, bar
+W PartsTable: Parts stock in the warehouse or on vans
+P PartsTable.place: warehouse, vans
+W QuotesList: Estimates sent to customers
+P QuotesList.status: sent, accepted, declined
+N JobQueue||the job list
+N JobQueue|urgency=emergency|burst pipes and other emergencies
+N JobQueue|status=waiting|customers still waiting on us
+N JobQueue|status=done|finished jobs
+N JobQueue|status=underway|jobs in progress
+N JobMap||jobs on a map
+N JobMap|show=today|where we're going today
+N VanTracker||where the vans are
+N VanTracker||van GPS
+N CrewSchedule||the lads' rota
+N CrewSchedule|span=week|crew plan for the week
+N CallFeed||calls coming in
+N CallFeed||phone log
+N ArrivalTime||how quick we get there
+N ArrivalTime||call-out response time
+N JobsChart||how many jobs we get through
+N JobsChart|kind=boiler|boiler work over time
+N JobsChart|kind=drain|blocked drain jobs trend
+N JobsChart|kind=leak|leak repairs
+N PartsTable||fittings and spares
+N PartsTable|place=vans|what's on the vans
+N PartsTable|place=warehouse|stock at the depot
+N QuotesList||estimates
+N QuotesList|status=accepted|quotes that got a yes
+N QuotesList|status=declined|estimates we lost
+R add|JobQueue|status=waiting|who are we still to get to
+R add|JobQueue|urgency=emergency|any emergencies on?
+R add|JobQueue|status=done|jobs wrapped up
+R add|JobQueue,JobMap|urgency=emergency|burst pipes
+R add|JobMap|show=today|where are todays call outs, on a map
+R add|JobMap||see which addresses are close together so nobody drives across town twice
+R add|VanTracker||wheres dave got to
+R add|VanTracker||van locations
+R add|CrewSchedule|span=day|what's everyone doing today
+R add|CrewSchedule|span=week|plan for the guys this week
+R add|CallFeed||customers ringing in
+R add|ArrivalTime||folks complain we take forever to show up, how long is it really
+R add|JobsChart|kind=boiler;weeks=12|boiler jobs last 12 weeks
+R add|JobsChart|kind=drain|are we getting more blocked drains than we used to
+R add|PartsTable|place=vans|do any of the trucks have a 22mm valve on board
+R add|PartsTable|place=warehouse|what have we got left at the depot
+R add|QuotesList|status=accepted|estimates people said yes to
+R add|?||fuel costs per van
+R add|?||unpaid invoices over a month old
+R add|?||star ratings customers left us
+R add|?||whose gas certificate is about to expire
+R remove|QuotesList||estimates arent my job, get em off here
+R remove|ArrivalTime||stop showing the response time
+R remove|JobsChart||no more job graph
+R remove|PartsTable||spares list is always wrong so lets not have it
+R remove|it||take that away
+R bigger|JobMap||need the address map way bigger
+R bigger|it||make it full width
+R smaller|CallFeed||phone log can shrink
+R smaller|ArrivalTime||response time doesnt need a whole row to itself
+R first|JobQueue||jobs top, always
+R first|CallFeed||put incoming calls ahead of the others
+R last|QuotesList||move estimates to the end
+R last|it||down the bottom with that one
+R change|JobsChart|style=bar|do the finished work graph in bars
+R change|CrewSchedule|span=week|rota should cover the full week not one day
+R change|JobMap|show=emergency|leave only the urgent pins on the map
+R change|it|status=underway|just the ones in progress on that
+R other|-||send mike to 14 elm street now
+R other|-||how do you unblock a macerator toilet
+R other|-||what should i charge for a sunday callout
+R other|-||can u call the customer back for me

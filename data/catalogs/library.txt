@@ -1,0 +1,83 @@
+# Public library staff desk
+W LoansTable: Items currently borrowed with their due dates
+P LoansTable.status: all, due, overdue, lost
+P LoansTable.format: any, book, dvd, audiobook
+W PopularTitles: Most borrowed titles in ranked order
+P PopularTitles.audience: all, adult, teen, children
+P PopularTitles.count: 5..30
+W CirculationChart: Number of checkouts over time
+P CirculationChart.period: week, month, year
+P CirculationChart.style: line, bar, area
+W HoldsQueue: Reservations waiting to be filled or collected
+P HoldsQueue.stage: waiting, ready, expired
+W EventCalendar: Story times, clubs and workshops by date
+W VisitorCount: People through the doors today
+W FinesTotal: Total unpaid late fees
+W RoomBookings: Study and meeting room reservations for today
+N LoansTable||what's out
+N LoansTable|status=overdue|late returns
+N LoansTable|status=due|things due back today
+N LoansTable|status=lost|books we'll never see again
+N LoansTable|format=dvd|films on loan
+N LoansTable|format=audiobook|borrowed talking books
+N PopularTitles||bestsellers, so to speak
+N PopularTitles|audience=children|what the little ones are reading
+N PopularTitles|audience=teen|YA favourites
+N PopularTitles|audience=adult|grown up hits
+N CirculationChart||borrowing trend
+N CirculationChart|period=year|issues over the past year
+N CirculationChart|style=bar|checkouts as columns
+N CirculationChart|style=area|shaded lending graph
+N HoldsQueue||reserved items
+N HoldsQueue|stage=ready|the pick up shelf
+N HoldsQueue|stage=waiting|patrons in line for a copy
+N HoldsQueue|stage=expired|holds nobody came for
+N EventCalendar||what's on
+N EventCalendar||storytime and book club dates
+N VisitorCount||door counter
+N VisitorCount||gate count
+N FinesTotal||money owed in late fees
+N RoomBookings||who has the study rooms
+N RoomBookings||meeting space diary
+R add|LoansTable|status=overdue|what hasnt come back yet that should of
+R add|LoansTable|status=due|stuff that should be returned today
+R add|LoansTable|format=dvd|dvds currently out
+R add|LoansTable|status=lost;format=book|books marked as lost
+R add|PopularTitles||what's everyone reading
+R add|PopularTitles|audience=teen;count=20|top 20 with teenagers
+R add|PopularTitles|audience=children|I have to order picture books and would like to know which ones the kids actually borrow
+R add|CirculationChart|period=month|checkouts this month
+R add|CirculationChart||the council thinks nobody borrows anything any more and i want to prove them wrong
+R add|CirculationChart|style=area;period=year|area graph of lending across the year
+R add|HoldsQueue|stage=ready|reservations ready for collection
+R add|HoldsQueue|stage=expired|holds that nobody picked up
+R add|EventCalendar||when's the next toddler rhyme time
+R add|VisitorCount||how many ppl have been in today
+R add|FinesTotal||what do we have outstanding in fines
+R add|RoomBookings||is the big meeting room free this afternoon
+R add|RoomBookings||study room reservatons
+R add|?||printer and photocopier usage
+R add|?||volunteer rota for saturday
+R add|?||How is our ebook licence budget looking?
+R add|?||where the mobile library van is
+R remove|FinesTotal||we scrapped late fees in april so that total is pointless
+R remove|VisitorCount||no more door counter thanks
+R remove|EventCalendar||clear the events off here
+R remove|PopularTitles||i dont need to be told what is popular
+R remove|it||Please take that away.
+R bigger|HoldsQueue||can the reserved items list be bigger, my eyes arent great
+R bigger|it||enlarge this
+R smaller|CirculationChart||lending graph is hogging the page
+R smaller|RoomBookings||room bookings a bit smaller
+R first|LoansTable||borrowed items up the top
+R first|HoldsQueue||i check holds before anything, so they go first
+R last|VisitorCount||footfall figure can sit at the end
+R last|it||put this at the foot of the page
+R change|LoansTable|format=audiobook|narrow the loans down to audiobooks
+R change|CirculationChart|style=bar|column chart for the checkouts instead
+R change|PopularTitles|count=10|cut the popular list to 10
+R change|it|period=week|weekly would be better for that
+R other|-||can you recommend a good crime novel
+R other|-||renew mr okafor's books for another three weeks
+R other|-||what time do you close on sundays
+R other|-||send me this as a spreadsheet for the trustees

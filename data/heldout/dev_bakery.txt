@@ -1,0 +1,54 @@
+# Bakery wholesale
+W OrderTable: Wholesale orders with customer, items and status
+P OrderTable.status: all, unpaid, packed, dispatched
+P OrderTable.limit: 5..50
+W BakeList: What the bakers need to make and how many of each
+P BakeList.shift: tonight, tomorrow, weekend
+W ProductChart: Units sold by product
+P ProductChart.period: week, month, year
+P ProductChart.style: bar, pie
+W VanMap: Delivery vans and their drops on a map
+W FlourGauge: Flour left in the store, in kilos
+W StandingOrders: Calendar of repeat orders from regular customers
+W WasteNumber: Value of unsold and binned goods
+P WasteNumber.period: today, week, month
+R add|OrderTable|status=unpaid|which cafes havent paid us
+R add|OrderTable|status=packed|whats boxed up and waiting to go
+R add|OrderTable|limit=20|pull up the last 20 orders
+R add|BakeList|shift=tonight|how many sourdoughs do the lads need to do tonight
+R add|BakeList|shift=weekend|production for sat and sun
+R add|BakeList||tell me what to bake
+R add|ProductChart|period=year|best seller this year, i bet its the cinnamon buns
+R add|ProductChart|style=pie|share of sales each loaf makes up, as a pie
+R add|ProductChart||are croissants outselling baguettes
+R add|VanMap||where has dave got to with the deliveries
+R add|VanMap||drivers location
+R add|FlourGauge||do we have enough flour or im going to run out again
+R add|StandingOrders||which days does the hotel get its regular delivery
+R add|WasteNumber|period=week|how much did we chuck away this week in pounds
+R add|?||oven temperatures
+R add|?||who's off sick today
+R add|?||what allergens are in each product, a customer keeps asking me and i never know
+R add|?||reviews people left about us on google
+R add|?||how much butter and eggs cost us lately
+R remove|FlourGauge||the flour level can go, we count sacks by hand
+R remove|VanMap||i never look at the vans
+R remove|ProductChart||no need for the product sales graph anymore
+R remove|WasteNumber||waste figure is depressing, take it away
+R remove|it||nah dont want this one
+R bigger|BakeList||baking list needs to be huge, folk read it from the ovens
+R bigger|it||too tiny, enlarge it
+R smaller|StandingOrders||shrink the repeat orders calendar
+R smaller|OrderTable||orders list is way too big on my tablet
+R first|BakeList||what we're baking goes above everything
+R first|it||this one should lead the page
+R last|WasteNumber||shove the binned stuff total at the end
+R last|VanMap||move van tracking to the bottom
+R change|OrderTable|status=dispatched|have the orders list only show ones that already left
+R change|ProductChart|period=month|product sales by month instead of week
+R change|BakeList|shift=tomorrow|flip the bake list to tomorrow
+R change|it|style=bar|bars would be clearer than that pie
+R other|-||ring the mill and get 10 more sacks sent
+R other|-||is rye bread worth doing for wholesale
+R other|-||can i get this as an excel file
+R other|-||how come the rolls came out flat yesterday

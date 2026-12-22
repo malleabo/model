@@ -1,0 +1,85 @@
+# Bug tracker
+W OpenBugCount: Number of bugs that are still open
+P OpenBugCount.severity: any, critical, major, minor
+W BugTable: Bugs with owner, severity and state
+P BugTable.state: all, new, in_progress, fixed, reopened
+P BugTable.assignee: anyone, me, unassigned
+P BugTable.limit: 5..50
+W BugBoard: Columns of bug cards by state
+P BugBoard.assignee: anyone, me, unassigned
+W FoundVsFixed: Bugs reported against bugs fixed over time
+P FoundVsFixed.period: week, month, quarter
+P FoundVsFixed.style: line, bar
+W ComponentHeatmap: Which parts of the product have the most bugs
+W FixTime: Average time it takes to close a bug
+W CommentFeed: Latest comments and updates on bugs
+P CommentFeed.scope: everyone, mentions
+W ReleaseCalendar: Planned release dates and code freezes
+N OpenBugCount||bugs left
+N OpenBugCount|severity=critical|number of showstoppers
+N OpenBugCount|severity=minor|small issues count
+N BugTable||issue list
+N BugTable|assignee=me|my tickets
+N BugTable|assignee=unassigned|bugs nobody picked up
+N BugTable|state=new|freshly reported issues
+N BugTable|state=reopened|bugs that came back
+N BugTable|state=fixed|squashed bugs
+N BugBoard||kanban
+N BugBoard||cards in columns
+N BugBoard|assignee=me|my board
+N FoundVsFixed||are we keeping up
+N FoundVsFixed||incoming versus closed
+N FoundVsFixed|period=week|this week's found and fixed
+N FoundVsFixed|style=bar|fix rate bars
+N ComponentHeatmap||buggiest areas
+N ComponentHeatmap||problem hot spots
+N FixTime||how long fixes take
+N FixTime||average turnaround
+N CommentFeed||latest discussion
+N CommentFeed|scope=mentions|where i was tagged
+N CommentFeed||recent replies
+N ReleaseCalendar||ship dates
+N ReleaseCalendar||upcoming versions
+R add|OpenBugCount||how many bugs we got left
+R add|OpenBugCount|severity=critical|count of the really nasty ones
+R add|BugTable,BugBoard|assignee=me|whats on my plate
+R add|BugTable|assignee=unassigned|stuff nobody has claimed yet
+R add|BugTable|state=reopened|things we said were fixed but broke again
+R add|BugTable|state=new;limit=20|latest 20 reports that just came in
+R add|BugTable|state=in_progress|what is being worked on at this moment by the devs
+R add|BugTable||a full rundown of issues in rows
+R add|BugBoard||id rather see tickets as cards in columns, trello style
+R add|BugBoard|assignee=me|kanban with only my things
+R add|FoundVsFixed|period=month|are we fixing faster than they come in this month
+R add|FoundVsFixed||reported vs closed
+R add|FoundVsFixed|style=bar;period=quarter|quarter of found/fixed in bars
+R add|ComponentHeatmap||which bit of the app breaks the most?
+R add|FixTime||customers complain we are slow, how long does a fix take usually
+R add|CommentFeed|scope=mentions|did somebody tag me anywhere
+R add|CommentFeed||what's everyone saying on the tickets
+R add|ReleaseCalendar||when does the next version ship
+R add|?||server uptime
+R add|?||test coverage percentage
+R add|?||who's on call tonight
+R remove|ComponentHeatmap||heatmap means nothing to me, bin it
+R remove|FixTime||get rid of avg close time
+R remove|CommentFeed||too much chatter, i dont want the comments
+R remove|BugBoard||we don't use the board, ditch it
+R remove|it||take this off my screen
+R bigger|BugBoard||board needs to be full width, the cards are squished
+R bigger|it||enlarge pls
+R smaller|ReleaseCalendar||release dates can be a small box
+R smaller|FoundVsFixed||that found and fixed graph is huge, tone it down
+R first|OpenBugCount|severity=critical|critical count goes first, always
+R first|BugTable|assignee=me|my own tickets at the top please
+R last|CommentFeed||comments right down the bottom
+R last|ComponentHeatmap||stick the hot spots after everything else
+R change|BugTable|limit=50|bug list only gives me a few, make it 50
+R change|FoundVsFixed|period=week|zoom the found/fixed chart in to one week
+R change|it|assignee=unassigned|only the ones without an owner on that
+R change|CommentFeed|scope=mentions|limit the updates to where im mentioned
+R other|-||close bug 4412
+R other|-||why does login crash on safari
+R other|-||assign all of these to priya
+R other|-||how do i write a good bug report
+R add|?||feature requests by number of votes

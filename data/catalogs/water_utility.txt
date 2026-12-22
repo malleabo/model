@@ -1,0 +1,85 @@
+# Water utility control room
+W ReservoirGauge: Current fill level of a reservoir
+P ReservoirGauge.site: north, south, hilltop
+P ReservoirGauge.style: gauge, tank, number
+W DemandChart: Water used by customers over time
+P DemandChart.period: day, week, month, year
+P DemandChart.customer: all, homes, business, farms
+W LeakMap: Map of reported leaks
+P LeakMap.severity: all, small, major
+W LeakTable: Reported leaks with address and repair status
+P LeakTable.status: open, assigned, fixed
+W PressureChart: Pipe pressure by district
+W QualityTable: Latest lab results for water samples
+P QualityTable.test: chlorine, lead, bacteria, ph
+P QualityTable.samples: 5..50
+W PumpBoard: On, off or faulty state of each pump
+W WorksCalendar: Planned shut-offs and pipe works
+W AlarmFeed: Newest alarms from the network
+N ReservoirGauge||how much water is stored
+N ReservoirGauge|site=hilltop|level up on the hill
+N ReservoirGauge|site=north|north reservoir level
+N ReservoirGauge|style=tank|little filling tank picture
+N DemandChart||consumption
+N DemandChart|customer=farms|irrigation use
+N DemandChart|customer=homes|household usage
+N DemandChart|period=year|seasonal demand
+N LeakMap||burst pipes on the map
+N LeakMap|severity=major|serious bursts by location
+N LeakTable||leak jobs
+N LeakTable|status=open|leaks nobody has picked up
+N LeakTable|status=fixed|repaired leaks
+N LeakTable|status=assigned|leaks a crew is on
+N PressureChart||pressure across town
+N PressureChart||weak taps by area
+N QualityTable||lab results
+N QualityTable|test=lead|lead readings
+N QualityTable|test=bacteria|e coli checks
+N QualityTable|test=ph|acidity of the water
+N PumpBoard||pumps
+N PumpBoard||which stations are running
+N WorksCalendar||planned outages
+N AlarmFeed||warnings coming in
+N AlarmFeed||whats beeping
+R add|ReservoirGauge||do we have enough water for the summer
+R add|ReservoirGauge|site=south|how full is south
+R add|ReservoirGauge|site=hilltop;style=number|just the figure for the hilltop reservoir
+R add|DemandChart|period=week|consumption during the last week
+R add|DemandChart|customer=farms;period=month|the farmers are pulling a lot, i want their month
+R add|DemandChart|customer=business|what do hotels and factories use
+R add|LeakMap|severity=major|where are the big bursts
+R add|LeakMap,LeakTable||is there a leak near the hospital
+R add|LeakTable|status=open|leaks waiting for a crew
+R add|LeakTable|status=fixed|show repairs we've completed, council says we do nothing
+R add|PressureChart||people on oak hill say it only dribbles out the shower
+R add|QualityTable|test=chlorine|water smells like a swimming pool, check the levels
+R add|QualityTable|test=lead;samples=30|30 most recent lead tests
+R add|QualityTable||is it safe to drink
+R add|PumpBoard||did a pump trip
+R add|WorksCalendar||whose supply are we cutting off and when
+R add|AlarmFeed||anything going off overnight?
+R add|?||unpaid water bills
+R add|?||rainfall in the catchment
+R add|?||river flood risk
+R add|?||hold time on the customer phone line
+R remove|AlarmFeed||alarm stream is just noise
+R remove|QualityTable||lab stuff off my dashboard thanks
+R remove|LeakTable||keep the leak map but the list of leaks can go
+R remove|PressureChart||pressure by district not needed
+R remove|it||get this out of here
+R bigger|LeakMap||cant make out streets on the leaks map, enlarge it
+R bigger|it||more room for that
+R smaller|PumpBoard||squeeze the pump states into less space
+R smaller|it||tone down the size
+R first|AlarmFeed||warnings belong at the top
+R first|ReservoirGauge||begin with storage level
+R last|WorksCalendar||planned works at the bottom will do
+R last|DemandChart||shove consumption to the end
+R change|ReservoirGauge|site=north|reservoir dial to north please
+R change|DemandChart|customer=homes|limit the usage graph to households
+R change|QualityTable|test=bacteria|lab table on bacteria now
+R change|it|style=tank|show that as a tank filling up
+R other|-||open valve 17 by ten percent
+R other|-||what is the legal limit for nitrates
+R other|-||why does demand jump at half time of the football
+R other|-||text everyone in riverside to boil their water

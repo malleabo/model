@@ -1,0 +1,527 @@
+# Wind farm
+W TurbineMap: Site map of turbines coloured by state
+P TurbineMap.state: all, running, stopped, fault
+W OutputChart: Electricity generated over time
+P OutputChart.period: day, week, month, year
+P OutputChart.style: line, area, bar
+W LiveReading: One current reading from the site
+P LiveReading.metric: power, windspeed, availability
+W AlarmFeed: Alarms raised by turbines
+P AlarmFeed.severity: all, critical
+W ServiceCalendar: Planned maintenance visits
+W TurbineRanking: Turbines ordered by output
+P TurbineRanking.order: best, worst
+P TurbineRanking.limit: 3..15
+W WindForecast: Expected wind over the next days
+P WindForecast.days: 1..7
+W PartsTable: Spare parts in the store
+N TurbineMap||site layout
+N TurbineMap||where each machine stands
+N TurbineMap||bird's eye view of the farm
+N TurbineMap|state=all|every tower on the plan
+N TurbineMap|state=running|the ones that are turning
+N TurbineMap|state=running|machines currently generating
+N TurbineMap|state=stopped|idle turbines
+N TurbineMap|state=stopped|machines standing still
+N TurbineMap|state=fault|faulted units
+N TurbineMap|state=fault|where the broken ones are
+N OutputChart||generation graph
+N OutputChart||production curve
+N OutputChart||MWh history
+N OutputChart|period=day|today's generation
+N OutputChart|period=week|this week's production
+N OutputChart|period=month|monthly yield
+N OutputChart|period=year|annual energy figures
+N OutputChart|style=line|line graph of our megawatt hours
+N OutputChart|style=area|filled in production graph
+N OutputChart|style=bar|generation bars
+N LiveReading||the live number
+N LiveReading||that real time figure
+N LiveReading|metric=power|megawatts right now
+N LiveReading|metric=power|current load
+N LiveReading|metric=windspeed|metres per second at the moment
+N LiveReading|metric=windspeed|how hard its blowing
+N LiveReading|metric=availability|uptime percentage
+N LiveReading|metric=availability|share of the fleet ready to run
+N AlarmFeed||alerts
+N AlarmFeed||scada warnings
+N AlarmFeed||trip messages
+N AlarmFeed|severity=all|every alarm, minor ones too
+N AlarmFeed|severity=critical|red alarms
+N AlarmFeed|severity=critical|the serious alerts
+N ServiceCalendar||service schedule
+N ServiceCalendar||upcoming jobs for the techs
+N ServiceCalendar||maintenance diary
+N ServiceCalendar||who's going up which tower and when
+N ServiceCalendar||booked inspections
+N ServiceCalendar||planned outages for servicing
+N TurbineRanking||league table
+N TurbineRanking||turbine leaderboard
+N TurbineRanking|order=best|star performers
+N TurbineRanking|order=best;limit=5|five strongest machines
+N TurbineRanking|order=worst|the laggards
+N TurbineRanking|order=worst|underperforming turbines
+N TurbineRanking|order=worst;limit=10|bottom ten producers
+N TurbineRanking|limit=8|ranking of eight machines
+N WindForecast||wind outlook
+N WindForecast||what the weather models say about wind
+N WindForecast|days=3|three day wind prediction
+N WindForecast|days=7|seven day outlook
+N WindForecast|days=1|tomorrow's wind
+N WindForecast|days=5|the next 5 days of wind
+N PartsTable||stock list
+N PartsTable||what's on the shelves
+N PartsTable||spares inventory
+N PartsTable||warehouse stock
+N PartsTable||bearings, filters and bolts we hold
+N PartsTable||stores list
+R add|TurbineMap||where is T14 on the site
+R add|TurbineMap||can i see the whole farm laid out
+R add|TurbineMap||which row is turbine 22 in, i always forget
+R add|TurbineMap||new contractor on site tomorrow, need something that shows him where the towers are
+R add|TurbineMap||a plan of the site with the status of each wtg
+R add|TurbineMap||give me the lay of the land
+R add|TurbineMap||want to see on a map whats going on out there
+R add|TurbineMap|state=all|all the turbines on the map please, whatever theyre doing
+R add|TurbineMap|state=all|full site plan, running and not running both
+R add|TurbineMap|state=all|show every single machine by location
+R add|TurbineMap|state=running|which ones are spinning right now
+R add|TurbineMap|state=running|where on site are we actually generating
+R add|TurbineMap|state=running|just the healthy turning machines on the site plan
+R add|TurbineMap|state=running|is the north row turning
+R add|TurbineMap|state=running|map of whats online
+R add|TurbineMap|state=running|let me see the turbines that are up and producing
+R add|TurbineMap|state=stopped|whats not turning
+R add|TurbineMap|state=stopped|i drove past and a couple of them werent moving, which ones
+R add|TurbineMap|state=stopped|where are the parked turbines
+R add|TurbineMap|state=stopped|any machines standing idle out there?
+R add|TurbineMap|state=stopped|farmer says the one by his barn has been still all day, can i see which are off
+R add|TurbineMap|state=stopped|show me where we have turbines down
+R add|TurbineMap|state=stopped|locations of everything thats paused
+R add|TurbineMap|state=fault|which towers have tripped
+R add|TurbineMap|state=fault|where do i send the van, need the broken ones on a map
+R add|TurbineMap|state=fault|faulted machines by location
+R add|TurbineMap|state=fault|did any turbine go into error, and where is it standing
+R add|TurbineMap|state=fault|only the wtgs in fault on the site layout
+R add|TurbineMap|state=fault|plan my route round the faulty ones
+R add|TurbineMap|state=fault|wheres the sick turbine
+R add|OutputChart||how much have we been making
+R add|OutputChart||production over time
+R add|OutputChart||is our generation going up or down
+R add|OutputChart||MWh trend please
+R add|OutputChart||i need to show the bank how many megawatt hours we turn out
+R add|OutputChart||can we get the energy history up here
+R add|OutputChart||owner keeps asking what the farm produced, put that somewhere i can see
+R add|OutputChart|period=day|what did we generate today
+R add|OutputChart|period=day|hows production looked since this morning
+R add|OutputChart|period=day|todays mwh hour by hour
+R add|OutputChart|period=day|did output drop off at lunch today
+R add|OutputChart|period=day|daily generation curve
+R add|OutputChart|period=week|how much juice did we make this week
+R add|OutputChart|period=week|last 7 days of generation
+R add|OutputChart|period=week|was it a good week for production
+R add|OutputChart|period=week|weekly yield for the monday meeting
+R add|OutputChart|period=week|need the weeks energy numbers before the call at 10
+R add|OutputChart|period=month|what have we exported so far this month
+R add|OutputChart|period=month|month to date generation
+R add|OutputChart|period=month|i do the owner report every month and i need the megawatt hours for it
+R add|OutputChart|period=month|are we having a poor month
+R add|OutputChart|period=month|december production
+R add|OutputChart|period=year|annual yield
+R add|OutputChart|period=year|how has the year gone for energy
+R add|OutputChart|period=year|generation across the last twelve months
+R add|OutputChart|period=year|want to see the winter peak and the summer dip
+R add|OutputChart|period=year|gwh for 2026
+R add|OutputChart|style=line|simple line showing what we produce
+R add|OutputChart|style=line|plot generation as a line
+R add|OutputChart|style=area|production graph with the bit underneath shaded in
+R add|OutputChart|style=area|filled area of our energy
+R add|OutputChart|style=bar|generation in columns please
+R add|OutputChart|style=bar|bar graph of what the site made
+R add|OutputChart|period=day;style=line|todays production, line graph
+R add|OutputChart|period=week;style=bar|bars for each day this week showing mwh
+R add|OutputChart|period=month;style=area|shaded graph of this months generation
+R add|OutputChart|period=year;style=bar|the year in bars, energy produced
+R add|OutputChart|period=year;style=line|line chart, whole year of output, for the investor slides
+R add|LiveReading||give me a live figure from the site
+R add|LiveReading||one big number i can read from across the control room
+R add|LiveReading||whats the site doing this second
+R add|LiveReading|metric=power|how many MW are we putting out right now
+R add|LiveReading|metric=power|current megawatts
+R add|LiveReading|metric=power|what are we feeding the grid at this moment
+R add|LiveReading|metric=power|are we at full load
+R add|LiveReading|metric=power|grid operator is on the phone wanting our present output
+R add|LiveReading|metric=power|live power
+R add|LiveReading|metric=power|instantaneous mw, nothing fancy
+R add|LiveReading|metric=power|how near rated are we just now
+R add|LiveReading|metric=power|i want to know the actual power, now, not yesterday
+R add|LiveReading|metric=power|active power reading pls
+R add|LiveReading|metric=power|what we pushing out atm
+R add|LiveReading|metric=windspeed|how windy is it up there
+R add|LiveReading|metric=windspeed|is it safe to climb, whats the wind doing now
+R add|LiveReading|metric=windspeed|m/s at the met mast
+R add|LiveReading|metric=windspeed|current wind
+R add|LiveReading|metric=windspeed|anemometer reading
+R add|LiveReading|metric=windspeed|crane guys need to know the gusts right now
+R add|LiveReading|metric=windspeed|is it blowing yet
+R add|LiveReading|metric=windspeed|are we over cut in speed at the moment
+R add|LiveReading|metric=windspeed|how strong is wind now please
+R add|LiveReading|metric=windspeed|lads are in the nacelle, i want eyes on the wind speed
+R add|LiveReading|metric=windspeed|whats it blowing
+R add|LiveReading|metric=availability|what percent of the fleet is available
+R add|LiveReading|metric=availability|are we hitting our 97 percent uptime
+R add|LiveReading|metric=availability|availabilty right now
+R add|LiveReading|metric=availability|how much of the site is ready to run
+R add|LiveReading|metric=availability|technical availability, thats the figure in our contract with the OEM
+R add|LiveReading|metric=availability|uptime figure
+R add|LiveReading|metric=availability|asset manager always asks about availability so keep it in front of me
+R add|LiveReading|metric=availability|whats our avail at
+R add|LiveReading|metric=availability|percentage of turbines fit for service
+R add|LiveReading|metric=availability|current uptime %
+R add|AlarmFeed||anything beeping
+R add|AlarmFeed||what came in overnight on scada
+R add|AlarmFeed||have we had any warnings
+R add|AlarmFeed||im on night shift, i need to see trips as they come in
+R add|AlarmFeed||did T7 throw a code
+R add|AlarmFeed||latest alerts from the machines
+R add|AlarmFeed||pitch error, yaw error, whatever the turbines are complaining about
+R add|AlarmFeed||gearbox temp warnings showing up anywhere?
+R add|AlarmFeed||event log from the turbines
+R add|AlarmFeed||tell me when a machine is moaning about something
+R add|AlarmFeed|severity=all|every alarm, even the silly little ones
+R add|AlarmFeed|severity=all|show all alerts no matter how minor
+R add|AlarmFeed|severity=all|i want the full alarm list not just the serious stuff
+R add|AlarmFeed|severity=all|low priority warnings as well as the high ones
+R add|AlarmFeed|severity=all|unfiltered alarms
+R add|AlarmFeed|severity=critical|only wake me for the bad ones
+R add|AlarmFeed|severity=critical|critical alarms
+R add|AlarmFeed|severity=critical|anything urgent from the turbines
+R add|AlarmFeed|severity=critical|is there something i should panic about
+R add|AlarmFeed|severity=critical|red alerts only thanks, i dont care about door open messages
+R add|AlarmFeed|severity=critical|overspeed, fire, that kind of alarm
+R add|AlarmFeed|severity=critical|show the emergencies
+R add|AlarmFeed|severity=critical|most severe alarms please
+R add|AlarmFeed|severity=critical|whats serious enough to call out a tech tonight
+R add|AlarmFeed|severity=critical|high severity stuff
+R add|AlarmFeed|severity=critical|major alarms, skip the noise
+R add|ServiceCalendar||when is the next service
+R add|ServiceCalendar||who's booked in on thursday
+R add|ServiceCalendar||what jobs have my team got coming up
+R add|ServiceCalendar||is T9 due its annual
+R add|ServiceCalendar||planned maintenance
+R add|ServiceCalendar||when are the blade inspectors coming
+R add|ServiceCalendar||PM schedule
+R add|ServiceCalendar||which turbines are we taking offline for servicing and when
+R add|ServiceCalendar||i keep double booking the crane, let me see whats planned
+R add|ServiceCalendar||next weeks tower visits
+R add|ServiceCalendar||put up the work plan for the techs
+R add|ServiceCalendar||oil change dates
+R add|ServiceCalendar||when do the vestas guys come again
+R add|ServiceCalendar||any maintenance in january
+R add|ServiceCalendar||is there a gap in the schedule to squeeze in a bolt check
+R add|ServiceCalendar||upcoming inspections
+R add|ServiceCalendar||what am i climbing tomorrow
+R add|ServiceCalendar||service dates per turbine
+R add|ServiceCalendar||have we got the six monthly checks in the diary
+R add|ServiceCalendar||need to tell the landowner which days our vans will be on his track
+R add|ServiceCalendar||calender of the maintenance
+R add|ServiceCalendar||scheduled downtime
+R add|ServiceCalendar||when we do the next greasing round
+R add|ServiceCalendar||what's lined up for the service crew
+R add|TurbineRanking||how do the turbines compare to each other
+R add|TurbineRanking||rank the machines by what they produce
+R add|TurbineRanking||turbine league table
+R add|TurbineRanking|limit=6|rank 6 turbines by yield
+R add|TurbineRanking|limit=12|leaderboard with 12 machines on it
+R add|TurbineRanking|order=best|which turbine makes us the most energy
+R add|TurbineRanking|order=best|our strongest producers
+R add|TurbineRanking|order=best|who's the star of the farm
+R add|TurbineRanking|order=best|which machines are pulling their weight
+R add|TurbineRanking|order=best|top performing wtgs
+R add|TurbineRanking|order=best|highest yielding towers first
+R add|TurbineRanking|order=best;limit=5|top 5 turbines
+R add|TurbineRanking|order=best;limit=3|the three best earners on the hill
+R add|TurbineRanking|order=best;limit=10|ten most productive machines
+R add|TurbineRanking|order=best;limit=15|best 15 by generation
+R add|TurbineRanking|order=best;limit=4|give me the 4 that generate most
+R add|TurbineRanking|order=best;limit=7|top seven producers for the newsletter
+R add|TurbineRanking|order=worst|which one is letting us down
+R add|TurbineRanking|order=worst|weakest turbines
+R add|TurbineRanking|order=worst|find me the underperformers
+R add|TurbineRanking|order=worst|who's lagging behind the rest
+R add|TurbineRanking|order=worst|i suspect a couple of machines are making way less than their neighbours
+R add|TurbineRanking|order=worst|got any machines that hardly make anything
+R add|TurbineRanking|order=worst|what machines produce less than others
+R add|TurbineRanking|order=worst|which turbines should i be worried about on yield
+R add|TurbineRanking|order=worst;limit=3|3 poorest performers
+R add|TurbineRanking|order=worst;limit=5|bottom five for output
+R add|TurbineRanking|order=worst;limit=10|the 10 laziest turbines
+R add|TurbineRanking|order=worst;limit=8|eight lowest yielding units, i want to raise it with the manufacturer
+R add|TurbineRanking|order=worst;limit=15|worst 15 so we can plan retrofits
+R add|TurbineRanking|order=worst;limit=6|six machines dragging down the average
+R add|WindForecast||is there wind coming
+R add|WindForecast||when will it pick up again
+R add|WindForecast||looking for a calm spell to change a blade
+R add|WindForecast||will the crane be able to lift later on or is it going to be too gusty
+R add|WindForecast||storm on the way?
+R add|WindForecast||what are they predicting for wind
+R add|WindForecast||traders want to know how breezy its going to get
+R add|WindForecast||when can we climb, need a low wind window
+R add|WindForecast|days=1|will it blow tomorrow
+R add|WindForecast|days=1|wind for the next 24 hours, one day is enough
+R add|WindForecast|days=1|tomorrows wind
+R add|WindForecast|days=2|next two days of wind
+R add|WindForecast|days=2|wind today and tomorrow, 2 days
+R add|WindForecast|days=3|3 day forecast
+R add|WindForecast|days=3|is it calm over the next three days, got a hub job
+R add|WindForecast|days=4|how windy for the coming 4 days
+R add|WindForecast|days=4|four days ahead, wind only
+R add|WindForecast|days=5|five day wind outlook for the crew
+R add|WindForecast|days=5|what wind we expect in next 5 days
+R add|WindForecast|days=6|6 days of predicted wind speeds
+R add|WindForecast|days=6|look six days out, any gales?
+R add|WindForecast|days=7|wind for the whole week ahead
+R add|WindForecast|days=7|7 day wind prediction
+R add|WindForecast|days=7|will next week be blowy, give me all seven days
+R add|PartsTable||have we got a spare pitch motor
+R add|PartsTable||what's in the stores
+R add|PartsTable||how many yaw brake pads left
+R add|PartsTable||spares
+R add|PartsTable||are we low on hydraulic oil
+R add|PartsTable||before i drive an hour to site, is the bearing actually in stock
+R add|PartsTable||inventory of components
+R add|PartsTable||do we hold a gearbox filter for the V90s
+R add|PartsTable||stock levels
+R add|PartsTable||need to check what we have on the shelf
+R add|PartsTable||which bits do we need to reorder
+R add|PartsTable||warehouse list
+R add|PartsTable||where i can see the pieces for repair we have
+R add|PartsTable||count of slip rings, fuses, contactors etc
+R add|PartsTable||any converters left in the container
+R add|PartsTable||last time we ran out of bolts mid job so i want to keep an eye on stock
+R add|TurbineMap,AlarmFeed|state=fault|whats broken this morning
+R add|AlarmFeed,TurbineMap||any problems on site
+R add|TurbineMap,LiveReading||are we up and running
+R add|OutputChart,TurbineRanking||how are we performing
+R add|LiveReading,WindForecast|metric=windspeed|wind
+R add|OutputChart,LiveReading||production numbers
+R remove|TurbineMap||dont need the site plan
+R remove|TurbineMap||take the map off
+R remove|TurbineMap||i know where my turbines are, lose the layout
+R remove|TurbineMap||get rid of that farm overview with the coloured dots
+R remove|TurbineMap|state=stopped|remove the map of idle machines
+R remove|TurbineMap|state=fault|clear away the plan with the faulted ones
+R remove|OutputChart||bin the generation graph
+R remove|OutputChart||no more production chart please
+R remove|OutputChart||hide the mwh history
+R remove|OutputChart||energy graph can go, finance look after that now
+R remove|OutputChart|period=year|drop the annual yield graph
+R remove|OutputChart|period=day|i dont want todays generation curve any more
+R remove|OutputChart|style=bar|delete those production bars
+R remove|LiveReading||that real time number is distracting, take it away
+R remove|LiveReading||lose the live figure
+R remove|LiveReading|metric=power|stop showing current megawatts
+R remove|LiveReading|metric=power|remove the MW readout
+R remove|LiveReading|metric=windspeed|we've got a proper anemometer display on the wall, so the wind speed number is not needed
+R remove|LiveReading|metric=windspeed|ditch the current wind
+R remove|LiveReading|metric=availability|uptime percent off please
+R remove|LiveReading|metric=availability|can you take down the availability figure before the owner sees it
+R remove|AlarmFeed||turn off the alarm list
+R remove|AlarmFeed||too many alerts, get them off my screen
+R remove|AlarmFeed||control room handles trips, i dont need to see them
+R remove|AlarmFeed||pls remove warnings
+R remove|AlarmFeed|severity=critical|hide the critical alarms panel
+R remove|ServiceCalendar||scrap the maintenance schedule
+R remove|ServiceCalendar||not interested in service visits
+R remove|ServiceCalendar||the planned jobs thing, delete it
+R remove|ServiceCalendar||we use outlook for bookings now so you can drop the diary
+R remove|ServiceCalendar||take away calendar
+R remove|TurbineRanking||no need for the leaderboard
+R remove|TurbineRanking||the league table is causing arguments, remove it
+R remove|TurbineRanking||stop comparing the turbines
+R remove|TurbineRanking|order=worst|get rid of the worst performers list
+R remove|TurbineRanking|order=best|i can live without the top producers
+R remove|WindForecast||kill the wind outlook
+R remove|WindForecast||forecast is always wrong, bin it
+R remove|WindForecast||i get my weather from windy so take the prediction off
+R remove|WindForecast||dont show the coming days wind
+R remove|PartsTable||remove spares
+R remove|PartsTable||stock list isnt my job, hide it
+R remove|PartsTable||can we lose the inventory
+R remove|PartsTable||the stores stuff is just clutter
+R remove|it||get rid of that
+R remove|it||nah take it off again
+R remove|it||dont want this
+R remove|it||that one's useless to me, delete
+R remove|it||actually no, remove it
+R remove|it||hide this please
+R remove|it||oops didnt mean to add that, undo it
+R remove|it||bin it
+R remove|it||you can clear that away now
+R remove|it||not needed anymore this one
+R remove|it||lose that last thing
+R bigger|TurbineMap||cant make out the tower numbers, blow the map up
+R bigger|TurbineMap||bigger site plan
+R bigger|TurbineMap||map needs way more room
+R bigger|OutputChart||stretch the generation graph right across
+R bigger|OutputChart||make production chart wider
+R bigger|LiveReading||enlarge the live number so i can read it from my chair
+R bigger|LiveReading|metric=windspeed|wind speed reading should be larger
+R bigger|AlarmFeed||more space for the alarms
+R bigger|AlarmFeed||alerts are getting cut off, make the list bigger
+R bigger|ServiceCalendar||expand the maintenance calendar
+R bigger|TurbineRanking||leaderboard is too tiny
+R bigger|WindForecast||give the wind outlook a bit more width
+R bigger|PartsTable||part names dont fit, widen the stock list
+R bigger|PartsTable||spares table bigger please
+R bigger|it||make that larger
+R bigger|it||too small, i havent got my glasses
+R bigger|it||can this take up the full width
+R bigger|it||blow it up a bit
+R smaller|TurbineMap||map is hogging the screen, shrink it
+R smaller|TurbineMap||site layout can be half that size
+R smaller|OutputChart||make the energy graph more compact
+R smaller|OutputChart||generation chart doesnt need to be so huge
+R smaller|LiveReading||reduce that real time figure
+R smaller|LiveReading|metric=power|the MW number is massive, tone it down
+R smaller|AlarmFeed||squeeze the alarm feed down a bit
+R smaller|AlarmFeed||smaller alerts box please
+R smaller|ServiceCalendar||service schedule takes too much space
+R smaller|ServiceCalendar||shrink the planned visits
+R smaller|TurbineRanking||narrower league table
+R smaller|WindForecast||wind prediction could be littler
+R smaller|WindForecast||cut the forecast down to half width
+R smaller|PartsTable||parts list too big, make it small
+R smaller|it||thats too big
+R smaller|it||shrink it
+R smaller|it||can you make this one take less space
+R smaller|it||half the size of that please
+R first|TurbineMap||map at the top
+R first|TurbineMap||i want the farm layout to be the first thing i see when i log in
+R first|TurbineMap|state=fault|move the faulty turbines map to the top
+R first|OutputChart||start with the production graph
+R first|OutputChart||generation goes above everything else
+R first|OutputChart||put mwh chart first, its what the owners look at
+R first|LiveReading||live figure up top
+R first|LiveReading|metric=power|current megawatts should lead
+R first|LiveReading|metric=windspeed|pull the wind speed up to the top of the page
+R first|LiveReading|metric=availability|availability first please, before all the rest
+R first|AlarmFeed||alarms go first always
+R first|AlarmFeed||i keep missing trips because theyre at the bottom, move them up top
+R first|AlarmFeed|severity=critical|critical alerts to the very top
+R first|ServiceCalendar||bring the maintenance plan to the top
+R first|ServiceCalendar||techs need the job schedule before anything else
+R first|TurbineRanking||lead with the ranking
+R first|TurbineRanking||turbine leaderboard to the front
+R first|WindForecast||wind outlook at the head of the page
+R first|WindForecast||first thing i check is the forecast so it belongs at the top
+R first|PartsTable||shift stock to the top
+R first|it||put that first
+R first|it||move it right to the top
+R first|it||this should be above everything
+R first|it||pin that up top
+R first|it||can that go at the start
+R last|TurbineMap||stick the map at the bottom
+R last|TurbineMap||site plan can go underneath the rest
+R last|OutputChart||move generation chart to the end
+R last|OutputChart||energy history last, i hardly look
+R last|LiveReading||send the live reading down to the bottom
+R last|LiveReading|metric=availability|uptime figure goes at the very end
+R last|AlarmFeed||alerts below everything else
+R last|AlarmFeed||put the alarm list last
+R last|ServiceCalendar||drop the service diary to the bottom of the page
+R last|ServiceCalendar||planned visits at the end please
+R last|TurbineRanking||league table to the bottom
+R last|TurbineRanking||push the turbine comparison down below all the others
+R last|WindForecast||wind forecast at the foot of the page
+R last|PartsTable||spares right down the bottom, only need them once in a while
+R last|PartsTable||inventory should be last
+R last|PartsTable||move the stores list all the way down
+R last|it||put this at the bottom
+R last|it||that can go last
+R last|it||shove it down the end
+R last|it||move that one underneath everything
+R change|OutputChart|style=bar|swap the generation line for bars
+R change|OutputChart|style=area|fill in the production graph under the curve
+R change|OutputChart|style=line|id rather have the energy chart as a plain line
+R change|OutputChart|period=month|switch the production graph to monthly
+R change|OutputChart|period=day|generation chart should only cover today
+R change|OutputChart|period=year|zoom the mwh graph out to a full year
+R change|OutputChart|period=week|set the output graph to this week instead
+R change|OutputChart|period=week;style=bar|make the energy graph weekly and in bars
+R change|TurbineMap|state=stopped|filter the map to machines that arent turning
+R change|TurbineMap|state=fault|on the site plan only leave the faulted ones
+R change|TurbineMap|state=all|put all the turbines back on the map
+R change|TurbineMap|state=running|map should just have the running ones
+R change|LiveReading|metric=windspeed|change the live number to wind speed
+R change|LiveReading|metric=availability|have the live figure say availability not megawatts
+R change|LiveReading|metric=power|live reading back to power please
+R change|AlarmFeed|severity=critical|cut the alarm list down to critical
+R change|AlarmFeed|severity=all|let the minor warnings back into the alarm feed
+R change|TurbineRanking|order=worst|flip the leaderboard so the poor ones come first
+R change|TurbineRanking|order=best|sort the ranking by strongest instead
+R change|TurbineRanking|limit=10|let the league table go to 10 machines
+R change|TurbineRanking|limit=5|shorten the ranking to five
+R change|WindForecast|days=3|limit the forecast to 3 days
+R change|WindForecast|days=7|extend the wind outlook to seven days
+R change|WindForecast|days=5|can the wind prediction run to 5 days not 2
+R change|it|style=bar|make that a bar chart
+R change|it|period=month|same thing but for the month
+R change|it|severity=critical|only the critical ones on that
+R change|it|days=4|make it 4 days
+R change|it|order=worst|turn it round, worst at the top
+R change|it|limit=8|just show 8 in that
+R change|it|metric=windspeed|i meant wind speed not power
+R change|it|state=stopped|can that be only the stopped ones
+R change|it|period=year|go back a whole year on this
+R change|it|style=line|lines not bars please
+R add|?||what price are we getting per MWh
+R add|?||revenue this month
+R add|?||live camera on the access road
+R add|?||bird strikes logged
+R add|?||noise complaints from the village
+R add|?||how much did the grid curtail us
+R add|?||which techs have an expired climbing ticket
+R add|?||who's on site at the moment
+R add|?||gearbox oil temperature trend for T3
+R add|?||vibration readings on the main bearing
+R add|?||battery storage charge level
+R add|?||lightning strikes near the farm
+R add|?||will it rain on friday
+R add|?||temperature and ice risk on the blades
+R add|?||lease payments due to the landowners
+R add|?||carbon saved so far
+R add|?||suppliers and their phone numbers
+R add|?||purchase orders still waiting for delivery
+R add|?||what we spent on repairs last quarter
+R add|?||budget against actual
+R add|?||power curve per turbine
+R add|?||wind rose, i want to see the directions
+R add|?||photos from the last blade inspection
+R add|?||near misses and accidents
+R add|?||open permits to work
+R add|?||van mileage and fuel
+R add|?||substation transformer status
+R add|?||shift rota for the control room
+R add|?||days left on the turbine warranties
+R add|?||crew transfer boat times
+R other|-||why does T12 keep tripping
+R other|-||should we repower or run the old ones another ten years
+R other|-||shut down turbine 5 now
+R other|-||reset the fault on T18
+R other|-||order two more pitch batteries
+R other|-||morning, hows things
+R other|-||book the crane for tuesday
+R other|-||email the production report to the owners
+R other|-||is it worth joining the flexibility market
+R other|-||thanks thats great
+R other|-||export this to excel
+R other|-||can i have a dark background, its night shift
+R other|-||how do i torque blade bolts properly
+R other|-||acknowledge all the alarms
+R other|-||why was output so rubbish in june
+R other|-||how do we get the neighbours to like us
+R other|-||move the T4 service to next friday
+R other|-||print the page
+R other|-||what do i say to a landowner who wants more rent
+R other|-||who are you, a robot?

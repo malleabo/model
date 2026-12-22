@@ -1,0 +1,84 @@
+# Car dealership
+W LotInventory: Vehicles in stock with price and days on the lot
+P LotInventory.condition: all, new, used, demo
+P LotInventory.sort: newest, longest_unsold, price
+P LotInventory.limit: 5..30
+W UnitsSold: Cars sold over time
+P UnitsSold.period: week, month, quarter, year
+P UnitsSold.style: line, bar
+W SalesTarget: Percentage of this month's sales target reached
+W Leaderboard: Salespeople ranked by results
+P Leaderboard.metric: units, profit, reviews
+W Leads: People who enquired about a car, by stage
+P Leads.stage: new, contacted, negotiating, lost
+W TestDrives: Calendar of booked test drives
+P TestDrives.day: today, tomorrow, week
+W FinanceDeals: Finance applications and their status
+P FinanceDeals.status: pending, approved, declined
+W ServiceBay: Cars in the workshop and when they will be ready
+N LotInventory||cars on the forecourt
+N LotInventory|condition=used|pre-owned stock
+N LotInventory|condition=demo|demonstrators
+N LotInventory|sort=longest_unsold|cars gathering dust
+N LotInventory|sort=newest|latest arrivals on the lot
+N UnitsSold||sales graph
+N UnitsSold|period=quarter|cars shifted this quarter
+N UnitsSold|style=bar|sales in bars
+N SalesTarget||how close we are to target
+N SalesTarget||quota progress
+N Leaderboard||the sales board
+N Leaderboard|metric=profit|who makes us the most gross
+N Leaderboard|metric=reviews|best rated reps
+N Leads||enquiries
+N Leads|stage=new|fresh ups
+N Leads|stage=negotiating|buyers haggling
+N Leads|stage=lost|the ones that got away
+N TestDrives||booked drives
+N TestDrives|day=today|today's test drives
+N FinanceDeals||credit apps
+N FinanceDeals|status=pending|loans waiting on the bank
+N FinanceDeals|status=declined|knocked back finance
+N ServiceBay||cars in for repair
+N ServiceBay||the workshop
+R add|LotInventory|condition=used|what second hand have we got in
+R add|LotInventory|sort=longest_unsold;limit=10|10 cars weve been stuck with the longest
+R add|LotInventory|sort=price|whats on the lot, sorted by price
+R add|UnitsSold|period=month|how many did we move this month
+R add|UnitsSold|period=year;style=line|line graph of cars sold over the year
+R add|SalesTarget||are we gonna hit the number
+R add|SalesTarget||gm wants to know how far off quota we are
+R add|Leaderboard|metric=units|whos selling the most
+R add|Leaderboard|metric=profit|rank the guys by gross
+R add|Leads|stage=new|who came in and hasnt been called yet
+R add|Leads|stage=lost|customers who walked
+R add|Leads||my follow ups are a mess, people ask about a truck and then we just forget them
+R add|TestDrives|day=tomorrow|anyone out for a spin tomorrow
+R add|TestDrives||someone always has the keys to the red one, who booked it
+R add|FinanceDeals|status=pending|what's the bank sitting on
+R add|FinanceDeals|status=approved|financing that went through
+R add|ServiceBay||is mr patels golf ready
+R add|?||trade in values for a 2019 civic
+R add|?||clicks on our autotrader ads
+R add|?||warranty claims we sent to the manufacturer
+R add|?||what is the dealer down the road asking for the same suv
+R remove|Leaderboard||kill the ranking its causing fights
+R remove|ServiceBay||workshop has its own screen, pull it from mine
+R remove|it||remove
+R remove|FinanceDeals||credit apps shouldnt be on show in the front office
+R remove|TestDrives||test drive diary, no thanks
+R bigger|SalesTarget||want the target percent nice and big for the monday meeting
+R bigger|it||too small this
+R smaller|LotInventory||stock list is a mile long, make it smaller
+R smaller|Leads||enquiries can be a little box
+R first|Leads||new customers pay the bills, enquiries on top
+R first|UnitsSold||sales graph number one spot
+R last|ServiceBay||repairs down below the rest
+R last|it||move it right to the end
+R change|LotInventory|condition=new|brand new motors only in the stock list
+R change|Leaderboard|metric=reviews|rank the sales team on customer reviews
+R change|UnitsSold|style=bar|sold cars as bars plz
+R change|it|period=quarter|do that one by quarter
+R other|-||knock 500 off the blue focus
+R other|-||how do i close a guy who keeps saying hell think about it
+R other|-||why arent the evs selling
+R other|-||make the background black it looks sportier

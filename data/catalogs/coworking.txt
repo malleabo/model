@@ -1,0 +1,86 @@
+# Coworking space manager
+W OccupancyGauge: Percentage of desks in use right now
+W OccupancyChart: Desk use over time
+P OccupancyChart.period: day, week, month
+P OccupancyChart.style: line, bar, heatmap
+W FloorPlan: Map of the floor showing free and taken desks
+P FloorPlan.floor: ground, first, rooftop
+W RoomCalendar: Meeting room reservations
+P RoomCalendar.view: day, week
+P RoomCalendar.room: all, small, large, podcast
+W MemberTable: Members with their plan and renewal date
+P MemberTable.plan: all, hotdesk, dedicated, office
+P MemberTable.status: active, trial, leaving
+W RevenueNumber: Income by source for the current month
+P RevenueNumber.source: total, memberships, rooms
+W VisitorFeed: Guests signing in at reception
+W IssueList: Problems reported by members
+P IssueList.status: open, fixed
+W EventCalendar: Community events coming up
+N OccupancyGauge||how full we are
+N OccupancyChart||busy times
+N OccupancyChart|style=heatmap|heat map of busy hours
+N OccupancyChart|period=month|desk usage this month
+N FloorPlan||which desks are free
+N FloorPlan|floor=rooftop|the rooftop seating
+N FloorPlan|floor=ground|downstairs layout
+N RoomCalendar||meeting room bookings
+N RoomCalendar|room=podcast|podcast booth slots
+N RoomCalendar|room=large|boardroom reservations
+N RoomCalendar|view=day|rooms booked today
+N MemberTable||our community members
+N MemberTable|plan=hotdesk|hot deskers
+N MemberTable|plan=office|private office tenants
+N MemberTable|status=leaving|people who gave notice
+N MemberTable|status=trial|folks on a free trial
+N RevenueNumber||this month's income
+N RevenueNumber|source=rooms|earnings from room hire
+N RevenueNumber|source=memberships|subscription money
+N VisitorFeed||guest sign-ins
+N VisitorFeed||who's at the front desk
+N IssueList||things that need fixing
+N IssueList|status=open|unresolved complaints
+N IssueList|status=fixed|sorted problems
+N EventCalendar||socials and workshops
+R add|OccupancyGauge,FloorPlan||have we got any space left right now
+R add|OccupancyGauge||how full are we, in percent
+R add|OccupancyChart|period=week|what was our busiest day this week
+R add|OccupancyChart|style=heatmap|heatmap so i can see when its rammed
+R add|FloorPlan|floor=first|empty desks on the first floor
+R add|FloorPlan||someone just walked in wanting a seat and i had to go round the whole building looking for one
+R add|RoomCalendar|room=large;view=day|is the big meeting room taken today
+R add|RoomCalendar|room=podcast|when is the podcast room free
+R add|RoomCalendar||ppl keep fighting over the meeting rooms
+R add|MemberTable|status=leaving|who has given notice
+R add|MemberTable|plan=dedicated|everyone with their own fixed desk
+R add|MemberTable|status=trial|trial folks we should be chatting up
+R add|RevenueNumber|source=rooms|what did room hire bring in
+R add|RevenueNumber|source=total|total earnings this month
+R add|VisitorFeed||guests that signed in
+R add|IssueList|status=open|what's broken
+R add|EventCalendar||anything fun on soon?
+R add|?||coffee beans stock
+R add|?||door access logs from last night
+R add|?||electricity usage by floor
+R add|?||parcels waiting to be collected
+R remove|VisitorFeed||guest sign ins shouldnt be public, take them down
+R remove|EventCalendar||we stopped doing socials, remove those
+R remove|OccupancyChart||ditch the desk usage graph
+R remove|RevenueNumber||hide what we earn
+R remove|it||i dont like it, get rid
+R bigger|FloorPlan||make the desk layout large enough to tap on the ipad
+R bigger|it||increase the size of that
+R smaller|EventCalendar||workshops box is hogging the screen
+R smaller|MemberTable||can the member list be more compact
+R first|RoomCalendar||bookings for the rooms up first
+R first|OccupancyGauge||how full we are belongs at the very top
+R last|IssueList||complaints at the bottom, out of sight out of mind haha
+R last|it||move it down to the end
+R change|OccupancyChart|style=line|busy times as a line plz
+R change|FloorPlan|floor=rooftop|switch the layout to the roof terrace
+R change|MemberTable|plan=office|in the members one show the private office people only
+R change|it|view=week|do the entire week on this one
+R other|-||what's the wifi password
+R other|-||cancel Jonas' membership
+R other|-||how can we get more freelancers to join
+R other|-||book the boardroom for 3pm

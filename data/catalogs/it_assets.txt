@@ -1,0 +1,83 @@
+# Company IT asset tracker
+W DeviceTable: Devices with owner, model and status
+P DeviceTable.type: all, laptop, phone, monitor, printer
+P DeviceTable.status: assigned, spare, repair, lost
+W DeviceBreakdown: Chart of devices split by a category
+P DeviceBreakdown.by: type, brand, office
+P DeviceBreakdown.style: donut, bar
+W WarrantyList: Devices whose warranty ends soon
+P WarrantyList.days: 14..365
+W LicenseUsage: Software seats bought compared with seats used
+P LicenseUsage.show: all, overused, unused
+W SpendNumber: Money spent on equipment and software
+P SpendNumber.period: month, quarter, year
+W OfficeMap: Map of offices with device counts
+W CheckoutFeed: Recent handovers and returns of equipment
+W RenewalCalendar: Contract and subscription renewal dates
+N DeviceTable||the inventory
+N DeviceTable|type=laptop|all the laptops
+N DeviceTable|status=lost|missing kit
+N DeviceTable|status=spare|gear sitting in the cupboard
+N DeviceTable|status=repair|broken stuff out for fixing
+N DeviceTable|type=phone;status=assigned|work phones people have
+N DeviceBreakdown||what our hardware is made up of
+N DeviceBreakdown|by=brand|Dell vs Apple vs Lenovo
+N DeviceBreakdown|by=office|equipment per site
+N DeviceBreakdown|style=donut|hardware donut
+N WarrantyList||warranties running out
+N WarrantyList|days=60|cover ending within 60 days
+N LicenseUsage||software seats
+N LicenseUsage|show=unused|licences nobody uses
+N LicenseUsage|show=overused|apps where we've gone over our seats
+N SpendNumber||IT spend
+N SpendNumber|period=quarter|tech costs this quarter
+N SpendNumber|period=year|annual equipment bill
+N OfficeMap||where our kit is
+N OfficeMap||sites on a map
+N CheckoutFeed||who took what
+N CheckoutFeed||latest returns
+N RenewalCalendar||subscriptions coming up for renewal
+N RenewalCalendar||contract dates
+N DeviceTable|type=printer|printers
+R add|DeviceTable|type=laptop;status=spare|got a new starter monday, any laptops going begging
+R add|DeviceTable|status=lost|stuff that's gone missing
+R add|DeviceTable|type=phone|who has which phone
+R add|DeviceTable|status=repair|whats away being fixed
+R add|DeviceBreakdown|by=brand|are we mostly dell or mac
+R add|DeviceBreakdown|by=type;style=donut|donut of laptops vs phones vs monitors
+R add|DeviceBreakdown,OfficeMap|by=office|how much equipment does each site have
+R add|OfficeMap||plot our sites so i can see where things are
+R add|WarrantyList|days=90|cover that runs out in the next 90 days
+R add|WarrantyList||last month a server died one week after its guarantee ended and i do not want that again
+R add|LicenseUsage|show=unused|are we paying for software no one touches
+R add|LicenseUsage|show=overused|programs where weve got more users than seats
+R add|SpendNumber|period=year|what has IT cost us this year
+R add|SpendNumber|period=month|monthly tech bill
+R add|CheckoutFeed||did tom bring his ipad back
+R add|CheckoutFeed||recent handovers
+R add|RenewalCalendar||which subscriptions auto renew soon and on what day
+R add|?||open helpdesk tickets
+R add|?||is the wifi up in every office
+R add|?||which computers havent had windows updates
+R add|?||toner levels
+R remove|OfficeMap||we only have one office now, map is pointless
+R remove|SpendNumber||finance doesnt want costs displayed, pull it
+R remove|CheckoutFeed||the handover log is just noise
+R remove|LicenseUsage||software seats gone please
+R remove|it||scrap that
+R bigger|DeviceTable||cant see the serial numbers, widen the inventory
+R bigger|RenewalCalendar||renewals bigger
+R smaller|DeviceBreakdown||that donut is enormous lol, smaller
+R smaller|it||half the size maybe?
+R first|WarrantyList||expiring guarantees need to be up at the top
+R first|DeviceTable||lead with the full kit list
+R last|SpendNumber||costs go last
+R last|it||bottom of the page for that
+R change|DeviceBreakdown|style=bar|swap the hardware donut for bars
+R change|WarrantyList|days=30|warranties: only 30 days ahead
+R change|SpendNumber|period=quarter|make the spend figure quarterly
+R change|it|status=assigned|only include ones someone actually has on that
+R other|-||order 5 more thinkpads
+R other|-||my mouse is not working
+R other|-||should we lease or buy
+R other|-||wipe the old iphone remotely

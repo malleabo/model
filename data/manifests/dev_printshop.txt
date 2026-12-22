@@ -1,0 +1,84 @@
+# Print shop
+W JobBoard: Print jobs grouped by stage
+P JobBoard.stage: all, proofing, printing, finishing, ready
+W DueCalendar: Job deadlines on a calendar
+W PaperStock: Paper and card on the shelves by type
+P PaperStock.level: all, low
+W InkLevels: Ink and toner remaining in each machine
+P InkLevels.style: bars, dials
+W SalesFigure: Total sales as one number
+P SalesFigure.period: today, week, month
+W QuoteTable: Quotes sent to customers and whether they were accepted
+P QuoteTable.status: all, open, accepted, declined
+P QuoteTable.limit: 5..40
+W PressUptime: Hours each press ran versus sat idle
+P PressUptime.period: day, week, month
+W ReprintList: Jobs that had to be run again and the reason
+N JobBoard||what are we working on
+N JobBoard||work in progress
+N JobBoard||production queue
+N JobBoard||where's that order up to
+N JobBoard|stage=proofing|waiting on customer sign off
+N JobBoard|stage=proofing|artwork to be approved
+N JobBoard|stage=proofing|proofs out
+N JobBoard|stage=printing|what's on press
+N JobBoard|stage=printing|jobs running now
+N JobBoard|stage=finishing|cutting folding and binding
+N JobBoard|stage=finishing|what's in the bindery
+N JobBoard|stage=finishing|laminating and trimming work
+N JobBoard|stage=ready|orders waiting for pickup
+N JobBoard|stage=ready|done and boxed
+N DueCalendar||what's due this week
+N DueCalendar||when does it all have to be out
+N DueCalendar||delivery dates
+N DueCalendar||rush jobs coming up
+N PaperStock||what sheets have we got
+N PaperStock||reams left
+N PaperStock||do we have enough gloss
+N PaperStock||media inventory
+N PaperStock|level=low|stock we need to reorder
+N PaperStock|level=low|which sheets are running out
+N PaperStock|level=low|nearly out of these reams
+N InkLevels||do we need cartridges
+N InkLevels||how much cyan is left
+N InkLevels||cmyk supplies
+N InkLevels||is the black running out
+N InkLevels|style=bars|cartridges as bars
+N InkLevels|style=bars|horizontal fill bars for the colours
+N InkLevels|style=dials|cartridges as gauges
+N InkLevels|style=dials|round meters for each colour
+N SalesFigure||how much have we made
+N SalesFigure||takings
+N SalesFigure||revenue
+N SalesFigure||turnover
+N SalesFigure|period=today|today's takings
+N SalesFigure|period=today|money in so far today
+N SalesFigure|period=week|this week's revenue
+N SalesFigure|period=week|weekly takings
+N SalesFigure|period=month|turnover this month
+N SalesFigure|period=month|monthly revenue
+N QuoteTable||estimates
+N QuoteTable||prices we've given people
+N QuoteTable||bids
+N QuoteTable||who should i chase for an answer
+N QuoteTable|status=open|estimates still waiting on a reply
+N QuoteTable|status=open|customers who haven't got back to us
+N QuoteTable|status=accepted|work we won
+N QuoteTable|status=accepted|estimates they said yes to
+N QuoteTable|status=declined|work we lost
+N QuoteTable|status=declined|estimates that got turned down
+N QuoteTable|limit=10|ten latest estimates
+N PressUptime||are the machines busy
+N PressUptime||machine utilisation
+N PressUptime||downtime
+N PressUptime||is the heidelberg earning its keep
+N PressUptime|period=day|today's machine downtime
+N PressUptime|period=day|how busy the machines are today
+N PressUptime|period=week|machine utilisation this week
+N PressUptime|period=week|weekly downtime
+N PressUptime|period=month|machine utilisation this month
+N PressUptime|period=month|monthly downtime
+N ReprintList||spoilage
+N ReprintList||our mistakes
+N ReprintList||redos
+N ReprintList||botched work and why

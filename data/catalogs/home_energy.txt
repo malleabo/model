@@ -1,0 +1,84 @@
+# Home energy app
+W PowerNow: Electricity the house is using this moment
+W UsageChart: Energy used over time
+P UsageChart.fuel: electricity, gas, both
+P UsageChart.period: day, week, month, year
+P UsageChart.style: line, bar
+W DevicePie: Share of electricity used by each appliance
+W DeviceTable: Appliances with their use and running cost
+P DeviceTable.top: 3..15
+P DeviceTable.room: all, kitchen, bedroom, garage, living
+W SolarChart: Power produced by the roof panels
+P SolarChart.period: day, week, month
+W BatteryTile: Charge left in the home battery
+W BillForecast: Estimated cost of the next bill
+P BillForecast.style: number, dial
+W CheapHours: Calendar of cheap and expensive tariff hours
+W TipFeed: Personal suggestions for using less energy
+N PowerNow||what the house is pulling
+N PowerNow||live watts
+N UsageChart||our consumption
+N UsageChart|fuel=gas|heating and boiler use
+N UsageChart|fuel=electricity|kilowatt hours graph
+N UsageChart|period=year|winter against summer use
+N UsageChart|style=bar|usage in bars
+N DevicePie||appliance split
+N DevicePie||slices of who eats the power
+N DeviceTable||running costs of my gadgets
+N DeviceTable|room=kitchen|fridge, oven and dishwasher
+N DeviceTable|room=garage|whatever is plugged in out in the garage
+N DeviceTable|room=bedroom|kids room electrics
+N DeviceTable|top=5|five hungriest appliances
+N SolarChart||panels
+N SolarChart|period=day|sunshine power today
+N SolarChart|period=month|a month of solar
+N BatteryTile||juice left
+N BatteryTile||powerwall
+N BillForecast||next bill
+N BillForecast|style=dial|bill needle
+N CheapHours||off peak times
+N CheapHours||when power costs less
+N TipFeed||ways to save
+N TipFeed||energy advice for our house
+R add|PowerNow||is something left on
+R add|PowerNow||watts being used at this second
+R add|UsageChart|fuel=gas;period=month|gas for the month
+R add|UsageChart|period=year|did we use more in winter than the rest of the year
+R add|UsageChart|fuel=electricity;period=week|electric over the week
+R add|UsageChart|fuel=both|i'd like gas and electricity together in one graph
+R add|DevicePie,DeviceTable||what on earth is eating all the electricity
+R add|DeviceTable|top=5|the 5 worst power hogs
+R add|DeviceTable|room=kitchen|how much do the kitchen things cost to run
+R add|DeviceTable||is the old freezer costing me a fortune
+R add|DevicePie||proportion each appliance takes, as a pie
+R add|SolarChart|period=day|are the panels doing anything today
+R add|SolarChart||was the roof stuff worth it, whats it generating
+R add|BatteryTile||will we make it through the night on the battery
+R add|BillForecast||how bad is the next bill going to be
+R add|CheapHours||when should i put the washing on
+R add|TipFeed||my husband leaves every light burning, give me some ideas to cut down
+R add|?||temperature in the baby's room
+R add|?||how charged is the car
+R add|?||neighbours usage vs ours
+R add|?||how much water do we use for showers
+R remove|TipFeed||stop lecturing me about saving energy
+R remove|SolarChart||we moved house and have no solar anymore
+R remove|BillForecast||id rather not know about the bill
+R remove|DevicePie||the appliance pie is confusing, remove it
+R remove|it||no longer want that there
+R bigger|PowerNow||live reading needs to be legible from the couch
+R bigger|it||make it wider plz
+R smaller|CheapHours||tariff calendar smaller
+R smaller|it||that could be more compact
+R first|BatteryTile||battery up the top please love
+R first|BillForecast||cost of the next bill should come before all the rest
+R last|DeviceTable||gadget costs right down the bottom
+R last|TipFeed||suggestions after everything else
+R change|UsageChart|period=day|have the energy graph do today only
+R change|DeviceTable|room=garage|appliance costs, garage ones only
+R change|BillForecast|style=dial|i want the bill estimate as a dial
+R change|it|style=line|lines not bars for that one
+R other|-||turn the heating off
+R other|-||which supplier is cheapest at the moment
+R other|-||why is our bill double what my sister pays
+R other|-||switch the app to dark mode

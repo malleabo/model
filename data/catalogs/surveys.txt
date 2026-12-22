@@ -1,0 +1,86 @@
+# Customer survey tool
+W ScoreNumber: Average score as a single figure
+P ScoreNumber.metric: satisfaction, recommend, effort
+W ScoreTrend: Average score over time
+P ScoreTrend.metric: satisfaction, recommend, effort
+P ScoreTrend.period: month, quarter, year
+P ScoreTrend.style: line, bar
+W ResponseTable: Individual survey responses
+P ResponseTable.rating: any, happy, neutral, unhappy
+P ResponseTable.limit: 5..100
+W CommentFeed: Latest written comments from customers
+P CommentFeed.mood: all, positive, negative
+W TopicCloud: Words and themes customers mention most
+W ResponseRate: Share of invited people who answered
+W SurveyList: Surveys and whether they are live
+P SurveyList.status: all, draft, live, closed
+W RespondentMap: Where respondents live
+N ScoreNumber||overall score
+N ScoreNumber|metric=recommend|nps
+N ScoreNumber|metric=satisfaction|csat figure
+N ScoreNumber|metric=effort|ease score
+N ScoreTrend||score history
+N ScoreTrend|metric=recommend|nps over time
+N ScoreTrend|metric=satisfaction;period=year|happiness across the year
+N ScoreTrend|style=bar|score bars
+N ResponseTable||all the answers
+N ResponseTable|rating=unhappy|angry customers
+N ResponseTable|rating=happy|fans
+N ResponseTable|rating=neutral|people on the fence
+N CommentFeed||what people wrote
+N CommentFeed|mood=negative|complaints
+N CommentFeed|mood=positive|nice comments
+N TopicCloud||common themes
+N TopicCloud||word cloud
+N ResponseRate||how many bothered to answer
+N ResponseRate||completion percentage
+N SurveyList||our questionnaires
+N SurveyList|status=live|surveys running now
+N SurveyList|status=draft|surveys not sent yet
+N SurveyList|status=closed|finished polls
+N RespondentMap||where answers come from
+N RespondentMap||respondent locations
+R add|ScoreNumber,ScoreTrend|metric=satisfaction|are customers happy with us
+R add|ScoreNumber|metric=recommend|nps
+R add|ScoreNumber|metric=effort|do people find us easy to deal with, one number is fine
+R add|ScoreTrend|metric=satisfaction;period=year|has happiness gone up or down this past year
+R add|ScoreTrend|metric=recommend;style=bar|would they recommend us, over time in bars
+R add|ScoreTrend|period=quarter|scores for the last quarter
+R add|ResponseTable|rating=unhappy|who gave us a bad rating
+R add|ResponseTable|rating=happy;limit=25|25 people who love us, for testimonials
+R add|ResponseTable||every answer weve had
+R add|ResponseTable|rating=neutral|the meh ones
+R add|CommentFeed|mood=negative|what r people complaining about
+R add|CommentFeed|mood=positive|something nice to read to the team on mondays, the good comments
+R add|CommentFeed||latest things customers typed in the box
+R add|TopicCloud||which words keep popping up
+R add|TopicCloud||what do they mention most often
+R add|ResponseRate||is anybody bothering to fill these in
+R add|SurveyList|status=live|questionnaires that are out at the moment
+R add|SurveyList|status=draft|did i leave any survey half written
+R add|RespondentMap||from which places we get the answers
+R add|?||our google reviews
+R add|?||how satisfied are the staff
+R add|?||winners of the prize draw
+R remove|TopicCloud||word cloud looks silly, get it off
+R remove|RespondentMap||location doesnt matter to us, drop that map
+R remove|ResponseRate||enough with the completion percentage
+R remove|SurveyList||i only run one survey so i dont need a list of them
+R remove|it||hide this
+R bigger|CommentFeed||comments are hard to read, give them more space
+R bigger|it||make that twice the size
+R smaller|ResponseTable||answers table smaller please
+R smaller|ScoreTrend||score graph is a bit much, reduce it
+R first|ScoreNumber|metric=recommend|nps score front and centre at the top
+R first|CommentFeed|mood=negative|complaints up first, we need to deal with those
+R last|RespondentMap||map all the way down
+R last|it||that belongs at the bottom
+R change|ScoreTrend|period=month|score graph by month
+R change|ResponseTable|limit=50|50 answers per page rather than 10
+R change|SurveyList|status=closed|swap the live surveys for the finished ones
+R change|it|metric=effort|have that measure ease instead
+R other|-||what questions should i ask after a delivery
+R other|-||send the survey to everyone who bought last week
+R other|-||why did our score tank in june
+R other|-||translate the form to spanish
+R add|?||how many customers came back after complaining

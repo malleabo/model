@@ -1,0 +1,81 @@
+# Ferry operator control desk
+W SailingsBoard: Today's departures with times and status
+P SailingsBoard.status: all, delayed, cancelled
+W PassengerChart: Passengers carried over time
+P PassengerChart.period: week, month, season
+P PassengerChart.style: line, bar
+W VesselMap: Live position of every vessel
+W DeckSpace: Vehicle spaces left on the next sailing
+W KeyFigure: One headline number for the business
+P KeyFigure.metric: revenue, punctuality, noshows
+W CrewCalendar: Crew shifts on a calendar
+P CrewCalendar.view: week, month
+W TideTable: High and low water times
+P TideTable.days: 1..7
+W IncidentFeed: Safety and fault reports sent in by crews
+P IncidentFeed.limit: 5..30
+N SailingsBoard||timetable
+N SailingsBoard||what's leaving next
+N SailingsBoard||are the boats on time
+N SailingsBoard||crossings today
+N SailingsBoard|status=delayed|boats running late
+N SailingsBoard|status=delayed|which crossings are behind
+N SailingsBoard|status=delayed|late departures
+N SailingsBoard|status=cancelled|crossings that aren't running
+N SailingsBoard|status=cancelled|scrapped trips
+N SailingsBoard|status=cancelled|what's been called off
+N PassengerChart||ridership
+N PassengerChart||how many people are we carrying
+N PassengerChart||foot traffic
+N PassengerChart||how busy are the crossings
+N PassengerChart|period=week|ridership this week
+N PassengerChart|period=week|travellers in the last seven days
+N PassengerChart|period=month|monthly ridership
+N PassengerChart|period=month|how many travelled this month
+N PassengerChart|period=season|summer ridership
+N PassengerChart|period=season|how the season's numbers look
+N PassengerChart|style=line|ridership as a trend line
+N PassengerChart|style=line|line graph of travellers
+N PassengerChart|style=bar|ridership in columns
+N PassengerChart|style=bar|bar graph of travellers
+N VesselMap||where are the boats
+N VesselMap||fleet tracker
+N VesselMap||ship positions
+N VesselMap||is she in port yet
+N DeckSpace||room for cars
+N DeckSpace||can we fit another lorry
+N DeckSpace||car deck capacity
+N DeckSpace||is the next boat full
+N KeyFigure||how are we doing overall
+N KeyFigure||a single kpi
+N KeyFigure||big stat at a glance
+N KeyFigure|metric=revenue|takings
+N KeyFigure|metric=revenue|how much money we've made
+N KeyFigure|metric=revenue|ticket income
+N KeyFigure|metric=punctuality|on time percentage
+N KeyFigure|metric=punctuality|how reliable are we
+N KeyFigure|metric=punctuality|share of crossings leaving on schedule
+N KeyFigure|metric=noshows|people who booked but didn't turn up
+N KeyFigure|metric=noshows|missed bookings
+N KeyFigure|metric=noshows|empty seats that were paid for
+N CrewCalendar||rota
+N CrewCalendar||who's on duty
+N CrewCalendar||staff roster
+N CrewCalendar||which skipper is working
+N CrewCalendar|view=week|this week's rota
+N CrewCalendar|view=week|who's working the next seven days
+N CrewCalendar|view=month|the month's roster
+N CrewCalendar|view=month|rota for the next four weeks
+N TideTable||when's high tide
+N TideTable||is there enough depth at the berth
+N TideTable||tides
+N TideTable||when does it ebb
+N TideTable|days=1|today's tides
+N TideTable|days=3|tides for the next three days
+N TideTable|days=7|a full week of tides
+N IncidentFeed||what's gone wrong on board
+N IncidentFeed||near misses
+N IncidentFeed||engine trouble and injuries
+N IncidentFeed||problems logged by the boats
+N IncidentFeed|limit=5|last five problems logged
+N IncidentFeed|limit=10|ten most recent near misses

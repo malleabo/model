@@ -1,0 +1,86 @@
+# Gym and fitness studio management
+W ActiveMembers: Total number of current memberships
+P ActiveMembers.plan: all, monthly, annual, student
+W CheckinChart: Member check-ins over time
+P CheckinChart.period: today, week, month, year
+P CheckinChart.style: line, bar
+W PeakHoursHeatmap: How crowded the gym is by weekday and hour
+W DuesTable: Members with their payment status and balance
+P DuesTable.status: all, paid, overdue, frozen
+P DuesTable.limit: 3..50
+W ClassCalendar: Scheduled group classes with free spots
+P ClassCalendar.view: day, week, month
+W TrainerList: Personal trainers with their booked sessions
+P TrainerList.sort: name, sessions, rating
+W EquipmentIssues: Machines reported broken or awaiting repair
+P EquipmentIssues.status: broken, repairing, fixed
+W SignupFeed: Latest joins and cancellations as they happen
+P SignupFeed.type: all, joined, cancelled
+N ActiveMembers||headcount
+N ActiveMembers||how many people we have on the books
+N ActiveMembers|plan=student|uni kids on the discount deal
+N ActiveMembers|plan=annual|folks who paid for the full year
+N ActiveMembers|plan=monthly|rolling month to month people
+N CheckinChart||footfall
+N CheckinChart|period=today|who's come through the door today
+N CheckinChart|period=year|twelve months of visits
+N CheckinChart|style=bar|attendance bars
+N CheckinChart|style=line|the visits curve
+N PeakHoursHeatmap||busy times
+N PeakHoursHeatmap||the rush hour grid
+N DuesTable||membership payments
+N DuesTable|status=overdue|bounced direct debits
+N DuesTable|status=frozen|accounts on pause
+N DuesTable|status=paid|everyone who's settled up
+N ClassCalendar||the timetable
+N ClassCalendar|view=day|today's spin and yoga slots
+N ClassCalendar|view=month|month planner for classes
+N TrainerList||PTs
+N TrainerList|sort=rating|best reviewed coaches
+N EquipmentIssues||dodgy machines
+N EquipmentIssues|status=repairing|kit the engineer is working on
+N SignupFeed||comings and goings
+N SignupFeed|type=cancelled|quitters
+N SignupFeed|type=joined|new faces
+R add|DuesTable|status=overdue|who still owes us
+R add|DuesTable|status=overdue;limit=15|give me the 15 worst ones for not paying
+R add|DuesTable|status=frozen|anyone got their membership on hold atm?
+R add|PeakHoursHeatmap||when is it dead in here
+R add|PeakHoursHeatmap,CheckinChart||im trying to work out when to put extra staff on the floor
+R add|CheckinChart|period=month|how was footfall this month
+R add|CheckinChart|period=year;style=line|line graph of visits for the whole year pls
+R add|CheckinChart|period=today|many people came today or no?
+R add|ActiveMembers||how many members do we actually have
+R add|ActiveMembers|plan=student|count of students signed up
+R add|ClassCalendar|view=day|whats on today, class wise
+R add|ClassCalendar||people keep asking me at the desk if theres room in pilates and i never know
+R add|TrainerList|sort=sessions|which pt is the busiest
+R add|EquipmentIssues|status=broken|treadmil 4 is down again, what else is busted
+R add|EquipmentIssues||kit repairs
+R add|SignupFeed|type=cancelled|show me who's been leaving
+R add|SignupFeed||joiners and leavers, latest first
+R add|?||protein shake sales from the front desk
+R add|?||are the showers cleaned on schedule
+R add|?||what are people saying about us on google
+R add|?||locker rentals
+R remove|TrainerList||take the coaches off, they each have their own app now
+R remove|SignupFeed||that stream of new joiners is distracting, bin it
+R remove|PeakHoursHeatmap||don't need the coloured busy hours thing
+R remove|EquipmentIssues||lose the broken machines bit
+R remove|it||nah get rid of that
+R bigger|ClassCalendar||cant read the timetable from across reception, blow it up a bit
+R bigger|it||can this be wider
+R smaller|ActiveMembers||member count is taking up way too much room
+R smaller|DuesTable||shrink the payments table
+R first|DuesTable||unpaid fees should be the first thing i see in the morning
+R first|it||stick that up top
+R last|EquipmentIssues||repairs can go right at the bottom
+R last|CheckinChart||move the attendance graph down to the end
+R change|CheckinChart|style=bar|i prefer bars for the visits graph
+R change|ClassCalendar|view=week|switch the class schedule to a full week
+R change|TrainerList|sort=rating|order the trainers by who gets the best scores
+R change|it|period=week|just the last week on that one please
+R other|-||should we drop the joining fee in january
+R other|-||text everyone whose card failed
+R other|-||why do so many people quit after 3 months
+R other|-||morning! hows it going

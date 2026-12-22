@@ -1,0 +1,85 @@
+# Pharmacy
+W PrescriptionQueue: Prescriptions and how far along they are
+P PrescriptionQueue.status: all, waiting, ready, collected
+P PrescriptionQueue.limit: 5..60
+W WaitingCount: Number of prescriptions still to be filled
+W StockTable: Medicines and quantity on the shelf
+P StockTable.level: all, low, out
+P StockTable.category: any, antibiotics, painkillers, controlled, vaccines
+W ExpiryCalendar: Dates when stock expires
+P ExpiryCalendar.days: 7..180
+W RefillReminders: Patients due for a repeat prescription
+P RefillReminders.when: today, this_week, this_month
+W DispensedChart: Prescriptions dispensed over time
+P DispensedChart.period: day, week, month
+P DispensedChart.style: line, bar
+W DeliveryMap: Home deliveries and where the drivers are
+W InteractionAlerts: Warnings about medicines that clash
+N PrescriptionQueue||scripts
+N PrescriptionQueue|status=waiting|scripts to fill
+N PrescriptionQueue|status=ready|bags ready for pickup
+N PrescriptionQueue|status=collected|picked up meds
+N WaitingCount||how many left to do
+N WaitingCount||backlog number
+N StockTable||what's on the shelf
+N StockTable|level=low|medicines running low
+N StockTable|level=out|what we've run out of
+N StockTable|category=antibiotics|antibiotic stock
+N StockTable|category=controlled|controlled drugs
+N StockTable|category=vaccines|jabs in the fridge
+N ExpiryCalendar||meds going out of date
+N ExpiryCalendar|days=30|expiring in 30 days
+N RefillReminders||repeat patients
+N RefillReminders|when=today|refills due today
+N RefillReminders|when=this_month|this month's repeats
+N DispensedChart||scripts filled
+N DispensedChart|period=day|today's dispensing
+N DispensedChart|style=bar|dispensing bars
+N DeliveryMap||home deliveries
+N DeliveryMap||where the drivers are
+N InteractionAlerts||drug clashes
+N InteractionAlerts||safety warnings
+N StockTable|category=painkillers|ibuprofen and paracetamol
+R add|PrescriptionQueue|status=waiting|scripts still to make up
+R add|PrescriptionQueue|status=ready|whos bag is sitting ready behind the counter
+R add|PrescriptionQueue|status=collected;limit=30|last 30 that were picked up
+R add|WaitingCount,PrescriptionQueue||how many do we have left to fill
+R add|WaitingCount||backlog, just a number
+R add|StockTable|level=low|what are we running short of
+R add|StockTable|level=out|meds we got none of
+R add|StockTable|category=controlled|i have to check the controlled drugs every evening
+R add|StockTable|category=vaccines|do we have flu jabs left?
+R add|StockTable|level=low;category=antibiotics|are any antibiotics getting low
+R add|ExpiryCalendar|days=60|what goes out of date in the next 60 days
+R add|ExpiryCalendar||we threw away so much expired stuff last year, i want to catch it earlier
+R add|RefillReminders|when=this_week|patients who need their repeats this week
+R add|RefillReminders|when=today|refills today
+R add|DispensedChart|period=month|how many scripts did we do this month
+R add|DispensedChart||are we busier than before
+R add|DeliveryMap||where has the driver got to
+R add|InteractionAlerts||any meds that shouldnt be taken together
+R add|?||which gp surgeries send us the most patients
+R add|?||till takings for today
+R add|?||staff rota
+R add|?||insurance rejections
+R remove|DeliveryMap||we dont deliver anymore, lose the map
+R remove|DispensedChart||graph of filled scripts is pointless, remove
+R remove|ExpiryCalendar||hide the expiry dates
+R remove|RefillReminders||repeats are done on the other computer so take them off here
+R remove|it||away with that
+R bigger|InteractionAlerts||clash warnings must be bigger, we cannot miss them
+R bigger|it||make it easier to see from across the counter
+R smaller|StockTable||shelf list is too long and wide, shrink it
+R smaller|WaitingCount||waiting number doesnt have to be so big
+R first|PrescriptionQueue|status=waiting|unfilled scripts at the top of the screen
+R first|InteractionAlerts||safety warnings come before everything
+R last|DispensedChart||put the dispensing graph last
+R last|it||down the bottom with it
+R change|StockTable|category=painkillers|only painkillers in the stock list please
+R change|DispensedChart|period=week|dispensing chart weekly rather than monthly
+R change|ExpiryCalendar|days=90|show expiries up to 90 days out
+R change|it|style=bar|bars instead of the squiggly line
+R other|-||can you take ibuprofen with blood thinners
+R other|-||order more amoxicillin
+R other|-||text mrs lowe that her tablets are ready
+R other|-||thanks thats perfect

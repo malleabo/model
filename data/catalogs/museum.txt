@@ -1,0 +1,87 @@
+# Museum
+W VisitorCount: Number of people inside the building now
+W VisitorTrend: Visitors over time
+P VisitorTrend.period: day, week, month, year
+P VisitorTrend.style: line, bar, area
+W GalleryMap: Floor plan showing how crowded each gallery is
+P GalleryMap.floor: ground, first, basement
+W TicketSales: Ticket sales split by type
+P TicketSales.type: adult, child, member, concession
+P TicketSales.metric: count, revenue
+W ExhibitionCalendar: Calendar of exhibitions, talks and school visits
+P ExhibitionCalendar.kind: exhibition, talk, school
+W LoanedObjects: Objects on loan with return dates
+P LoanedObjects.direction: borrowed, lent
+P LoanedObjects.status: current, overdue
+W ConservationQueue: Objects waiting for repair or cleaning
+W ClimateReadings: Humidity and temperature in each display case
+P ClimateReadings.metric: humidity, temperature, light
+W VisitorComments: Feed of comments left by visitors
+N VisitorCount||heads in the building
+N VisitorCount||how many are in
+N VisitorTrend||footfall
+N VisitorTrend|period=year|annual attendance
+N VisitorTrend|style=bar|attendance bars
+N GalleryMap||where the crowds are
+N GalleryMap|floor=basement|downstairs galleries
+N GalleryMap|floor=ground|entrance level plan
+N TicketSales||admissions
+N TicketSales|type=member|member entries
+N TicketSales|type=child|kids' tickets
+N TicketSales|metric=revenue|money from the ticket desk
+N ExhibitionCalendar||what's on
+N ExhibitionCalendar|kind=school|class trips
+N ExhibitionCalendar|kind=talk|curator lectures
+N LoanedObjects||pieces on loan
+N LoanedObjects|direction=borrowed|works we've borrowed
+N LoanedObjects|direction=lent|our things in other museums
+N LoanedObjects|status=overdue|loans not returned
+N ConservationQueue||artefacts to be restored
+N ConservationQueue||the conservators' backlog
+N ClimateReadings||case conditions
+N ClimateReadings|metric=humidity|damp levels
+N ClimateReadings|metric=light|lux readings
+N VisitorComments||guestbook
+N VisitorComments||what the public thinks
+R add|VisitorCount||how many ppl are in the building this minute
+R add|VisitorTrend|period=month|did more people come in this month
+R add|VisitorTrend|period=week;style=area|weekly footfall, filled in area graph
+R add|VisitorTrend||trustees keep asking if attendance is recovering
+R add|GalleryMap||which rooms are packed
+R add|GalleryMap|floor=first|is it busy upstairs on the first floor
+R add|TicketSales|metric=revenue|what did the ticket desk take
+R add|TicketSales|type=concession|how many oap and student tickets went
+R add|ExhibitionCalendar|kind=school|when are the school groups in, i want to hide
+R add|ExhibitionCalendar|kind=exhibition|upcoming shows
+R add|LoanedObjects|direction=borrowed;status=overdue|anything we borrowed that shouldve gone back
+R add|LoanedObjects|direction=lent|which of our paintings are away at other places
+R add|ConservationQueue||what is waiting to be repaired
+R add|ConservationQueue||that cracked amphora, is it even on anyones list
+R add|ClimateReadings|metric=humidity|worried its too damp for the manuscripts
+R add|ClimateReadings|metric=temperature|how warm are the cases
+R add|VisitorComments||what are visitors saying
+R add|?||gift shop takings
+R add|?||which guards are on tonight
+R add|?||insurance value of the egyptian collection
+R add|?||audio guide rentals
+R remove|TicketSales||admissions can come off, finance have it
+R remove|VisitorComments||visitor book is all complaints about the loo, away with it
+R remove|it||we can do without that
+R remove|GalleryMap||remove the floorplan
+R remove|ConservationQueue||restoration backlog isnt for front of house, clear it
+R bigger|ExhibitionCalendar||events diary is cramped, give it more room
+R bigger|it||make it twice as big
+R smaller|VisitorCount||headcount smaller please, its only one number
+R smaller|LoanedObjects||loans table down in size
+R first|ClimateReadings||humidity stuff has to be at the very top, the insurers insist
+R first|it||start the page with this
+R last|VisitorComments||guestbook goes underneath all the rest
+R last|TicketSales||move admissions to last
+R change|GalleryMap|floor=basement|floor plan to the basement
+R change|VisitorTrend|style=line|footfall would read better as a simple line
+R change|ClimateReadings|metric=light|case readings by light level now
+R change|it|period=year|give me the whole year on that
+R other|-||is the vase in room 6 real
+R other|-||close the east wing at 4
+R other|-||why do people touch everything
+R other|-||suggest a name for our viking exhibition

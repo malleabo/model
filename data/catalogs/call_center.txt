@@ -1,0 +1,85 @@
+# Call center
+W QueueNow: Number of callers waiting right now
+W WaitTimeGauge: Average time callers wait before an answer
+P WaitTimeGauge.span: hour, day, week
+W CallVolume: Calls over time by outcome
+P CallVolume.outcome: all, answered, missed, abandoned
+P CallVolume.span: day, week, month
+P CallVolume.style: line, bar, heatmap
+W AgentBoard: Agents and what they are doing now
+P AgentBoard.state: all, available, on_call, on_break, offline
+W Leaderboard: Agents ranked by performance
+P Leaderboard.metric: calls_handled, satisfaction, handle_time
+P Leaderboard.count: 3..15
+W SatisfactionScore: Average rating customers give after a call
+W CallLog: Log of recent calls
+P CallLog.outcome: all, answered, missed, abandoned
+W TopicChart: What callers are ringing about
+W ShiftCalendar: Agent shifts by day
+N QueueNow||people on hold
+N QueueNow||callers in line
+N WaitTimeGauge||hold time
+N WaitTimeGauge|span=hour|wait over the last hour
+N WaitTimeGauge|span=week|average hold this week
+N CallVolume||how busy the phones are
+N CallVolume|outcome=missed|missed calls over time
+N CallVolume|style=heatmap|busy hours heatmap
+N CallVolume|outcome=abandoned|trend of hangups
+N AgentBoard||what everyone's up to
+N AgentBoard|state=on_break|who's gone on break
+N AgentBoard|state=available|free agents
+N AgentBoard|state=on_call|reps talking to someone
+N Leaderboard||top agents
+N Leaderboard|metric=satisfaction|best rated reps
+N Leaderboard|metric=handle_time|quickest on the phone
+N SatisfactionScore||how happy callers are
+N SatisfactionScore||csat
+N CallLog||recent calls
+N CallLog|outcome=missed|calls to ring back
+N CallLog|outcome=abandoned|people who hung up on us
+N TopicChart||what they're calling about
+N TopicChart||call reasons
+N ShiftCalendar||the rota
+N ShiftCalendar||who works when
+R add|QueueNow||how many on hold
+R add|WaitTimeGauge||customers complain they sit listening to the music for ages
+R add|WaitTimeGauge|span=hour|average hold for the last hour
+R add|CallVolume|span=week|call numbers for the week
+R add|CallVolume|style=heatmap|what time of day do we get slammed, colour the busy hours
+R add|CallLog|outcome=missed|who do we need to call back
+R add|CallLog,CallVolume|outcome=missed|calls we missed
+R add|CallVolume,CallLog|outcome=abandoned|are lots of people hanging up before we answer
+R add|AgentBoard|state=available|is anybody free to take a call
+R add|AgentBoard|state=on_break|whos on break rn
+R add|Leaderboard|count=5|top 5 reps
+R add|Leaderboard|metric=satisfaction|which of my team do customers like best
+R add|SatisfactionScore||do callers go away happy
+R add|TopicChart||why is everyone ringing us
+R add|ShiftCalendar||whens priya working
+R add|AgentBoard||i sit in the other building so i never know who's at their desk and who's wandered off
+R add|Leaderboard|metric=calls_handled|who takes the most calls
+R add|?||recordings from this morning
+R add|?||how many emails are unanswered
+R add|?||sales made over the phone
+R add|?||open support tickets
+R remove|Leaderboard||ranking the agents is causing fights, get rid of it
+R remove|ShiftCalendar||rota not here
+R remove|TopicChart||i can do without the call reasons
+R remove|SatisfactionScore||please delete csat
+R remove|it||no thanks to that one
+R bigger|QueueNow||waiting callers number huge, for the wall screen
+R bigger|it||widen that
+R smaller|CallLog||recent calls smaller
+R smaller|AgentBoard||shrink the whos doing what panel
+R first|WaitTimeGauge||hold time belongs up top
+R first|it||this should be the first thing on screen
+R last|TopicChart||what theyre calling about, stick that lower than the rest
+R last|Leaderboard||best agents at the end
+R change|CallVolume|style=bar|can the busy phones graph be bars
+R change|Leaderboard|metric=handle_time|rank the agents by how quick they are instead
+R change|CallLog|outcome=answered|limit recent calls to ones we picked up
+R change|it|span=month|a whole month on this please
+R other|-||tell sam his break is over
+R other|-||how can we get people to hang up less
+R other|-||transfer the next caller to me
+R other|-||change the hold music, its awful

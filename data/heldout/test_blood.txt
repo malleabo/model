@@ -1,0 +1,57 @@
+# Blood donation service
+W StockLevels: Units of blood in storage by blood type
+P StockLevels.type: all, o, a, b, ab
+P StockLevels.style: bars, table
+W DonationChart: Donations collected over time
+P DonationChart.period: week, month, year
+W SessionCalendar: Upcoming donation sessions and mobile drives
+W VenueMap: Map of donor centres and mobile units
+W DonorList: Donors by whether they can give again
+P DonorList.status: all, eligible, deferred, lapsed
+P DonorList.limit: 10..100
+W DailyFigure: One of today's headline numbers
+P DailyFigure.metric: donors, noshows, discarded
+W HospitalRequests: Incoming hospital orders for blood
+P HospitalRequests.urgency: all, emergency
+W ExpiryList: Units that will go out of date soon
+P ExpiryList.days: 1..14
+R add|StockLevels|type=o|how much O have we got in the fridge
+R add|StockLevels||which types are we short of
+R add|DonationChart|period=year|are we collecting less than we used to, go back over the year
+R add|DonationChart|period=month|pints taken in this month
+R add|SessionCalendar||when is the next drive at the church hall
+R add|VenueMap||nearest place to give around Leeds
+R add|VenueMap||where are the bloodmobiles parked
+R add|DonorList|status=eligible|people we could ring who are allowed to give again
+R add|DonorList|status=lapsed|donors who stopped coming
+R add|DailyFigure|metric=noshows|how many didnt show up for their slot today
+R add|DailyFigure|metric=discarded|bags binned today
+R add|HospitalRequests|urgency=emergency|any hospital desperate for blood right now?
+R add|HospitalRequests||what have the wards asked us for
+R add|ExpiryList|days=3|bags going off in 3 days
+R add|?||nurses on shift
+R add|?||fridge temperature log
+R add|?||how the plasma lab tests are coming along
+R add|?||how many biscuits and juice cartons are left
+R add|?||what donors say in the feedback survey
+R remove|VenueMap||map of centres isnt useful to me, take it out
+R remove|DonorList||donor names shouldnt be up on a wall screen
+R remove|DonationChart||ditch the collections graph
+R remove|ExpiryList||someone else watches the use by dates so that list can go
+R remove|it||don't want to see that any more
+R bigger|StockLevels||blood type levels need to be readable from the door
+R bigger|it||expand this please
+R smaller|SessionCalendar||drives calendar is eating half my screen, cut it down
+R smaller|DonationChart||donations trend a little smaller
+R first|HospitalRequests||hospital orders must come before all the others
+R first|it||i want that right at the top
+R last|VenueMap||centres map all the way down please
+R last|DailyFigure||todays number can be the last thing
+R change|StockLevels|style=table|the stock by type would be better as a table
+R change|HospitalRequests|urgency=all|show routine hospital orders in there too, not just emergencies
+R change|DonationChart|period=week|donations graph for one week only
+R change|DonorList|limit=50|extend the donor list to 50 names
+R other|-||text all the O negs to come in tomorrow
+R other|-||can i donate if i had a tattoo in march
+R other|-||why do we always run low at christmas
+R other|-||book Mrs Okafor in for thursday 10am

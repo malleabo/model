@@ -1,0 +1,87 @@
+# Ad campaign manager
+W SpendToday: Amount spent on ads so far today
+W BudgetGauge: How much of the monthly budget has been used
+W PerformanceChart: Ad results over time for one metric
+P PerformanceChart.metric: impressions, clicks, conversions, cost_per_click
+P PerformanceChart.days: 7..90
+P PerformanceChart.style: line, bar
+W CampaignList: Ad campaigns with spend and results
+P CampaignList.status: all, running, paused, ended
+P CampaignList.sort: spend, conversions, newest
+W ChannelSplit: Spend by ad channel
+P ChannelSplit.style: pie, table
+W ReachMap: Where people are seeing the ads
+P ReachMap.level: country, city
+W AdGallery: Thumbnails of the best performing ad creatives
+P AdGallery.limit: 3..12
+W FlightCalendar: Start and end dates of campaigns
+W AlertFeed: Rejected ads, budget warnings and other notices
+N SpendToday||today's ad spend
+N SpendToday||what we burned today
+N BudgetGauge||budget left
+N BudgetGauge||monthly budget used
+N PerformanceChart|metric=impressions|ad views
+N PerformanceChart|metric=clicks|clicks over time
+N PerformanceChart|metric=conversions|sales from ads
+N PerformanceChart|metric=cost_per_click|cpc
+N PerformanceChart|metric=conversions;days=30|conversions in the last 30 days
+N CampaignList||our campaigns
+N CampaignList|status=running|live ads
+N CampaignList|status=paused|ads on hold
+N CampaignList|status=ended|finished campaigns
+N CampaignList|sort=spend|most expensive campaigns
+N ChannelSplit||facebook vs google
+N ChannelSplit|style=pie|channel pie
+N ChannelSplit||spend per platform
+N ReachMap||where our ads show
+N ReachMap|level=city|cities we reach
+N AdGallery||best creatives
+N AdGallery||winning ads
+N FlightCalendar||campaign dates
+N FlightCalendar||when ads start and stop
+N AlertFeed||ad problems
+N AlertFeed||disapproved ads
+R add|SpendToday||how much have we blown on ads today
+R add|BudgetGauge||am i gonna run out of budget before month end
+R add|BudgetGauge||budget used so far
+R add|PerformanceChart|metric=clicks;days=7|clicks last 7 days
+R add|PerformanceChart|metric=cost_per_click|feels like each click is getting pricier
+R add|PerformanceChart|metric=conversions;days=30|did the ads turn into actual sales over the last 30 days?
+R add|PerformanceChart|metric=impressions;style=bar|number of eyeballs, in columns
+R add|CampaignList|status=running|whats live right now
+R add|CampaignList|status=paused|which ones did we put on hold
+R add|CampaignList|sort=spend|campaigns, priciest first
+R add|CampaignList|status=ended;sort=conversions|of the campaigns that are over, rank them by how many people bought
+R add|ChannelSplit||are we putting more into google or facebook
+R add|ChannelSplit|style=table|spend per platform but as a table, i hate pies
+R add|ReachMap|level=city|what cities are seeing us
+R add|ReachMap||in which countries the ads are appearing
+R add|AdGallery|limit=6|6 best performers, the actual pictures
+R add|AdGallery||which creative is doing best
+R add|FlightCalendar||when does the summer promo stop running
+R add|AlertFeed||did any ads get rejected
+R add|?||what our competitors are bidding on
+R add|?||comments people leave under our ads
+R add|?||age and gender of who clicks
+R remove|ReachMap||dont care about the map
+R remove|SpendToday||take away today's spend it stresses me out
+R remove|ChannelSplit||channels can go
+R remove|AdGallery||i've seen enough of the ad pictures, remove them
+R remove|it||lets get rid of that
+R bigger|AdGallery||can the creatives be larger, i can't make out the text
+R bigger|PerformanceChart||give the performance graph more room
+R smaller|BudgetGauge||budget dial smaller pls
+R smaller|it||half that size would do
+R first|AlertFeed||warnings before anything else
+R first|CampaignList|status=running|live campaigns up at the top of the page
+R last|FlightCalendar||dates calendar to the bottom
+R last|it||this can go last
+R change|PerformanceChart|metric=conversions|switch the graph from clicks to conversions
+R change|CampaignList|sort=newest|reorder campaigns so the newest come first
+R change|ReachMap|level=city|break the map down by town not country
+R change|it|days=90|go back 90 days on that one
+R other|-||pause the retargeting ad
+R other|-||what's a decent click rate for a bakery
+R other|-||write some ad copy for our new sofa range
+R other|-||bump the daily budget to 200
+R add|?||search terms that trigger us

@@ -1,0 +1,86 @@
+# Accounting ledger
+W CashBalance: Current balance across bank accounts
+P CashBalance.account: all, checking, savings
+W CashFlowChart: Money in and money out over time
+P CashFlowChart.show: both, money_in, money_out
+P CashFlowChart.months: 1..24
+P CashFlowChart.style: line, bar
+W TransactionTable: Ledger entries with date, amount and category
+P TransactionTable.state: all, uncategorized, unreconciled
+P TransactionTable.limit: 10..100
+W ExpenseBreakdown: Spending by category
+P ExpenseBreakdown.style: pie, table
+W ProfitLoss: Income, costs and profit as a statement
+P ProfitLoss.period: month, quarter, year
+W ProfitNumber: Net profit for the current month
+W PayablesList: Supplier bills waiting to be paid
+P PayablesList.due: all, this_week, overdue
+W TaxCalendar: Tax filing and payment dates
+N CashBalance||money in the bank
+N CashBalance|account=savings|savings balance
+N CashBalance|account=checking|current account
+N CashFlowChart||cash flow
+N CashFlowChart|show=money_in|income over time
+N CashFlowChart|show=money_out|outgoings
+N CashFlowChart|months=12|12 months of ins and outs
+N CashFlowChart|style=bar|cash flow columns
+N TransactionTable||the books
+N TransactionTable|state=uncategorized|entries with no category
+N TransactionTable|state=unreconciled|stuff that doesnt match the bank
+N TransactionTable||bank transactions
+N ExpenseBreakdown||where the money goes
+N ExpenseBreakdown|style=pie|spending pie
+N ProfitLoss||p&l
+N ProfitLoss|period=quarter|quarterly income statement
+N ProfitLoss|period=year|annual profit and loss
+N ProfitNumber||what we made this month
+N ProfitNumber||net profit figure
+N PayablesList||bills to pay
+N PayablesList|due=overdue|bills we're late on
+N PayablesList|due=this_week|bills due this week
+N PayablesList||what we owe suppliers
+N TaxCalendar||tax deadlines
+N TaxCalendar||vat dates
+R add|CashBalance||how much have we got in the bank
+R add|CashBalance|account=savings|savings pot total
+R add|CashFlowChart||is more going out than coming in?
+R add|CashFlowChart|show=money_out;months=6|outgoings for past 6 months
+R add|CashFlowChart|show=money_in;style=bar|takings as a bar chart
+R add|TransactionTable|state=uncategorized|entries i havent put a category on
+R add|TransactionTable|state=unreconciled|my accountant says some things dont match the bank statement, which ones
+R add|TransactionTable|limit=50|last 50 transactions
+R add|ExpenseBreakdown||where is all our money going
+R add|ExpenseBreakdown|style=table|costs per category in a table
+R add|ProfitLoss|period=quarter|p and l for the quarter
+R add|ProfitLoss|period=year|yearly income statement, the bank is asking for it
+R add|ProfitNumber,ProfitLoss||did we make any money this month
+R add|ProfitNumber||net profit, just the figure
+R add|PayablesList|due=overdue|which suppliers are we late paying
+R add|PayablesList|due=this_week|bills i gotta pay this wk
+R add|PayablesList||what do we owe people
+R add|TaxCalendar||when is vat due
+R add|?||hours each employee worked
+R add|?||stock value in the warehouse
+R add|?||exchange rate for euros
+R add|?||mileage claims from the drivers
+R remove|TaxCalendar||tax dates off please, my bookkeeper deals with that
+R remove|ExpenseBreakdown||scrap the category pie
+R remove|CashBalance||dont want the bank balance showing when clients are in the office
+R remove|ProfitLoss||income statement isnt needed here
+R remove|it||no longer want that
+R bigger|TransactionTable||the numbers in the ledger are too cramped, widen it
+R bigger|it||scale that up
+R smaller|CashFlowChart||cashflow could be a bit smaller
+R smaller|ExpenseBreakdown||spending chart is oversized
+R first|CashBalance||bank balance on top of everything
+R first|PayablesList|due=overdue|late bills should come first so i actually pay them
+R last|TaxCalendar||tax stuff at the foot of the page
+R last|it||send that to the bottom
+R change|CashFlowChart|months=24|make cash flow go back 24 months
+R change|ProfitLoss|period=month|p&l monthly not yearly
+R change|ExpenseBreakdown|style=pie|turn the costs table into a pie
+R change|it|limit=100|let that one list 100
+R other|-||can i claim my van as a business expense
+R other|-||export this to excel
+R other|-||pay the electricity bill
+R other|-||why is my profit so low even though sales are up

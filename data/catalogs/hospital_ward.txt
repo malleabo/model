@@ -1,0 +1,85 @@
+# Hospital ward board
+W FreeBeds: Number of beds currently available
+W BedMap: Floor plan of the ward showing the state of each bed
+P BedMap.bay: all, a, b, c, isolation
+W PatientTable: Patients on the ward with key details
+P PatientTable.status: all, stable, watch, critical, ready_to_leave
+P PatientTable.sort: bed, name, admitted
+W VitalsChart: Vital signs for ward patients over recent hours
+P VitalsChart.sign: heart_rate, blood_pressure, temperature, oxygen
+P VitalsChart.hours: 4..72
+W MedicationRound: Medicines due for each patient
+P MedicationRound.due: overdue, next_hour, shift
+W StaffOnShift: Nurses and doctors working on the ward
+P StaffOnShift.shift: early, late, night
+W AdmissionsChart: Admissions and discharges per day
+P AdmissionsChart.show: admissions, discharges, both
+W AlertFeed: Call bells and monitor alarms as they come in
+W HandoverNotes: Notes left for the next shift
+N FreeBeds||empty beds
+N FreeBeds||how many we can take
+N BedMap||ward layout
+N BedMap|bay=isolation|side rooms
+N BedMap|bay=b|bay b beds
+N PatientTable||everyone on the ward
+N PatientTable|status=critical|sickest patients
+N PatientTable|status=ready_to_leave|people fit to go home
+N PatientTable|status=watch|ones to keep an eye on
+N PatientTable|sort=admitted|patients by when they arrived
+N VitalsChart||obs
+N VitalsChart|sign=temperature|temps
+N VitalsChart|sign=oxygen|sats
+N VitalsChart|sign=blood_pressure|BP readings
+N VitalsChart|sign=heart_rate|pulse graph
+N MedicationRound||drug round
+N MedicationRound|due=overdue|missed meds
+N MedicationRound|due=next_hour|tablets due shortly
+N StaffOnShift||who's working
+N StaffOnShift|shift=night|the night team
+N AdmissionsChart||patients in and out
+N AdmissionsChart|show=discharges|how many went home each day
+N AlertFeed||buzzers going off
+N AlertFeed||alarm log
+N HandoverNotes||notes from the last shift
+R add|FreeBeds||have we got room for one more
+R add|BedMap,FreeBeds||which beds are empty
+R add|BedMap|bay=isolation|whats happening in the side rooms
+R add|PatientTable|status=ready_to_leave|who can go home
+R add|PatientTable|status=critical|really poorly ones
+R add|PatientTable|sort=admitted|patients in order of when they came in
+R add|VitalsChart|sign=oxygen|o2 sats
+R add|VitalsChart|sign=temperature;hours=24|temperatures over the past 24 hours
+R add|VitalsChart|sign=blood_pressure|need to be watching blood pressures
+R add|MedicationRound|due=overdue|has anybody missed their tablets
+R add|MedicationRound|due=next_hour|meds coming up in the next hour
+R add|StaffOnShift|shift=night|whos on tonight
+R add|AdmissionsChart|show=both|comings and goings by day, both directions
+R add|AdmissionsChart|show=admissions|feels like we're getting way more patients in than usual
+R add|AlertFeed||call bells
+R add|HandoverNotes||every morning i come on and spend twenty minutes hunting for what nights wrote down
+R add|PatientTable|status=watch|the ones sister told us to keep a close eye on
+R add|?||a&e waiting time right now
+R add|?||visiting hours
+R add|?||where is the porter with my wheelchair
+R add|?||blood test results that came back
+R remove|AdmissionsChart||managers can look at ins and outs, i dont want it
+R remove|AlertFeed||the alarm list is just noise get it off
+R remove|StaffOnShift||clear the rota off here
+R remove|FreeBeds||empty bed count not needed, we're always full
+R remove|it||remove that
+R bigger|BedMap||floor plan needs to be readable from the corridor
+R bigger|it||double the size of this
+R smaller|HandoverNotes||shift notes too big
+R smaller|VitalsChart||obs graph can shrink down
+R first|MedicationRound|due=overdue|late meds must be right at the top
+R first|it||have that come first
+R last|AdmissionsChart||discharge numbers can be last
+R last|StaffOnShift||move whos working down to the bottom
+R change|VitalsChart|sign=heart_rate|swap the obs graph over to pulse
+R change|PatientTable|sort=bed|order patients by bed number
+R change|BedMap|bay=c|floor plan of just bay c
+R change|it|shift=early|change this to the earlies
+R other|-||discharge mrs patel
+R other|-||what dose of paracetamol for a 40kg patient
+R other|-||page the registrar
+R other|-||im exhausted

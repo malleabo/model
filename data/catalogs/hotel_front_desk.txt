@@ -1,0 +1,84 @@
+# Hotel front desk
+W Arrivals: Guests checking in, with room and expected time
+P Arrivals.day: today, tomorrow, weekend
+P Arrivals.guest: all, vip, group, returning
+W Departures: Guests checking out
+P Departures.status: due, late, gone
+W OccupancyNumber: Percentage of rooms filled tonight
+W OccupancyChart: Percentage of rooms filled over time
+P OccupancyChart.period: week, month, year
+P OccupancyChart.style: line, bar
+W RoomBoard: Grid of rooms by housekeeping state
+P RoomBoard.state: all, clean, dirty, inspected, out_of_order
+P RoomBoard.floor: 1..12
+W GuestRequests: Feed of requests and complaints from guests
+P GuestRequests.kind: all, complaint, housekeeping, maintenance
+W BookingCalendar: Calendar of reservations by room
+W UnpaidFolios: Guests with an outstanding balance on their bill
+N Arrivals||check-ins
+N Arrivals|day=today|who's coming today
+N Arrivals|day=weekend|weekend arrivals
+N Arrivals|guest=vip|important guests
+N Arrivals|guest=returning|regulars coming back
+N Departures||checkouts
+N Departures|status=late|people overstaying
+N Departures|status=gone|already left
+N OccupancyNumber||how full we are tonight
+N OccupancyNumber||tonight's percentage
+N OccupancyChart||occupancy trend
+N OccupancyChart|period=year|how full we've been all year
+N OccupancyChart|style=bar|occupancy bars
+N RoomBoard||room status
+N RoomBoard||housekeeping board
+N RoomBoard|state=dirty|rooms to clean
+N RoomBoard|state=clean|rooms ready to sell
+N RoomBoard|state=out_of_order|closed rooms
+N GuestRequests||what guests are asking for
+N GuestRequests|kind=complaint|moans
+N GuestRequests|kind=maintenance|things broken in rooms
+N BookingCalendar||reservations diary
+N BookingCalendar||room planner
+N UnpaidFolios||open bills
+N UnpaidFolios||guests who haven't settled up
+R add|Arrivals|day=today|who is still to check in today
+R add|Arrivals|day=today;guest=vip|any vips landing today?
+R add|Arrivals|guest=group|coach parties coming to us
+R add|Arrivals|day=tomorrow|tmrw check ins
+R add|Departures|status=late|which rooms shouldve left by now
+R add|Departures||everyone checking out
+R add|OccupancyNumber||how full are we tonight
+R add|OccupancyChart|period=month|has the hotel been filling up over the last month
+R add|OccupancyChart,OccupancyNumber||occupancy please
+R add|RoomBoard|state=dirty|what have the maids still got to do
+R add|RoomBoard|state=clean|guest is standing here, which room is ready
+R add|RoomBoard|floor=4|show me rooms in the 4th floor
+R add|GuestRequests|kind=complaint|anyone been grumbling
+R add|GuestRequests|kind=maintenance|leaky taps, dead tvs, that kind of thing
+R add|GuestRequests||extra pillows and stuff keeps getting forgotten when we swap shifts so i need it somewhere i can see
+R add|BookingCalendar||is room 212 free the week of the 14th
+R add|UnpaidFolios||someone left without paying the minibar again
+R add|?||what are other hotels round here charging tonight
+R add|?||airport shuttle timetable
+R add|?||spa appointments this afternoon
+R add|?||our tripadvisor score
+R remove|UnpaidFolios||accounts look after the bills, i dont need them
+R remove|OccupancyChart||occupancy graph isnt useful to reception
+R remove|BookingCalendar||can the reservations diary go away
+R remove|it||hide that one
+R remove|Departures||kindly take out the checkouts
+R bigger|RoomBoard||room grid needs way more space
+R bigger|it||can this be wider please
+R smaller|GuestRequests||guest messages are taking over, tighten them up
+R smaller|OccupancyNumber||percentage doesnt have to be that enormous
+R first|Arrivals||put check-ins ahead of the rest
+R first|it||bring that up to the top
+R last|UnpaidFolios||outstanding balances down at the bottom
+R last|OccupancyChart||trend graph after everything else
+R change|RoomBoard|state=out_of_order|have the board show only rooms that are shut
+R change|OccupancyChart|style=bar|i'd rather bars than a line for how full we've been
+R change|Arrivals|day=weekend|flip arrivals to sat and sun
+R change|it|guest=returning|just the repeat guests in there
+R other|-||upgrade mrs hollis to a suite
+R other|-||whats the wifi password
+R other|-||how do i calm down an angry guest
+R other|-||email this list to the night manager

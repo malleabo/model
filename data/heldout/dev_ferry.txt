@@ -1,0 +1,56 @@
+# Ferry operator control desk
+W SailingsBoard: Today's departures with times and status
+P SailingsBoard.status: all, delayed, cancelled
+W PassengerChart: Passengers carried over time
+P PassengerChart.period: week, month, season
+P PassengerChart.style: line, bar
+W VesselMap: Live position of every vessel
+W DeckSpace: Vehicle spaces left on the next sailing
+W KeyFigure: One headline number for the business
+P KeyFigure.metric: revenue, punctuality, noshows
+W CrewCalendar: Crew shifts on a calendar
+P CrewCalendar.view: week, month
+W TideTable: High and low water times
+P TideTable.days: 1..7
+W IncidentFeed: Safety and fault reports sent in by crews
+P IncidentFeed.limit: 5..30
+R add|SailingsBoard|status=cancelled|which crossings got scrapped today
+R add|SailingsBoard|status=delayed|anything running late out of the terminal?
+R add|SailingsBoard||what time do the boats go out today
+R add|PassengerChart|period=season|foot traffic on board across the whole season, is it climbing or not
+R add|PassengerChart|period=week|people carried this week
+R add|VesselMap||where's the Morven right now
+R add|VesselMap||need to see were all our boats are
+R add|DeckSpace||can we squeeze another lorry on the next one
+R add|KeyFigure|metric=revenue|how much money have we taken
+R add|KeyFigure|metric=noshows|ppl who booked and never turned up, just the number
+R add|CrewCalendar|view=month|who's working which boat this month
+R add|TideTable|days=3|low water for the next 3 days pls
+R add|IncidentFeed||has any skipper reported a fault
+R add|IncidentFeed|limit=10|last 10 things that went wrong on board
+R add|?||how much diesel are we burning
+R add|?||what are they selling most of in the onboard cafe
+R add|?||wind speed and wave height out in the sound
+R add|?||customer complaints from the website form
+R add|?||lost property that hasnt been claimed
+R remove|TideTable||dont need the tides, skipper has them on paper
+R remove|CrewCalendar||take the staff shifts off here
+R remove|DeckSpace||lose the car spaces thing
+R remove|VesselMap||the map with the boats just distracts me, bin it
+R remove|it||get rid of that
+R bigger|SailingsBoard||i cant read the departures from across the office
+R bigger|it||can you blow this up a bit
+R smaller|PassengerChart||passenger graph is hogging the screen
+R smaller|IncidentFeed||fault reports could take up less room
+R first|SailingsBoard||departures should be the first thing i see
+R first|it||stick that at the very top
+R last|KeyFigure||money number can go right down the bottom
+R last|TideTable||tide times under everything else please
+R change|PassengerChart|style=bar|i prefer columns for the passenger numbers instead of a line
+R change|CrewCalendar|view=week|only one week at a time on the crew rota
+R change|TideTable|days=7|stretch the tides out to 7 days
+R change|SailingsBoard|status=all|put all the sailings back on the board not only the late ones
+R other|-||email everyone booked on the 4pm that its off
+R other|-||should we put fares up in august
+R other|-||why is the Morven always breaking down
+R other|-||morning! hope the sea's calm where you are

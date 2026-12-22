@@ -1,0 +1,74 @@
+# Therapy practice
+W SessionCalendar: Booked sessions on a calendar
+P SessionCalendar.view: day, week, month
+P SessionCalendar.kind: all, inperson, video
+W WaitingList: People waiting for a first appointment
+P WaitingList.limit: 5..25
+W UnsignedNotes: Session notes that still need to be written or signed
+W InvoiceTable: Client and insurer invoices by status
+P InvoiceTable.status: all, paid, unpaid, rejected
+W AttendanceChart: Attended, cancelled and missed sessions over time
+P AttendanceChart.period: month, quarter, year
+W CaseloadChart: Number of active clients per therapist
+P CaseloadChart.style: bar, donut
+W MessageFeed: Latest secure messages from clients
+N SessionCalendar||my schedule
+N SessionCalendar||appointments
+N SessionCalendar||who am i seeing next
+N SessionCalendar||the diary
+N SessionCalendar|view=day|who's in today
+N SessionCalendar|view=day|today's appointments
+N SessionCalendar|view=week|my week ahead
+N SessionCalendar|view=week|this week's appointments
+N SessionCalendar|view=month|the month's appointments
+N SessionCalendar|view=month|diary for the whole month
+N SessionCalendar|kind=inperson|face to face appointments
+N SessionCalendar|kind=inperson|clients coming to the office
+N SessionCalendar|kind=inperson|who needs a room
+N SessionCalendar|kind=video|telehealth appointments
+N SessionCalendar|kind=video|online clients
+N SessionCalendar|kind=video|zoom calls
+N WaitingList||new referrals
+N WaitingList||who's next for intake
+N WaitingList||people we haven't fitted in yet
+N WaitingList||queue for new clients
+N WaitingList|limit=5|next five for intake
+N WaitingList|limit=10|first ten in the queue
+N UnsignedNotes||paperwork i'm behind on
+N UnsignedNotes||unfinished documentation
+N UnsignedNotes||charting to catch up on
+N UnsignedNotes||progress notes outstanding
+N InvoiceTable||billing
+N InvoiceTable||claims
+N InvoiceTable||who's been charged
+N InvoiceTable||money coming in
+N InvoiceTable|status=paid|bills that are settled
+N InvoiceTable|status=paid|payments received
+N InvoiceTable|status=unpaid|who owes us
+N InvoiceTable|status=unpaid|outstanding balances
+N InvoiceTable|status=unpaid|copays we haven't collected
+N InvoiceTable|status=rejected|denied claims
+N InvoiceTable|status=rejected|what insurance wouldn't cover
+N InvoiceTable|status=rejected|claims to resubmit
+N AttendanceChart||no shows
+N AttendanceChart||are people turning up
+N AttendanceChart||cancellation rate
+N AttendanceChart||dropouts and late cancels
+N AttendanceChart|period=month|no shows this month
+N AttendanceChart|period=month|monthly cancellation rate
+N AttendanceChart|period=quarter|no shows over three months
+N AttendanceChart|period=quarter|this quarter's cancellation rate
+N AttendanceChart|period=year|no shows since january
+N AttendanceChart|period=year|yearly cancellation rate
+N CaseloadChart||who has room for a new client
+N CaseloadChart||workload across the team
+N CaseloadChart||which clinician is overloaded
+N CaseloadChart||how many people each of us sees
+N CaseloadChart|style=bar|team workload as columns
+N CaseloadChart|style=bar|bars comparing each clinician
+N CaseloadChart|style=donut|team workload as a ring
+N CaseloadChart|style=donut|each clinician's share of clients
+N MessageFeed||inbox
+N MessageFeed||has anyone written to me
+N MessageFeed||portal mail
+N MessageFeed||who needs a reply

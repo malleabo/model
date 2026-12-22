@@ -1,0 +1,55 @@
+# Freelancer invoicing
+W InvoiceList: Invoices sent to clients
+P InvoiceList.status: all, draft, unpaid, overdue, paid
+P InvoiceList.limit: 5..30
+W IncomeChart: Money received over time
+P IncomeChart.period: month, quarter, year
+P IncomeChart.style: line, bar
+W TimeLog: Hours worked per project
+P TimeLog.period: today, week, month
+W TaxPot: Amount to set aside for tax
+W ExpenseTable: Business costs and receipts
+P ExpenseTable.category: all, travel, software, equipment
+W ClientChart: Share of income from each client
+W DeadlineCalendar: Project due dates on a calendar
+W PaymentFeed: Payments as they land in the bank
+R add|InvoiceList|status=overdue|who's late paying me
+R add|InvoiceList|status=draft|bills i wrote but forgot to send
+R add|InvoiceList|limit=10|my 10 most recent invoices
+R add|IncomeChart|period=year|how have my earnings gone over the year
+R add|IncomeChart||am i making more than i used to
+R add|TimeLog|period=week|hours ive put in this week
+R add|TimeLog||which project is eating all my time
+R add|TaxPot||what should i be keeping back for hmrc
+R add|TaxPot||scared of the january tax bill, how much will it be
+R add|ExpenseTable|category=software|what am i paying in subscriptions, adobe and all that
+R add|ExpenseTable|category=travel|train tickets and mileage
+R add|ClientChart||do i rely too much on one customer
+R add|DeadlineCalendar||what have i promised to deliver and when
+R add|PaymentFeed||has the money from Brightside come in yet
+R add|?||quotes im waiting to hear back on
+R add|?||contracts that need signing
+R add|?||my pension savings
+R add|?||people who visited my portfolio
+R add|?||unread emails from clients
+R remove|TimeLog||i charge flat fee now so the hours can go
+R remove|ExpenseTable||accountant does my costs, dont show them
+R remove|TaxPot||the tax amount stresses me out, please remove
+R remove|ClientChart||no client split thanks
+R remove|it||away with this
+R bigger|DeadlineCalendar||due dates calendar way bigger please
+R bigger|it||this is too small to read
+R smaller|IncomeChart||earnings graph can shrink
+R smaller|PaymentFeed||bank payments, less space for them
+R first|InvoiceList||start the page with my invoices
+R first|it||bring this up above the others
+R last|ExpenseTable||costs go beneath everything else
+R last|TimeLog||hours worked at the bottom pls
+R change|InvoiceList|status=unpaid|limit the invoices to ones that arent paid
+R change|IncomeChart|period=quarter|earnings per quarter instead
+R change|ExpenseTable|category=equipment|in expenses just show kit like cameras and laptops
+R change|it|style=line|a line would look better there than bars
+R other|-||send Tom a reminder, he owes me 300
+R other|-||what day rate should i ask for
+R other|-||can i claim my home office as a cost
+R other|-||download everything as a pdf for my accountant

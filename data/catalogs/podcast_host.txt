@@ -1,0 +1,85 @@
+# Podcast hosting
+W DownloadCount: Total downloads for a period
+P DownloadCount.period: today, week, month, all_time
+W DownloadsChart: Downloads over time
+P DownloadsChart.period: week, month, year
+P DownloadsChart.style: line, bar
+W EpisodeTable: Episodes with their numbers and status
+P EpisodeTable.status: all, published, scheduled, draft
+P EpisodeTable.sort: newest, downloads, completion
+W RetentionCurve: Point in an episode at which listeners stop
+W ListenerMap: World map of listeners
+W AppBreakdown: Which podcast apps people listen in
+P AppBreakdown.view: donut, list
+W ReviewFeed: Latest reviews and ratings
+P ReviewFeed.stars: 1..5
+W PublishingCalendar: Calendar of past and upcoming episodes
+W SponsorEarnings: Money earned from sponsors and ads
+P SponsorEarnings.period: month, quarter, year
+N DownloadCount||total plays
+N DownloadCount|period=all_time|downloads since we started
+N DownloadCount|period=today|plays so far today
+N DownloadsChart||how the show is growing
+N DownloadsChart|period=year|a year of downloads
+N DownloadsChart|style=bar|download bars
+N EpisodeTable||all my episodes
+N EpisodeTable|status=draft|unfinished episodes
+N EpisodeTable|status=scheduled|eps queued up to go out
+N EpisodeTable|sort=downloads|most popular episodes
+N EpisodeTable|sort=completion|episodes people finish
+N RetentionCurve||where people switch off
+N RetentionCurve||listener drop off
+N ListenerMap||where the audience lives
+N AppBreakdown||spotify vs apple
+N AppBreakdown|view=donut|app share ring
+N AppBreakdown|view=list|apps listed out
+N ReviewFeed||what listeners say about us
+N ReviewFeed|stars=1|one star rants
+N ReviewFeed|stars=5|glowing reviews
+N PublishingCalendar||release dates
+N PublishingCalendar||episode schedule
+N SponsorEarnings||ad money
+N SponsorEarnings|period=quarter|sponsorship income for the quarter
+N SponsorEarnings|period=year|what the ads made this year
+R add|DownloadCount|period=today|how many listens today
+R add|DownloadCount|period=all_time|total downloads ever, i think we're near 100k!!
+R add|DownloadsChart||are we growing or what
+R add|DownloadCount,DownloadsChart|period=month|this months downloads
+R add|DownloadsChart|period=year;style=line|line graph with twelve months of listens
+R add|EpisodeTable|sort=downloads|which ep did best
+R add|EpisodeTable|status=draft|stuff i recorded but never finished
+R add|EpisodeTable,PublishingCalendar|status=scheduled|what's lined up to go out
+R add|RetentionCurve||do people make it past the intro
+R add|RetentionCurve||i ramble a lot in the middle and i have a suspicion that's when everybody turns us off
+R add|ListenerMap||got any fans in brazil?
+R add|AppBreakdown||what do they listen on
+R add|AppBreakdown|view=list|apple, spotify, overcast etc in a simple list
+R add|ReviewFeed||anyone said anything nice about us
+R add|ReviewFeed|stars=1|show the 1 star ones, i can take it
+R add|SponsorEarnings|period=month|how much did ads bring in this month
+R add|PublishingCalendar||i forget which tuesday is ours
+R add|?||patreon supporters
+R add|?||how many instagram followers do we have
+R add|?||guests i've contacted
+R add|?||where are we in the comedy charts
+R remove|ReviewFeed||reading reviews is bad for me, take them off
+R remove|SponsorEarnings||we have no sponsors lol remove the earnings
+R remove|ListenerMap||bye bye map
+R remove|AppBreakdown||spotify vs apple split isnt interesting
+R remove|it||i dont like this, out
+R bigger|DownloadsChart||growth graph wants to be way bigger
+R bigger|it||scale it up
+R smaller|EpisodeTable||episodes are eating the whole page, tighten them up
+R smaller|PublishingCalendar||mini version of the release calendar
+R first|DownloadCount||begin with total plays
+R first|it||shift that to the top
+R last|ReviewFeed||what people say about us goes under the other stuff
+R last|AppBreakdown||listening apps bottom of page
+R change|EpisodeTable|sort=newest|sort my episodes so the latest is first
+R change|AppBreakdown|view=donut|apps as a ring chart rather than a list
+R change|SponsorEarnings|period=year|ad income for the full year, not the month
+R change|it|style=bar|could that be a bar chart
+R other|-||publish episode 42
+R other|-||think of a name for my true crime show
+R other|-||which microphone should i buy
+R other|-||cut the ums out of my last recording

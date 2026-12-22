@@ -1,0 +1,527 @@
+# Marina
+W BerthMap: Plan of the pontoons showing which berths are free
+P BerthMap.size: all, small, medium, large
+W ArrivalsBoard: Boats due in and out
+P ArrivalsBoard.direction: both, arriving, leaving
+W BerthFees: Boat owners and their mooring fees
+P BerthFees.status: all, paid, overdue
+P BerthFees.limit: 5..50
+W FuelSales: Fuel sold at the dock over time
+P FuelSales.fuel: all, diesel, petrol
+P FuelSales.period: week, month, year
+W WindGauge: Current wind speed and direction
+W TideCard: Next high and low tide
+W LiftCalendar: Bookings for the boat hoist
+W OccupancyNumber: Percentage of berths in use
+W SecurityFeed: Gate entries and alarms
+
+N BerthMap||pontoon layout
+N BerthMap||empty slips
+N BerthMap||marina plan
+N BerthMap||where we can put a visitor
+N BerthMap|size=all|every open berth, any length
+N BerthMap|size=small|little slots for dinghies and day boats
+N BerthMap|size=small|free spots for ribs
+N BerthMap|size=medium|mid-size berths going spare
+N BerthMap|size=medium|gaps for a 10 metre yacht
+N BerthMap|size=large|superyacht spaces
+N BerthMap|size=large|big boat slips
+N ArrivalsBoard||today's boat movements
+N ArrivalsBoard||comings and goings
+N ArrivalsBoard|direction=both|ins and outs
+N ArrivalsBoard|direction=arriving|visitors on their way in
+N ArrivalsBoard|direction=arriving|inbound boats
+N ArrivalsBoard|direction=arriving|who's expected tonight
+N ArrivalsBoard|direction=leaving|departures
+N ArrivalsBoard|direction=leaving|boats checking out
+N ArrivalsBoard|direction=leaving|anyone casting off today
+N BerthFees||berth holder accounts
+N BerthFees||slip rent
+N BerthFees||who pays what for their mooring
+N BerthFees|status=all|the full list of berth holders' bills
+N BerthFees|status=paid|owners who have settled up
+N BerthFees|status=paid|mooring money received
+N BerthFees|status=overdue|late payers
+N BerthFees|status=overdue|berth arrears
+N BerthFees|status=overdue|skippers who owe us
+N BerthFees|limit=20|20 berth holders and their bills
+N BerthFees|status=overdue;limit=10|ten unpaid mooring accounts
+N FuelSales||fuel dock takings
+N FuelSales||litres pumped
+N FuelSales||bunkering figures
+N FuelSales|fuel=all|diesel and petrol together
+N FuelSales|fuel=diesel|red diesel sold
+N FuelSales|fuel=diesel|derv numbers
+N FuelSales|fuel=petrol|gas sales for the outboards
+N FuelSales|fuel=petrol|unleaded at the pump
+N FuelSales|period=week|the last seven days on the fuel berth
+N FuelSales|period=month|this month's pump sales
+N FuelSales|period=year|annual fuel trend
+N FuelSales|fuel=diesel;period=year|a year of diesel
+N WindGauge||how hard it's blowing
+N WindGauge||anemometer
+N WindGauge||knots and heading of the breeze
+N WindGauge||gusts right now
+N TideCard||high water time
+N TideCard||next low
+N TideCard||tide times
+N LiftCalendar||travel lift schedule
+N LiftCalendar||haul-out diary
+N LiftCalendar||crane slots
+N LiftCalendar||boats coming out of the water
+N OccupancyNumber||how full we are
+N OccupancyNumber||occupancy rate
+N OccupancyNumber||share of slips taken
+N SecurityFeed||gate log
+N SecurityFeed||who came through the gate
+N SecurityFeed||alarm alerts
+R add|BerthMap||where can i put this guy who just radioed in
+R add|BerthMap||any gaps on the pontoons?
+R add|BerthMap||open slips
+R add|BerthMap||need to see which moorings are empty
+R add|BerthMap||is there room on b pontoon
+R add|BerthMap||chap on the phone wants a space for tonight, what have we got
+R add|BerthMap||pull up the layout of the docks
+R add|BerthMap||wich places are free please
+R add|BerthMap||I keep walking the pontoons with a clipboard to find empty spots, can this just show me
+R add|BerthMap||somewhere to tie up a visitor
+R add|BerthMap|size=all|every vacant berth whatever the length
+R add|BerthMap|size=all|show free spaces for all sizes of boat
+R add|BerthMap|size=all|not fussed about size, just whats open on the pontoons
+R add|BerthMap|size=small|got a wee rib here, where does it go
+R add|BerthMap|size=small|free spots for small boats
+R add|BerthMap|size=small|can we squeeze in a little day boat anywhere
+R add|BerthMap|size=small|which of the short finger berths are empty
+R add|BerthMap|size=small|small slips available?
+R add|BerthMap|size=small|six metre fishing boat needs a home, whats open
+R add|BerthMap|size=small|tiny berths thats still not taken
+R add|BerthMap|size=medium|medium berths free
+R add|BerthMap|size=medium|do we have a mid sized slip left for the weekend
+R add|BerthMap|size=medium|average size yacht, nothing huge, where could she lie
+R add|BerthMap|size=medium|the mid-length spaces on the plan pls
+R add|BerthMap|size=medium|which middle size places are open now
+R add|BerthMap|size=medium|show me medium slots on the pontoon map
+R add|BerthMap|size=large|theres a 24m motor yacht asking for a night, can we fit her
+R add|BerthMap|size=large|anywhere for a really big boat
+R add|BerthMap|size=large|large slips still open
+R add|BerthMap|size=large|is the superyacht end full
+R add|BerthMap|size=large|big berths going spare?
+R add|BerthMap|size=large|which hammerheads for the large yachts are empty
+R add|ArrivalsBoard||whats moving today
+R add|ArrivalsBoard||boat traffic for the day
+R add|ArrivalsBoard||i need the lads to know who to catch lines for and who to wave off
+R add|ArrivalsBoard||movements board pls
+R add|ArrivalsBoard||schedule of vessels
+R add|ArrivalsBoard||has Sea Breeze got an ETA or did she go already
+R add|ArrivalsBoard|direction=both|ins and outs for this afternoon
+R add|ArrivalsBoard|direction=both|show arrivals and departures together
+R add|ArrivalsBoard|direction=both|everyone coming and everyone going
+R add|ArrivalsBoard|direction=both|both ways, incoming and outgoing boats
+R add|ArrivalsBoard|direction=both|who turns up and who sails off tomorow
+R add|ArrivalsBoard|direction=arriving|whos coming in tonight
+R add|ArrivalsBoard|direction=arriving|inbound
+R add|ArrivalsBoard|direction=arriving|how many visitors are we expecting before dark
+R add|ArrivalsBoard|direction=arriving|dock hands want to know which boats to meet
+R add|ArrivalsBoard|direction=arriving|anyone still due in?
+R add|ArrivalsBoard|direction=arriving|the french rally boats, when do they get here
+R add|ArrivalsBoard|direction=arriving|expected yachts
+R add|ArrivalsBoard|direction=arriving|what boats arrive today
+R add|ArrivalsBoard|direction=arriving|need a heads up on whoevers pulling in next so i can get fenders out
+R add|ArrivalsBoard|direction=arriving|next boat in
+R add|ArrivalsBoard|direction=leaving|who's shipping out this morning
+R add|ArrivalsBoard|direction=leaving|departing vessels
+R add|ArrivalsBoard|direction=leaving|which visitors are off today
+R add|ArrivalsBoard|direction=leaving|boats heading out
+R add|ArrivalsBoard|direction=leaving|checkouts so i know what frees up
+R add|ArrivalsBoard|direction=leaving|when is the big ketch leaving us
+R add|ArrivalsBoard|direction=leaving|anybody setting sail before lunch
+R add|ArrivalsBoard|direction=leaving|list the boats that go out tomorrow
+R add|ArrivalsBoard|direction=leaving|outbound only please
+R add|ArrivalsBoard|direction=leaving|whos slipping their lines today
+R add|BerthFees||what does each owner pay us
+R add|BerthFees||berth holder accounts please
+R add|BerthFees||mooring bills
+R add|BerthFees||mr hendricks says his slip costs less than we charge, let me check
+R add|BerthFees||where are we with the berthing money
+R add|BerthFees||slip rental ledger
+R add|BerthFees||need to look up an owner and what they get charged
+R add|BerthFees|status=all|everybody's mooring charges, settled or not
+R add|BerthFees|status=all|all berth holders with their fees
+R add|BerthFees|status=all|give me the complete list of slip rents, paid and unpaid
+R add|BerthFees|status=all|whole mooring ledger not just the late ones
+R add|BerthFees|status=paid|who has paid for their berth
+R add|BerthFees|status=paid|settled mooring accounts
+R add|BerthFees|status=paid|which owners are all square with us
+R add|BerthFees|status=paid|did the Petersons pay their slip yet? show the ones that did
+R add|BerthFees|status=paid|fees we already received from boat owners
+R add|BerthFees|status=paid|owners up to date on their rent
+R add|BerthFees|status=paid|the good ones who payed
+R add|BerthFees|status=overdue|who owes us money
+R add|BerthFees|status=overdue|chasing late mooring payments this morning
+R add|BerthFees|status=overdue|deadbeats on the docks
+R add|BerthFees|status=overdue|anyone behind on slip rent?
+R add|BerthFees|status=overdue|i have to ring round everyone who hasnt coughed up for their berth
+R add|BerthFees|status=overdue|arrears
+R add|BerthFees|status=overdue|which owner did not pay yet
+R add|BerthFees|status=overdue|unpaid berthing invoices
+R add|BerthFees|status=overdue|accountant is on my back about outstanding mooring fees
+R add|BerthFees|status=overdue|past due slip holders
+R add|BerthFees|limit=10|ten berth holders and what theyre paying
+R add|BerthFees|limit=25|25 owners with their mooring charges
+R add|BerthFees|limit=50|fifty rows of slip fees please
+R add|BerthFees|limit=5|just five of the berth accounts will do
+R add|BerthFees|status=overdue;limit=10|worst 10 for late mooring money
+R add|BerthFees|status=overdue;limit=5|five skippers i should be chasing for payment
+R add|BerthFees|status=overdue;limit=30|show 30 unpaid berth accounts
+R add|BerthFees|status=paid;limit=15|fifteen owners who already settled
+R add|BerthFees|status=paid;limit=20|20 paid up slip holders
+R add|BerthFees|status=all;limit=40|40 owners, paid and late both, with their fees
+R add|FuelSales||how much have we pumped
+R add|FuelSales||fuel berth figures
+R add|FuelSales||is the fuel dock earning its keep
+R add|FuelSales||litres out the pumps
+R add|FuelSales||hows bunkering going
+R add|FuelSales||gallons sold at the gas dock
+R add|FuelSales|fuel=all|both fuels on one chart
+R add|FuelSales|fuel=all|diesel plus petrol, what are we shifting
+R add|FuelSales|fuel=diesel|diesel sales
+R add|FuelSales|fuel=diesel|how much red have we sold
+R add|FuelSales|fuel=diesel|are the big motorboats still buying diesel off us
+R add|FuelSales|fuel=diesel|derv going out at the dock
+R add|FuelSales|fuel=diesel|want to know what we sell in diesel only
+R add|FuelSales|fuel=petrol|petrol sold on the pontoon
+R add|FuelSales|fuel=petrol|do the jetski crowd buy much unleaded here
+R add|FuelSales|fuel=petrol|how is the gasoline doing
+R add|FuelSales|fuel=petrol|petrol pump barely gets touched, is it even selling
+R add|FuelSales|fuel=petrol|outboard fuel, the petrol one, sales pls
+R add|FuelSales|period=week|what did the pumps do this week
+R add|FuelSales|period=week|fuel sold over the last 7 days
+R add|FuelSales|period=week|weekly fuel dock numbers
+R add|FuelSales|period=month|fuel for the month
+R add|FuelSales|period=month|how was this month at the pumps
+R add|FuelSales|period=month|last 30 days of fuel going out
+R add|FuelSales|period=year|fuel over the whole year so i can see the season
+R add|FuelSales|period=year|does fuel drop off in winter? show 12 months
+R add|FuelSales|period=year|annual pump sales
+R add|FuelSales|fuel=diesel;period=week|diesel this week
+R add|FuelSales|fuel=diesel;period=month|how many litres of diesel went in the past month
+R add|FuelSales|fuel=diesel;period=year|diesel since last christmas, the full year
+R add|FuelSales|fuel=petrol;period=week|petrol we sold these seven days
+R add|FuelSales|fuel=petrol;period=month|months worth of petrol sales
+R add|FuelSales|fuel=petrol;period=year|yearly gas numbers, not the diesel
+R add|FuelSales|fuel=all;period=month|all fuel types for this month
+R add|WindGauge||is it blowing out there
+R add|WindGauge||how many knots
+R add|WindGauge||wind
+R add|WindGauge||whats the breeze doing
+R add|WindGauge||flags are going mad, how strong is it
+R add|WindGauge||is it a southwesterly today
+R add|WindGauge||too gusty to bring a big one alongside?
+R add|WindGauge||from where comes the wind now
+R add|WindGauge||anemometer reading please
+R add|WindGauge||skippers keep calling on 80 asking the wind, i want it in front of me
+R add|WindGauge||what force are we at
+R add|WindGauge||put the windspeed up
+R add|WindGauge||are we getting gale conditions yet
+R add|WindGauge||which way is it blowing on the entrance
+R add|WindGauge||need to know if theres a crosswind before i send anyone into the narrow berths
+R add|WindGauge||knots n direction
+R add|WindGauge||hows the blow
+R add|WindGauge||bit breezy, whats she reading
+R add|TideCard||when is high water
+R add|TideCard||tide times
+R add|TideCard||when do we get enough depth over the sill
+R add|TideCard||next low?
+R add|TideCard||is the water coming up or going down
+R add|TideCard||hw and lw pls
+R add|TideCard||deep keel boat wants in, how long til the tide is up
+R add|TideCard||what time does it go slack at the bottom
+R add|TideCard||at what hour is the sea lowest
+R add|TideCard||springs this week, better keep an eye on the lows
+R add|TideCard||tides
+R add|TideCard||people ask me all day long when the tide turns so just stick it on here
+R add|TideCard||when will the mud be showing
+R add|TideCard||high tide time today
+R add|TideCard||ebb or flood right now?
+R add|TideCard||when can they get out over the bar
+R add|TideCard||need the tide info on my phone screen
+R add|TideCard||is it nearly low watter
+R add|LiftCalendar||whos getting hauled out this week
+R add|LiftCalendar||is the travel lift free thursday
+R add|LiftCalendar||hoist diary
+R add|LiftCalendar||next lift out
+R add|LiftCalendar||when are we craning the Morgans boat
+R add|LiftCalendar||need a slot to get a hull scrubbed, whats taken
+R add|LiftCalendar||boats booked to come ashore
+R add|LiftCalendar||launch and haul schedule
+R add|LiftCalendar||yard boys want to know what theyre lifting tomorrow
+R add|LiftCalendar||have we double booked the slings again
+R add|LiftCalendar||travelift bookings
+R add|LiftCalendar||what day is the crane empty
+R add|LiftCalendar||customer wants his boat out for antifoul, when can we do it
+R add|LiftCalendar||show me the lifting plan
+R add|LiftCalendar||relaunches coming up in spring
+R add|LiftCalendar||how busy is the hoist
+R add|LiftCalendar||any gap for an emergency haulout, guy is taking on water
+R add|LiftCalendar||who has reserve the boat lift
+R add|OccupancyNumber||how full are we
+R add|OccupancyNumber||occupancy
+R add|OccupancyNumber||what percent of the slips are taken
+R add|OccupancyNumber||are we at 90 yet
+R add|OccupancyNumber||one figure for how packed the marina is
+R add|OccupancyNumber||bank wants our utilisation rate
+R add|OccupancyNumber||are we nearly full up or what
+R add|OccupancyNumber||what share of berths is occupied
+R add|OccupancyNumber||give me the fill rate for the owner
+R add|OccupancyNumber||how much of the marina is used at the moment
+R add|OccupancyNumber||berth usage in %
+R add|OccupancyNumber||feels half empty out there, is it
+R add|OccupancyNumber||quick number for how booked up the docks are
+R add|OccupancyNumber||full-ness of the harbour
+R add|OccupancyNumber||occupancy percentige pls
+R add|SecurityFeed||who came through the gate last night
+R add|SecurityFeed||did any alarm go off
+R add|SecurityFeed||gate log
+R add|SecurityFeed||someone was messing about on c dock at 2am, who got in
+R add|SecurityFeed||security stuff
+R add|SecurityFeed||has the contractor badged in yet
+R add|SecurityFeed||an outboard got nicked, i want to see who was in and out of the gate
+R add|SecurityFeed||any trouble overnight
+R add|SecurityFeed||fob swipes on the pontoon gate
+R add|SecurityFeed||alarms
+R add|SecurityFeed||night watchman needs to see alerts
+R add|SecurityFeed||is anybody in the compound who shouldnt be
+R add|SecurityFeed||who opens the gate today
+R add|SecurityFeed||siren was going when i drove in, what set it off
+R add|SecurityFeed||entries at the main gate please
+R add|SecurityFeed||intruder alerts
+R add|SecurityFeed||want to keep tabs on people coming onto the docks
+R remove|BerthMap||lose the pontoon plan
+R remove|BerthMap||i know the docks like the back of my hand, dont need the map
+R remove|BerthMap||take the berth layout off
+R remove|BerthMap||free slips picture can go
+R remove|BerthMap||hide map
+R remove|ArrivalsBoard||get rid of the arrivals
+R remove|ArrivalsBoard||no more boat movements on here thanks
+R remove|ArrivalsBoard||bin the ins and outs list
+R remove|ArrivalsBoard||we run movements off the whiteboard, take them off this
+R remove|ArrivalsBoard||drop the departures board
+R remove|BerthFees||hide the mooring fees, customers can see my screen
+R remove|BerthFees||dont want the money owed bit showing at the front desk
+R remove|BerthFees||remove slip rents
+R remove|BerthFees||take away the owners list with the payments
+R remove|BerthFees||accounts does the berth bills now so delete that table
+R remove|BerthFees||get that debtors list off here
+R remove|FuelSales||fuel chart off
+R remove|FuelSales||pumps are shut til easter, no point showing fuel
+R remove|FuelSales||quit showing me what the pumps sold
+R remove|FuelSales||scrap the gas dock graph
+R remove|FuelSales||can you clear the fuel numbers away
+R remove|WindGauge||dont need the wind, i can look out the window
+R remove|WindGauge||kill the wind dial
+R remove|WindGauge||wind thing is wrong half the time, get it gone
+R remove|WindGauge||please to delete the wind
+R remove|WindGauge||no wind speed
+R remove|TideCard||tides off the screen please
+R remove|TideCard||we're behind a lock so high water is no use to me, ditch it
+R remove|TideCard||remove the tide times
+R remove|TideCard||ive got a tide table on the wall already, that one can go
+R remove|LiftCalendar||hoist is broken till march, take its bookings down
+R remove|LiftCalendar||lose the crane diary
+R remove|LiftCalendar||haul outs arent my job, hide them
+R remove|LiftCalendar||delet the lift schedule
+R remove|LiftCalendar||i dont wanna see the travel lift anymore
+R remove|OccupancyNumber||that percentage is depressing, get rid
+R remove|OccupancyNumber||drop how full we are
+R remove|OccupancyNumber||occupancy can go
+R remove|OccupancyNumber||no need for the berths in use figure
+R remove|SecurityFeed||gate log is just noise, remove it
+R remove|SecurityFeed||turn off the alarms list on here
+R remove|SecurityFeed||take the security bit away
+R remove|SecurityFeed||I never look at who comes in the gate
+R remove|SecurityFeed||hide the gate stuff from the dock hands
+R remove|it||get rid of that
+R remove|it||nah take it off
+R remove|it||dont need this one
+R remove|it||remove it pls
+R remove|it||that one's useless, bin it
+R remove|it||actually no, lose that again
+R remove|it||hide this
+R remove|it||can that go away
+R remove|it||oops didnt want that, take it out
+R remove|it||scrap it
+R remove|it||delete that thing
+R bigger|BerthMap||pontoon plan is too small to read, blow it up
+R bigger|BerthMap||make the map of the berths larger
+R bigger|BerthMap||i want the dock layout right across the screen
+R bigger|ArrivalsBoard||more room for the boats due in
+R bigger|ArrivalsBoard||arrivals list needs to be wider, names get cut off
+R bigger|BerthFees||stretch the mooring fees table out
+R bigger|FuelSales||enlarge fuel graph
+R bigger|FuelSales||cant make out the pump sales, bump it up a size
+R bigger|WindGauge||bigger wind please, need to see it from across the office
+R bigger|WindGauge||make the wind reading huge
+R bigger|TideCard||tide times larger, my eyes are going
+R bigger|LiftCalendar||give the hoist diary more space
+R bigger|OccupancyNumber||occupancy number should be bigger
+R bigger|SecurityFeed||expand the gate entries
+R bigger|it||make that bigger
+R bigger|it||cant read it on my phone, bit larger
+R bigger|it||widen this one
+R bigger|it||blow that up a bit
+R smaller|BerthMap||map is hogging the screen, shrink it
+R smaller|BerthMap||smaller berth plan
+R smaller|ArrivalsBoard||boat movements take too much space, tighten them up
+R smaller|ArrivalsBoard||make the comings and goings more compact
+R smaller|BerthFees||mooring fees dont need all that width
+R smaller|BerthFees||shrink the berth accounts down
+R smaller|FuelSales||fuel graph half the size
+R smaller|WindGauge||wind dial is massive, bring it down
+R smaller|WindGauge||reduce the wind one a little
+R smaller|TideCard||tides can be tiny
+R smaller|LiftCalendar||make the lift out calendar narrower
+R smaller|LiftCalendar||crane bookings a bit less big pls
+R smaller|OccupancyNumber||how full we are doesnt need a giant box
+R smaller|SecurityFeed||squash the alarm list down
+R smaller|it||too big, shrink it
+R smaller|it||make this one smaller
+R smaller|it||that takes up way too much room
+R smaller|it||can it be more little
+R first|BerthMap||free berths at the top, its what i look at most
+R first|BerthMap||move the pontoon map up top
+R first|BerthMap||put the dock plan first
+R first|ArrivalsBoard||boats due in should be the first thing i see
+R first|ArrivalsBoard||arrivals to the top
+R first|ArrivalsBoard||bump the movements board above everything
+R first|BerthFees||mooring fees go at the very top
+R first|BerthFees||lead with the berth accounts
+R first|FuelSales||fuel up top please
+R first|FuelSales||i want pump sales before all the rest
+R first|WindGauge||storm coming, get the wind to the top
+R first|WindGauge||wind reading first
+R first|WindGauge||stick the wind above the other stuff
+R first|TideCard||tide wants to be top of the page
+R first|TideCard||high and low water at the start
+R first|LiftCalendar||hoist bookings to the top, its lift out season
+R first|LiftCalendar||start the page with the travel lift schedule
+R first|OccupancyNumber||boss wants occupancy number one on the page
+R first|SecurityFeed||move alarms to top
+R first|SecurityFeed||gate log above everything else after last nights break in
+R first|it||put that at the top
+R first|it||move it up to the start
+R first|it||this should come first
+R first|it||pin that one up top
+R first|it||shove it to the top
+R last|BerthMap||pontoon plan down the bottom
+R last|BerthMap||move the berth map to the end
+R last|ArrivalsBoard||arrivals and departures can sit at the bottom
+R last|BerthFees||put the slip fees last
+R last|BerthFees||mooring bills way down at the end please, less visible
+R last|FuelSales||fuel at the bottom, hardly look at it
+R last|FuelSales||push the diesel graph to the end
+R last|WindGauge||wind can go underneath everything
+R last|WindGauge||calm all week, drop the wind to the bottom
+R last|TideCard||tides last
+R last|TideCard||stick the tide times at the foot of the page
+R last|LiftCalendar||hoist calendar to the bottom
+R last|LiftCalendar||haul-outs belong at the end
+R last|OccupancyNumber||move the how full figure right down
+R last|SecurityFeed||security below all the others
+R last|SecurityFeed||gate entries at the very bottom
+R last|it||move that to the bottom
+R last|it||put it last
+R last|it||stick this one at the end
+R last|it||that can go down below the rest
+R change|BerthMap|size=large|switch the berth map to the big slips
+R change|BerthMap|size=small|only small ones on the pontoon plan now
+R change|BerthMap|size=medium|filter the map down to medium berths
+R change|BerthMap|size=all|berth plan back to every size
+R change|ArrivalsBoard|direction=arriving|just incoming on the movements board, skip the departures
+R change|ArrivalsBoard|direction=leaving|flip the boat board to the ones going out
+R change|ArrivalsBoard|direction=both|arrivals board should have departures on it too
+R change|ArrivalsBoard|direction=both|put the board back to both directions
+R change|BerthFees|status=overdue|narrow the fees table to people who are late
+R change|BerthFees|status=paid|change the mooring list to the paid ones
+R change|BerthFees|status=all|stop filtering the berth fees, i want everyone in there
+R change|BerthFees|limit=50|berth fees list is too short, make it 50 owners
+R change|BerthFees|limit=8|cut the mooring accounts to 8 rows
+R change|BerthFees|status=overdue;limit=12|have the fees list only show 12 owners, overdue ones
+R change|BerthFees|limit=35|can the owners table go to 35 lines
+R change|FuelSales|period=year|fuel chart, make it cover the year
+R change|FuelSales|period=week|set the pump graph to weekly
+R change|FuelSales|period=month|swap fuel over to monthly view
+R change|FuelSales|fuel=diesel|leave petrol out of the fuel graph
+R change|FuelSales|fuel=petrol|fuel graph should be petrol instead
+R change|FuelSales|fuel=all|put both fuels back in the sales chart
+R change|FuelSales|fuel=diesel;period=month|turn the fuel chart into diesel for the month
+R change|FuelSales|fuel=petrol;period=year|fuel sales to gas only and for a full year
+R change|it|period=week|make it this week instead
+R change|it|period=year|zoom that out to a year
+R change|it|period=month|same but by month
+R change|it|fuel=diesel|only the diesel on that
+R change|it|fuel=petrol|no i meant petrol
+R change|it|status=overdue|just the late ones in it
+R change|it|status=paid|switch that to paid
+R change|it|limit=20|show 20 in that
+R change|it|size=large|make that the large ones only
+R change|it|direction=leaving|sorry, leaving not arriving
+R change|it|direction=arriving|can it be only the ones coming in
+R add|?||whats the weather going to do at the weekend
+R add|?||shower block cleaning rota
+R add|?||who is on shift today
+R add|?||how much electric is each boat using on shore power
+R add|?||waiting list for a berth
+R add|?||swell height outside the breakwater
+R add|?||how much diesel is left in the tank
+R add|?||what is the water temperature
+R add|?||chandlery sales
+R add|?||cctv pictures from the car park
+R add|?||reviews from visiting yachts
+R add|?||which boats have insurance running out
+R add|?||wifi usage on the pontoons
+R add|?||broken cleats and pontoon repairs still to do
+R add|?||bar and restaurant takings
+R add|?||fuel price per litre compared to the marina next door
+R add|?||visibility and fog
+R add|?||pump out bookings
+R add|?||live AIS map of ships in the bay
+R add|?||winter storage spaces in the yard
+R add|?||total income for the marina this quarter
+R add|?||parking permits handed out
+R add|?||wages bill
+R add|?||next berthing contracts up for renewal
+R add|?||when was the hoist last serviced
+R add|?||barometer, is the pressure dropping
+R add|?||sunset time so we know when to put the lights on
+R add|?||laundry machine money
+R add|?||unread emails from berth holders
+R add|?||depth in the entrance channel after the dredging
+R other|-||morning
+R other|-||should i put mooring fees up next season
+R other|-||why do people never pay their berth on time
+R other|-||email all the late payers a reminder
+R other|-||book the Lady Jane in for a haul out on friday
+R other|-||open the gate for the delivery van
+R other|-||cheers thats perfect
+R other|-||why is petrol selling so badly this summer
+R other|-||how do i get a drunk skipper off my pontoon
+R other|-||order another 5000 litres of diesel
+R other|-||print the arrivals list for the lads
+R other|-||is it worth getting a second travel lift
+R other|-||give berth 14 to the dutch couple
+R other|-||what do other marinas charge for a night
+R other|-||export the fees to excel for the accountant
+R other|-||silence that alarm
+R other|-||dark background would be nicer at night
+R other|-||can you call the coastguard
+R other|-||mark mr doyles bill as paid
+R other|-||any tips for filling the place in winter
+R add|BerthMap|size=medium|got a couple in a 36 footer doing circles outside, any medium sized spot i can wave them into
+R add|ArrivalsBoard|direction=both|im on my own on the dock til 4 so i need to know every boat thats coming or going before then
+R add|BerthFees|limit=12|a dozen boat owners with what theyre charged
+R add|FuelSales|fuel=all;period=week|this weeks fuel, diesel and petrol both
+R add|OccupancyNumber||im in spain this week, just tell me how full the place is
+R add|OccupancyNumber||did we beat 80 percent
+R add|OccupancyNumber||how many percent is rented out now
+R add|SecurityFeed||my wife heard a bell ringing down by the fuel berth around midnight, was that one of our alarms
+R add|SecurityFeed||who was last through the gate

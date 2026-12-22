@@ -1,0 +1,87 @@
+# Family farm
+W FieldMap: Map of fields coloured by crop or condition
+P FieldMap.layer: crop, moisture, growth
+W RainChart: Rainfall over time
+P RainChart.period: week, month, season
+P RainChart.style: bar, line
+W Forecast: Weather forecast for the coming days
+P Forecast.days: 1..14
+W MilkYield: Litres of milk per day over time
+P MilkYield.period: week, month, year
+W MilkToday: Litres of milk collected today
+W Livestock: Table of animals with health and tag number
+P Livestock.animal: cattle, sheep, pigs, poultry
+P Livestock.health: well, sick, pregnant
+W JobCalendar: Calendar of planting, spraying and harvest jobs
+P JobCalendar.job: planting, spraying, harvest
+W MachineryList: Tractors and equipment with service dates
+W GrainPrices: Market prices for grain
+P GrainPrices.crop: wheat, barley, maize, rapeseed
+N FieldMap||the paddocks
+N FieldMap|layer=crop|what's planted where
+N FieldMap|layer=moisture|how wet the soil is
+N FieldMap|layer=growth|how the crops are coming on
+N RainChart||rain we've had
+N RainChart|period=season|rainfall since spring
+N Forecast||what the weather's doing
+N Forecast|days=7|week ahead weather
+N MilkYield||milk graph
+N MilkYield|period=year|a year of milk
+N MilkToday||today's litres
+N MilkToday||what's in the tank
+N Livestock||the animals
+N Livestock|animal=cattle|the herd
+N Livestock|animal=sheep|ewes and lambs
+N Livestock|animal=poultry|the hens
+N Livestock|health=sick|poorly animals
+N Livestock|health=pregnant|anything in calf or lamb
+N JobCalendar||what needs doing on the land
+N JobCalendar|job=harvest|combining dates
+N JobCalendar|job=spraying|spray plan
+N MachineryList||tractors and kit
+N MachineryList||servicing due
+N GrainPrices||what the merchants are paying
+N GrainPrices|crop=wheat|wheat price
+N GrainPrices|crop=rapeseed|OSR price
+R add|FieldMap|layer=crop|which field did we put the beans in
+R add|FieldMap|layer=moisture|is the ground too wet to get on
+R add|RainChart|period=month|how much rain did we get last month
+R add|RainChart||seems awful dry, has it been
+R add|Forecast|days=5|five day weather
+R add|Forecast||will it hold off long enough to cut hay
+R add|MilkToday||how many litres did the girls give today
+R add|MilkYield|period=year|milk through the year, up or down?
+R add|MilkYield,MilkToday||milk
+R add|Livestock|animal=cattle;health=sick|any cows poorly
+R add|Livestock|animal=sheep;health=pregnant|ewes due to lamb
+R add|Livestock|animal=pigs|pigs, all of em, with tag numbers
+R add|JobCalendar|job=spraying|when am i meant to be out with the sprayer
+R add|JobCalendar|job=harvest|harvest dates
+R add|MachineryList||the old massey must be due an oil change by now
+R add|GrainPrices|crop=barley|what's barley fetching
+R add|GrainPrices||good time to sell the grain?
+R add|?||egg sales from the honesty box
+R add|?||how much diesel is left in the tank
+R add|?||subsidy payments we're still waiting for
+R add|?||who's working the farm shop on sunday
+R remove|GrainPrices||grain market depresses me, take it down
+R remove|RainChart||dont bother with the rainfall
+R remove|it||that's no use, chuck it
+R remove|Livestock||sold all the animals so the list isnt needed
+R remove|MachineryList||kit list off please
+R bigger|FieldMap||fields map want it bigger, my eyes are not good
+R bigger|it||bit larger that
+R smaller|MilkToday||litres number is oversized
+R smaller|JobCalendar||jobs calendar should take up less room
+R first|Forecast||weather's what i look at every morning so it goes on top
+R first|Livestock||animals before anything else
+R last|GrainPrices||prices at the bottom, only check em fridays
+R last|it||drop that down to last place
+R change|RainChart|style=line|draw the rain as a line would you
+R change|FieldMap|layer=growth|have the field map show how well things are growing
+R change|GrainPrices|crop=maize|corn prices instead of wheat
+R change|it|period=week|cut it down to this week
+R other|-||ring the vet for me
+R other|-||is it worth going organic
+R other|-||how deep should i drill winter wheat
+R other|-||morning, muddy one out there

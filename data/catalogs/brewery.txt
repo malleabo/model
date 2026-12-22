@@ -1,0 +1,85 @@
+# Craft brewery production and taproom
+W TankBoard: Each fermenter with its beer, stage and days in tank
+P TankBoard.stage: all, fermenting, conditioning, empty
+W FermentationChart: Readings from an active batch over time
+P FermentationChart.reading: gravity, temperature, ph
+P FermentationChart.days: 3..30
+W BrewCalendar: Planned brew, transfer and packaging days
+P BrewCalendar.view: week, month
+W IngredientStock: Malt, hops and yeast on hand
+P IngredientStock.type: all, malt, hops, yeast
+P IngredientStock.level: any, low
+W KegTracker: Map of kegs out at bars and distributors
+W TaproomSales: Taproom sales by beer
+P TaproomSales.metric: pints, revenue
+P TaproomSales.period: today, week, month
+P TaproomSales.chart: bar, pie
+W TapList: What is pouring on each tap right now
+W BarrelsBrewed: Total barrels produced this year
+N TankBoard||fermenters
+N TankBoard|stage=empty|free tanks
+N TankBoard|stage=conditioning|beer that's lagering
+N TankBoard|stage=fermenting|batches still bubbling
+N FermentationChart||batch readings
+N FermentationChart|reading=gravity|plato drop
+N FermentationChart|reading=temperature|how warm the ferment is running
+N FermentationChart|reading=ph|acidity curve
+N BrewCalendar||brew schedule
+N BrewCalendar|view=month|canning and brew days for the month
+N IngredientStock||what's in the grain room
+N IngredientStock|type=hops|citra, mosaic and friends
+N IngredientStock|level=low|ingredients about to run out
+N IngredientStock|type=yeast|pitches we have
+N IngredientStock|type=malt|sacks of base grain
+N KegTracker||our missing cooperage
+N KegTracker||where the kegs ended up
+N TaproomSales||bar takings
+N TaproomSales|metric=pints|pours per beer
+N TaproomSales|metric=revenue;period=month|monthly taproom money
+N TaproomSales|chart=pie|share of sales by beer
+N TapList||the beer menu
+N TapList||what's on draft
+N BarrelsBrewed||annual volume
+N BarrelsBrewed||bbls ytd
+R add|TankBoard||whats in the tanks
+R add|TankBoard|stage=empty|do i have a free fermenter for the pilsner
+R add|TankBoard|stage=conditioning|which beers are conditioning
+R add|FermentationChart|reading=gravity|has the hazy hit terminal yet
+R add|FermentationChart|reading=temperature;days=7|ferm temps, past 7 days
+R add|FermentationChart|reading=ph|kettle sour pH graph
+R add|BrewCalendar||when are we canning next
+R add|BrewCalendar|view=week|brew plan this week
+R add|IngredientStock|level=low|gotta place a grain and hop order tmrw, what are we short on
+R add|IngredientStock|type=yeast|how much yeast is there
+R add|IngredientStock|type=hops;level=low|hops running out
+R add|KegTracker||bars never give our kegs back and i have no clue who has them
+R add|TaproomSales|metric=pints;period=today|pints poured today
+R add|TaproomSales|period=week|what sold best over the bar this week
+R add|TaproomSales|metric=revenue;chart=pie|taproom income split in a pie by beer
+R add|TapList||whats pouring
+R add|BarrelsBrewed||are we gonna hit 2000 barrels, where we at
+R add|?||untappd ratings
+R add|?||co2 tank level
+R add|?||Which food trucks are coming this weekend?
+R add|?||excise tax due
+R remove|KegTracker||lose the keg map, we lease them now
+R remove|TapList||draft menu's on the wall already, dont need it here too
+R remove|FermentationChart||pull the gravity graph
+R remove|BarrelsBrewed||that yearly barrels figure, take it out
+R remove|it||kill that
+R bigger|TankBoard||need the fermenter board way bigger so the cellar guys see it
+R bigger|TaproomSales||sales by beer should be larger
+R smaller|IngredientStock||squash the ingredients down a bit
+R smaller|it||make it small
+R first|BrewCalendar||brew days go at the top
+R first|it||bump that to number one
+R last|BarrelsBrewed||total volume at the end is fine
+R last|KegTracker||kegs down the bottom, its not urgent
+R change|FermentationChart|reading=temperature|swap the batch graph over to temp
+R change|TaproomSales|metric=pints|count pints, not dollars, on the bar sales
+R change|IngredientStock|type=malt|only grain in the stock list please
+R change|it|days=14|stretch that to 14 days
+R other|-||whats a good name for a smoked porter
+R other|-||why did batch 212 stall
+R other|-||order 4 sacks of maris otter
+R other|-||cheers mate you're a legend

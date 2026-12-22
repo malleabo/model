@@ -1,0 +1,84 @@
+# Warehouse floor operations
+W StockLevels: Items with quantity on hand, filterable by stock status
+P StockLevels.status: all, low, out, overstocked
+P StockLevels.limit: 5..50
+W InboundTrucks: Trucks due to arrive at the docks
+P InboundTrucks.day: today, tomorrow, week
+W PickRate: Lines picked per hour over time
+P PickRate.period: shift, day, week, month
+P PickRate.style: line, bar, area
+W PickRateNumber: Current lines picked per hour as one number
+W BinMap: Floor map of aisles coloured by how full the bins are
+P BinMap.zone: ambient, chilled, frozen, hazmat
+W OpenOrders: Orders waiting in the warehouse by stage
+P OpenOrders.stage: picking, packing, staged, delayed
+W DamageLog: Feed of damaged goods reports with photos
+W ForkliftStatus: Forklifts with battery charge and who is driving
+N StockLevels||what we have on the shelves
+N StockLevels||inventory
+N StockLevels|status=low|stuff running short
+N StockLevels|status=out|empty SKUs
+N StockLevels|status=overstocked|things we've got way too much of
+N InboundTrucks||deliveries coming in
+N InboundTrucks||dock arrivals
+N InboundTrucks|day=today|today's lorries
+N InboundTrucks|day=tomorrow|what's landing tomorrow
+N PickRate||picking speed trend
+N PickRate|period=shift|picks so far this shift
+N PickRate|period=month|monthly picker productivity
+N PickRate|style=bar|picking bars
+N PickRateNumber||picks an hour right now
+N PickRateNumber||the big pick number
+N BinMap||warehouse layout
+N BinMap||racking plan
+N BinMap|zone=frozen|freezer aisles
+N BinMap|zone=hazmat|the chemical cage
+N OpenOrders||orders still in the building
+N OpenOrders|stage=packing|parcels at the pack benches
+N OpenOrders|stage=delayed|late orders
+N DamageLog||breakages
+N DamageLog||crushed pallet reports
+N ForkliftStatus||the trucks and their batteries
+N ForkliftStatus||FLT list
+R add|StockLevels|status=low|what are we about to run out of
+R add|StockLevels|status=out|need to see every sku at zero
+R add|StockLevels|status=overstocked;limit=20|20 lines were sitting on too much of
+R add|StockLevels||how many of the blue totes do we have left
+R add|InboundTrucks|day=today|whos turning up at the docks today
+R add|InboundTrucks|day=tomorrow|i want to plan the goods-in team for tomorrow, what is arriving
+R add|InboundTrucks||containers keep showing up and nobody warned me
+R add|PickRate|period=week|have the pickers got faster this week or not
+R add|PickRateNumber||just tell me picks per hour, one figure
+R add|PickRate,PickRateNumber||how quick are we picking
+R add|PickRate|period=month;style=bar|bar chart of picking for the last month pls
+R add|BinMap||wheres there still space to put pallets away
+R add|BinMap|zone=chilled|is the fridge section full
+R add|OpenOrders|stage=delayed|orders that shouldve gone out already
+R add|OpenOrders|stage=packing|whats stuck at packing
+R add|DamageLog||somebody dropped another pallet, where do those get written up
+R add|ForkliftStatus||which forklift is charged
+R add|?||agency staff hours for this month
+R add|?||how cold is it in the freezer rn
+R add|?||can i see the cctv on gate 3
+R add|?||courier prices compared side by side
+R remove|DamageLog||dont want to look at broken stuff anymore
+R remove|BinMap||lose the floor plan
+R remove|ForkliftStatus||forklifts can go, dave handles them
+R remove|it||nah take that off
+R remove|OpenOrders||we don't use the orders part here, delete it please
+R bigger|InboundTrucks||cant read the dock arrivals from my desk, blow it up a bit
+R bigger|it||make this larger
+R smaller|StockLevels||inventory is hogging the whole screen
+R smaller|PickRate||shrink the picking graph
+R first|OpenOrders||outstanding orders should be the first thing i see
+R first|it||stick that at the top
+R last|DamageLog||push breakages down to the bottom
+R last|ForkliftStatus||battery levels underneath everything else
+R change|PickRate|style=line|turn the pick chart back into a line
+R change|StockLevels|limit=40|stock list should go to 40 rows
+R change|BinMap|zone=hazmat|switch the map over to the chemicals area
+R change|it|period=day|show it by day instead
+R other|-||how do i get the night shift to stop leaving wrap on the floor
+R other|-||order 500 more euro pallets
+R other|-||why does the count never match what the system says
+R other|-||print me a pick list for order 8841

@@ -1,0 +1,83 @@
+# Music teacher's studio
+W LessonCalendar: Scheduled lessons on a calendar
+P LessonCalendar.view: day, week, month
+W NextLesson: The next student coming in and what they are working on
+W StudentList: All students with instrument and level
+P StudentList.instrument: all, piano, guitar, violin, voice
+P StudentList.level: beginner, intermediate, advanced
+W PracticeChart: Minutes students practised at home
+P PracticeChart.period: week, month, term
+P PracticeChart.style: bar, line, heatmap
+W FeesTable: Lesson fees by family and whether they are paid
+P FeesTable.status: all, paid, due, overdue
+W EarningsNumber: Income from lessons for a period
+P EarningsNumber.period: month, term, year
+W RecitalCountdown: Days left until the next recital
+W RepertoireList: Pieces each student is learning
+N LessonCalendar||my teaching schedule
+N LessonCalendar|view=day|today's lessons
+N LessonCalendar|view=week|the week's slots
+N NextLesson||who's coming in next
+N NextLesson||my next pupil
+N StudentList||my pupils
+N StudentList|instrument=piano|piano kids
+N StudentList|instrument=guitar|guitarists
+N StudentList|instrument=voice|singers
+N StudentList|level=beginner|newbies
+N StudentList|level=advanced|my strongest players
+N PracticeChart||who's been practising
+N PracticeChart|period=week|practice minutes this week
+N PracticeChart|style=heatmap|practice heat map
+N PracticeChart|period=term|home practice across the term
+N FeesTable||tuition payments
+N FeesTable|status=overdue|parents behind on fees
+N FeesTable|status=paid|families who've paid
+N FeesTable|status=due|fees to collect
+N EarningsNumber||my income
+N EarningsNumber|period=year|what I made this year
+N RecitalCountdown||days to the concert
+N RecitalCountdown||time left before the recital
+N RepertoireList||songs they're learning
+N RepertoireList||pieces in progress
+R add|NextLesson||whos next
+R add|NextLesson,LessonCalendar||what time does my next student come
+R add|LessonCalendar|view=day|do i have any gaps today
+R add|LessonCalendar|view=week|my week at a glance
+R add|LessonCalendar||i double booked two kids again yesterday
+R add|StudentList|instrument=violin|everyone who learns violin
+R add|StudentList|level=beginner;instrument=piano|piano beginners
+R add|StudentList|instrument=voice|how many singers do i teach at the moment
+R add|PracticeChart|period=week|did anybody actually practise this week or are they all fibbing
+R add|PracticeChart|style=heatmap|heatmap of home practice
+R add|PracticeChart|period=term|who has played most at home since the start of term
+R add|FeesTable|status=overdue|parents who are late paying
+R add|FeesTable||mrs chen swears she paid me and i have no idea
+R add|EarningsNumber|period=month|what have i made this month
+R add|EarningsNumber|period=year|yearly income figure for my tax man
+R add|RecitalCountdown||how long til the concert
+R add|RepertoireList||i forget which song every child is on
+R add|?||instruments i've lent out
+R add|?||exam results from the board
+R add|?||waiting list for new pupils
+R add|?||is there somewhere to see video of the lessons
+R remove|RecitalCountdown||concert's done, stop counting down
+R remove|EarningsNumber||kids can see my screen, take my earnings off
+R remove|RepertoireList||not using the song list
+R remove|StudentList||drop my roster of pupils
+R remove|it||remove that pls
+R bigger|LessonCalendar||schedule needs to be larger my eyes are bad
+R bigger|PracticeChart||enlarge the practice minutes
+R smaller|FeesTable||payments dont need that much room
+R smaller|it||too big, make it little
+R first|NextLesson||the upcoming pupil should lead the page
+R first|FeesTable||i want to see money owed first thing when i open this
+R last|RecitalCountdown||recital timer to the bottom
+R last|it||pop this one down at the end
+R change|PracticeChart|style=line|draw practice as a line
+R change|EarningsNumber|period=term|income per term rather than what its showing now
+R change|StudentList|level=advanced|narrow my pupils down to the advanced ones
+R change|it|view=month|month view on this
+R other|-||what's a good first beethoven piece
+R other|-||text jacks mum that im running late
+R other|-||how do i get teenagers to practise scales
+R other|-||thanks thats lovely

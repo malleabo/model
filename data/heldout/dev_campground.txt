@@ -1,0 +1,57 @@
+# Campground
+W SiteMap: Map of pitches coloured by whether they are free or taken
+P SiteMap.kind: all, tent, rv, cabin
+W ArrivalsList: Guests checking in
+P ArrivalsList.day: today, tomorrow, weekend
+W DeparturesList: Guests leaving today
+W OccupancyChart: Share of pitches filled over time
+P OccupancyChart.period: week, month, season
+P OccupancyChart.style: line, bar
+W BookingCalendar: Reservations laid out on a calendar
+W ShopNumber: Camp store takings
+P ShopNumber.period: today, week
+W RepairList: Things around the site that need fixing
+P RepairList.priority: all, urgent
+W ForecastCard: Weather for the coming days
+P ForecastCard.days: 1..10
+W ReviewFeed: Latest guest reviews
+R add|SiteMap|kind=tent|got a spot free for one tent?
+R add|SiteMap|kind=rv|which hookups are open for a motorhome
+R add|SiteMap||what's empty
+R add|ArrivalsList|day=tomorrow|whos turning up tomorrow
+R add|ArrivalsList|day=weekend|new folks coming in sat/sun
+R add|DeparturesList||who needs to be packed up and gone by noon
+R add|OccupancyChart|period=season|how full have we been all season
+R add|OccupancyChart||are we getting fuller or emptier
+R add|BookingCalendar||i need to see what dates people have booked
+R add|ShopNumber|period=week|how much did the little store make this week
+R add|RepairList|priority=urgent|broken stuff that cant wait
+R add|RepairList||taps, toilets, fences, whatever needs mending
+R add|ForecastCard|days=5|is it gonna rain in the next 5 days
+R add|ReviewFeed||what are campers saying about us
+R add|?||firewood left in the shed
+R add|?||fire ban level for the county
+R add|?||cleaning schedule for the shower blocks
+R add|?||how many dogs are on site
+R add|?||who hasnt paid their deposit
+R remove|ReviewFeed||enough of the guest comments, get them off
+R remove|ShopNumber||we shut the store so that total is pointless now
+R remove|ForecastCard||weather is on my phone already, dont need it here
+R remove|OccupancyChart||remove how full we are graph
+R remove|it||toss this one
+R bigger|SiteMap||map of the pitches is too small for my old eyes
+R bigger|BookingCalendar||widen the reservations calendar
+R smaller|RepairList||maintenance jobs could be a smaller box
+R smaller|it||no need for it to be so big
+R first|ArrivalsList||check ins at the top, thats what the front desk needs
+R first|it||pull that up to first place
+R last|DeparturesList||leaving guests can be down the bottom
+R last|ReviewFeed||reviews at the end of the page
+R change|SiteMap|kind=cabin|only cabins on the site map
+R change|ForecastCard|days=10|let the forecast run 10 days out
+R change|OccupancyChart|style=bar|turn the fullness line into bars
+R change|ArrivalsList|day=today|set the check-in list to today
+R other|-||move the Hendersons to pitch 14
+R other|-||what should i do about the bear that keeps coming round
+R other|-||how do we get more people in october
+R other|-||print a parking pass for site 9

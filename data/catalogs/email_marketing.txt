@@ -1,0 +1,86 @@
+# Email marketing tool
+W SubscriberCount: Total active subscribers on the mailing list
+W EngagementChart: Email engagement rate over time
+P EngagementChart.metric: opens, clicks, bounces, unsubscribes
+P EngagementChart.period: week, month, quarter
+P EngagementChart.style: line, bar
+W CampaignTable: Campaigns with their send status and results
+P CampaignTable.status: all, draft, scheduled, sent
+P CampaignTable.limit: 5..50
+W SendCalendar: Calendar of upcoming and past sends
+P SendCalendar.view: week, month
+W AudienceMap: Where subscribers are located
+P AudienceMap.region: world, europe, north_america
+W TopLinks: Most clicked links across recent emails
+P TopLinks.limit: 3..15
+W ActivityFeed: Live stream of opens, clicks and signups
+W SegmentBreakdown: Share of subscribers in each segment
+P SegmentBreakdown.style: pie, bar
+N SubscriberCount||list size
+N SubscriberCount||how many people get our emails
+N SubscriberCount||total contacts
+N EngagementChart||email performance
+N EngagementChart|metric=opens|open rate
+N EngagementChart|metric=clicks|click through rate
+N EngagementChart|metric=bounces|undelivered emails
+N EngagementChart|metric=unsubscribes|people opting out
+N EngagementChart|metric=opens;period=quarter|opens over the last three months
+N EngagementChart|style=bar|engagement bars
+N CampaignTable||newsletters
+N CampaignTable|status=draft|unfinished emails
+N CampaignTable|status=scheduled|emails queued to go out
+N CampaignTable|status=sent|past mailings
+N SendCalendar||mailing schedule
+N SendCalendar|view=week|this week's sends
+N AudienceMap||subscriber locations
+N AudienceMap|region=europe|european readers
+N AudienceMap|region=north_america|US and Canada readers
+N TopLinks||what people click on
+N TopLinks||popular urls
+N ActivityFeed||live activity
+N ActivityFeed||who just opened something
+N SegmentBreakdown||audience groups
+N SegmentBreakdown|style=pie|segment pie
+R add|SubscriberCount||how many ppl are on our list now
+R add|EngagementChart|metric=opens;period=week|did anyone actually open our stuff this week
+R add|EngagementChart|metric=unsubscribes|i feel like we're losing readers, are more people opting out lately?
+R add|EngagementChart|metric=bounces;period=month|emails that didnt get delivered, past month
+R add|EngagementChart|metric=clicks;style=bar|click rate as a bar graph pls
+R add|CampaignTable|status=draft|which newsletters did i start and never finish
+R add|CampaignTable|status=scheduled|whats queued up to go out
+R add|CampaignTable|status=sent;limit=10|last 10 mailings we did
+R add|CampaignTable||need a list of every campaign
+R add|SendCalendar,CampaignTable||when is the next email going out
+R add|SendCalendar|view=month|i'd like the whole month laid out so i can see which days we're mailing
+R add|AudienceMap|region=europe|whereabouts in europe are our readers
+R add|AudienceMap||what countries are people signing up from
+R add|TopLinks|limit=5|5 most clicked links
+R add|TopLinks||what are folks tapping on inside the emails
+R add|ActivityFeed||want to watch opens roll in after i hit send
+R add|SegmentBreakdown|style=pie|split of vips vs regulars vs new, pie please
+R add|SegmentBreakdown||how big is each audience group
+R add|?||which subject line won the a/b test
+R add|?||how much money did the black friday email bring in
+R add|?||our spam score
+R remove|AudienceMap||the world map thing is useless for us, we only sell locally
+R remove|EngagementChart|metric=bounces|stop showing me bounces
+R remove|ActivityFeed||live feed is distracting, take it off
+R remove|SegmentBreakdown||no more segments
+R remove|it||nah dont need this one anymore
+R bigger|SendCalendar||cant read the schedule its tiny
+R bigger|it||can u blow that up a bit
+R smaller|TopLinks||links list is taking up way too much room
+R smaller|SubscriberCount||shrink the subscriber total
+R first|EngagementChart|metric=opens|open rate should be the first thing i see
+R first|CampaignTable||put campaigns at the very top
+R last|ActivityFeed||activity can sit down at the bottom
+R last|it||shove it to the end
+R change|EngagementChart|period=quarter|stretch the engagement graph to cover 3 months
+R change|CampaignTable|limit=20|have the campaign list go up to 20 rows
+R change|SendCalendar|view=week|calendar just by week instead
+R change|it|style=line|a line would be better for that
+R other|-||write me a catchy subject line for our spring sale
+R other|-||why do my emails keep landing in spam
+R other|-||send the newsletter now
+R other|-||what's the best day of the week to email people?
+R add|?||people who filled in our popup form

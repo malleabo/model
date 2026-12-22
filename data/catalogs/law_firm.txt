@@ -1,0 +1,86 @@
+# Law firm case system
+W CaseTable: Cases with client, lawyer and stage
+P CaseTable.stage: all, intake, discovery, trial, closed
+P CaseTable.owner: firm, mine
+P CaseTable.limit: 5..40
+W CourtCalendar: Hearings and court dates
+P CourtCalendar.view: day, week, month
+W DeadlineList: Filing deadlines in date order
+P DeadlineList.days: 1..60
+W BillableHours: Hours billed by lawyers over a period
+P BillableHours.period: week, month, year
+P BillableHours.style: number, bar
+W UnpaidFees: Total fees clients have not paid yet
+W PracticeAreas: Active cases by area of law
+P PracticeAreas.style: pie, bar
+W DocumentFeed: Recently added or signed documents
+P DocumentFeed.kind: all, contracts, evidence, court_filings
+W ClientDirectory: Client names and contact details
+N CaseTable||our matters
+N CaseTable|owner=mine|my caseload
+N CaseTable|stage=intake|new enquiries
+N CaseTable|stage=discovery|cases gathering evidence
+N CaseTable|stage=trial|cases at trial
+N CaseTable|stage=closed|finished matters
+N CourtCalendar||hearings
+N CourtCalendar|view=day|today in court
+N CourtCalendar|view=month|court dates this month
+N DeadlineList||filing deadlines
+N DeadlineList|days=7|due in 7 days
+N DeadlineList||what's due
+N BillableHours||time billed
+N BillableHours|period=week|hours this week
+N BillableHours|style=bar|hours per lawyer in bars
+N UnpaidFees||outstanding fees
+N UnpaidFees||money clients owe
+N PracticeAreas||family versus criminal versus property
+N PracticeAreas|style=pie|type of law pie
+N DocumentFeed||latest paperwork
+N DocumentFeed|kind=contracts|signed agreements
+N DocumentFeed|kind=evidence|new exhibits
+N DocumentFeed|kind=court_filings|things filed with the court
+N ClientDirectory||client phone numbers
+N ClientDirectory||contact book
+R add|CaseTable|owner=mine|which matters am i on
+R add|CaseTable|stage=trial|anything at trial just now?
+R add|CaseTable|stage=intake;limit=10|10 newest enquiries we haven't properly opened
+R add|CaseTable|stage=closed|old cases that are wrapped up
+R add|CaseTable||every case in the firm
+R add|CourtCalendar|view=day|am i in court today
+R add|CourtCalendar|view=week|hearings this week
+R add|CourtCalendar||when do we go before the judge next
+R add|DeadlineList|days=7|what has to be filed in the next 7 days
+R add|DeadlineList||i nearly missed a filing last month and cannot let that happen again, keep the due dates in front of me
+R add|BillableHours|period=month|have i billed enough this month
+R add|BillableHours|period=year;style=bar|hours for the year, bar chart
+R add|UnpaidFees||how much are clients behind on fees
+R add|PracticeAreas||do we do more divorce or more property work
+R add|PracticeAreas|style=pie|pie of the types of law we're handling
+R add|DocumentFeed|kind=evidence|has any new evidence been uploaded
+R add|DocumentFeed||paperwork that came in lately
+R add|ClientDirectory||i need mrs okafor's phone number
+R add|?||trust account balance
+R add|?||our win rate against other firms
+R add|?||which meeting rooms are free
+R remove|PracticeAreas||practice area chart isnt useful
+R remove|UnpaidFees||fees owed is accounts' problem not mine, take it down
+R remove|ClientDirectory||dont need everybodys contact details on here
+R remove|BillableHours||stop reminding me of my hours
+R remove|it||that can disappear
+R bigger|CourtCalendar||hearing dates need to be bigger, my eyes aren't what they were
+R bigger|it||expand this one please
+R smaller|DocumentFeed||documents box is hogging the page
+R smaller|CaseTable||make the matters list more compact
+R first|DeadlineList||due dates have to be at the top
+R first|CourtCalendar|view=day|start the page with todays hearings
+R last|BillableHours||billing hours at the end
+R last|it||put it underneath the rest
+R change|CourtCalendar|view=month|flip the court diary to a monthly layout
+R change|DeadlineList|days=30|extend deadlines out to 30 days
+R change|CaseTable|owner=mine|narrow the case list to just me
+R change|it|style=bar|i'd prefer bars there
+R other|-||draft a letter to opposing counsel
+R other|-||can my client appeal after 28 days?
+R other|-||mark the henderson matter as closed
+R other|-||print this off for the partners meeting
+R add|?||conflict check results

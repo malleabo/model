@@ -1,0 +1,84 @@
+# Streaming channel studio
+W ViewersTile: People watching the stream right now
+W ViewersChart: Viewer count over time
+P ViewersChart.period: stream, week, month
+P ViewersChart.style: line, area
+W ClipTable: Clips made from the channel, ranked
+P ClipTable.sort: views, newest, shares
+P ClipTable.top: 3..25
+W ChatFeed: Live chat messages
+P ChatFeed.show: everyone, subscribers, questions
+W SubList: Channel subscribers by tier and status
+P SubList.status: new, active, lapsed, gifted
+W StreamCalendar: Planned streams for the coming weeks
+W SourcePie: Where viewers came from
+W TipsFeed: Recent tips with messages
+W FollowerGoal: Progress towards the follower target
+P FollowerGoal.look: bar, ring, number
+N ViewersTile||live count
+N ViewersTile||how many eyeballs
+N ViewersChart||viewer graph
+N ViewersChart|period=stream|ups and downs of tonights show
+N ViewersChart|period=month|four weeks of audience numbers
+N ClipTable||clips
+N ClipTable|sort=views|most watched highlights
+N ClipTable|sort=newest|freshest clips
+N ClipTable|sort=shares|moments people passed around
+N ClipTable|top=5|my five best bits
+N ChatFeed||chat
+N ChatFeed|show=questions|stuff viewers are asking me
+N ChatFeed|show=subscribers|messages from paying members
+N SubList||subs
+N SubList|status=lapsed|people whose sub ran out
+N SubList|status=gifted|gift subs
+N SubList|status=new|just subscribed
+N StreamCalendar||my streaming schedule
+N StreamCalendar||when im live next
+N SourcePie||how people find me
+N SourcePie||traffic
+N TipsFeed||donos
+N TipsFeed||latest tips
+N FollowerGoal||road to 10k
+N FollowerGoal|look=ring|follower goal circle
+R add|ViewersTile||how many ppl watching
+R add|ViewersChart|period=stream|when did everyone leave during todays stream
+R add|ViewersChart|period=week|audience over the past week
+R add|ViewersTile,ViewersChart||viewers
+R add|ClipTable|sort=views;top=10|top ten clips by views
+R add|ClipTable|sort=newest|has anyone clipped me just now
+R add|ClipTable|sort=shares|which moment went viral on socials
+R add|ChatFeed||i cant see what theyre typing while im playing
+R add|ChatFeed|show=questions|i miss half the questions people ask, collect those for me
+R add|SubList|status=new|who subbed, i want to shout them out
+R add|SubList|status=lapsed|lost subs
+R add|SubList|status=gifted|find out who got a free sub from someone
+R add|StreamCalendar||what have i got lined up for the next streams
+R add|SourcePie||are they coming from tiktok or from google
+R add|TipsFeed||did somebody donate and i forgot to say thanks
+R add|TipsFeed||tip jar with the messages
+R add|FollowerGoal||how close am i to my follower target
+R add|?||is my bitrate ok or am i dropping frames
+R add|?||what song is on
+R add|?||sponsor deals and what they pay
+R add|?||ages of my audience
+R remove|ChatFeed||chat is too toxic today, off
+R remove|ViewersTile||i dont wanna know the live number, makes me nervous
+R remove|SourcePie||where viewers come from can go
+R remove|FollowerGoal||hit the follower target already!! remove it
+R remove|it||away with it
+R bigger|ChatFeed||chat text needs way more space
+R bigger|it||make this thing larger
+R smaller|TipsFeed||donations box is a bit in your face, shrink
+R smaller|StreamCalendar||schedule could be tinier
+R first|TipsFeed||pin tips up top
+R first|ViewersChart||audience graph before everything else please
+R last|ClipTable||clips can live down at the bottom
+R last|it||send that one to the very end
+R change|FollowerGoal|look=ring|make the follower target round
+R change|ClipTable|sort=newest|order the clips by most recent
+R change|ChatFeed|show=subscribers|let only subs show in the chat box
+R change|it|style=area|fill in under the line on this
+R other|-||think of a funny title for tonight's stream
+R other|-||end the stream
+R other|-||what mic should i get under 100 quid
+R other|-||make everything purple like twitch

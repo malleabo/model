@@ -1,0 +1,87 @@
+# Trucking fleet operations
+W FleetMap: Live position of every truck
+P FleetMap.show: all, moving, idle, offline
+P FleetMap.traffic: on, off
+W LoadBoard: Table of loads with origin, destination and driver
+P LoadBoard.status: all, unassigned, transit, delivered, late
+P LoadBoard.limit: 5..50
+W OnTimeRate: Percentage of deliveries made on schedule
+P OnTimeRate.period: week, month, quarter
+W FuelChart: Fuel use across the fleet over time
+P FuelChart.metric: cost, gallons, mpg
+P FuelChart.period: week, month, year
+W DriverHours: Remaining legal driving hours per driver
+P DriverHours.under: 1..11
+W MaintenanceCalendar: Upcoming services and inspections by date
+W AlertFeed: Speeding, harsh braking and breakdown alerts
+P AlertFeed.type: all, speeding, braking, breakdown
+W TruckStatusList: Every truck with its current status
+P TruckStatusList.show: all, moving, idle, offline
+N FleetMap||where the trucks are
+N FleetMap|show=idle|parked rigs on the map
+N FleetMap|traffic=on|map with the jams drawn on
+N LoadBoard||freight
+N LoadBoard|status=unassigned|loads with no driver
+N LoadBoard|status=late|stuff running behind
+N LoadBoard|status=transit|what's out on the road
+N LoadBoard|status=delivered|completed drops
+N OnTimeRate||punctuality
+N OnTimeRate|period=month|this month's on time score
+N FuelChart||diesel
+N FuelChart|metric=cost|what we burn at the pump in dollars
+N FuelChart|metric=mpg|fuel economy trend
+N FuelChart|metric=gallons;period=year|gallons bought this year
+N DriverHours||HOS clocks
+N DriverHours||hours left before they gotta stop
+N DriverHours|under=2|drivers down to their last 2 hours
+N MaintenanceCalendar||shop schedule
+N MaintenanceCalendar||oil changes and DOT inspections coming up
+N AlertFeed||what's gone wrong on the road
+N AlertFeed|type=speeding|lead foots
+N AlertFeed|type=breakdown|trucks stuck on the shoulder
+N AlertFeed|type=braking|people slamming the brakes
+N TruckStatusList||tractor rundown
+N TruckStatusList|show=offline|units not pinging
+N TruckStatusList|show=moving|list of units rolling
+R add|FleetMap||where is everybody
+R add|FleetMap|traffic=on|map of my trucks with traffic on it
+R add|FleetMap,TruckStatusList|show=idle|whos sitting around not moving
+R add|TruckStatusList|show=offline|any units lost signal? just list em
+R add|TruckStatusList||rundown of all the tractors, no map
+R add|LoadBoard|status=unassigned|loads that still need a driver
+R add|LoadBoard|status=late;limit=20|up to 20 late loads
+R add|LoadBoard|status=transit|what are we hauling right now
+R add|OnTimeRate||customers are complaining we never show up when we say. is that true?
+R add|OnTimeRate|period=quarter|on time pct for the quarter
+R add|FuelChart|metric=cost|how much are we blowing on diesel
+R add|FuelChart|metric=mpg;period=year|mpg over the last year
+R add|DriverHours|under=3|anybody with less than 3 hrs left on the clock
+R add|DriverHours||which guys can still legally take a run tonight
+R add|MaintenanceCalendar||i keep missing service dates and then dot gets me
+R add|AlertFeed|type=speeding|whos been speeding
+R add|AlertFeed|type=breakdown|break downs
+R add|?||trailer temps for the reefers
+R add|?||toll charges by state
+R add|?||show me the weather over donner pass
+R add|?||when do everyones CDLs expire
+R remove|FuelChart||fuel graph is depressing, get it outta here
+R remove|TruckStatusList||two views of the trucks is one too many, keep the map and ditch the list
+R remove|AlertFeed||turn off all that braking and speeding noise
+R remove|OnTimeRate||dont care about the punctuality number
+R remove|it||scrap it
+R bigger|FleetMap||map needs to fill more of the screen
+R bigger|LoadBoard||stretch out the loads table so i can see the whole city names
+R smaller|MaintenanceCalendar||shop calendar could be half that size
+R smaller|it||too big, shrink it
+R first|DriverHours||hours of service at the top please, safety first
+R first|LoadBoard||freight goes above the rest
+R last|FuelChart||diesel stuff to the bottom
+R last|it||drop that one below everything
+R change|FleetMap|show=moving|only want the rolling trucks on the map
+R change|FuelChart|metric=gallons|can the fuel chart be in gallons not dollars
+R change|LoadBoard|status=all|put the load table back to showing every load
+R change|it|period=month|make that monthly
+R other|-||call Darnell and tell him to pull over
+R other|-||what's a fair rate per mile to Tulsa these days
+R other|-||assign load 4471 to truck 12
+R other|-||how come my insurance went up

@@ -1,0 +1,84 @@
+# Web analytics
+W LiveVisitors: Number of people on the site right now
+W TrafficChart: Site traffic over time
+P TrafficChart.metric: visitors, pageviews, sessions, bounce_rate
+P TrafficChart.period: day, week, month, year
+P TrafficChart.style: line, bar, area
+W TopPages: Most viewed pages
+P TopPages.limit: 3..25
+W SourcesPie: Share of traffic by where it came from
+W SourcesTable: Referring sites and channels with visit counts
+P SourcesTable.channel: all, search, social, email, direct
+W VisitorMap: World map of visitors by country
+W DeviceSplit: Visits by type of device
+P DeviceSplit.display: donut, bars
+W GoalCount: Number of completed goals such as signups
+P GoalCount.goal: signup, purchase, download, contact
+W EventFeed: Stream of recent visitor actions
+N LiveVisitors||who's on the site this second
+N LiveVisitors||people online now
+N TrafficChart||site traffic
+N TrafficChart|metric=bounce_rate|folks who leave straight away
+N TrafficChart|metric=pageviews|page hits
+N TrafficChart|metric=visitors|unique visitors
+N TrafficChart|metric=sessions|number of sessions
+N TrafficChart|period=year|traffic across the whole year
+N TrafficChart|style=area|filled in traffic graph
+N TopPages||our best pages
+N TopPages||what everyone reads
+N SourcesPie||traffic source pie
+N SourcesTable||referrers
+N SourcesTable|channel=search|visits from google
+N SourcesTable|channel=social|clicks off facebook and insta
+N SourcesTable|channel=email|newsletter traffic
+N VisitorMap||where in the world they are
+N DeviceSplit||phone vs desktop
+N DeviceSplit|display=donut|device ring
+N GoalCount||conversions
+N GoalCount|goal=signup|new signups
+N GoalCount|goal=contact|contact form submissions
+N GoalCount|goal=download|brochure downloads
+N EventFeed||what visitors are clicking
+N EventFeed||activity stream
+R add|LiveVisitors||anyone on the site atm?
+R add|TrafficChart|metric=visitors;period=month|how many ppl came by this month
+R add|TrafficChart|metric=bounce_rate|seems like everyone lands and then buggers off
+R add|TopPages|limit=5|5 most popular pages
+R add|SourcesPie,SourcesTable||where's our traffic coming from
+R add|SourcesTable|channel=social|did the instagram post bring anybody in
+R add|SourcesTable|channel=search|how are we doing on google
+R add|VisitorMap||what countries do they visit us from
+R add|DeviceSplit||are most of them on their phones
+R add|GoalCount|goal=signup|number of signups
+R add|GoalCount|goal=contact|has anyone filled in the contact form
+R add|EventFeed||let me watch what people click on
+R add|TrafficChart|period=year;style=area|shaded graph of the traffic for whole year
+R add|TopPages||which blog posts are actually getting read, i write three a week and i have no clue if anybody looks at them
+R add|SourcesTable|channel=email|newsletter clicks
+R add|TrafficChart|metric=pageviews;period=day|pageviews today
+R add|SourcesPie||a pie showing search vs social vs the rest
+R add|?||what are people typing in our search box
+R add|?||how fast do the pages load
+R add|?||ad spend vs clicks
+R add|?||can i see our competitors numbers
+R remove|DeviceSplit||mobile vs desktop is no use to me
+R remove|EventFeed||that click stream makes me feel like a creep, ditch it
+R remove|SourcesPie||kill the pie
+R remove|VisitorMap||we're local only so countries can go
+R remove|it||hide that one
+R bigger|TrafficChart||make the traffic graph full width
+R bigger|it||larger please
+R smaller|LiveVisitors||the online now number doesnt have to be so huge
+R smaller|TopPages||squash the popular pages list a bit
+R first|GoalCount||conversions at the top, thats what my boss asks about
+R first|it||move it up to the start
+R last|SourcesTable||shove referrers to the end
+R last|VisitorMap||world map, lowest spot
+R change|DeviceSplit|display=bars|phones and laptops as bars not a ring
+R change|TrafficChart|metric=sessions|count sessions in the traffic graph instead
+R change|TopPages|limit=20|show 20 pages in that ranking
+R change|it|style=bar|bars would be clearer on this
+R other|-||why did visits tank on tuesday
+R other|-||email me this every monday
+R other|-||how do i rank higher on google
+R other|-||whats a good bounce rate for a bakery site

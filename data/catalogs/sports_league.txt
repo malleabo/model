@@ -1,0 +1,84 @@
+# Amateur football league organiser
+W StandingsTable: Teams ranked by points
+P StandingsTable.division: premier, first, second
+W PointsRace: Chart of each team's points as the season goes on
+P PointsRace.teams: 2..12
+W FixtureCalendar: Upcoming matches by date
+P FixtureCalendar.span: week, month, season
+W ResultsFeed: Final scores as they are reported
+W TopPlayers: Players ranked by a chosen statistic
+P TopPlayers.stat: goals, assists, cleansheets
+P TopPlayers.limit: 3..25
+W DisciplineTable: Yellow and red cards and current bans
+P DisciplineTable.card: all, yellow, red
+W PitchMap: Map of grounds used by the league
+P PitchMap.status: all, playable, closed
+W RefereeRoster: Which referee is assigned to which match
+P RefereeRoster.show: all, unassigned
+N StandingsTable||the league table
+N StandingsTable|division=premier|top flight rankings
+N StandingsTable|division=second|bottom division positions
+N StandingsTable|division=first|division one table
+N PointsRace||title race
+N PointsRace||points over the season
+N FixtureCalendar||upcoming games
+N FixtureCalendar|span=week|this week's matches
+N FixtureCalendar|span=season|the whole season's fixtures
+N FixtureCalendar|span=month|games this month
+N ResultsFeed||scores
+N ResultsFeed||how the games finished
+N TopPlayers|stat=goals|leading scorers
+N TopPlayers|stat=assists|best playmakers
+N TopPlayers|stat=cleansheets|goalies with the most shutouts
+N TopPlayers||player leaderboard
+N DisciplineTable||bookings and suspensions
+N DisciplineTable|card=red|sendings off
+N DisciplineTable|card=yellow|yellows
+N PitchMap||where the grounds are
+N PitchMap|status=closed|waterlogged pitches
+N PitchMap|status=playable|fields we can use
+N RefereeRoster||ref assignments
+N RefereeRoster|show=unassigned|matches without a ref
+N RefereeRoster||officials rota
+R add|StandingsTable||whos top
+R add|StandingsTable|division=second|where does everybody sit in division two
+R add|StandingsTable,PointsRace||how far ahead are the leaders on points
+R add|PointsRace|teams=4|top 4 clubs' points week by week, drawn as a graph
+R add|PointsRace||has anyone been catching up since christmas
+R add|FixtureCalendar|span=week|games this wk
+R add|FixtureCalendar|span=season|parents keep asking me for dates so id like every match from now till the season ends
+R add|ResultsFeed||did the saturday scores come in yet
+R add|ResultsFeed||final scores
+R add|TopPlayers|stat=goals;limit=10|10 best strikers by goals
+R add|TopPlayers|stat=assists|who sets up the most goals
+R add|TopPlayers|stat=cleansheets|golden glove contenders
+R add|DisciplineTable|card=red|who got sent off
+R add|DisciplineTable||need to know if a lad is banned before his manager picks him
+R add|PitchMap|status=closed|which pitches are frozen or flooded
+R add|PitchMap||how do away teams find the grounds
+R add|RefereeRoster|show=unassigned|games that still have no ref!!
+R add|?||which clubs havent paid the league fee
+R add|?||weather forecast for sunday
+R add|?||injured players
+R add|?||ticket sales for the cup final
+R remove|PointsRace||that squiggly points graph confuses everybody, drop it
+R remove|PitchMap||everyone knows where the fields are, lose the map
+R remove|RefereeRoster||refs off my screen please
+R remove|DisciplineTable||dont show cards
+R remove|it||delete
+R bigger|StandingsTable||make the table massive, its going on the clubhouse telly
+R bigger|it||bigger
+R smaller|TopPlayers||scorers list takes half the page, tone it down
+R smaller|ResultsFeed||results could be narrower
+R first|FixtureCalendar||next matches go before anything else
+R first|it||can you pull that to the start
+R last|DisciplineTable||bookings at the foot of the page
+R last|PitchMap||shove the grounds map to the end
+R change|TopPlayers|limit=5|cut the scoring chart to just 5 names
+R change|StandingsTable|division=premier|flip the rankings over to the premier division
+R change|PitchMap|status=playable|only leave the pitches we can actually play on
+R change|it|span=month|show me a month on that instead
+R other|-||who do you think will win the cup
+R other|-||postpone rovers vs athletic to next sunday
+R other|-||explain the offside rule to my wife
+R other|-||print the table for the notice board

@@ -1,0 +1,84 @@
+# API platform usage
+W RequestChart: API calls over time
+P RequestChart.range: hour, day, week, month
+P RequestChart.style: line, area, bar
+W ErrorTable: Failed calls grouped by endpoint and error code
+P ErrorTable.kind: all, client, server
+W LatencyStat: Typical response time as one number
+P LatencyStat.percentile: p50, p95, p99
+W QuotaMeter: How much of the plan's monthly allowance is used
+W KeyList: API keys with owner and when each was last used
+P KeyList.status: all, active, revoked
+W TopCustomers: Customers making the most calls
+P TopCustomers.limit: 3..25
+W RegionMap: World map of where calls come from
+W StatusFeed: Outage and maintenance announcements
+W SpendChart: Usage charges by month
+N RequestChart||traffic
+N RequestChart||request volume
+N RequestChart||how much are we getting hit
+N RequestChart||throughput trend
+N RequestChart|range=hour|traffic in the last 60 minutes
+N RequestChart|range=hour|what's hitting us right now
+N RequestChart|range=day|today's traffic
+N RequestChart|range=day|volume over the last 24 hours
+N RequestChart|range=week|traffic these past seven days
+N RequestChart|range=week|this week's hits
+N RequestChart|range=month|traffic for the last 30 days
+N RequestChart|range=month|monthly request volume
+N RequestChart|style=line|traffic as a simple trend line
+N RequestChart|style=line|plain line of hits
+N RequestChart|style=area|traffic as a filled curve
+N RequestChart|style=area|shaded volume graph
+N RequestChart|style=bar|traffic in columns
+N RequestChart|style=bar|hits as a histogram
+N ErrorTable||what's breaking
+N ErrorTable||failures by route
+N ErrorTable||bad responses
+N ErrorTable||exceptions to debug
+N ErrorTable|kind=client|4xx responses
+N ErrorTable|kind=client|bad requests and 404s
+N ErrorTable|kind=client|mistakes on the caller's side
+N ErrorTable|kind=server|5xx responses
+N ErrorTable|kind=server|500s and timeouts
+N ErrorTable|kind=server|failures that are our fault
+N LatencyStat||how fast are we responding
+N LatencyStat||speed of the api
+N LatencyStat||are we slow
+N LatencyStat||round trip in milliseconds
+N LatencyStat|percentile=p50|median latency
+N LatencyStat|percentile=p50|speed for the average call
+N LatencyStat|percentile=p95|95th percentile latency
+N LatencyStat|percentile=p95|slowest five percent
+N LatencyStat|percentile=p99|tail latency
+N LatencyStat|percentile=p99|worst one percent of calls
+N QuotaMeter||how close are we to the limit
+N QuotaMeter||calls left before we get capped
+N QuotaMeter||remaining credits
+N QuotaMeter||rate cap headroom
+N KeyList||access tokens
+N KeyList||credentials
+N KeyList||who has a token
+N KeyList||secrets we've issued
+N KeyList|status=active|live tokens
+N KeyList|status=active|credentials that still work
+N KeyList|status=revoked|disabled tokens
+N KeyList|status=revoked|credentials we killed
+N TopCustomers||heaviest users
+N TopCustomers||who's hammering us
+N TopCustomers||biggest accounts by volume
+N TopCustomers||power users
+N TopCustomers|limit=5|five heaviest accounts
+N TopCustomers|limit=10|ten biggest consumers
+N RegionMap||traffic by country
+N RegionMap||where in the globe are our users
+N RegionMap||geographic breakdown
+N RegionMap||geo view
+N StatusFeed||incidents
+N StatusFeed||is anything down
+N StatusFeed||planned downtime
+N StatusFeed||service health updates
+N SpendChart||our bill
+N SpendChart||what are we paying
+N SpendChart||cost trend
+N SpendChart||invoices over the year

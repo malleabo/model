@@ -1,0 +1,56 @@
+# API platform usage
+W RequestChart: API calls over time
+P RequestChart.range: hour, day, week, month
+P RequestChart.style: line, area, bar
+W ErrorTable: Failed calls grouped by endpoint and error code
+P ErrorTable.kind: all, client, server
+W LatencyStat: Typical response time as one number
+P LatencyStat.percentile: p50, p95, p99
+W QuotaMeter: How much of the plan's monthly allowance is used
+W KeyList: API keys with owner and when each was last used
+P KeyList.status: all, active, revoked
+W TopCustomers: Customers making the most calls
+P TopCustomers.limit: 3..25
+W RegionMap: World map of where calls come from
+W StatusFeed: Outage and maintenance announcements
+W SpendChart: Usage charges by month
+R add|RequestChart|range=day|how much traffic did we get today
+R add|RequestChart|range=hour|calls in the last hour, looks spiky to me
+R add|RequestChart||is usage going up
+R add|ErrorTable|kind=server|500s
+R add|ErrorTable||whats failing
+R add|LatencyStat|percentile=p99|our slowest 1 percent, p99 or whatever its called
+R add|LatencyStat||how fast are we answering
+R add|QuotaMeter||are we about to hit our limit
+R add|KeyList|status=revoked|tokens that have been turned off
+R add|KeyList||who in the company has a key and are they even using it
+R add|TopCustomers|limit=5|the 5 heaviest users
+R add|RegionMap||which countries are hitting us
+R add|StatusFeed||any downtime posted recently?
+R add|SpendChart||what is this costing us each month
+R add|?||open support tickets
+R add|?||new signups to the developer portal
+R add|?||which sdk versions are people on
+R add|?||webhook deliveries that didnt arrive
+R add|?||show the deploys we shipped, i want to know what went live when
+R remove|RegionMap||world map is pretty but useless, remove
+R remove|KeyList||the keys shouldnt be visible in a demo
+R remove|SpendChart||finance handles charges so kill that graph
+R remove|StatusFeed||outage news can disappear
+R remove|it||yeah i dont need that anymore
+R bigger|ErrorTable||failures table should be a lot bigger
+R bigger|RequestChart||cant make out the spikes in the traffic graph, make it larger
+R smaller|QuotaMeter||the allowance gauge doesnt deserve that much space
+R smaller|it||shrink this down
+R first|ErrorTable||errors to the front, thats what i check every morning
+R first|LatencyStat||response time number goes at the top
+R last|TopCustomers||drop heavy users down to the bottom
+R last|it||that can go last
+R change|RequestChart|range=week|zoom the traffic chart out to a week
+R change|LatencyStat|percentile=p95|use p95 for the response time instead
+R change|ErrorTable|kind=client|only 4xx in the errors table
+R change|it|style=area|fill that in as an area chart
+R other|-||raise our rate limit to 10k
+R other|-||why did everything time out on sunday
+R other|-||how do i paginate results in python
+R other|-||generate a new key for the mobile team

@@ -1,0 +1,88 @@
+# Dental clinic front desk
+W AppointmentCalendar: Booked appointments laid out on a calendar
+P AppointmentCalendar.view: day, week, month
+P AppointmentCalendar.provider: all, dentist, hygienist, orthodontist
+W AppointmentList: Upcoming appointments as a plain list
+P AppointmentList.status: all, confirmed, unconfirmed, cancelled
+P AppointmentList.limit: 5..40
+W NoShowRate: Share of appointments patients missed
+P NoShowRate.period: week, month, quarter
+W RecallTable: Patients due or overdue for a checkup
+P RecallTable.overdueMonths: 1..24
+W ClaimsTable: Insurance claims and their current state
+P ClaimsTable.status: all, submitted, approved, denied
+W TreatmentMix: Breakdown of procedures performed
+P TreatmentMix.chart: pie, bar
+P TreatmentMix.metric: count, revenue
+W ChairUsage: How full each treatment room is today
+W PatientMessages: Incoming messages from patients
+P PatientMessages.filter: all, unread, urgent
+N AppointmentCalendar||the diary
+N AppointmentCalendar|view=day|today's page of the appointment book
+N AppointmentCalendar|provider=hygienist|cleaning column
+N AppointmentCalendar|provider=orthodontist|braces days
+N AppointmentCalendar|view=month|the month at a glance
+N AppointmentList||who's coming in next
+N AppointmentList|status=unconfirmed|patients who never replied to the reminder
+N AppointmentList|status=cancelled|dropped slots
+N AppointmentList|status=confirmed|definite bookings
+N NoShowRate||DNAs
+N NoShowRate|period=quarter|missed visits over three months
+N NoShowRate|period=week|this week's no show percentage
+N RecallTable||six month checkups due
+N RecallTable||people we havent seen in ages
+N RecallTable|overdueMonths=12|a year late for a cleaning
+N ClaimsTable||insurance paperwork
+N ClaimsTable|status=denied|rejected claims
+N ClaimsTable|status=approved|claims the insurer said yes to
+N ClaimsTable|status=submitted|claims we're waiting to hear on
+N TreatmentMix||what work we do most
+N TreatmentMix|metric=revenue|which procedures bring in the money
+N TreatmentMix|chart=pie|pie of fillings, crowns and so on
+N ChairUsage||surgeries in use
+N ChairUsage||operatory occupancy
+N PatientMessages||inbox
+N PatientMessages|filter=urgent|toothache emergencies
+N PatientMessages|filter=unread|messages nobody opened yet
+R add|AppointmentCalendar,AppointmentList||what have we got booked in
+R add|AppointmentCalendar|view=week;provider=hygienist|hygienists diary for the week
+R add|AppointmentCalendar|view=day|open up todays schedule
+R add|AppointmentList|limit=10|next 10 patients in a list
+R add|AppointmentList|status=unconfirmed|who hasnt confirmed yet
+R add|AppointmentList|status=cancelled|any cancellations i could fill
+R add|NoShowRate||people just dont turn up lately and its killing us
+R add|NoShowRate|period=quarter|no shows this quarter?
+R add|RecallTable||who needs to come back for a cleaning
+R add|RecallTable|overdueMonths=18|patients at least 18 months late for their checkup
+R add|ClaimsTable|status=denied|claims that got knocked back
+R add|ClaimsTable||where are we with delta dental and the rest of the insurers
+R add|TreatmentMix||do we do more crowns or fillings
+R add|TreatmentMix|metric=revenue;chart=bar|bar chart, which treatments earn the most
+R add|ChairUsage||is there an empty room right now
+R add|PatientMessages|filter=unread|unread msgs
+R add|PatientMessages|filter=urgent|i need see if some patient wrote with strong pain
+R add|?||how many gloves and masks are left
+R add|?||lab work, like when the crowns arrive back
+R add|?||Which staff are on holiday next week?
+R add|?||xrays waiting for review
+R remove|TreatmentMix||the procedures chart can go, dr patel never looks at it
+R remove|AppointmentList||we have the diary already so drop the list of upcoming patients
+R remove|ChairUsage||hide room occupancy
+R remove|ClaimsTable||billing handles insurance now, i dont want it on here
+R remove|it||delete this one
+R bigger|AppointmentCalendar||the diary is tiny!! make it larger
+R bigger|it||give that more space
+R smaller|NoShowRate||missed appointment number doesnt need to be that huge
+R smaller|PatientMessages||make the inbox more compact
+R first|PatientMessages||patient messages above everything else
+R first|RecallTable||put overdue checkups at the very top, i'm phoning them all today
+R last|TreatmentMix||shove the treatment breakdown to the bottom
+R last|it||that can live down the bottom
+R change|AppointmentCalendar|view=month|zoom the diary out to the whole month
+R change|TreatmentMix|chart=pie|turn procedures into a pie
+R change|ClaimsTable|status=submitted|only show claims still pending in the insurance table
+R change|it|provider=dentist|filter it to just the dentists
+R other|-||can i take ibuprofen after an extraction
+R other|-||reschedule mrs lindqvist to thursday at 3
+R other|-||print the consent forms
+R other|-||how do we get more kids as patients

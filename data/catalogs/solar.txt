@@ -1,0 +1,88 @@
+# Solar installation company
+W InstallCalendar: Crew installs scheduled by date
+P InstallCalendar.view: week, month
+P InstallCalendar.crew: all, north, south
+W JobMap: Job sites plotted on a map
+P JobMap.stage: all, survey, install, complete
+W JobTable: Jobs with customer, system size and stage
+P JobTable.stage: all, survey, install, complete
+P JobTable.limit: 5..40
+W PermitTracker: Permit applications and utility approvals
+P PermitTracker.status: all, pending, approved, rejected
+W OutputChart: Energy produced by installed systems
+P OutputChart.period: day, month, year
+P OutputChart.style: line, area, bar
+W InstalledCapacity: Total kilowatts installed to date
+W PanelStock: Panels, inverters and batteries in the warehouse
+P PanelStock.item: all, panels, inverters, batteries
+W QuoteList: Quotes sent to homeowners
+P QuoteList.status: sent, signed, expired
+W FaultAlerts: Live alerts from systems that stopped working properly
+P FaultAlerts.severity: any, minor, major
+N InstallCalendar||crew schedule
+N InstallCalendar|crew=north|what the northern guys are doing
+N InstallCalendar|view=month|roofs booked this month
+N JobMap||sites on a map
+N JobMap|stage=survey|pins for houses to measure up
+N JobTable||customer jobs
+N JobTable|stage=install|roofs in progress
+N JobTable|stage=complete|finished homes
+N PermitTracker||city paperwork
+N PermitTracker|status=pending|applications stuck at the county
+N PermitTracker|status=rejected|permits that got turned down
+N PermitTracker|status=approved|jobs cleared to start
+N OutputChart||generation
+N OutputChart|period=day|kwh made today
+N OutputChart|period=year;style=bar|yearly production bars
+N InstalledCapacity||total kW on roofs
+N InstalledCapacity||how much solar we've put up
+N PanelStock||warehouse kit
+N PanelStock|item=batteries|powerwalls on the shelf
+N PanelStock|item=inverters|inverters left
+N QuoteList||proposals
+N QuoteList|status=signed|homeowners who said yes
+N QuoteList|status=expired|offers that ran out
+N FaultAlerts||systems acting up
+N FaultAlerts|severity=major|arrays that are fully down
+R add|InstallCalendar|view=week|which roofs are we on this week
+R add|InstallCalendar|crew=south|south crew schedule
+R add|InstallCalendar||customers keep phoning to ask when we're coming and i have to go find the whiteboard
+R add|JobMap||where are all our jobs
+R add|JobMap|stage=survey|map of the site surveys so i can drive them in one loop
+R add|JobTable|stage=install|jobs being installed atm
+R add|JobTable,JobMap|stage=complete|which homes are finished
+R add|PermitTracker|status=pending|what's stuck with the city
+R add|PermitTracker|status=rejected|did any permit get refused
+R add|OutputChart|period=month|how much power did our systems make this month
+R add|OutputChart|period=day;style=area|todays kwh, filled in graph
+R add|InstalledCapacity||total kw we ever put up, one number
+R add|PanelStock|item=panels|do we have enough panels for next week or not
+R add|PanelStock|item=inverters|inverter stock
+R add|QuoteList|status=sent|quotes people havent answered
+R add|QuoteList|status=signed|who signed
+R add|FaultAlerts|severity=major|if a customers system dies i want to know before they do
+R add|?||cloud cover for tomorrow
+R add|?||federal tax credit amounts per customer
+R add|?||van mileage
+R add|?||who on the crew has ladder safety training
+R remove|InstalledCapacity||that total kilowatts number is just bragging, get rid
+R remove|QuoteList||sales have their own system for proposals so take them off
+R remove|PanelStock||warehouse stuff doesn't belong here
+R remove|JobMap||no map please, the table of jobs does it for me
+R remove|it||please to delete this one
+R bigger|InstallCalendar||crew calendar has to be bigger, its on the office tv
+R bigger|it||expand that
+R smaller|OutputChart||energy graph smaller thx
+R smaller|PermitTracker||permits dont need so much space
+R first|FaultAlerts||broken systems at the top always
+R first|it||pin that one to the top
+R last|InstalledCapacity||total installed goes at the bottom
+R last|QuoteList||move proposals to last place
+R change|OutputChart|period=year|energy chart for the year rather than today
+R change|InstallCalendar|crew=north|just the north team on the install calendar
+R change|JobTable|limit=30|let the jobs table go up to 30 rows
+R change|it|status=approved|only the approved ones in there
+R other|-||is it worth putting panels on a north facing roof
+R other|-||order 40 more panels from the usual place
+R other|-||how do i talk a customer out of cancelling
+R other|-||move the garcia install to friday

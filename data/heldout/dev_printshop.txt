@@ -1,0 +1,56 @@
+# Print shop
+W JobBoard: Print jobs grouped by stage
+P JobBoard.stage: all, proofing, printing, finishing, ready
+W DueCalendar: Job deadlines on a calendar
+W PaperStock: Paper and card on the shelves by type
+P PaperStock.level: all, low
+W InkLevels: Ink and toner remaining in each machine
+P InkLevels.style: bars, dials
+W SalesFigure: Total sales as one number
+P SalesFigure.period: today, week, month
+W QuoteTable: Quotes sent to customers and whether they were accepted
+P QuoteTable.status: all, open, accepted, declined
+P QuoteTable.limit: 5..40
+W PressUptime: Hours each press ran versus sat idle
+P PressUptime.period: day, week, month
+W ReprintList: Jobs that had to be run again and the reason
+R add|JobBoard|stage=proofing|whats still sat with customers waiting on proof approval
+R add|JobBoard|stage=ready|anything done and waiting for pickup?
+R add|JobBoard||how far along are the jobs
+R add|DueCalendar||what has to be out the door by friday
+R add|DueCalendar||i keep missing deadlines
+R add|PaperStock|level=low|which paper do we need to reorder
+R add|PaperStock||how much 350gsm silk have we got left
+R add|InkLevels||is the magenta about to run out
+R add|SalesFigure|period=today|takings so far today
+R add|SalesFigure|period=month|how much did we sell this month, one number is enough
+R add|QuoteTable|status=open|prices we gave out that nobody has replied to
+R add|QuoteTable|status=declined|jobs we lost on price
+R add|PressUptime|period=week|was the heidelberg actually running much this week or just sitting there
+R add|ReprintList||stuff we messed up and had to do twice
+R add|?||courier tracking for parcels we sent
+R add|?||when are the machines next getting serviced
+R add|?||who's in the shop this week, staff wise
+R add|?||electricity useage of the presses
+R add|?||visitors on our website
+R remove|InkLevels||scrap the toner readout, the machine beeps anyway
+R remove|QuoteTable||quotes dont need to be here
+R remove|PressUptime||could you take down the press hours
+R remove|ReprintList||hide the reprints before the boss walks in
+R remove|SalesFigure||i do not want customers seeing our sales total, delete
+R bigger|JobBoard||more room for the jobs please, theyre all scrunched up
+R bigger|it||double the size of this
+R smaller|PaperStock||paper shelf list can be half the size
+R smaller|it||make that a bit littler
+R first|DueCalendar||deadlines up top
+R first|JobBoard||job stages before anything else on here
+R last|SalesFigure||sales total to the very bottom
+R last|ReprintList||redo jobs can sit last
+R change|InkLevels|style=dials|i'd rather have dials for the ink
+R change|JobBoard|stage=finishing|narrow the job board to whats being cut and folded
+R change|QuoteTable|limit=15|trim the quotes to 15 rows
+R change|it|period=month|go by month on that
+R other|-||print 500 flyers for the school fair
+R other|-||whats a fair price for business cards these days
+R other|-||make the background dark
+R other|-||can you design me a logo

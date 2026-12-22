@@ -1,0 +1,89 @@
+# Sales CRM
+W PipelineBoard: Deals in columns by stage
+P PipelineBoard.owner: me, team
+W PipelineFunnel: Funnel of deal counts or value at each stage
+P PipelineFunnel.metric: count, value
+W DealTable: Sortable table of deals
+P DealTable.status: open, won, lost, stalled
+P DealTable.sort: value, close, age
+P DealTable.limit: 5..50
+W QuotaProgress: Closed revenue against target
+P QuotaProgress.period: month, quarter, year
+P QuotaProgress.owner: me, team
+W TaskList: Follow-ups and to-dos for each contact
+P TaskList.due: today, week, overdue
+W LeadSources: Where new leads come from
+P LeadSources.chart: pie, bar
+W MeetingCalendar: Booked calls and demos
+P MeetingCalendar.view: day, week
+W AccountMap: Customers plotted by location
+W ActivityFeed: Recent emails, calls and notes across accounts
+P ActivityFeed.type: all, email, call, note
+N PipelineBoard||my kanban of deals
+N PipelineBoard|owner=team|everybody's deals by stage
+N PipelineFunnel||conversion between stages
+N PipelineFunnel|metric=value|dollars sitting in each stage
+N PipelineFunnel|metric=count|number of opps per stage
+N DealTable|status=open|live opportunities
+N DealTable|status=lost|ones that got away
+N DealTable|status=stalled|deals gone quiet
+N DealTable|status=won|closed won
+N DealTable|sort=value|biggest fish
+N QuotaProgress||how close we are to target
+N QuotaProgress|owner=me|my number
+N QuotaProgress|period=quarter|Q attainment
+N TaskList||follow ups
+N TaskList|due=today|who i gotta ring today
+N TaskList|due=overdue|chasers i forgot
+N LeadSources||where prospects find us
+N LeadSources|chart=pie|slices of inbound by channel
+N MeetingCalendar||demos booked
+N MeetingCalendar|view=day|today's calls
+N AccountMap||client locations
+N AccountMap||territory view
+N ActivityFeed||touchpoints
+N ActivityFeed|type=call|call log
+N ActivityFeed|type=email|emails sent back and forth
+N ActivityFeed|type=note|jottings from reps
+R add|PipelineBoard,PipelineFunnel||wheres everything at in the pipeline
+R add|PipelineBoard|owner=me|my deals laid out in columns
+R add|PipelineFunnel|metric=count|at what stage do we lose most of them
+R add|PipelineFunnel|metric=value|funnel by $ value
+R add|DealTable|status=stalled|deals that have gone cold
+R add|DealTable|status=open;sort=value;limit=10|ten biggest open deals, 10 max
+R add|DealTable|status=open;sort=close|whats closing soonest
+R add|DealTable|status=lost|show me what we lost
+R add|QuotaProgress|owner=me|am i gonna hit my number
+R add|QuotaProgress|period=quarter;owner=team|team vs target this qtr
+R add|TaskList|due=overdue|i know i forgot to get back to a few people, who was it
+R add|TaskList|due=today|who do i need to chase today
+R add|LeadSources||is linkedin actually bringing us anybody
+R add|MeetingCalendar|view=week|demos this week
+R add|AccountMap||flying to denver in march, which customers are near there
+R add|ActivityFeed|type=call|recent calls
+R add|ActivityFeed||last contact we had with acme
+R add|?||commission i've earned
+R add|?||what are competitors charging, put it up here
+R add|?||webinar signups
+R add|?||contracts out for signature
+R remove|AccountMap||we sell on zoom so a customer map is useless
+R remove|LeadSources||marketing can worry about where leads come from. off my screen
+R remove|PipelineFunnel||one pipeline is enough, drop the funnel
+R remove|QuotaProgress||pls hide the target thing its stressing me out
+R remove|it||remove
+R bigger|PipelineBoard||deal columns are all squished, give them more room
+R bigger|DealTable||make deals table full width
+R smaller|MeetingCalendar||demo calendar smaller pls
+R smaller|it||bit less of that, its massive
+R first|TaskList||follow ups before all else
+R first|it||this belongs at the top
+R last|ActivityFeed||email and call history to the bottom
+R last|LeadSources||lead channels can be the last thing on the page
+R change|PipelineBoard|owner=team|show the whole team's deals on the board not only mine
+R change|DealTable|status=won|flip the deal table to the ones we won
+R change|QuotaProgress|period=year|target for the full year instead of the month
+R change|it|chart=bar|bars would be easier to read than that pie
+R other|-||write me a cold email for a dentist
+R other|-||what discount can i offer without asking dave
+R other|-||mark the henderson deal as won!!
+R other|-||why is nobody answering my calls

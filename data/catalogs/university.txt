@@ -1,0 +1,85 @@
+# University course administration
+W EnrolmentNumber: Total students registered this term
+W EnrolmentChart: Student registrations broken down by a chosen grouping
+P EnrolmentChart.by: department, year, course
+P EnrolmentChart.style: bar, pie, line
+W CourseTable: Courses with lecturer, seats taken and capacity
+P CourseTable.status: all, open, full, cancelled
+P CourseTable.level: undergraduate, postgraduate
+W Timetable: Lectures and seminars laid out by day and hour
+P Timetable.span: day, week
+W ExamCalendar: Dates and halls for upcoming exams
+W GradeDistribution: How marks are spread across students
+P GradeDistribution.scale: letter, percent
+W MissingWorkList: Assignments that students have not handed in
+P MissingWorkList.weeks: 1..12
+W AtRiskList: Students flagged for poor attendance or low marks
+P AtRiskList.reason: any, attendance, grades
+W NoticeFeed: Announcements from departments and the registry
+N EnrolmentNumber||headcount
+N EnrolmentNumber||how many students we have
+N EnrolmentChart||sign-up breakdown
+N EnrolmentChart|by=department|students per department
+N EnrolmentChart|by=year|first years versus second years and so on
+N EnrolmentChart|by=course|uptake for each module
+N EnrolmentChart|style=pie|registration pie
+N CourseTable||module list
+N CourseTable|status=full|classes with no seats left
+N CourseTable|status=open|modules still taking people
+N CourseTable|status=cancelled|dropped courses
+N CourseTable|level=postgraduate|masters modules
+N CourseTable|level=undergraduate|bachelor's classes
+N Timetable||class schedule
+N Timetable|span=day|today's lectures
+N Timetable|span=week|the teaching week
+N ExamCalendar||finals dates
+N ExamCalendar||when and where exams happen
+N GradeDistribution||spread of marks
+N GradeDistribution|scale=letter|As, Bs and Cs
+N MissingWorkList||late essays
+N AtRiskList||students we're worried about
+N AtRiskList|reason=attendance|people who don't turn up
+N AtRiskList|reason=grades|students close to failing
+N NoticeFeed||registry news
+R add|EnrolmentNumber||total number of students this term?
+R add|EnrolmentChart,EnrolmentNumber||how is registration looking
+R add|EnrolmentChart|by=department|which departments are attracting the most students
+R add|EnrolmentChart|by=year;style=pie|a pie of first years, second years etc
+R add|CourseTable|status=full|what classes are completely booked out
+R add|CourseTable|status=open;level=postgraduate|masters modules that still have places
+R add|CourseTable|status=cancelled|students keep emailing me about courses that arent running anymore and i have nothing to check against
+R add|CourseTable||who teaches what
+R add|Timetable|span=day|where is everyone lecturing today
+R add|Timetable||clashes between seminars are driving me mad, i need to see the hours
+R add|ExamCalendar||when do finals start
+R add|ExamCalendar||exam halls + dates
+R add|GradeDistribution|scale=letter|how many got an A
+R add|GradeDistribution||are the marks bunched up in the middle
+R add|MissingWorkList|weeks=3|essays not handed in over the last 3 weeks
+R add|AtRiskList|reason=attendance|kids who never show up to class
+R add|NoticeFeed||anything new from the registry
+R add|?||how many dorm rooms are free
+R add|?||tuition fees not yet paid
+R add|?||library books that never came back
+R add|?||please to show me the scholarship applications
+R remove|EnrolmentChart||lose the registration graph
+R remove|NoticeFeed||too many announcements, i dont read them
+R remove|GradeDistribution||marks are confidential so they shouldnt be on this screen
+R remove|ExamCalendar||exams are over, clear them away
+R remove|it||dont want this one
+R bigger|Timetable||the schedule is tiny, give it more room
+R bigger|CourseTable||stretch out the module list so the lecturer names fit
+R smaller|EnrolmentNumber||headcount doesnt need to be so huge
+R smaller|it||shrink that down
+R first|AtRiskList||struggling students at the top please, thats the priority
+R first|ExamCalendar||move the finals dates above everything
+R last|NoticeFeed||news can sit at the very end
+R last|it||send this one to the bottom
+R change|GradeDistribution|scale=percent|marks in percentages not letters
+R change|EnrolmentChart|by=course|split the enrollment graph by module instead
+R change|AtRiskList|reason=grades|on the worry list just keep those with bad marks
+R change|it|style=line|could that be a line instead
+R other|-||email all second years about the strike
+R other|-||is 40 percent a pass in scotland
+R other|-||enrol Maria Lopez in chemistry 201
+R other|-||make everything dark mode

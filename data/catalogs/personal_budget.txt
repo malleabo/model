@@ -1,0 +1,86 @@
+# Personal budget
+W LeftToSpend: Money remaining in the budget
+P LeftToSpend.period: week, month
+W SpendingDonut: Spending split by category
+P SpendingDonut.period: week, month, year
+W SpendingTrend: Spending over time
+P SpendingTrend.category: all, groceries, eating_out, transport, fun, home
+P SpendingTrend.months: 1..12
+P SpendingTrend.style: line, bar
+W TransactionList: Individual payments in and out
+P TransactionList.category: all, groceries, eating_out, transport, fun, home
+P TransactionList.direction: in, out
+W BillCalendar: Calendar of bills and when they are due
+W SavingsGoals: Progress towards savings goals
+P SavingsGoals.display: bars, rings
+W IncomeVsSpending: Money in compared with money out per month
+W SubscriptionList: Recurring subscriptions and their cost
+W AccountBalance: Current balance of an account
+P AccountBalance.account: checking, savings, credit_card
+N LeftToSpend||what i've got left
+N LeftToSpend|period=week|money til sunday
+N SpendingDonut||where my money goes
+N SpendingDonut|period=year|the year's spending by type
+N SpendingTrend||my spending over time
+N SpendingTrend|category=eating_out|what i spend on takeaways
+N SpendingTrend|category=transport|petrol and trains month to month
+N SpendingTrend|category=groceries|food shop costs
+N TransactionList||everything i paid for
+N TransactionList|direction=in|money that came in
+N TransactionList|category=home|ikea and other house stuff i bought
+N TransactionList|category=fun|nights out and gigs
+N BillCalendar||when bills are due
+N BillCalendar||rent and electric dates
+N SavingsGoals||holiday fund
+N SavingsGoals||how close i am to my goals
+N SavingsGoals|display=rings|savings circles
+N IncomeVsSpending||earnings against outgoings
+N IncomeVsSpending||am i in the red
+N SubscriptionList||netflix and all that
+N SubscriptionList||monthly memberships
+N AccountBalance||bank balance
+N AccountBalance|account=credit_card|what's on the credit card
+N AccountBalance|account=savings|savings pot
+N AccountBalance|account=checking|current account
+R add|LeftToSpend|period=week|can i afford pizza this week
+R add|LeftToSpend||how broke am i
+R add|SpendingDonut|period=month|where did all my money go this month
+R add|SpendingTrend|category=eating_out;months=6|takeaways over the last 6 months
+R add|SpendingTrend,TransactionList|category=groceries|supermarket spending
+R add|TransactionList|direction=in|did my wages land
+R add|TransactionList||somethings been charged to me and i dont recognise it
+R add|BillCalendar||when does rent come out
+R add|BillCalendar||got hit with another late fee cause i forgot the electric
+R add|SavingsGoals||how far off is the japan trip
+R add|SavingsGoals|display=rings|circles filling up for each thing im saving for
+R add|IncomeVsSpending||do i spend more than i earn
+R add|SubscriptionList||pretty sure im paying for apps i never open
+R add|AccountBalance|account=credit_card|credit card damage
+R add|AccountBalance|account=savings|how much is in savings
+R add|SpendingTrend|category=transport;style=bar|bars of what i pay for gas and the bus
+R add|SpendingDonut,SpendingTrend|period=year|how was my spending for the year
+R add|?||what's my credit score
+R add|?||mortgage left to pay
+R add|?||stocks and shares isa
+R add|?||cheapest petrol near me
+R remove|SubscriptionList||cancelled the lot so no more need for netflix and co on here
+R remove|IncomeVsSpending||earning vs spending makes me sad, hide it
+R remove|SavingsGoals||not saving for anything rn, goals can go
+R remove|SpendingDonut||ditch the category circle
+R remove|it||chuck it
+R bigger|LeftToSpend||what i have left should be in massive numbers
+R bigger|it||that's tiny, make it larger
+R smaller|BillCalendar||bills calendar too large for my phone
+R smaller|TransactionList||payments list, condense it
+R first|AccountBalance||bank balance right up the top pls
+R first|it||put it before all the rest
+R last|SubscriptionList||memberships at the bottom
+R last|SpendingTrend||spending graph could go below everything
+R change|SavingsGoals|display=bars|i want goals as progress bars
+R change|SpendingTrend|months=3|only 3 months in the spending graph
+R change|AccountBalance|account=checking|show current account rather than the credit card
+R change|it|category=fun|make this just fun stuff
+R other|-||cancel my gym membership
+R other|-||how can i spend less on food
+R other|-||send 20 quid to mum
+R other|-||why am i always skint by the 15th

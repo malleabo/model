@@ -1,0 +1,95 @@
+# Online shop dashboard
+W Overview: Key shop numbers at a glance
+W Kpi: One big number against the previous period
+P Kpi.metric: revenue, orders, visits, refunds, aov, conversion
+P Kpi.days: 7, 30, 90
+W TrendChart: A metric per day
+P TrendChart.metric: revenue, orders, visits, refunds
+P TrendChart.days: 7, 30, 90
+P TrendChart.style: line, bar
+W OrdersTable: Recent orders, filterable by status
+P OrdersTable.status: all, unfulfilled, fulfilled, refunded
+P OrdersTable.limit: 3..12
+W TopProducts: Products ranked by revenue or units
+P TopProducts.by: revenue, units
+P TopProducts.limit: 3..8
+W LowStock: Products at or under a stock threshold
+P LowStock.threshold: 1..70
+N Overview||sales
+N Overview||how things are going
+N Overview||my numbers
+N Overview||an overview
+N Overview||how the store is doing
+N Overview||performance
+N Kpi|metric=revenue|revenue
+N Kpi|metric=revenue|income
+N Kpi|metric=revenue|money coming in
+N Kpi|metric=revenue|total sales
+N Kpi|metric=revenue|sales total
+N Kpi|metric=revenue|turnover
+N TrendChart|metric=revenue|revenue
+N TrendChart|metric=revenue|income
+N TrendChart|metric=revenue|money coming in
+N Kpi|metric=orders|order count
+N Kpi|metric=orders|number of orders
+N Kpi|metric=orders|how many orders
+N Kpi|metric=orders|order volume
+N Kpi|metric=orders|orders per day
+N Kpi|metric=orders|total number of orders
+N TrendChart|metric=orders|order count
+N TrendChart|metric=orders|number of orders
+N TrendChart|metric=orders|how many orders
+N Kpi|metric=aov|average order value
+N Kpi|metric=aov|aov
+N Kpi|metric=aov|basket size
+N Kpi|metric=aov|average order
+N Kpi|metric=aov|average basket
+N Kpi|metric=aov|how much people spend per order
+N Kpi|metric=conversion|conversion
+N Kpi|metric=conversion|conversion rate
+N Kpi|metric=conversion|how many visitors buy
+N Kpi|metric=conversion|percent of visitors who buy
+N Kpi|metric=conversion|checkout rate
+N Kpi|metric=conversion|how well we convert
+N Kpi|metric=visits|visits
+N Kpi|metric=visits|traffic
+N Kpi|metric=visits|visitors
+N Kpi|metric=visits|site traffic
+N Kpi|metric=visits|how many people come to the site
+N Kpi|metric=visits|sessions
+N TrendChart|metric=visits|visits
+N TrendChart|metric=visits|traffic
+N TrendChart|metric=visits|visitors
+N Kpi|metric=refunds|refunds
+N Kpi|metric=refunds|returns
+N Kpi|metric=refunds|refund count
+N Kpi|metric=refunds|refunded orders
+N Kpi|metric=refunds|how many returns
+N Kpi|metric=refunds|money back requests
+N TrendChart|metric=refunds|refunds
+N TrendChart|metric=refunds|returns
+N TrendChart|metric=refunds|refund count
+N TopProducts||top products
+N TopProducts||best sellers
+N TopProducts||best selling items
+N TopProducts||popular products
+N TopProducts||what sells
+N TopProducts||product ranking
+N OrdersTable||recent orders
+N OrdersTable||latest orders
+N OrdersTable||the orders table
+N OrdersTable||order list
+N OrdersTable||list of orders
+N OrdersTable||new orders
+N OrdersTable|status=unfulfilled|orders to ship
+N OrdersTable|status=unfulfilled|unfulfilled orders
+N OrdersTable|status=unfulfilled|what needs shipping
+N OrdersTable|status=unfulfilled|what i need to ship
+N OrdersTable|status=unfulfilled|open orders
+N OrdersTable|status=unfulfilled|orders waiting to go out
+N LowStock||low stock
+N LowStock||inventory
+N LowStock||stock levels
+N LowStock||items running out
+N LowStock||what is running low
+N LowStock||products almost sold out

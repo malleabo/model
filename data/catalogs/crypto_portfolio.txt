@@ -1,0 +1,86 @@
+# Crypto portfolio
+W PortfolioValue: Total value of everything held
+P PortfolioValue.currency: usd, eur, gbp, btc
+W ValueChart: Portfolio value over time
+P ValueChart.range: day, week, month, year, all
+P ValueChart.style: line, area
+W HoldingsTable: Coins held with amount and value
+P HoldingsTable.sort: value, gain, name
+W AllocationPie: Share of the portfolio in each coin
+W PriceChart: Market price of one coin
+P PriceChart.coin: bitcoin, ethereum, solana, dogecoin
+P PriceChart.range: day, week, month, year, all
+P PriceChart.style: line, candles
+W MoversList: Coins with the largest price moves today
+P MoversList.direction: up, down
+P MoversList.count: 3..20
+W TransactionFeed: Recent buys, sells and transfers
+P TransactionFeed.type: all, buy, sell, transfer
+W NewsFeed: Crypto news headlines
+N PortfolioValue||what i'm worth
+N PortfolioValue|currency=btc|my stack in bitcoin
+N PortfolioValue|currency=eur|total in euros
+N PortfolioValue|currency=gbp|balance in pounds
+N ValueChart||how my money's done
+N ValueChart|range=all|balance since i started
+N ValueChart|range=week|my week in crypto
+N HoldingsTable||my coins
+N HoldingsTable|sort=gain|which bags are in profit
+N AllocationPie||how it's split
+N AllocationPie||percent in each coin
+N PriceChart|coin=bitcoin|btc price
+N PriceChart|coin=ethereum|eth price
+N PriceChart|coin=solana|sol chart
+N PriceChart|coin=dogecoin|doge
+N PriceChart|style=candles|candlesticks
+N MoversList||big swings today
+N MoversList|direction=up|coins that are pumping
+N MoversList|direction=down|today's biggest losers
+N TransactionFeed||my trades
+N TransactionFeed|type=buy|what i bought
+N TransactionFeed|type=sell|coins i sold
+N TransactionFeed|type=transfer|money moved between wallets
+N NewsFeed||crypto headlines
+N NewsFeed||what's in the news
+R add|PortfolioValue||how much do i have in total
+R add|PortfolioValue|currency=gbp|whats it all worth in pounds
+R add|ValueChart|range=all|am i up or down overall since i got into this mess
+R add|ValueChart|range=month|how did my balance do this month
+R add|PriceChart|coin=bitcoin|where's btc at
+R add|PriceChart|coin=ethereum;range=week|eth this week
+R add|PriceChart|coin=solana;style=candles|solana candles
+R add|PriceChart|coin=dogecoin|doge to the moon??
+R add|MoversList|direction=up|whats pumping
+R add|MoversList|direction=down;count=10|10 worst coins of the day
+R add|HoldingsTable||every coin i own and how much of it
+R add|HoldingsTable|sort=gain|which of mine made the most money
+R add|AllocationPie,HoldingsTable||what am i holding
+R add|AllocationPie||think i have way too much in one coin
+R add|TransactionFeed|type=buy|when did i last buy something
+R add|TransactionFeed|type=transfer|i moved some coins to other wallet and want to check it is arrived
+R add|NewsFeed||did something happen, everyones panicking on twitter
+R add|?||how much tax will i owe on this
+R add|?||my tesla shares
+R add|?||gas fees at the moment
+R add|?||nfts i own
+R remove|NewsFeed||headlines stress me out, turn them off
+R remove|AllocationPie||not bothered how its split, lose the pie
+R remove|MoversList||pumps and dumps away from my screen
+R remove|PriceChart|coin=dogecoin|sold all my doge so ditch that price
+R remove|it||yeah get this off here
+R bigger|PriceChart|coin=bitcoin|bitcoin price bigger!!
+R bigger|it||can it take up more of the screen
+R smaller|TransactionFeed||trades list doesn't deserve so much room
+R smaller|PortfolioValue||my total in smaller writing, people look over my shoulder on the train
+R first|ValueChart||graph of my balance at the top
+R first|it||pin this above the others
+R last|NewsFeed||news down below
+R last|HoldingsTable||coin list to the end of the page
+R change|PriceChart|style=candles|i prefer candlesticks for the price
+R change|PortfolioValue|currency=eur|total should be euros
+R change|TransactionFeed|type=sell|just my sells in the trade history
+R change|it|range=year|make that go back a year
+R other|-||sell everything
+R other|-||is now a good time to buy ethereum
+R other|-||i forgot my seed phrase
+R other|-||explain staking like im five

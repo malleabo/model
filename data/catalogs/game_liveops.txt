@@ -1,0 +1,85 @@
+# Video game live-ops panel
+W OnlineNow: Number of players online right now
+W PlayersChart: Player activity over time
+P PlayersChart.measure: online, daily_active, new
+P PlayersChart.range: day, week, month
+W RetentionTable: Share of new players returning after some days
+P RetentionTable.day: 1..30
+W StoreRevenue: In-game purchases by type of item
+P StoreRevenue.item: all, skins, passes, currency
+P StoreRevenue.style: bar, area
+W EventCalendar: Scheduled in-game events and sales
+W ServerMap: World map of server regions and their health
+W ServerTable: Server regions with ping and load
+P ServerTable.region: all, europe, americas, asia
+W ReportQueue: Players reported by other players
+P ReportQueue.type: all, cheating, abuse, spam
+W CrashFeed: Latest crash reports by platform
+P CrashFeed.platform: all, pc, console, mobile
+N OnlineNow||ccu
+N OnlineNow||heads in game this second
+N PlayersChart||player graph
+N PlayersChart|measure=daily_active|dau
+N PlayersChart|measure=new|fresh installs over time
+N PlayersChart|range=month|a month of player numbers
+N RetentionTable||who comes back
+N RetentionTable|day=7|d7
+N RetentionTable|day=1|next day return rate
+N StoreRevenue||shop money
+N StoreRevenue|item=skins|cosmetics sales
+N StoreRevenue|item=passes|battle pass income
+N StoreRevenue|item=currency|gem bundles
+N EventCalendar||upcoming events
+N EventCalendar||when double xp is on
+N ServerMap||servers around the globe
+N ServerTable||ping per region
+N ServerTable|region=asia|tokyo and singapore boxes
+N ServerTable|region=europe|eu servers
+N ReportQueue||reported players
+N ReportQueue|type=cheating|suspected hackers
+N ReportQueue|type=abuse|toxic people
+N CrashFeed||crashes
+N CrashFeed|platform=mobile|phone crashes
+N CrashFeed|platform=console|ps5 and xbox going down
+R add|OnlineNow||how many are playing rn
+R add|OnlineNow,PlayersChart||did the player count tank after the patch
+R add|PlayersChart|measure=daily_active;range=month|DAU last month
+R add|PlayersChart|measure=new;range=week|new signups this week, marketing swears the trailer worked
+R add|RetentionTable|day=7|do people still log in on day 7
+R add|RetentionTable||how sticky is the game
+R add|StoreRevenue|item=skins|are the halloween skins selling
+R add|StoreRevenue|item=passes|season pass cash
+R add|StoreRevenue||what are players spending on
+R add|EventCalendar||whats going live next
+R add|ServerMap||where in the world are we having outages
+R add|ServerTable|region=americas|brazil and US guys complain about lag, show their servers
+R add|ServerTable,ServerMap||any region overloaded
+R add|ReportQueue|type=cheating|aimbot reports
+R add|ReportQueue|type=spam|gold seller bots getting flagged in chat
+R add|CrashFeed|platform=pc|is it crashing on steam
+R add|CrashFeed||game keeps falling over, i want to watch it happen
+R add|?||reddit sentiment
+R add|?||how long is matchmaking taking
+R add|?||win rate per hero
+R add|?||twitch viewers on our game
+R remove|EventCalendar||don't need the events schedule
+R remove|ServerMap||kill the globe, table does the job
+R remove|ReportQueue||mods handle reports so they can go from my view
+R remove|StoreRevenue||shop income out pls, streaming my screen
+R remove|it||yeet this
+R bigger|OnlineNow||live player number should be HUGE
+R bigger|it||scale it up
+R smaller|CrashFeed||crash reports are way too big
+R smaller|it||this is eating half my monitor
+R first|CrashFeed||crashes on top until the hotfix is out
+R first|PlayersChart||start the page with the player graph
+R last|RetentionTable||returning player stats to the bottom
+R last|EventCalendar||bump events down to the end
+R change|PlayersChart|measure=online|the player chart should show concurrents
+R change|StoreRevenue|style=area|store sales look better filled in as an area
+R change|CrashFeed|platform=console|narrow crashes down to console
+R change|it|region=asia|asia only for that
+R other|-||ban xX_reaper_Xx for 30 days
+R other|-||what should the next season theme be
+R other|-||push the hotfix to prod
+R other|-||why does everybody hate the new map

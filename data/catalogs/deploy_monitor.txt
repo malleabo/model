@@ -1,0 +1,83 @@
+# Software deployment monitor
+W ReleaseFeed: Live feed of deployments as they happen
+P ReleaseFeed.environment: all, production, staging, preview
+W DeployTable: Table of deployments filterable by result
+P DeployTable.result: all, succeeded, failed, rolled_back
+P DeployTable.limit: 5..50
+W DeployFrequency: Number of deployments over time
+P DeployFrequency.period: day, week, month
+P DeployFrequency.style: line, bar
+W SuccessRate: Percentage of deployments that finished without errors
+W BuildTimeChart: How long builds take over time
+P BuildTimeChart.period: day, week, month
+W ServiceHealth: Current health of every running service
+P ServiceHealth.layout: grid, list
+W RegionMap: World map of servers and which version each region runs
+W ReleaseCalendar: Calendar of planned releases and freeze days
+N ReleaseFeed||what's going out right now
+N ReleaseFeed||live ship log
+N ReleaseFeed|environment=production|stuff landing in prod
+N ReleaseFeed|environment=staging|staging activity
+N ReleaseFeed|environment=preview|preview branch pushes
+N DeployTable||past deploys
+N DeployTable|result=failed|broken deploys
+N DeployTable|result=rolled_back|releases we had to revert
+N DeployTable|result=succeeded|the ones that went fine
+N DeployFrequency||how often we ship
+N DeployFrequency|period=week|weekly shipping pace
+N DeployFrequency|period=month|releases per month
+N DeployFrequency|style=bar|deploy count bars
+N SuccessRate||percent that go through clean
+N SuccessRate||our pass rate
+N BuildTimeChart||build speed
+N BuildTimeChart|period=day|today's build durations
+N BuildTimeChart|period=month|build times over the last month
+N ServiceHealth||what's up and what's down
+N ServiceHealth|layout=grid|status tiles
+N ServiceHealth|layout=list|services one per row
+N RegionMap||where our servers are
+N RegionMap||versions around the world
+N ReleaseCalendar||release schedule
+N ReleaseCalendar||code freeze dates
+R add|ServiceHealth||is anything down
+R add|DeployTable|result=failed|which deploys blew up
+R add|DeployTable|result=rolled_back;limit=10|last 10 rollbacks pls
+R add|ReleaseFeed|environment=production|i want to see whats hitting prod as it happens
+R add|DeployFrequency|period=week|did we ship much this week
+R add|BuildTimeChart||builds feel sooo slow lately
+R add|SuccessRate||what % of our releases actually work
+R add|RegionMap||which version is frankfurt running
+R add|ReleaseCalendar||when's the next freeze
+R add|ReleaseFeed,DeployTable||latest deploys
+R add|DeployTable,ReleaseFeed||who pushed what
+R add|ReleaseFeed|environment=staging|keep an eye on staging for me
+R add|BuildTimeChart|period=month|has ci got any faster this past month
+R add|ServiceHealth|layout=grid|little tiles for every service, green or red, so i can glance at it from across the room
+R add|DeployFrequency|period=month;style=bar|bar graph, monthly release count
+R add|DeployTable|limit=25|gimme the 25 most recent ones we deployed
+R add|ReleaseCalendar||nobody ever tells me what is planned to go out thursday
+R add|?||how much is the cloud bill at
+R add|?||whos on call tonight
+R add|?||open pull requests waiting for review
+R add|?||need our test coverage number up here
+R remove|RegionMap||we only have one region, lose the globe thing
+R remove|BuildTimeChart||dont care about build speed
+R remove|ReleaseFeed||that live stream of pushes is driving me nuts, take it off
+R remove|SuccessRate||bin the pass percentage
+R remove|it||nah get rid
+R bigger|ServiceHealth||can't read the up/down statuses from my desk, blow them up
+R bigger|it||needs more room
+R smaller|ReleaseCalendar||schedule takes half the screen, shrink it
+R smaller|DeployFrequency||how often we ship can be tiny
+R first|DeployTable|result=failed|failures should be the very first thing i see
+R first|it||stick this up top
+R last|RegionMap||server locations can go right down the bottom
+R last|BuildTimeChart||put build durations underneath everything else
+R change|DeployFrequency|style=line|i'd rather have the shipping pace as a line
+R change|ReleaseFeed|environment=all|the live feed should cover every environment not only prod
+R change|ServiceHealth|layout=list|service statuses in rows instead of tiles
+R change|it|period=month|zoom that out to a month
+R other|-||roll back the last release right now
+R other|-||why did checkout crash after yesterdays deploy
+R other|-||should we stop shipping on fridays
+R other|-||dark mode please my eyes

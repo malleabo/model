@@ -1,0 +1,170 @@
+add|overview|hows the shop doing
+add|overview|give me the big picture pls
+add|overview|just the headline figures, i've got two minutes before a meeting
+add|overview|are things going ok overall?
+add|overview|quick health check of the store
+add|overview|i want one place with all the main stats at a glance
+add|revenue|how much money did we make
+add|revenue|takings
+add|revenue|whats the turnover looking like this month
+add|revenue|cash coming in, day by day
+add|revenue|did we earn anything yesterday
+add|revenue|I would like to see the income of my shop
+add|revenue|sales in £ please
+add|orderscount|how many orders have we had
+add|orderscount|number of purchases this week
+add|orderscount|count of orders only, not the money
+add|orderscount|did we hit 100 orders yet
+add|orderscount|order volume
+add|orderscount|total nr of orders placed today?
+add|aov|how much does a typical customer spend per order
+add|aov|avg basket size in dollars
+add|aov|AOV
+add|aov|whats the usual checkout total, like 30 quid? 50?
+add|aov|curious what one order is worth to us on average
+add|aov|mean spend each time someone checks out
+add|conversion|what percent of visitors actually buy something
+add|conversion|conversion rate plz
+add|conversion|out of everyone who lands on the site how many end up paying
+add|conversion|i get the feeling loads of people browse and leave without ordering, whats the ratio
+add|conversion|browsers vs buyers
+add|conversion|do people who come to the shop purchase or just look? want the %
+add|visits|how many people are coming to the website
+add|visits|trafic
+add|visits|is anyone even looking at our site
+add|visits|page visitors per day
+add|visits|footfall but for the online store
+add|visits|did many folks click through to us this week
+add|visits|let me see the visitor numbers
+add|refunds|how much stuff is getting sent back
+add|refunds|returns
+add|refunds|who wants their money back this time lol
+add|refunds|we've had a few unhappy customers asking for refunds, can i keep an eye on that
+add|refunds|money we gave back to customers
+add|refunds|are lots of items being returned
+add|products|whats selling best
+add|products|top 10 items
+add|products|which of our things do people buy most
+add|products|bestsellers
+add|products|i wanna know if the blue mugs are still our number one
+add|products|most popular products ranked
+add|products|what's flying off the shelves
+add|orders|show me the latest orders
+add|orders|who just bought something
+add|orders|list of purchases with customer names
+add|orders|a lady called saying she ordered this morning, need to look her up in the recent ones
+add|orders|last few orders that came through
+add|orders|see each order one by one, newest at top
+add|orders|what came in overnight? want to read through the individual orders
+add|ship|what do i need to post today
+add|ship|parcels waiting to go out
+add|ship|unshipped orders
+add|ship|i keep forgetting to send peoples stuff
+add|ship|which packages still have to be packed and dispatched
+add|ship|anything left for the courier to pick up?
+add|stock|what are we about to run out of
+add|stock|low stock
+add|stock|which items do i need to reorder soon
+add|stock|tell me what's nearly gone from the shelf
+add|stock|we sold out of candles last xmas without noticing and i dont want that again
+add|stock|things with only a couple left in the warehouse
+remove|overview|get rid of the summary at the top
+remove|overview|don't need the general key numbers thing
+remove|revenue|hide the money chart, my staff can see this screen
+remove|revenue|take revenue off
+remove|orderscount|i dont care how many orders there are, drop that number
+remove|aov|lose the average order one
+remove|aov|basket value isnt useful to me, bin it
+remove|conversion|delete conversion
+remove|conversion|the percentage of people who buy just confuses me, take it away
+remove|visits|no more site traffic please
+remove|refunds|stop showing me refunds its depressing
+remove|refunds|returns can go
+remove|products|i already know my best sellers, you can take that list down
+remove|orders|recent orders table off the screen pls
+remove|ship|shipping list not needed, my brother does the posting
+remove|stock|kill the low stock thing
+remove|none|remove this
+remove|none|nah dont want that box on my page
+bigger|revenue|make the revenue graph larger
+bigger|products|top sellers needs more space i cant read the names
+bigger|orders|widen the orders list
+bigger|visits|blow up the visitor chart
+bigger|none|can that be bigger
+bigger|none|enlarge it a bit
+smaller|refunds|shrink refunds
+smaller|stock|stock list is taking up half my screen, make it smaller
+smaller|overview|the summary could be narrower
+smaller|visits|traffic chart is way too big
+smaller|none|a bit less wide
+smaller|none|its too large, reduce
+first|ship|put the stuff to send out at the top
+first|revenue|money first
+first|orders|i want recent orders above everything else
+first|stock|running low items should be the first thing i see in the morning
+first|overview|move the summary up top
+first|visits|visitors at the very top please
+first|products|can the best sellers go before all the others
+first|none|bring that one to the top
+first|none|move it to first position
+last|refunds|refunds at the bottom
+last|aov|stick average order value down the end
+last|conversion|conversion isn't urgent, put it last
+last|visits|move site visits below everything
+last|products|popular products can sit at the very bottom
+last|orderscount|number of orders → end of the page
+last|none|push this one to the bottom
+last|none|that should go last
+bars|revenue|show sales income as bars
+bars|visits|can i have traffic as a bar chart instead
+bars|none|i prefer bars for this
+line|revenue|turn the revenue bars into a line
+line|orderscount|orders count as a line graph pls
+line|none|change it to a line
+compact|none|squeeze everything closer together
+compact|none|too much white space
+compact|none|compact view
+compact|none|i want to fit more on one screen without scrolling
+compact|none|tighter pls
+compact|none|can the whole page be denser, im on a small laptop
+roomy|none|its all a bit cramped
+roomy|none|give everything more breathing room
+roomy|none|more space between the boxes
+roomy|none|spread things out
+roomy|none|too crowded for my old eyes, loosen up the layout
+roomy|none|roomier
+undo|none|undo
+undo|none|oops go back
+undo|none|that wasnt what i meant, put it back how it was
+undo|none|revert last change
+undo|none|no no no, before was better
+undo|none|ctrl z
+clear|none|clear everything
+clear|none|start from scratch
+clear|none|wipe the whole dashboard
+clear|none|remove all of it, i want an empty page
+clear|none|get rid of every single thing on here
+other|other|refund order 1042
+other|other|why did sales drop on tuesday
+other|other|how can i get more people to buy
+other|other|email the customer that her parcel is late
+other|other|which country do most of our orders come from
+other|other|order 50 more candles from the supplier
+other|other|what will revenue be next month
+other|other|how much vat do i owe on these sales
+other|other|change the price of the red scarf to 15
+other|other|are my best sellers bought by men or women
+other|other|did the facebook ads pay for themselves
+other|other|print a shipping label for mrs patel
+other|other|hello
+other|other|are you a real person?
+other|other|make the background dark
+other|other|download as excel
+other|other|whats the weather in leeds tomorrow
+other|other|tell me a joke
+other|other|i like pink, can it be pink
+other|other|how much does this software cost
+other|other|asdfgh
+other|other|thanks thats great
+other|other|write me an instagram post about our summer range
+other|other|can u speak spanish

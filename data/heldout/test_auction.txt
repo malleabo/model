@@ -1,0 +1,56 @@
+# Auction house
+W LotTable: Lots in the sale with estimates and results
+P LotTable.status: all, sold, unsold, withdrawn
+P LotTable.sort: price, number
+W LiveBids: Feed of bids as they come in
+W SaleCalendar: Upcoming auctions and viewing days
+W HammerTotal: Total hammer price as one number
+P HammerTotal.period: today, month, year
+W CategoryChart: Sales value by category
+P CategoryChart.style: bar, pie
+W BidderMap: Where registered bidders are based
+W SellerPayouts: Money owed to sellers after a sale
+P SellerPayouts.status: all, pending, paid
+W ConditionReports: Condition reports requested by buyers and not yet sent
+W TopBuyers: Biggest spending buyers
+P TopBuyers.limit: 3..20
+R add|LotTable|status=unsold|what didnt shift
+R add|LotTable|sort=price|lots with the priciest first
+R add|LotTable|status=withdrawn|anything pulled from the sale before it went under the hammer
+R add|LiveBids||whats the bidding doing right now
+R add|LiveBids||i want to watch offers land as they happen
+R add|SaleCalendar||when's the next jewellery sale
+R add|HammerTotal|period=today|how much have we knocked down in total today
+R add|HammerTotal|period=year|grand total for the year
+R add|CategoryChart||do paintings bring in more than furniture
+R add|BidderMap||are many bidders overseas
+R add|SellerPayouts|status=pending|consignors still waiting on their cheque
+R add|SellerPayouts||what do we owe the vendors
+R add|ConditionReports||collectors keep chasing me about the state of pieces and i lose track of who i havent answered
+R add|TopBuyers|limit=10|our 10 best customers by spend
+R add|?||where in the warehouse is each piece stored
+R add|?||shipping status for items going abroad
+R add|?||how many catalogues did we post out
+R add|?||insurance cover for the high value stuff
+R add|?||room hire bookings from outside companies
+R remove|BidderMap||bidder map is just decoration, off it goes
+R remove|CategoryChart||dont care about the category breakdown
+R remove|TopBuyers||big spenders list must not be shown in the saleroom
+R remove|SaleCalendar||can we do without the sale dates
+R remove|it||pls delete this
+R bigger|LiveBids||auctioneer is squinting at the bids, bump the size up
+R bigger|LotTable||the lots need more width, titles are cut off
+R smaller|HammerTotal||hammer total doesnt have to be that massive
+R smaller|it||could it be more compact
+R first|LiveBids||live bidding first, always
+R first|ConditionReports||condition requests go to the top of the page
+R last|SellerPayouts||vendor payments at the foot
+R last|it||move this underneath everything
+R change|LotTable|status=sold|filter the lots down to ones that found a buyer
+R change|CategoryChart|style=pie|categories as a pie would be nice
+R change|HammerTotal|period=month|hammer total should be for the month
+R change|TopBuyers|limit=20|let the big spenders list go to 20
+R other|-||put a bid of 400 on lot 62 for me
+R other|-||is this vase actually ming
+R other|-||why did the clock go so cheap
+R other|-||write a nice description for lot 18

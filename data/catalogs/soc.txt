@@ -1,0 +1,86 @@
+# Security operations center
+W AlertFeed: Live stream of security alerts
+P AlertFeed.severity: all, low, medium, high, critical
+W AlertTrend: Alert volume over time
+P AlertTrend.hours: 1..72
+P AlertTrend.style: line, area, bar
+W IncidentTable: Incidents with owner, state and age
+P IncidentTable.state: open, investigating, contained, closed
+P IncidentTable.limit: 5..50
+W OpenIncidentCount: Number of incidents not yet closed
+W AttackMap: World map of where attacks come from
+W ResponseTime: Average time to detect or to resolve an incident
+P ResponseTime.metric: detect, resolve
+W VulnerabilityList: Known weaknesses on company systems
+P VulnerabilityList.status: unpatched, patched
+P VulnerabilityList.sort: severity, age
+W LoginFailures: Failed sign-in attempts by user or country
+P LoginFailures.by: user, country
+W OnCallCalendar: Analyst shifts on a calendar
+N AlertFeed||incoming alarms
+N AlertFeed|severity=critical|the really bad alerts
+N AlertFeed|severity=low|minor noise
+N AlertTrend||how noisy it's been
+N AlertTrend|hours=24|alert volume for the last 24 hours
+N AlertTrend|style=area|filled graph of alerts
+N IncidentTable||case list
+N IncidentTable|state=investigating|cases being looked into
+N IncidentTable|state=closed|resolved cases
+N IncidentTable|state=contained|incidents under control
+N OpenIncidentCount||how many cases are open
+N AttackMap||where the attacks originate
+N AttackMap||threat globe
+N ResponseTime|metric=detect|time to spot a threat
+N ResponseTime|metric=resolve|time to fix
+N ResponseTime||how fast we react
+N VulnerabilityList||security holes
+N VulnerabilityList|status=unpatched|servers missing patches
+N VulnerabilityList|status=patched|holes we've closed
+N VulnerabilityList|sort=age|oldest weaknesses
+N LoginFailures||bad password attempts
+N LoginFailures|by=user|accounts getting locked out
+N LoginFailures|by=country|failed logins per country
+N OnCallCalendar||shift rota
+N OnCallCalendar||who has the pager
+R add|AlertFeed|severity=critical|just the criticals as they come in
+R add|AlertFeed||whats firing right now
+R add|AlertTrend|hours=12|did alerts spike in the past 12 hours
+R add|AlertTrend||feels way noisier than usual lately, is it actually
+R add|IncidentTable|state=investigating|what cases are ppl digging into
+R add|IncidentTable|state=closed;limit=15|last 15 incidents we closed
+R add|OpenIncidentCount||number of open cases, thats all i need
+R add|IncidentTable,OpenIncidentCount|state=open|is there much still open
+R add|AttackMap||where in the world are we being hit from
+R add|ResponseTime|metric=detect|how long before we notice an intruder
+R add|ResponseTime|metric=resolve|avg time to sort out an incident
+R add|VulnerabilityList|status=unpatched|boxes nobody has patched
+R add|VulnerabilityList|sort=severity|worst holes first
+R add|LoginFailures|by=user|whose account keeps failing to sign in
+R add|LoginFailures|by=country|somebody in another country is guessing our passwords i think, can i see which ones
+R add|OnCallCalendar||who's on tonight
+R add|OnCallCalendar||every handover we lose ten minutes working out which analyst covers the weekend
+R add|?||phishing training completion rates
+R add|?||firewall rules that changed today
+R add|?||how much are we spending on the siem
+R add|?||backup status
+R remove|AttackMap||the globe is only eye candy, scrap it
+R remove|AlertTrend||alert graph can go
+R remove|LoginFailures||not bothered about bad passwords
+R remove|OnCallCalendar||rota's in slack, dont need it twice
+R remove|it||close this
+R bigger|AlertFeed||make the alarms fill more of the wall screen
+R bigger|it||blow that up
+R smaller|OpenIncidentCount||that giant open case number could be half the size
+R smaller|VulnerabilityList||squeeze the vulns into less space
+R first|IncidentTable||cases go top of the page
+R first|it||make this the first thing
+R last|ResponseTime||reaction times are for management, stick them at the bottom
+R last|OnCallCalendar||shifts below everything pls
+R change|AlertFeed|severity=high|filter the stream so its high ones only
+R change|AlertTrend|hours=48|stretch the alert graph back to 48 hours
+R change|LoginFailures|by=country|group failed logins by country rather than person
+R change|it|style=area|fill in under the line on that
+R other|-||block 10.4.4.19 on the firewall
+R other|-||is this email a phishing attempt?
+R other|-||why does the vpn keep dropping
+R other|-||reset sarah's password

@@ -1,0 +1,54 @@
+# Therapy practice
+W SessionCalendar: Booked sessions on a calendar
+P SessionCalendar.view: day, week, month
+P SessionCalendar.kind: all, inperson, video
+W WaitingList: People waiting for a first appointment
+P WaitingList.limit: 5..25
+W UnsignedNotes: Session notes that still need to be written or signed
+W InvoiceTable: Client and insurer invoices by status
+P InvoiceTable.status: all, paid, unpaid, rejected
+W AttendanceChart: Attended, cancelled and missed sessions over time
+P AttendanceChart.period: month, quarter, year
+W CaseloadChart: Number of active clients per therapist
+P CaseloadChart.style: bar, donut
+W MessageFeed: Latest secure messages from clients
+R add|SessionCalendar|view=day|who am i seeing today
+R add|SessionCalendar|kind=video|have i any zoom appointments booked
+R add|SessionCalendar|view=month|my appointments for the month
+R add|WaitingList||how many people are stuck waiting to get in with us
+R add|WaitingList|limit=10|next 10 in the queue for an intake
+R add|UnsignedNotes||im so behind on my write ups
+R add|UnsignedNotes||which sessions did I not document yet
+R add|InvoiceTable|status=rejected|claims the insurance knocked back
+R add|InvoiceTable|status=unpaid|clients with money outstanding
+R add|AttendanceChart|period=quarter|are more people skipping appointments this quarter
+R add|AttendanceChart||no shows trend
+R add|CaseloadChart||is Priya overloaded compared with the rest of the team
+R add|CaseloadChart|style=donut|split of clients between therapists, donut please
+R add|MessageFeed||did anyone write to me overnight
+R add|?||which consulting rooms are free
+R add|?||when does everybody's licence run out
+R add|?||depression questionnaire scores for my clients over time
+R add|?||where do our referrals come from, gps or google or what
+R add|?||my supervision hours so far
+R remove|CaseloadChart||please hide how many clients each of us has, its causing arguments
+R remove|InvoiceTable||billing isnt my job so take the invoices off
+R remove|WaitingList||clear away the waitlist
+R remove|MessageFeed||client messages shouldnt be on this screen, privacy
+R remove|it||we can drop this
+R bigger|SessionCalendar||my diary is squashed, give it more space
+R bigger|UnsignedNotes||the unfinished notes box wants to be larger
+R smaller|AttendanceChart||make the missed sessions chart more compact
+R smaller|it||that takes over the whole page, tone it down in size
+R first|UnsignedNotes||keep outstanding notes at the top so i actually do them
+R first|SessionCalendar||begin the page with my appointments
+R last|InvoiceTable||invoices below the rest
+R last|it||put that one at the end
+R change|SessionCalendar|view=week|can the diary show the full week rather than one day
+R change|InvoiceTable|status=paid|switch invoices to the settled ones
+R change|AttendanceChart|period=year|attendance graph should cover a year
+R change|it|style=bar|could that be bars instead of a donut
+R other|-||cancel my 3 oclock and let her know
+R other|-||what do i say to a client who wont stop texting
+R other|-||thank you that is very helpful
+R other|-||why do so many people drop out after session two

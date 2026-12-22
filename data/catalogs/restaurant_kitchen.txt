@@ -1,0 +1,87 @@
+# Restaurant kitchen
+W TicketQueue: Open order tickets in the kitchen, filterable by station
+P TicketQueue.station: all, grill, fry, cold, pastry
+P TicketQueue.sort: oldest, table
+W TicketTime: Average minutes from order to pass as one number
+P TicketTime.service: breakfast, lunch, dinner
+W EightySixList: Dishes that are sold out
+W PrepList: Prep tasks for the day with who is doing them
+P PrepList.status: todo, done
+W TopDishes: Best selling dishes ranked by portions sold
+P TopDishes.period: today, week, month
+P TopDishes.count: 3..15
+P TopDishes.style: bar, pie, table
+W WasteChart: Food thrown away over time
+P WasteChart.metric: weight, cost
+P WasteChart.period: week, month, year
+W FridgeTemps: Current temperature of each fridge and freezer
+W SupplierCalendar: Calendar of supplier delivery days
+P SupplierCalendar.category: meat, fish, veg, dry
+W AllergyAlerts: Feed of tables with allergies on open orders
+N TicketQueue||checks on the rail
+N TicketQueue||open dockets
+N TicketQueue|station=grill|grill tickets
+N TicketQueue|station=pastry|desserts on order
+N TicketQueue|sort=oldest|tables waiting longest
+N TicketTime||how long food takes
+N TicketTime|service=lunch|lunch cook times
+N EightySixList||86'd items
+N EightySixList||whats off the menu tonight
+N PrepList||mise en place
+N PrepList|status=todo|prep still left
+N PrepList|status=done|finished prep
+N TopDishes||popular plates
+N TopDishes|period=month|this month's best sellers
+N TopDishes|style=pie|pie of dish sales
+N WasteChart||what goes in the bin
+N WasteChart|metric=cost|money lost on binned food
+N WasteChart|metric=weight|kilos of waste
+N FridgeTemps||walk-in temps
+N FridgeTemps||cold storage readings
+N SupplierCalendar||delivery days
+N SupplierCalendar|category=fish|when the fishmonger comes
+N SupplierCalendar|category=veg|greengrocer drops
+N AllergyAlerts||nut and gluten warnings
+N AllergyAlerts||dietary flags
+R add|TicketQueue||what's on the rail right now chef
+R add|TicketQueue|station=fry|anything waiting on the fryer
+R add|TicketQueue|sort=oldest|whos been sat waiting for food the longest
+R add|TicketTime|service=dinner|average wait on a dinner plate
+R add|TicketTime||are we slow
+R add|EightySixList||servers keep selling the sea bass and we have none
+R add|PrepList|status=todo|what still needs choppin
+R add|PrepList||who's on stocks and sauces this morning
+R add|TopDishes|period=week;count=5|five dishes that sold most this week
+R add|TopDishes|style=pie|id like a pie chart of what people order
+R add|TopDishes||does anyone actually order the risotto
+R add|WasteChart|metric=cost|how much £££ are we chucking away
+R add|WasteChart|period=year|bin waste across the whole year
+R add|FridgeTemps||inspector is coming, i need the fridges readings
+R add|SupplierCalendar|category=meat|butcher comes which days?
+R add|SupplierCalendar||never know when the deliveries are turning up
+R add|AllergyAlerts||coeliac on table 9, where do i see that kind of thing
+R add|?||how many covers booked for saturday
+R add|?||tips split per person
+R add|?||hygiene certificates about to expire
+R add|?||what did the reviews say about us last night
+R remove|WasteChart||bin the waste graph lol
+R remove|SupplierCalendar||no need for delivery days on here, manager does the ordering
+R remove|FridgeTemps||temps gone please
+R remove|it||get this out of my way
+R remove|TopDishes||i already know what sells so drop that
+R bigger|TicketQueue||dockets need to be huge, we read them from across the pass
+R bigger|AllergyAlerts||allergies too small, somebody will miss one
+R smaller|PrepList||mise list can be half that size
+R smaller|it||thats massive, bring it down
+R first|AllergyAlerts||allergy warnings above everything, always
+R first|EightySixList||sold out stuff right up top
+R last|TopDishes||best sellers at the end, nobody checks mid service
+R last|it||move that to the very bottom
+R change|TicketQueue|station=cold|only salads and starters on the tickets now
+R change|WasteChart|metric=weight|waste in kilos not money
+R change|TopDishes|count=10|make the dish ranking a top 10
+R change|it|service=breakfast|set that to breakfast
+R other|-||whats a good sub for creme fraiche
+R other|-||tell table 4 their mains will be ten minutes
+R other|-||why is the kp always late on sundays
+R other|-||oui chef

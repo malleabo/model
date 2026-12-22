@@ -1,0 +1,83 @@
+# Nonprofit fundraiser
+W RaisedTile: Total raised in the current campaign
+W CampaignMeter: Progress of a campaign towards its goal
+P CampaignMeter.campaign: annual, winter, school, emergency
+P CampaignMeter.style: thermometer, ring
+W GiftsChart: Donations received over time
+P GiftsChart.span: week, month, year
+P GiftsChart.kind: all, one_off, monthly
+W DonorTable: Donors with total given and last gift
+P DonorTable.group: all, major, lapsed, first_time
+P DonorTable.rows: 5..100
+W ThankYouList: Donors who have not been thanked yet
+W GrantTable: Grant applications and their deadlines
+P GrantTable.stage: drafting, submitted, won, rejected
+W VolunteerCalendar: Volunteer shifts by day
+W GiftMap: Map of donations by postcode
+N RaisedTile||pot so far
+N RaisedTile||grand total
+N CampaignMeter||how far to the goal
+N CampaignMeter|campaign=winter|christmas appeal progress
+N CampaignMeter|campaign=school|classroom fund
+N CampaignMeter|campaign=emergency|disaster appeal
+N CampaignMeter|style=thermometer|the red thermometer thing
+N GiftsChart||giving over time
+N GiftsChart|kind=monthly|direct debits coming in
+N GiftsChart|kind=one_off|single gifts
+N GiftsChart|span=year|a year of donations
+N DonorTable||our supporters
+N DonorTable|group=major|big givers
+N DonorTable|group=lapsed|people who stopped giving
+N DonorTable|group=first_time|brand new donors
+N ThankYouList||letters i still owe
+N ThankYouList||unthanked people
+N GrantTable||funding bids
+N GrantTable|stage=won|grants we got
+N GrantTable|stage=drafting|half written applications
+N GrantTable|stage=rejected|foundations that said no
+N VolunteerCalendar||helpers rota
+N VolunteerCalendar||who is on the soup van
+N GiftMap||where our money comes from geographically
+N GiftMap||generous neighbourhoods
+R add|RaisedTile||how much have we got in total
+R add|RaisedTile,CampaignMeter||where are we with the fundraising
+R add|CampaignMeter|campaign=winter|will the winter appeal make it
+R add|CampaignMeter|campaign=school;style=ring|school campaign in a circle showing how full it is
+R add|CampaignMeter|campaign=emergency|flood appeal, trustees want to know how near we are
+R add|GiftsChart|span=month|donations this month
+R add|GiftsChart|kind=monthly|is regular giving growing or are we fooling ourselves
+R add|GiftsChart|kind=one_off;span=year|one time gifts for the entire year
+R add|DonorTable|group=lapsed|who used to give and doesnt anymore
+R add|DonorTable|group=major;rows=25|our 25 most generous patrons
+R add|DonorTable|group=first_time|people that gave for the very first time
+R add|ThankYouList||oh no have i forgotten to thank anyone
+R add|GrantTable|stage=submitted|bids we've sent and are waiting to hear about
+R add|GrantTable||i always miss the grant deadlines
+R add|VolunteerCalendar||who is helping out on saturday
+R add|VolunteerCalendar||volunteer shifts
+R add|GiftMap||which parts of town give the most
+R add|?||newsletter open rate
+R add|?||tickets sold for the gala
+R add|?||how many meals did we hand out
+R add|?||what did we spend on admin
+R remove|GiftMap||that map tells me nothing, out
+R remove|GrantTable||grants are Priyas job so i dont want them here
+R remove|VolunteerCalendar||please take the helpers calendar off
+R remove|RaisedTile||hide the total, its embarrassing
+R remove|it||we can lose this
+R bigger|CampaignMeter||goal progress wants to be much bigger, its for the lobby tv
+R bigger|it||could you make it a little larger dear
+R smaller|DonorTable||supporters table is enormous
+R smaller|it||too big, reduce
+R first|ThankYouList||thank yous at the top so i actually do them
+R first|RaisedTile||open with the amount raised
+R last|GiftsChart||drop the donations graph to the bottom
+R last|DonorTable||donors last please
+R change|CampaignMeter|campaign=annual|swap the goal meter to the annual campaign
+R change|GrantTable|stage=won|grants list, successful ones only
+R change|DonorTable|rows=50|50 names in the donor table not 10
+R change|it|style=thermometer|i prefer a thermometer for that
+R other|-||draft a letter asking the mayor for support
+R other|-||are donations tax deductible in Ireland
+R other|-||why do people stop giving after january
+R other|-||send Mrs Doyle her receipt again

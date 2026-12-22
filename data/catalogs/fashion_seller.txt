@@ -1,0 +1,85 @@
+# Fashion marketplace seller hub
+W PayoutTile: Money cleared and waiting to be paid to the seller
+W SalesChart: Sales over time
+P SalesChart.metric: revenue, units
+P SalesChart.span: week, month, year
+P SalesChart.style: line, bar, area
+W ListingsTable: Clothing listings with price, views and likes
+P ListingsTable.status: active, draft, sold, hidden
+P ListingsTable.limit: 5..50
+W ReturnsTable: Items buyers sent back and the reason given
+P ReturnsTable.reason: all, size, damaged, not_as_described
+W SizeDemand: Chart of units sold per clothing size
+P SizeDemand.style: bar, pie
+W SizeTable: Table of units sold per clothing size
+W OffersFeed: Latest price offers from buyers
+W ReviewList: Buyer reviews, filterable by star rating
+P ReviewList.stars: 1..5
+W BuyerMap: Map of where orders are shipped
+N PayoutTile||my balance
+N PayoutTile||cash im due
+N PayoutTile||pending payout
+N SalesChart||how sales are going
+N SalesChart|metric=revenue|takings graph
+N SalesChart|metric=units|pieces sold over time
+N SalesChart|span=year|twelve month sales trend
+N SalesChart|style=area|filled in sales graph
+N ListingsTable||my wardrobe
+N ListingsTable|status=draft|unfinished listings
+N ListingsTable|status=sold|stuff that already went
+N ListingsTable|status=hidden|items i took offline
+N ListingsTable|status=active|what buyers can see right now
+N ReturnsTable||send-backs
+N ReturnsTable|reason=size|things that didnt fit
+N ReturnsTable|reason=damaged|clothes that came back ripped or stained
+N ReturnsTable|reason=not_as_described|"looked different in the photos" returns
+N SizeDemand||size breakdown chart
+N SizeDemand|style=pie|sizes as slices
+N SizeTable||numbers for S, M, L and so on
+N OffersFeed||haggling
+N OffersFeed||people lowballing me
+N ReviewList||buyer feedback
+N ReviewList|stars=1|one star rants
+N BuyerMap||where my parcels end up
+R add|PayoutTile||when i get paid how much is it gonna be
+R add|PayoutTile||money sitting in my account pls
+R add|SalesChart|metric=revenue;span=month|what did i make this month
+R add|SalesChart|metric=units;span=week|number of garments shifted over the last 7 days
+R add|SalesChart|span=year|is winter always this dead? want to see the whole year
+R add|ListingsTable|status=draft|i started loads of listings and never finished them, where are they
+R add|ListingsTable|status=active;limit=20|20 of the things i have up for sale
+R add|ListingsTable|status=hidden|which dresses did I unpublish
+R add|ReturnsTable||whats coming back to me
+R add|ReturnsTable|reason=size|too many ppl say it doesnt fit, let me look at those
+R add|ReturnsTable|reason=damaged|anything arrive torn
+R add|SizeDemand,SizeTable||do mediums sell better than larges
+R add|SizeTable||exact counts for every size, no graphics please
+R add|OffersFeed||has anyone tried to bargain with me today
+R add|ReviewList|stars=1|the really nasty one-star comments
+R add|ReviewList||what are customers saying about my shop
+R add|BuyerMap||im curious which countries love my jackets
+R add|?||how many followers does my shop have
+R add|?||what are other sellers charging for the same trainers
+R add|?||ad spend so far
+R add|?||unread messages from buyers
+R remove|OffersFeed||sick of seeing lowball offers, get them off here
+R remove|BuyerMap||the world map is pretty but useless to me
+R remove|SizeTable||lose the table with the sizes
+R remove|ReviewList||hide feedback, its bad for my mental health
+R remove|it||nah delete that
+R bigger|SalesChart||cant read the sales graph, blow it up a bit
+R bigger|it||can this take up the full width
+R smaller|PayoutTile||payout number doesnt need to be so massive
+R smaller|it||shrink it down
+R first|PayoutTile||i want my money at the very top
+R first|ReturnsTable||returns should be the first thing i see in the morning
+R last|SizeDemand||stick the size chart down the bottom
+R last|ReviewList||reviews can go underneath everything else
+R change|SizeDemand|style=pie|turn the sizes chart into a pie
+R change|SalesChart|metric=units|sales graph should count items not euros
+R change|ListingsTable|status=sold|switch my listings over to the ones that have gone
+R change|it|style=bar|bars would be nicer for this one
+R other|-||write me a cute description for a vintage levis jacket
+R other|-||refund the lady who bought the red coat
+R other|-||is linen gonna be big next summer?
+R other|-||how come nobody buys my skirts

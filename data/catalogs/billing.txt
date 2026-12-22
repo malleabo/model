@@ -1,0 +1,87 @@
+# Subscription billing admin
+W RecurringRevenue: Current monthly recurring revenue as one number
+W RevenueTrend: Recurring revenue over time
+P RevenueTrend.period: month, quarter, year
+P RevenueTrend.style: line, area, bar
+W InvoiceTable: Invoices with amount, customer and payment state
+P InvoiceTable.status: all, paid, open, overdue, refunded
+P InvoiceTable.limit: 5..100
+W ChurnChart: Customers or revenue lost to cancellations each month
+P ChurnChart.measure: customers, revenue
+W PlanMix: Active subscriptions split by plan
+P PlanMix.style: donut, table
+W FailedPayments: Card charges that were declined and need a retry
+P FailedPayments.reason: any, expired_card, insufficient_funds
+W RenewalCalendar: Upcoming subscription renewals by date
+P RenewalCalendar.days: 7..90
+W TrialList: Customers on a free trial and when it ends
+W BillingEvents: Stream of upgrades, downgrades and cancellations
+P BillingEvents.kind: all, upgrades, downgrades, cancellations
+N RecurringRevenue||mrr
+N RecurringRevenue||what we make each month
+N RevenueTrend||mrr growth
+N RevenueTrend|period=year|income over the past year
+N RevenueTrend|style=bar|revenue bars
+N InvoiceTable||bills we sent
+N InvoiceTable|status=overdue|late payers
+N InvoiceTable|status=open|unpaid invoices
+N InvoiceTable|status=paid|settled bills
+N InvoiceTable|status=refunded|money we gave back
+N ChurnChart||churn
+N ChurnChart|measure=customers|accounts we lost
+N ChurnChart|measure=revenue|revenue lost to cancellations
+N PlanMix||who is on which plan
+N PlanMix|style=donut|plan donut
+N FailedPayments||declined cards
+N FailedPayments|reason=expired_card|out of date cards
+N FailedPayments|reason=insufficient_funds|cards with no money on them
+N RenewalCalendar||upcoming renewals
+N RenewalCalendar|days=30|renewals in the next 30 days
+N TrialList||free trial users
+N TrialList||trials about to run out
+N BillingEvents||subscription activity
+N BillingEvents|kind=upgrades|customers moving up a plan
+N BillingEvents|kind=cancellations|recent cancellations
+R add|RecurringRevenue,RevenueTrend||whats our mrr
+R add|RevenueTrend|period=year|are we growing? want to see income across the last year
+R add|RevenueTrend|style=area;period=quarter|quarterly mrr, filled in area style
+R add|InvoiceTable|status=overdue|who still owes us
+R add|InvoiceTable|status=overdue;limit=15|15 customers who are late paying
+R add|InvoiceTable|status=refunded|everything weve refunded
+R add|InvoiceTable|status=open|bills waiting on payment
+R add|InvoiceTable||invoices
+R add|ChurnChart|measure=customers|how many accounts are we losing every month
+R add|ChurnChart|measure=revenue|how much $$ is walking out the door from cancellations
+R add|PlanMix||is anybody even on the enterprise plan
+R add|PlanMix|style=table|a plain table of subs per plan
+R add|FailedPayments||cards that bounced
+R add|FailedPayments|reason=expired_card|customers whose card has expired and we need to chase for new one
+R add|RenewalCalendar|days=14|who renews in the next 14 days
+R add|RenewalCalendar||i never know when contracts are coming up again
+R add|TrialList||people trying us out for free
+R add|BillingEvents|kind=downgrades|anyone switch to a cheaper plan recently?
+R add|?||how much sales tax we've collected per state
+R add|?||coupon codes being used
+R add|?||payout dates to our bank
+R add|?||lifetime value by signup channel
+R remove|TrialList||we stopped doing trials so that list can go
+R remove|PlanMix||lose the plan breakdown
+R remove|FailedPayments||hide declined cards, finance handles it
+R remove|BillingEvents||dont want to see every little upgrade n downgrade
+R remove|it||delete that
+R bigger|InvoiceTable||invoice list needs more space i keep scrolling
+R bigger|it||could this be wider?
+R smaller|ChurnChart||make churn less massive
+R smaller|RenewalCalendar||the renewals calendar doesnt need to be that large
+R first|RecurringRevenue||monthly revenue number up top
+R first|FailedPayments||failed charges are the most urgent, lead with those
+R last|PlanMix||drop the plans section to the bottom
+R last|it||move that one under everything else
+R change|RevenueTrend|style=bar|swap the revenue line for bars
+R change|InvoiceTable|status=paid|filter the invoices to just the settled ones
+R change|RenewalCalendar|days=60|look 60 days ahead for renewals
+R change|it|measure=revenue|do that in dollars lost not head count
+R other|-||refund the last charge for greenline ltd
+R other|-||should we raise our prices in january
+R other|-||email everyone with a dead card
+R other|-||why was i charged twice

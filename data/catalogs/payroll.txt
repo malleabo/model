@@ -1,0 +1,84 @@
+# Payroll
+W NextPayday: Date of and days left until the next pay run
+W PayrollCost: Total payroll cost for a period
+P PayrollCost.period: month, quarter, year
+W CostTrend: Payroll cost over time
+P CostTrend.breakdown: total, department, pay_type
+P CostTrend.months: 3..24
+W PayslipTable: Payslips by employee and status
+P PayslipTable.status: all, draft, approved, paid, on_hold
+W OvertimeChart: Overtime hours by team or person
+P OvertimeChart.group: team, person
+P OvertimeChart.style: bar, line
+W TaxSummary: Taxes and contributions owed to the authorities
+P TaxSummary.type: all, income_tax, social_security, pension
+W PayCalendar: Calendar of pay runs, cutoffs and filing deadlines
+W ExpenseClaims: Staff expense claims waiting for reimbursement
+P ExpenseClaims.status: pending, approved, rejected
+N NextPayday||when we get paid
+N NextPayday||days til payday
+N PayrollCost||the wage bill
+N PayrollCost|period=year|salary spend for the year
+N PayrollCost|period=month|this month's wages total
+N PayrollCost|period=quarter|quarterly payroll total
+N CostTrend||wages over time
+N CostTrend|breakdown=department|staff cost per department
+N CostTrend|breakdown=pay_type|salary vs bonus vs overtime
+N PayslipTable||everybody's payslips
+N PayslipTable|status=draft|payslips not finalised
+N PayslipTable|status=on_hold|held payments
+N PayslipTable|status=paid|staff already paid
+N OvertimeChart||extra hours
+N OvertimeChart|group=person|who's working late the most
+N OvertimeChart|group=team|overtime per team
+N TaxSummary||what we owe the tax man
+N TaxSummary|type=pension|pension contributions
+N TaxSummary|type=social_security|national insurance
+N TaxSummary|type=income_tax|PAYE
+N PayCalendar||payroll deadlines
+N PayCalendar||cutoff dates
+N ExpenseClaims||reimbursements
+N ExpenseClaims|status=pending|claims nobody has signed off
+N ExpenseClaims|status=rejected|expenses we said no to
+R add|NextPayday||how long till payday
+R add|PayrollCost|period=month|what are wages costing us this month
+R add|CostTrend||has the wage bill been creeping up
+R add|CostTrend|breakdown=department;months=12|12 months of staff costs split by department
+R add|PayslipTable|status=on_hold|anyones pay stuck?
+R add|PayslipTable|status=draft|payslips i still need to finish
+R add|OvertimeChart|group=person|who is racking up the most overtime
+R add|OvertimeChart|group=team|warehouse always claims more late hours than the shop, i want to compare the teams
+R add|TaxSummary||how much do we have to send hmrc
+R add|TaxSummary|type=pension|pension bit
+R add|PayCalendar||i missed the timesheet cutoff again
+R add|PayCalendar,NextPayday||what date do the salaries go out
+R add|ExpenseClaims|status=pending|people keep asking me when their train tickets will be refunded
+R add|PayrollCost|period=year|total paid in salaries since january
+R add|PayslipTable|status=paid|has everybody been payed
+R add|CostTrend|breakdown=pay_type|i'd like bonuses, base and overtime shown apart month by month
+R add|TaxSummary|type=social_security|FICA amounts
+R add|?||how many holidays has each person got left
+R add|?||list of new starters
+R add|?||who's off sick
+R add|?||put the company bank balance on here
+R remove|ExpenseClaims||accounts handles reimbursements now so i can lose those
+R remove|OvertimeChart||nobody does extra hours here, drop it
+R remove|TaxSummary||taxes away please
+R remove|NextPayday||stop counting down to payday
+R remove|it||dont want this anymore
+R bigger|PayslipTable||payslips are all scrunched up, give them more space
+R bigger|it||enlarge it a bit
+R smaller|PayrollCost||total wages figure could be half that size
+R smaller|PayCalendar||deadlines calendar is massive, make it little
+R first|PayslipTable|status=on_hold|held pay goes above everything
+R first|it||i want this one leading the page
+R last|CostTrend||wage history can sit at the foot of the page
+R last|ExpenseClaims||claims to the very end
+R change|OvertimeChart|style=line|draw the extra hours with a line
+R change|CostTrend|months=6|just 6 months on the wage history
+R change|ExpenseClaims|status=approved|switch claims over to the ones we've okayed
+R change|it|period=quarter|do it by quarter
+R other|-||pay everyone now
+R other|-||give dave a 5% raise
+R other|-||is it legal to pay staff in cash
+R other|-||download all payslips as pdf

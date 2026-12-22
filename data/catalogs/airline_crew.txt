@@ -1,0 +1,87 @@
+# Airline crew planning
+W RosterCalendar: Calendar of crew duties and days off
+P RosterCalendar.view: day, week, month
+P RosterCalendar.role: captain, first_officer, cabin
+W OpenPairings: Trips that still have an unfilled crew seat
+P OpenPairings.role: captain, first_officer, cabin
+P OpenPairings.days: 1..30
+W StandbyCount: Number of crew on standby right now
+W StandbyList: Crew on standby with base and phone number
+P StandbyList.base: london, dublin, madrid
+W DutyHours: Flight hours per crew member against the legal limit
+P DutyHours.window: 7d, 28d, 365d
+P DutyHours.show: all, near_limit
+W CrewMap: Map of where crew members are at the moment
+W SickCalls: Sickness calls over time
+P SickCalls.period: week, month, year
+P SickCalls.style: line, bar
+W ExpiringLicences: Crew whose licence, medical or training runs out soon
+P ExpiringLicences.type: licence, medical, simulator, visa
+W DisruptionFeed: Live feed of delays and cancellations affecting crew
+N RosterCalendar||who's flying when
+N RosterCalendar|view=month|monthly roster
+N RosterCalendar|role=captain|skippers' schedule
+N RosterCalendar|role=cabin|flight attendant rota
+N OpenPairings||uncovered trips
+N OpenPairings||gaps in the schedule
+N OpenPairings|role=first_officer|flights short a copilot
+N OpenPairings|role=cabin|trips needing cabin crew
+N StandbyCount||how many on reserve
+N StandbyList||reserves
+N StandbyList||people we can call in
+N StandbyList|base=dublin|Dublin reserves
+N DutyHours||hours flown
+N DutyHours|show=near_limit|crew close to maxing out
+N DutyHours|window=28d|hours over the last 28 days
+N CrewMap||where everybody is
+N CrewMap||crew locations
+N SickCalls||people off ill
+N SickCalls|period=year|sickness over the year
+N ExpiringLicences||paperwork running out
+N ExpiringLicences|type=medical|medicals due
+N ExpiringLicences|type=simulator|sim checks coming up
+N ExpiringLicences|type=visa|visas about to lapse
+N DisruptionFeed||what's gone wrong today
+N DisruptionFeed||delays and cancellations
+R add|RosterCalendar|view=week|whos flying this week
+R add|RosterCalendar|role=captain|when are the captains working
+R add|OpenPairings||which trips have nobody on them yet
+R add|OpenPairings|role=cabin;days=3|flights in the next 3 days still short of cabin crew
+R add|OpenPairings|role=first_officer|need an fo, where are the holes
+R add|StandbyCount||number of reserves available, thats all i want
+R add|StandbyList|base=madrid|who could i ring in madrid if someone drops out
+R add|StandbyList,StandbyCount||have we got enough standbys
+R add|DutyHours|show=near_limit|anybody about to bust their limits
+R add|DutyHours|window=365d|yearly block hours for each pilot
+R add|CrewMap||where in the world is everyone
+R add|SickCalls|period=month|feels like half the crew been ill this month
+R add|SickCalls|style=bar|sickness in columns
+R add|ExpiringLicences|type=medical|whose class 1 is running out
+R add|ExpiringLicences|type=visa|US visas that need renewing soon
+R add|DisruptionFeed||what blew up overnight
+R add|DisruptionFeed||last week a cancelled rotation left six of ours in tenerife and i found out by whatsapp, never again
+R add|?||hotel costs for layovers
+R add|?||fuel burn by aircraft
+R add|?||which gate is the 0640 going from
+R add|?||passenger load on the JFK flights
+R remove|SickCalls||sickness is hr's thing, scrap it
+R remove|CrewMap||map's pretty but pointless, bye
+R remove|StandbyCount||not needing the reserve total no more
+R remove|it||delete this
+R remove|ExpiringLicences||training dept tracks the renewals so clear them off
+R bigger|RosterCalendar||roster is tiny, i'm squinting
+R bigger|it||stretch that out
+R smaller|DutyHours||hours table could be more compact
+R smaller|DisruptionFeed||delays box down a size
+R first|OpenPairings||unfilled trips go at the top, thats the job really
+R first|DisruptionFeed||lead with the cancellations
+R last|it||that can sit at the bottom
+R last|SickCalls||illness chart lowest please
+R change|RosterCalendar|view=month|zoom the roster out to the full month
+R change|DutyHours|window=7d|hours for only the past seven days
+R change|StandbyList|base=london|reserves from the london base instead
+R change|it|style=line|line graph for that one
+R other|-||swap jenkins and okafor on friday
+R other|-||what are the rest rules after a night duty
+R other|-||why do the dublin lot always bid the same trips
+R other|-||can i export the roster to excel

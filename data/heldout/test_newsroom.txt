@@ -1,0 +1,55 @@
+# Newsroom
+W StoryBoard: Stories in progress by stage
+P StoryBoard.stage: all, pitched, drafting, editing, published
+P StoryBoard.desk: all, sport, politics, culture, business
+W ReaderChart: Readers on the site over time
+P ReaderChart.range: hour, day, week
+P ReaderChart.style: line, bar
+W TopStories: Most read articles
+P TopStories.limit: 3..20
+W WireFeed: Incoming agency headlines
+W EventDiary: Calendar of press conferences, hearings and other events to cover
+W SubscriberCount: Paying subscribers as one number
+W ReporterMap: Where reporters in the field are
+W CorrectionsLog: Corrections and complaints about published pieces
+P CorrectionsLog.status: all, open, resolved
+R add|StoryBoard|stage=editing|whats sitting with the subs
+R add|StoryBoard|desk=politics|what's the politics lot working on
+R add|StoryBoard|stage=pitched|ideas people have put forward but nobody started
+R add|ReaderChart|range=hour|how many on the site this past hour
+R add|ReaderChart||is our audience growing
+R add|ReaderChart|range=week|traffic this week
+R add|TopStories||which pieces are doing numbers
+R add|TopStories|limit=5|the five articles getting most clicks
+R add|WireFeed||anything breaking on reuters
+R add|EventDiary||when is the mayor's presser
+R add|EventDiary||court dates coming up that we should send someone to
+R add|SubscriberCount||how many people pay for us now
+R add|ReporterMap||who's closest to the fire on Dock Road
+R add|CorrectionsLog|status=open|mistakes we still havent put right
+R add|?||how much are we spending on freelancers
+R add|?||ad revenue
+R add|?||tomorrows front page layout
+R add|?||photos that came in from the snappers
+R add|?||how our last few posts did on instagram
+R remove|WireFeed||agency headlines are too noisy, turn them off
+R remove|SubscriberCount||subscriber number isnt the reporters business, strip it out
+R remove|ReporterMap||dont track where people are, remove that
+R remove|EventDiary||we keep the events diary in outlook, so not here
+R remove|it||kill this one
+R bigger|TopStories||most read should be larger, its for the big telly
+R bigger|it||scale that up
+R smaller|CorrectionsLog||corrections can be tiny
+R smaller|WireFeed||squeeze the wires into less space
+R first|WireFeed||wires at the top during the election
+R first|StoryBoard||lead with whats being written
+R last|SubscriberCount||subs total to the bottom, meaning the paying readers
+R last|it||leave this one til last
+R change|StoryBoard|desk=sport|switch the story board over to sport
+R change|TopStories|limit=12|most read should list 12 articles
+R change|ReaderChart|style=bar|do the audience graph with bars
+R change|it|range=day|a full day on that not just an hour
+R other|-||give me a better headline for the budget piece
+R other|-||why did the strike story flop
+R other|-||publish the obituary now
+R other|-||is it libel if we name him

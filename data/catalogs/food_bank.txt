@@ -1,0 +1,85 @@
+# Community food bank
+W PantryStock: Food in store by category and quantity
+P PantryStock.category: tins, fresh, baby, toiletries, frozen
+P PantryStock.level: all, short, plenty
+W UseBySoon: Items close to their use by date
+P UseBySoon.days: 1..30
+W HouseholdsServed: Number of households helped
+P HouseholdsServed.period: today, week, month, year
+W HouseholdsChart: Households helped over time
+P HouseholdsChart.period: month, year
+P HouseholdsChart.style: line, bar
+W VolunteerRota: Calendar of volunteer shifts
+P VolunteerRota.show: all, unfilled
+P VolunteerRota.role: driver, packer, welcome
+W DonationFeed: Latest donations of food and money
+P DonationFeed.type: food, money
+W PickupMap: Map of shops and donation points to collect from
+W ParcelBookings: Families booked to collect a parcel
+P ParcelBookings.status: booked, collected, missed
+N PantryStock||what's on the shelves
+N PantryStock|level=short|things we're low on
+N PantryStock|category=baby|nappies and formula
+N PantryStock|category=tins|tinned goods
+N PantryStock|category=toiletries|soap and shampoo
+N PantryStock|category=frozen|what's in the chest freezer
+N UseBySoon||food going off
+N UseBySoon|days=7|food to use this week
+N HouseholdsServed||families helped
+N HouseholdsServed|period=month|families fed this month
+N HouseholdsChart||demand over time
+N HouseholdsChart|style=line|the line showing need
+N HouseholdsChart|period=year|a year of families helped
+N VolunteerRota||who's helping out
+N VolunteerRota|show=unfilled|shifts with nobody on
+N VolunteerRota|role=driver|van drivers
+N DonationFeed||what people have given
+N DonationFeed|type=money|cash gifts
+N DonationFeed|type=food|food drop-offs
+N PickupMap||collection points
+N PickupMap||supermarkets on our round
+N ParcelBookings||parcels to hand out
+N ParcelBookings|status=missed|no-shows
+N ParcelBookings|status=collected|parcels already gone
+R add|PantryStock|level=short|what should we ask people to donate
+R add|PantryStock|category=baby|have we any size 4 nappies left
+R add|PantryStock|category=tins;level=plenty|too many baked beans? show tins we have loads of
+R add|UseBySoon||last week we threw out a whole crate of yoghurts because no one noticed the date
+R add|UseBySoon|days=3|what has to be eaten in the next 3 days
+R add|HouseholdsServed|period=week|how many families did we feed this week
+R add|HouseholdsServed|period=year|council want the total number of homes we supported this year
+R add|HouseholdsChart|period=year|is the need growing, compared through the year
+R add|HouseholdsChart,HouseholdsServed||households we've helped
+R add|VolunteerRota|show=unfilled|where are we short of hands
+R add|VolunteerRota|role=driver|whos driving the van
+R add|VolunteerRota||when is margaret in
+R add|DonationFeed|type=money|did anyone send cash
+R add|DonationFeed||id like to thank people who gave recently
+R add|PickupMap||which shops do we collect from and where are they
+R add|ParcelBookings|status=missed|folks who never came for their box
+R add|ParcelBookings|status=booked|who's expected in for a parcel
+R add|?||grant deadlines
+R add|?||mileage claims for the van
+R add|?||volunteers whose dbs check ran out
+R add|?||how many follow our facebook page
+R remove|PickupMap||drivers know the round by heart, map isn't needed
+R remove|DonationFeed||donations bit off the screen, its private really
+R remove|HouseholdsChart||please to remove the graph of families
+R remove|it||we dont need this one love
+R remove|UseBySoon||use by dates get checked by hand now so ditch that
+R bigger|VolunteerRota||can we have the rota bigger so the older volunteers can read it
+R bigger|it||expand that
+R smaller|HouseholdsServed||families figure is shouting at me, turn it down in size
+R smaller|DonationFeed||gifts column narrower
+R first|ParcelBookings||todays collections need to be up the top when we open the doors
+R first|it||have that one go first
+R last|PantryStock||shelves stuff to the bottom for now
+R last|PickupMap||shops map can live at the foot of the page
+R change|PantryStock|category=fresh|switch the shelves to fruit and veg
+R change|HouseholdsChart|style=bar|could the families graph be columns
+R change|UseBySoon|days=14|widen the use by list to 14 days
+R change|it|role=packer|only packers on that
+R other|-||write a thank you letter to tesco
+R other|-||can we turn someone away if they have no referral
+R other|-||book the church hall for december
+R other|-||why do we never get enough pasta sauce

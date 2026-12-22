@@ -1,0 +1,170 @@
+add|overview|so are we having a good month or what
+add|overview|key metrics
+add|overview|been on holiday for two weeks, catch me up on how the business is going
+add|overview|summary of the store performance
+add|overview|the important numbers all together in one box
+add|overview|my partner always asks "how's business" and i never have an answer
+add|revenue|revenue
+add|revenue|are we making any money lately
+add|revenue|graph of what we've earned
+add|revenue|how much have we sold in euros since monday
+add|revenue|gross sales over time
+add|revenue|i need know how much money enter every day
+add|revenue|what did the till bring in, so to speak
+add|orderscount|orders today, just the figure
+add|orderscount|how many times did somebody place an order
+add|orderscount|was it a busy week for orders? 20? 200?
+add|orderscount|amount of orders we are getting
+add|orderscount|tally up the orders for me
+add|orderscount|not bothered about £££, i want to know the quantity of orders
+add|aov|do people buy one cheap thing or fill up their cart? show the average spend
+add|aov|average order value
+add|aov|are baskets on the small side? what's the average
+add|aov|avrage ticket
+add|aov|if you divide sales by orders what do you get
+add|aov|we put in a "spend 50 get free post" offer, wanna watch the average order size
+add|conversion|how good are we at turning visitors into customers
+add|conversion|is it 1 in 10 visitors that buys? 1 in 50?
+add|conversion|conv %
+add|conversion|share of shoppers that complete a purchase
+add|conversion|plenty of window shoppers i reckon, but what proportion really orders
+add|conversion|whats our hit rate, visitor to sale
+add|visits|website hits
+add|visits|how busy is the site
+add|visits|were there many visitors over the weekend
+add|visits|chart of site views pls
+add|visits|sessions per day
+add|visits|got mentioned in the local paper, wanna see if anyone turned up on the site
+add|visits|audience numbers for the webshop
+add|refunds|how many customers returned their order
+add|refunds|refnds
+add|refunds|what are we losing on refunds
+add|refunds|keep me posted on things coming back to us
+add|refunds|people keep sending the boots back, i should be watching that
+add|refunds|show the return rate
+add|products|which product is the winner
+add|products|what do customers love the most, going by sales
+add|products|hot items rn
+add|products|league table of what we sell most of
+add|products|our five biggest sellers
+add|products|is it the soaps or the towels that sell more? need a ranking
+add|products|top products
+add|orders|recent orders
+add|orders|pull up the order list
+add|orders|any new orders since lunch? show me them
+add|orders|i want to see what each customer ordered lately
+add|orders|let me scroll through the newest sales one at a time
+add|orders|order history, the recent bit
+add|orders|did tom's order come through? he said he did it ten minutes ago
+add|ship|orders that havent left yet
+add|ship|to ship
+add|ship|whats still sitting here waiting to be mailed
+add|ship|customers keep asking wheres my package, i need to see which ones we didnt send yet
+add|ship|got the van at 3, what needs to go on it
+add|ship|pending deliveries we have to get out the door
+add|stock|are we short on anything
+add|stock|inventory thats almost finished
+add|stock|doing the supplier order tonight, show me whats running down
+add|stock|warn me when somethings getting low
+add|stock|how many sizes are close to selling out
+add|stock|anything under 5 left
+remove|overview|the overview isn't doing anything for me, remove it
+remove|overview|ditch the key figures panel
+remove|revenue|i don't want sales money on here
+remove|revenue|please to delete the income graph
+remove|orderscount|order count is pointless, get rid
+remove|orderscount|no need for the total number of orders
+remove|aov|remove average spend
+remove|conversion|visitor to buyer rate, dont need
+remove|visits|close the website visitors chart
+remove|visits|can we not have traffic on this page
+remove|refunds|hide returns
+remove|products|top products gone please
+remove|orders|i never look at the list of latest orders, scrap it
+remove|ship|everything's been posted so lose the to-send list
+remove|stock|take the running low box away
+remove|stock|we make to order so inventory warnings are no use here, remove them
+remove|none|take it off
+remove|none|i didnt ask for this one, delete it
+bigger|ship|need the parcels to send list much bigger, i read it from across the room
+bigger|stock|low stock box wider pls
+bigger|overview|expand the overview
+bigger|conversion|conversion rate should be full width
+bigger|none|make this wider
+bigger|none|too tiny, i cant see it
+smaller|revenue|does the sales graph have to be so huge? smaller
+smaller|orders|narrow the recent orders table
+smaller|products|make bestsellers small
+smaller|aov|average order value takes too much room, shrink that box
+smaller|none|smaller
+smaller|none|cut that down to half the width
+first|refunds|returns should come before anything else on the page
+first|orderscount|start the page with how many orders we got
+first|conversion|conversion rate up to the top
+first|revenue|revenue is what matters most to me so it goes first
+first|ship|whoever opens up in the morning has to see the unsent parcels before the other boxes, so shift that up top
+first|aov|have average basket lead the page
+first|stock|low stock is buried, lift it above all the other boxes
+first|none|put this above the rest
+first|none|this is the most important one, top of the page
+last|overview|general summary can go at the end
+last|orders|drop the recent orders list down to the bottom
+last|stock|stock levels last please
+last|revenue|don't want income to be the first thing people see, shove it right down at the bottom
+last|ship|to-dispatch list goes underneath all the rest
+last|refunds|returns are a downer, park them underneath the other stuff
+last|none|let that one sink below the others
+last|none|not important this one, end of the page is fine for it
+bars|orderscount|how many orders per day but in bars, not that line
+bars|revenue|switch the takings chart to columns
+bars|none|make it a bar graph
+line|visits|visitors would look nicer as a line
+line|revenue|line chart for revenue instead of bars
+line|none|can this be a line rather than blocks
+compact|none|make the page more compact
+compact|none|less padding everywhere
+compact|none|the gaps are huge, close them up
+compact|none|dense layout
+compact|none|why is everything so far apart, bring it all in
+compact|none|cram more in, i like seeing a lot at once
+roomy|none|boxes are practically touching each other
+roomy|none|add some spacing
+roomy|none|feels claustrophobic in here
+roomy|none|not so tight please
+roomy|none|wouldnt mind a more relaxed, spacious page
+roomy|none|could you make layout more airy
+undo|none|take back what you just did
+undo|none|wrong, undo that
+undo|none|un-do
+undo|none|pressed enter too early, reverse that
+undo|none|can i have the previous version back
+undo|none|cancel that last thing
+clear|none|blank slate please
+clear|none|delete all the widgets
+clear|none|empty the board
+clear|none|too much going on, throw it all out and we begin again
+clear|none|reset to nothing
+other|other|cancel the order from james wilson
+other|other|should i do free shipping over 40
+other|other|how come so many people return the jeans
+other|other|what age are our customers
+other|other|mark all of today's parcels as sent
+other|other|how do our sales compare to other shops like ours
+other|other|when will we run out of the green hoodies at this rate, give me a date
+other|other|add a new product called oak tray
+other|other|what are we spending on google ads
+other|other|give 10% off to everyone who ordered last week
+other|other|which staff member packed the most orders
+other|other|what do reviews say about our top product
+other|other|hi there how does this work
+other|other|who made you
+other|other|can we put our logo in the corner
+other|other|send me this as a pdf
+other|other|use a bigger font
+other|other|what time is it in new york
+other|other|lol this is cool
+other|other|best pizza near me
+other|other|remind me to call the bank at 4
+other|other|translate this page to french
+other|other|i'm bored
+other|other|log me out

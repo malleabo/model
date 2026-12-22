@@ -1,0 +1,82 @@
+# School attendance
+W AttendanceRate: Share of pupils present
+P AttendanceRate.period: today, week, term
+W AbsenceTrend: Absences over time
+P AbsenceTrend.period: week, month, term
+P AbsenceTrend.style: line, bar
+W PupilRegister: Pupils and their attendance mark for today
+P PupilRegister.mark: all, present, absent, late, excused
+P PupilRegister.year: 7..13
+W ClassComparison: Attendance compared between classes
+P ClassComparison.view: chart, table
+W ConcernList: Pupils whose attendance has dropped below a threshold
+P ConcernList.threshold: 50..95
+W AbsenceCalendar: Calendar heatmap of absences by day
+W ParentMessages: Recent messages from parents about absences
+W AbsenceReasons: Breakdown of why pupils are absent
+N AttendanceRate||how full the school is
+N AttendanceRate|period=today|turnout this morning
+N AttendanceRate|period=term|attendance percentage for the term
+N AbsenceTrend||absences over time
+N AbsenceTrend|period=month|a month of absences
+N AbsenceTrend|period=term|how absence has gone since september
+N PupilRegister||the register
+N PupilRegister|mark=late|latecomers
+N PupilRegister|mark=absent|kids not in
+N PupilRegister|mark=excused|authorised absences
+N PupilRegister|year=9|year nines
+N PupilRegister|mark=present|children who are in
+N ClassComparison||form group against form group
+N ClassComparison|view=table|class by class figures
+N ClassComparison|view=chart|classes side by side on a graph
+N ConcernList||persistent absentees
+N ConcernList||pupils we're worried about
+N ConcernList|threshold=90|anyone under ninety percent
+N AbsenceCalendar||which days are worst
+N AbsenceCalendar||absence heat calendar
+N ParentMessages||notes from mums and dads
+N ParentMessages||sick notes coming in
+N AbsenceReasons||why they're off
+N AbsenceReasons||illness vs holiday
+R add|PupilRegister|mark=absent|whos not in today
+R add|PupilRegister|mark=late|kids that came in after the bell
+R add|AttendanceRate|period=today|what percent turned up this morning
+R add|AttendanceRate|period=term|governors want our attendance figure for the term
+R add|AbsenceTrend||is absence getting worse
+R add|AbsenceTrend|period=month;style=bar|absences for the month in a bar chart
+R add|ConcernList|threshold=85|everyone below 85
+R add|ConcernList||some of these children are hardly ever here and i worry we notice too late
+R add|ClassComparison||which form is the worst for bunking off
+R add|ClassComparison|view=table|give me each class and its figures in a table
+R add|AbsenceCalendar||do we lose more on fridays?
+R add|ParentMessages||did oliver's mum write in
+R add|AbsenceReasons||is it mostly colds or family holidays
+R add|PupilRegister|year=11|year 11 register
+R add|PupilRegister|mark=late;year=8|late year 8s
+R add|PupilRegister|mark=excused|students with a permission to be away
+R add|AbsenceTrend,AbsenceCalendar||pattern of absences lately
+R add|?||exam results by class
+R add|?||what's for lunch today
+R add|?||detentions this week
+R add|?||which teachers are out
+R remove|ParentMessages||i get the parents notes by email already so no need here
+R remove|AbsenceCalendar||heatmap thingy, delete
+R remove|AbsenceReasons||reasons for being off isnt helpful to me
+R remove|ClassComparison||stop comparing the forms, staff are getting upset
+R remove|it||can you take that away
+R bigger|PupilRegister||register text is too small for my old eyes
+R bigger|it||expand this
+R smaller|AttendanceRate||percentage present is taking over the screen
+R smaller|AbsenceReasons||cut the illness/holiday breakdown down in size
+R first|ConcernList||worrying pupils before anything else
+R first|it||top of the page for this
+R last|ParentMessages||messages from families below the rest
+R last|ClassComparison||class vs class can go to the bottom
+R change|AbsenceTrend|style=line|absence graph should be a line
+R change|ConcernList|threshold=80|lower the worry cutoff to 80
+R change|ClassComparison|view=chart|turn the class figures into a graph
+R change|it|period=week|only the week for that one
+R other|-||text all the parents of absent kids
+R other|-||mark jayden as present
+R other|-||how do i get teenagers out of bed
+R other|-||print the registers for a fire drill

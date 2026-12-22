@@ -1,0 +1,56 @@
+# Marina
+W BerthMap: Plan of the pontoons showing which berths are free
+P BerthMap.size: all, small, medium, large
+W ArrivalsBoard: Boats due in and out
+P ArrivalsBoard.direction: both, arriving, leaving
+W BerthFees: Boat owners and their mooring fees
+P BerthFees.status: all, paid, overdue
+P BerthFees.limit: 5..50
+W FuelSales: Fuel sold at the dock over time
+P FuelSales.fuel: all, diesel, petrol
+P FuelSales.period: week, month, year
+W WindGauge: Current wind speed and direction
+W TideCard: Next high and low tide
+W LiftCalendar: Bookings for the boat hoist
+W OccupancyNumber: Percentage of berths in use
+W SecurityFeed: Gate entries and alarms
+R add|BerthMap|size=large|room for a 60 footer? show the big berths
+R add|BerthMap||wheres free on the pontoons
+R add|ArrivalsBoard|direction=arriving|which visitors are sailing in
+R add|ArrivalsBoard|direction=leaving|boats heading out
+R add|BerthFees|status=overdue|owners who are behind with the mooring money
+R add|BerthFees||has the guy with the blue ketch paid for his berth
+R add|FuelSales|fuel=diesel|how much diesel have we pumped
+R add|FuelSales|period=year|fuel over the whole year
+R add|WindGauge||is it blowing hard out there
+R add|TideCard||when is there enough water over the sill
+R add|LiftCalendar||when can i get a boat hauled out
+R add|LiftCalendar||travel hoist, what days are taken
+R add|OccupancyNumber||what percent full are we
+R add|SecurityFeed||who came through the gate last night
+R add|?||waiting list for a permanent berth
+R add|?||how much electric and water each boat uses
+R add|?||visibility and fog
+R add|?||chandlery stock
+R add|?||boats whose insurance has expired
+R remove|FuelSales||fuel pump is closed for winter so get shot of that chart
+R remove|SecurityFeed||no more gate alarms on this screen thanks
+R remove|LiftCalendar||hoist broke, the bookings for it can go
+R remove|TideCard||tide info not needed, we have it on the wall
+R remove|it||chuck that out
+R bigger|BerthMap||pontoon plan should fill more of the screen
+R bigger|it||make this one chunkier i cant see it well
+R smaller|WindGauge||wind thing is too large
+R smaller|BerthFees||reduce the mooring fees table
+R first|WindGauge||wind right at the top when theres a storm
+R first|ArrivalsBoard||i need comings and goings as the first item
+R last|OccupancyNumber||percent full can be last
+R last|it||down to the bottom with that
+R change|BerthFees|status=paid|fees table, just the ones who settled
+R change|FuelSales|fuel=petrol|petrol only on the fuel chart
+R change|BerthMap|size=small|make the berth plan show dinghy sized spots only
+R change|it|period=month|by month would suit that better
+R other|-||radio the Sea Otter and tell them berth 12
+R other|-||how do you get barnacles off a prop
+R other|-||is it ok to charge extra for catamarans
+R other|-||bill Mr Laine for two nights

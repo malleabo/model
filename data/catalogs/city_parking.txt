@@ -1,0 +1,84 @@
+# City parking operator
+W SpacesMap: Map of car parks and streets coloured by how full they are
+P SpacesMap.zone: all, centre, station, harbour
+W SpacesTable: Car parks with free and taken spaces
+P SpacesTable.sort: fullest, emptiest, name
+P SpacesTable.floor: 0..6
+W FinesChart: Parking fines issued over time
+P FinesChart.span: week, month, year
+P FinesChart.style: line, bar
+W AppealList: Fines that drivers are disputing
+P AppealList.status: open, accepted, refused
+W MeterFaults: Broken or offline meters
+W TakingsTile: Parking income
+P TakingsTile.period: today, week, month
+W PermitTable: Resident and business permits
+P PermitTable.kind: resident, business, disabled
+W WardenFeed: Latest activity from wardens on patrol
+N SpacesMap||where its full
+N SpacesMap|zone=station|parking around the trains
+N SpacesMap|zone=harbour|waterfront spaces on a map
+N SpacesTable||free bays
+N SpacesTable|sort=emptiest|car parks with loads of room
+N SpacesTable|sort=fullest|the packed ones
+N SpacesTable|floor=3|third level bays
+N FinesChart||tickets written
+N FinesChart|span=year|fines across the year
+N FinesChart|style=bar|penalty bars
+N AppealList||people fighting their ticket
+N AppealList|status=open|disputes waiting for an answer
+N AppealList|status=accepted|fines we had to cancel
+N AppealList|status=refused|turned down complaints
+N MeterFaults||dead machines
+N MeterFaults||pay stations not working
+N TakingsTile||meter money
+N TakingsTile|period=today|what came in today
+N TakingsTile|period=month|parking income for the month
+N PermitTable||permits
+N PermitTable|kind=resident|locals with a permit
+N PermitTable|kind=disabled|blue badge holders
+N PermitTable|kind=business|tradesmen and shop permits
+N WardenFeed||what the wardens are up to
+N WardenFeed||patrol updates
+R add|SpacesMap,SpacesTable||anywhere left to park
+R add|SpacesMap|zone=centre|show me downtown and whats jammed
+R add|SpacesMap|zone=harbour|theres a boat festival, how packed is it by the water on the map
+R add|SpacesTable|sort=fullest|which garages are nearly full, worst on top
+R add|SpacesTable|floor=2|free bays on level 2
+R add|SpacesTable||numbers of spaces per garage
+R add|FinesChart|span=month|how many tickets did we hand out this month
+R add|FinesChart|span=year;style=line|yearly fines, line please
+R add|AppealList|status=open|angry drivers we havent answered yet
+R add|AppealList|status=accepted|how often do we give in and cancel the fine
+R add|MeterFaults||someone said the machine on mill street eats coins, what else is bust
+R add|MeterFaults||meters out of order
+R add|TakingsTile|period=today|todays income
+R add|TakingsTile|period=week|money from parking this week
+R add|PermitTable|kind=resident|residents that have a permit for their street
+R add|PermitTable|kind=disabled|blue badges
+R add|WardenFeed||where did our officers go this morning
+R add|?||ev chargers in use
+R add|?||cars towed yesterday
+R add|?||cctv from the north garage
+R add|?||average time people stay parked
+R remove|WardenFeed||stop showing me every move the wardens make
+R remove|SpacesTable||garage table is redundant, i use the map
+R remove|FinesChart||fines graph no longer necessary
+R remove|PermitTable||permits belong to another department, remove
+R remove|it||i dont look at this ever
+R bigger|SpacesMap||map should fill the screen
+R bigger|it||twice as big if possible
+R smaller|AppealList||disputes are taking over, make smaller
+R smaller|TakingsTile||income doesnt deserve that much room
+R first|MeterFaults||broken machines right at the top, engineers start with those
+R first|it||that goes first
+R last|TakingsTile||income figure to the end
+R last|FinesChart||tickets graph below everything
+R change|SpacesMap|zone=station|move the map to the railway area
+R change|PermitTable|kind=business|only company permits in that permit table
+R change|AppealList|status=refused|flip appeals to the ones we rejected
+R change|it|style=bar|it would be clearer with bars
+R other|-||cancel ticket 88213
+R other|-||should we make sundays free
+R other|-||how do i get to the depot from the ring road
+R other|-||why are people always parking on the pavement

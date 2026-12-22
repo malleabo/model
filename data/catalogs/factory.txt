@@ -1,0 +1,83 @@
+# Factory floor monitor
+W OutputTile: Units made so far in the current shift
+W OutputChart: Units made over time compared with target
+P OutputChart.span: shift, day, week, month
+P OutputChart.style: line, bar
+W LineBoard: Running state of every production line
+P LineBoard.state: all, running, stopped, changeover
+W DowntimeLog: Log of machine stoppages with cause and length
+P DowntimeLog.cause: all, breakdown, material, operator
+P DowntimeLog.limit: 5..30
+W DefectChart: Rejected parts by type
+P DefectChart.style: bar, pie, pareto
+W HeatGauge: Live machine temperature
+P HeatGauge.zone: press, oven, paint
+W ServiceCalendar: Planned machine maintenance dates
+W SafetyTile: Days since the last accident
+N OutputTile||parts made this shift
+N OutputTile||the count
+N OutputChart||production trend
+N OutputChart|span=week|weekly output against plan
+N OutputChart|span=shift|hour by hour since clock-in
+N OutputChart|style=bar|output columns
+N LineBoard||all the lines at a glance
+N LineBoard|state=stopped|lines that are down
+N LineBoard|state=running|whats actually turning
+N LineBoard|state=changeover|lines being set up for the next job
+N DowntimeLog||stoppages
+N DowntimeLog|cause=breakdown|machines that packed in
+N DowntimeLog|cause=material|times we ran out of steel
+N DowntimeLog|cause=operator|stops because nobody was on the machine
+N DowntimeLog|limit=10|last ten stops
+N DefectChart||scrap
+N DefectChart||bad parts by fault
+N DefectChart|style=pareto|worst faults first with the running total
+N HeatGauge||how hot its running
+N HeatGauge|zone=oven|oven temp
+N HeatGauge|zone=paint|paint booth degrees
+N HeatGauge|zone=press|press temperature
+N ServiceCalendar||when machines get serviced
+N ServiceCalendar||planned maintenance
+N SafetyTile||accident free days
+R add|OutputTile||how many have we done since 6 am
+R add|OutputTile,OutputChart||are we on track with the count
+R add|OutputChart|span=week|did we hit plan any day this week
+R add|OutputChart|span=month|a months worth of production, boss is visiting
+R add|OutputChart|span=shift;style=line|line graph of this shift hour by hour
+R add|LineBoard|state=stopped|whats not running
+R add|LineBoard||i am walking in circles to check each line, put them all in one place
+R add|LineBoard|state=changeover|anybody in the middle of a tool change
+R add|DowntimeLog|cause=breakdown|machine 4 keeps dying, i need the breakdown history
+R add|DowntimeLog|cause=material;limit=20|20 latest halts from missing materials
+R add|DowntimeLog||all the stops from last night and how long they lasted
+R add|DefectChart||what kind of rejects are we getting
+R add|DefectChart|style=pareto|pareto for quality meeting
+R add|HeatGauge|zone=oven|is the oven too hot
+R add|HeatGauge|zone=press|keep an eye on temp at the press for me
+R add|ServiceCalendar||when is the next greasing and inspection due
+R add|SafetyTile||how long since someone got hurt
+R add|?||electricity used per shift
+R add|?||who is clocked in right now
+R add|?||finished pallets waiting in the warehouse
+R add|?||noise levels near the stamping hall
+R remove|SafetyTile||take down that accident counter, its jinxing us
+R remove|DefectChart||scrap chart away please
+R remove|HeatGauge||we got a proper thermometer now so no need for the temperature thing
+R remove|ServiceCalendar||maintenance dates are on the wall already, drop them
+R remove|it||dont want this anymore
+R bigger|LineBoard||line status must be readable from the other side of the hall
+R bigger|it||enlarge
+R smaller|DowntimeLog||stoppage log takes too much room
+R smaller|it||make that a bit more modest
+R first|SafetyTile||safety first, literally, put it on top
+R first|LineBoard||lead with the state of the lines
+R last|OutputChart||production graph goes to the bottom
+R last|ServiceCalendar||servicing dates at the end is fine
+R change|HeatGauge|zone=paint|point the temperature at the paint booth
+R change|DowntimeLog|cause=operator|filter the stops to operator ones
+R change|OutputChart|span=day|put the output graph on daily
+R change|it|style=pie|can u make it a pie
+R other|-||shut down line 2 now
+R other|-||how do i reset the PLC on the packer
+R other|-||tell Marek he is on nights next week
+R other|-||is it worth buying a second robot arm

@@ -1,0 +1,16 @@
+[project]
+name = "malleabo-model"
+version = "0.0.1"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy", "scipy", "scikit-learn", "torch", "transformers", "safetensors"]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "cu126" }

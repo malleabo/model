@@ -1,0 +1,86 @@
+# Insurance claims desk
+W ClaimQueue: Claims waiting to be handled, with handler and status
+P ClaimQueue.status: all, new, under_review, approved, denied
+P ClaimQueue.type: any, auto, home, travel, health
+P ClaimQueue.limit: 5..50
+W ClaimVolume: Number of claims received over time
+P ClaimVolume.period: week, month, year
+P ClaimVolume.style: line, bar
+W PayoutTotal: Total paid out on claims
+P PayoutTotal.period: today, month, year
+W HandlingTime: Average days from claim to decision
+W ClaimMap: Where incidents happened
+P ClaimMap.type: any, auto, home, travel, health
+W FraudFlags: Claims flagged as suspicious
+P FraudFlags.risk: 1..10
+W InspectionCalendar: Scheduled adjuster visits
+P InspectionCalendar.view: day, week
+W HandlerWorkload: Open claims per handler
+N ClaimQueue||open claims
+N ClaimQueue|status=new|claims just submitted
+N ClaimQueue|status=under_review|files we're still looking at
+N ClaimQueue|status=denied|rejected claims
+N ClaimQueue|status=approved|claims we said yes to
+N ClaimQueue|type=auto|car accidents
+N ClaimQueue|type=home|house damage claims
+N ClaimQueue|type=travel|lost luggage and cancelled trips
+N ClaimVolume||claims coming in
+N ClaimVolume|period=week|this week's intake
+N ClaimVolume|style=bar|claims per month bars
+N PayoutTotal||money paid out
+N PayoutTotal|period=today|today's payouts
+N PayoutTotal|period=year|settlements this year
+N HandlingTime||how long claims take
+N HandlingTime||days to decision
+N ClaimMap||incident locations
+N ClaimMap|type=home|where houses got damaged
+N ClaimMap|type=auto|crash map
+N FraudFlags||dodgy claims
+N FraudFlags||possible scams
+N InspectionCalendar||adjuster visits
+N InspectionCalendar|view=day|today's inspections
+N HandlerWorkload||who has too many files
+N HandlerWorkload||cases per adjuster
+R add|ClaimQueue|status=new|what landed overnight that nobody has looked at yet
+R add|ClaimQueue|type=auto|car claims
+R add|ClaimQueue|status=under_review;type=home|house claims were still deciding on
+R add|ClaimQueue|status=denied|the ones we turned down
+R add|ClaimQueue|type=travel;limit=20|20 holiday claims, cancelled flights and so on
+R add|ClaimQueue|status=approved|which got the ok
+R add|ClaimVolume|period=week|has it been a busy week for claims
+R add|ClaimVolume|period=year;style=bar|claims received across the year as bars
+R add|ClaimVolume||are we getting more claims than usual since the storm?
+R add|PayoutTotal|period=month|how much did we pay out this month
+R add|PayoutTotal|period=today|money out the door today
+R add|HandlingTime||policyholders moan that we take forever, how many days is it really
+R add|ClaimMap|type=home|which areas got flooded houses
+R add|ClaimMap||plot the incidents on a map
+R add|FraudFlags||anything smell fishy
+R add|FraudFlags|risk=8|suspicious ones scoring 8 or up
+R add|InspectionCalendar|view=day|who is visiting which property today
+R add|HandlerWorkload||is sandra overloaded compare to others
+R add|?||policies about to lapse
+R add|?||customer satisfaction after a claim
+R add|?||weather warnings for the weekend
+R remove|ClaimMap||map can come off
+R remove|HandlerWorkload||pls remove the per person workload, its causing arguments
+R remove|PayoutTotal||i shouldnt be seeing payout amounts, get rid
+R remove|HandlingTime||days to decision, dont need
+R remove|it||clear that one away
+R bigger|ClaimQueue||queue should fill the width of the page
+R bigger|it||bit larger on this
+R smaller|ClaimVolume||intake chart doesnt deserve so much space
+R smaller|InspectionCalendar||trim down the visits calendar
+R first|FraudFlags||fraud stuff right at the top
+R first|ClaimQueue|status=new|brand new claims should greet me first
+R last|PayoutTotal||payouts lower down, at the very end
+R last|it||bottom of the page for that
+R change|ClaimQueue|status=under_review|filter the queue so only the in review files are there
+R change|InspectionCalendar|view=week|visits for the full week instead of a single day
+R change|FraudFlags|risk=5|lower the fraud cutoff to 5
+R change|it|type=auto|just vehicles on that
+R other|-||approve claim 88213
+R other|-||does a standard policy cover burst pipes
+R other|-||call mr delgado back about his roof
+R other|-||why was this one denied?
+R add|?||call wait times on the phone line

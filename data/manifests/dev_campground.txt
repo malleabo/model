@@ -1,0 +1,84 @@
+# Campground
+W SiteMap: Map of pitches coloured by whether they are free or taken
+P SiteMap.kind: all, tent, rv, cabin
+W ArrivalsList: Guests checking in
+P ArrivalsList.day: today, tomorrow, weekend
+W DeparturesList: Guests leaving today
+W OccupancyChart: Share of pitches filled over time
+P OccupancyChart.period: week, month, season
+P OccupancyChart.style: line, bar
+W BookingCalendar: Reservations laid out on a calendar
+W ShopNumber: Camp store takings
+P ShopNumber.period: today, week
+W RepairList: Things around the site that need fixing
+P RepairList.priority: all, urgent
+W ForecastCard: Weather for the coming days
+P ForecastCard.days: 1..10
+W ReviewFeed: Latest guest reviews
+N SiteMap||what's available
+N SiteMap||where can i put someone
+N SiteMap||campground layout
+N SiteMap||which spots are empty
+N SiteMap|kind=tent|grass spots for campers with tents
+N SiteMap|kind=tent|where can a tent go
+N SiteMap|kind=rv|hookup spots
+N SiteMap|kind=rv|room for a motorhome
+N SiteMap|kind=rv|caravan and camper spots
+N SiteMap|kind=cabin|which lodges are open
+N SiteMap|kind=cabin|empty cabins
+N ArrivalsList||who's coming
+N ArrivalsList||check-ins
+N ArrivalsList||people turning up
+N ArrivalsList||expected at the front gate
+N ArrivalsList|day=today|who's getting here today
+N ArrivalsList|day=today|tonight's new campers
+N ArrivalsList|day=tomorrow|who's coming tomorrow
+N ArrivalsList|day=tomorrow|next day check-ins
+N ArrivalsList|day=weekend|the friday and saturday rush
+N ArrivalsList|day=weekend|weekend check-ins
+N DeparturesList||check-outs
+N DeparturesList||who's heading home
+N DeparturesList||spots to clean for the next lot
+N DeparturesList||who needs to be out by noon
+N OccupancyChart||how full are we
+N OccupancyChart||how busy have we been
+N OccupancyChart||fill rate
+N OccupancyChart||percent booked
+N OccupancyChart|period=week|how full we were this week
+N OccupancyChart|period=week|fill rate for the last seven days
+N OccupancyChart|period=month|how busy this month was
+N OccupancyChart|period=month|monthly fill rate
+N OccupancyChart|period=season|how the summer is going
+N OccupancyChart|period=season|fill rate since we opened up
+N OccupancyChart|style=line|fill rate as a trend line
+N OccupancyChart|style=line|line graph of how full we are
+N OccupancyChart|style=bar|fill rate in columns
+N OccupancyChart|style=bar|bar graph of busy nights
+N BookingCalendar||who's booked when
+N BookingCalendar||upcoming stays
+N BookingCalendar||the diary
+N BookingCalendar||which dates are open
+N ShopNumber||what did the store make
+N ShopNumber||firewood and ice sales
+N ShopNumber||till total
+N ShopNumber|period=today|today's till
+N ShopNumber|period=today|what we sold in the store today
+N ShopNumber|period=week|store sales this week
+N ShopNumber|period=week|weekly till total
+N RepairList||maintenance jobs
+N RepairList||what's broken
+N RepairList||handyman to do
+N RepairList||work orders
+N RepairList|priority=urgent|fix these right away
+N RepairList|priority=urgent|emergency maintenance
+N RepairList|priority=urgent|burst pipes and safety hazards
+N ForecastCard||is it going to rain
+N ForecastCard||temperatures
+N ForecastCard||any storms on the way
+N ForecastCard|days=1|will it stay dry today
+N ForecastCard|days=3|next three days of sun or rain
+N ForecastCard|days=7|the week's weather
+N ReviewFeed||what are campers saying about us
+N ReviewFeed||star ratings
+N ReviewFeed||feedback
+N ReviewFeed||complaints and compliments

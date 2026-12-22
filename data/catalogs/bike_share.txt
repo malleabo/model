@@ -1,0 +1,86 @@
+# City bike share
+W StationMap: Map of docking stations with bikes and free docks
+P StationMap.show: all, empty, full
+W StationTable: Docking stations listed with bikes and free docks
+P StationTable.show: all, empty, full
+P StationTable.limit: 5..40
+W RidesChart: Rides over time
+P RidesChart.period: day, week, month, year
+P RidesChart.style: line, bar
+W BikesOut: Number of bikes being ridden right now
+W RepairQueue: Bikes waiting to be fixed
+P RepairQueue.fault: brakes, tyres, battery, lock
+W PopularRoutes: Most ridden trips between stations
+P PopularRoutes.riders: members, casual
+W MissingBikes: Bikes not returned or with no signal
+W RiderReports: Feed of problems sent in by riders
+W VanSchedule: Calendar of van runs that move bikes between stations
+P VanSchedule.shift: morning, evening, night
+N StationMap||docks around town
+N StationMap|show=empty|map of stations with no bikes
+N StationMap|show=full|where there's nowhere to park
+N StationTable||list of stations
+N StationTable|show=empty|stations run dry, as a list
+N StationTable|show=full|rammed docks listed out
+N RidesChart||trips graph
+N RidesChart|period=day|rides today by the hour
+N RidesChart|period=year|ridership through the year
+N RidesChart|style=bar|ride bars
+N BikesOut||bikes on the road
+N BikesOut||how many are out
+N RepairQueue||the broken ones
+N RepairQueue|fault=tyres|punctures
+N RepairQueue|fault=battery|e-bikes with dead batteries
+N RepairQueue|fault=brakes|dodgy brakes
+N PopularRoutes||busiest journeys
+N PopularRoutes|riders=casual|where tourists ride
+N PopularRoutes|riders=members|subscribers' usual trips
+N MissingBikes||lost and stolen
+N MissingBikes||bikes that vanished
+N RiderReports||messages from riders
+N RiderReports||complaints from the app
+N VanSchedule||rebalancing runs
+N VanSchedule|shift=night|overnight van
+N VanSchedule|shift=morning|early van trips
+R add|StationMap,StationTable|show=empty|which stations have no bikes
+R add|StationMap|show=full|put on a map where people cant dock
+R add|StationTable|limit=15|list 15 stations with whats in them
+R add|StationMap||where are all the docks
+R add|RidesChart|period=week|how many trips did we do each day this week
+R add|RidesChart|period=year|do rides drop off in winter
+R add|RidesChart|style=bar|ridership bar graph
+R add|BikesOut||how many bikes r out rn
+R add|RepairQueue||what's the workshop got to fix
+R add|RepairQueue|fault=brakes|bikes with bad brakes, thats a safety thing
+R add|RepairQueue|fault=tyres|flat tires
+R add|PopularRoutes|riders=casual|where do visitors without a membership go
+R add|PopularRoutes||from which station to which station people ride most
+R add|MissingBikes||three more got nicked over the weekend i think
+R add|MissingBikes||bikes nobody brought back
+R add|RiderReports||what are riders moaning about in the app
+R add|VanSchedule|shift=evening|who's shifting bikes this evening
+R add|?||membership renewals this month
+R add|?||rainfall next to the trips
+R add|?||co2 saved
+R add|?||council funding left for new docks
+R remove|PopularRoutes||routes arent interesting, out
+R remove|MissingBikes||police deal with the stolen ones so take them off here
+R remove|StationTable||two versions of the stations is silly, keep the map and lose the list
+R remove|it||close that
+R remove|VanSchedule||i dont manage the vans anymore, no more van runs please
+R bigger|StationMap||map full width if you can
+R bigger|it||enlarge that
+R smaller|RiderReports||rider messages eat up half the page, less of that
+R smaller|RidesChart||trips graph in a smaller size
+R first|RepairQueue||broken bikes should come before anything
+R first|BikesOut||how many are out, at the very top
+R last|PopularRoutes||busy journeys to the bottom
+R last|it||leave that til the end
+R change|StationTable|show=full|filter the station list to ones with no spaces left
+R change|RidesChart|period=month|trips over a month rather than a week
+R change|RepairQueue|fault=battery|repairs should only be flat batteries
+R change|it|riders=members|change that to subscribers
+R other|-||unlock bike 4471
+R other|-||should we make sundays free
+R other|-||refund the lady who got charged twice
+R other|-||hiya, you there?

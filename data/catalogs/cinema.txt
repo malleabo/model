@@ -1,0 +1,85 @@
+# Independent cinema
+W Showtimes: Schedule of screenings by day
+P Showtimes.day: today, tomorrow, weekend
+P Showtimes.screen: 1..8
+W SeatMap: Seats sold and free for a screening
+W BoxOffice: Ticket takings over time
+P BoxOffice.period: day, week, month
+P BoxOffice.style: line, bar
+W TakingsToday: Money taken on tickets today
+W FilmRanking: Films ranked by performance
+P FilmRanking.metric: admissions, revenue, rating
+P FilmRanking.count: 3..10
+W SnackSales: Popcorn, drinks and sweets sold
+P SnackSales.item: popcorn, drinks, sweets, hotdogs
+P SnackSales.style: pie, bar, table
+W ComingSoon: Upcoming releases with opening dates
+W ScreenIssues: Reported faults with projectors, sound and seats
+P ScreenIssues.status: open, fixed
+N Showtimes||what's playing
+N Showtimes||film times
+N Showtimes|day=today|tonight's screenings
+N Showtimes|day=weekend|Saturday and Sunday programme
+N Showtimes|screen=1|screen one's schedule
+N SeatMap||which seats are left
+N SeatMap||the seating plan
+N BoxOffice||takings graph
+N BoxOffice|period=week|this week's box office
+N BoxOffice|style=bar|takings as bars
+N TakingsToday||today's till total
+N TakingsToday||what we've made so far today
+N FilmRanking||biggest films
+N FilmRanking|metric=admissions|films with the most bums on seats
+N FilmRanking|metric=revenue|top earners
+N FilmRanking|metric=rating|best liked movies
+N SnackSales||the concession stand
+N SnackSales|item=popcorn|popcorn sales
+N SnackSales|item=drinks|sodas sold
+N SnackSales|style=pie|snack pie chart
+N ComingSoon||new releases
+N ComingSoon||films we're getting next
+N ScreenIssues||broken stuff
+N ScreenIssues|status=open|faults not sorted yet
+N ScreenIssues|status=fixed|repairs done
+R add|Showtimes|day=today|what's on tonight
+R add|Showtimes|day=weekend|sat n sun film times
+R add|Showtimes|screen=3|everything showing on screen 3
+R add|SeatMap||can i still fit a party of six in the late one
+R add|SeatMap||how full is the 8 o clock
+R add|BoxOffice|period=month|ticket money over the past month
+R add|TakingsToday||how much have we took today
+R add|BoxOffice,TakingsToday||box office
+R add|FilmRanking|metric=admissions;count=5|5 films pulling the biggest crowds
+R add|FilmRanking|metric=rating|which movie do audiences like best
+R add|FilmRanking|metric=revenue|what film is earning its keep
+R add|SnackSales|item=popcorn|are we selling enough popcorn
+R add|SnackSales|style=pie|snack split in a pie
+R add|SnackSales||foyer kiosk, whats going and whats not
+R add|ComingSoon||people keep phoning to ask when the new bond is out and i've no idea what to tell them
+R add|ComingSoon||next releases
+R add|ScreenIssues|status=open|anything broken that nobody has looked at
+R add|?||staff on shift tonight
+R add|?||loyalty card signups
+R add|?||trailers views on youtube
+R add|?||what do we owe the distributors
+R remove|SeatMap||seating plan is only for the box office girls, off mine please
+R remove|SnackSales||cut the kiosk numbers
+R remove|ComingSoon||forget upcoming films
+R remove|it||id rather not have this here
+R remove|ScreenIssues||faults list go away
+R bigger|Showtimes||film times larger, customers read them over my shoulder
+R bigger|it||bigger pls
+R smaller|FilmRanking||film chart rankings a tad smaller
+R smaller|TakingsToday||dont want todays money so prominent, make it little
+R first|TakingsToday||cash taken today, top of the page
+R first|it||put this above the others
+R last|ScreenIssues||stick repairs at the bottom
+R last|ComingSoon||future releases after the rest
+R change|BoxOffice|style=bar|takings graph but with bars
+R change|Showtimes|day=tomorrow|move the schedule on to tomorrow
+R change|FilmRanking|count=3|only want the top 3 films in the ranking
+R change|it|style=table|a plain table would be better for that
+R other|-||sell me two tickets for the matinee
+R other|-||is subtitled horror a bad idea for a friday
+R other|-||turn the heating up in screen 2
+R other|-||why did nobody come on tuesday
