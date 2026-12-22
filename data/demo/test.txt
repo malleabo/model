@@ -1,0 +1,130 @@
+show|Kpi|conversion|out of everyone who visits how many end up buying
+show|Kpi|conversion|whats our conversion rate
+show|Kpi|aov|how much does a typical order come to
+show|Kpi|aov|avg basket value pls
+show|Kpi|aov|what do ppl spend per order on average
+show|Kpi|refunds|just give me one number for refunds
+show|Kpi|orders|total number of orders, only the figure, no graph
+show|Kpi|revenue|one big number with what we've earned
+show|Kpi/TrendChart|refunds|how much are we giving back in refunds
+show|Kpi/TrendChart|visits|how much traffic are we getting
+show|Kpi/TrendChart|revenue|hows the money looking
+show|Kpi/TrendChart|orders|are we getting many orders
+show|TrendChart|revenue|is income going up or down
+show|TrendChart|orders|orders day by day
+show|TrendChart|orders|can i get a line graph of how many orders came in each day
+show|TrendChart|visits|visitors per day as a graph
+show|TrendChart|visits|swap the sales graph for daily traffic
+show|TrendChart|refunds|plot refunds over time
+show|TrendChart|refunds|are refunds getting worse?? feels like more every day
+show|OrdersTable|unfulfilled|what do i still need to pack
+show|OrdersTable|unfulfilled|anything waiting to go out the door?
+show|OrdersTable|unfulfilled|which ones havent shipped yet
+show|OrdersTable|fulfilled|which orders have we already posted
+show|OrdersTable|fulfilled|list of parcels that went out
+show|OrdersTable|refunded|which orders did we have to refund
+show|OrdersTable|refunded|who got their money back
+show|OrdersTable|all|give me the full order list, sent and unsent, everything
+show|OrdersTable|-|let me look through the individual orders
+show|TopProducts|revenue|which items bring in the most cash
+show|TopProducts|units|what do we shift the most of, by quantity not money
+show|TopProducts|units|most sold things by number of peices
+show|TopProducts|-|whats selling best
+show|LowStock|-|what do i need to reorder soon
+show|LowStock|-|are we about to run out of anything
+show|LowStock|-|stuff thats nearly sold out
+show|WorldMap|-|which countries are buying from us
+show|WorldMap|-|do we sell much abroad?
+show|BusyHours|-|what time of day do people shop most
+show|BusyHours|-|is saturday or sunday better for sales
+show|BusyHours|-|whens our rush, need to plan shifts
+show|Channels|-|how are people finding us
+show|Channels|-|is insta bringing anyone in
+show|Channels|-|google vs newsletter, who sends us more visitors
+show|Funnel|-|where do we lose people before they pay
+show|Funnel|-|how many ppl add to basket then dissapear
+show|Funnel|-|checkout drop off
+show|Goal|-|are we gonna hit target this month
+show|Goal|-|how far off the monthly target are we
+show|Goal|-|on track for december or nah
+show|Reviews|-|what are people saying about us
+show|Reviews|-|any bad feedback lately? be honest lol
+show|Reviews|-|how many stars are we getting
+show|TopCustomers|-|who are our biggest spenders
+show|TopCustomers|-|want to send my best customers a xmas card, who are they
+show|TopCustomers|-|vip list
+show|LiveNow|-|anyone browsing right now?
+show|LiveNow|-|how many ppl on the site this second
+show|LiveNow|-|is the shop empty atm
+remove|WorldMap|-|dont need the map
+remove|WorldMap|-|we only ship in the uk so lose the globe thing
+remove|Channels|-|get rid of the bit about where visitors come from
+remove|Channels|-|not interested in search vs social, take it off
+remove|TrendChart|-|bin the graph
+remove|TopProducts|-|i know what sells, hide the best sellers
+remove|OrdersTable|-|take the list of orders away pls
+remove|Kpi|conversion|hide the conversion number, its depressing
+remove|Kpi|visits|the visits number can go
+remove|Kpi|orders|delete the box with the order count
+bigger|TrendChart|-|cant read the chart, make it larger
+bigger|WorldMap|-|blow up the map
+bigger|OrdersTable|-|need more room for the orders list
+bigger|Kpi|revenue|make the total revenue number huge
+bigger|LiveNow|-|people in the shop right now, but make it massive
+bigger|Funnel|-|i want the checkout steps really big so i can see where they quit
+bigger|BusyHours|-|enlarge the busiest times of day thing
+smaller|WorldMap|-|map is way too big
+smaller|TrendChart|-|shrink the graph a bit
+smaller|TopProducts|-|best sellers doesnt need that much space
+smaller|OrdersTable|-|orders list is hogging the screen, make it smaller
+smaller|Channels|-|can the traffic sources box be tinier
+smaller|Kpi|visits|visitor number a bit smaller please
+first|OrdersTable|-|put the orders list at the top
+first|TopProducts|-|best sellers should be the first thing i see
+first|Channels|-|move where visitors come from right up top
+first|Kpi|conversion|conversion rate goes before everything else
+first|LowStock|-|things running out should be at the very top
+first|Goal|-|start the page with how close we are to this months target
+first|Reviews|-|customer reviews up top, thats what matters to me
+last|WorldMap|-|stick the map at the bottom
+last|TrendChart|-|chart can go right at the end
+last|Channels|-|traffic sources to the bottom, i hardly look at it
+last|OrdersTable|-|shove the order list down to the very end
+theme|-|dark|its midnight and this is blinding me
+theme|-|dark|black background pls
+theme|-|light|too dark, cant see a thing
+theme|-|light|go back to a plain white look
+theme|-|sunset|warm orange evening colours
+theme|-|sunset|make it look like the sun going down
+theme|-|forest|can everything be green, like trees
+theme|-|candy|make it all pink and sweet
+theme|-|candy|bubblegum vibes!!
+period|-|7 days|just the last week
+period|-|7 days|only want to see the past 7 days
+period|-|30 days|show me the last month instead
+period|-|30 days|past 30 days pls
+period|-|90 days|zoom out to the last 3 months
+period|-|90 days|can we look at the whole last quarter
+period|-|90 days|a month isnt enough, go back ninety days
+compact|-|-|squeeze everything closer together
+compact|-|-|too much white space, tighten it up
+compact|-|-|fit more on the screen, less gaps
+roomy|-|-|its all so cramped, let it breathe
+roomy|-|-|more space between everything
+roomy|-|-|feels squashed, spread things out a bit
+undo|-|-|oops no, put it back how it was
+undo|-|-|wait i didnt mean that, go back one
+undo|-|-|undo that
+clear|-|-|wipe the whole page, i want to start from nothing
+clear|-|-|take everything off
+none|-|-|how much do i owe the staff this month
+none|-|-|what did we spend on facebook ads
+none|-|-|is it going to rain tomorrow
+none|-|-|email sarah and tell her the parcels are late
+none|-|-|write me a poem about candles
+none|-|-|why did sales tank last tuesday
+none|-|-|hiya hows it going
+none|-|-|when is the courier picking up today
+none|-|-|knock 10% off all the mugs
+none|-|-|are you a real person or a bot
+none|-|-|whats our rent and electric costing us

@@ -20,8 +20,8 @@ const HEAD = [['Show', 'add'], ['Change', 'add'], ['Remove everything', 'clear']
 async function hosted(a, row, last) {
   const request = { text: row.text, catalog: a.catalog, tree: a.tree, last, about: a.about };
   const qs = questions(request); if (flags.includes('--cached')) delete qs.several; // answers saved before that question existed
-  const answers = await ask(describeState(request), qs), { options: [top], missing, offTopic } = readings(request, answers);
-  if (!top || Math.max(missing, offTopic) > top.p) return { action: 'other', p: Math.max(missing, offTopic), answers };
+  const answers = await ask(describeState(request), qs), { options: [top], missing, absent, offTopic } = readings(request, answers);
+  if (!top || Math.max(missing, absent, offTopic) > top.p) return { action: 'other', p: Math.max(missing, absent, offTopic), answers };
   return { action: HEAD.find(([l]) => top.label.startsWith(l))[1], type: top.type, target: top.target, props: top.props ?? {}, p: top.p, answers };
 }
 const models = new Map();

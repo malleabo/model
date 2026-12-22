@@ -1,19 +1,20 @@
 /* The last check before a release: runs what ships, end to end, and compares it with a bar set beforehand.
 
-     node final.js         needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and uses about 4,000 neurons
+     node final.js         needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and uses about 6,000 neurons
      node final.js --dry   checks the scoring itself, with made-up perfect answers
 
    It calls `interpret` with the shipped limits and the website's own shop catalog, applies the result, and
    looks at what changed on the screen. */
 import { readFileSync } from 'node:fs';
 import { interpret } from '../malleabo/packages/ai/dist/index.js';
-import { propose } from '../malleabo/packages/core/dist/index.js';
+import { propose, resolve } from '../malleabo/packages/core/dist/index.js';
 import { catalogs } from '../website/public/shop.js';
+import { catalog as oldShop } from './data/shop/catalog.js';
 import { app, asker, shop, times, tokens, used } from './tests.js';
 
-const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 5500), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
+const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 7500), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
 /* Set on 22 December 2026, before any of these numbers were known. */
-const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 } };
+const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 }, demo: { right: .80, wrong: 7 } };
 
 /** What an outcome did, as a list of { action, type, props }. */
 function changes(out, { catalog, tree }) {
@@ -25,9 +26,11 @@ function changes(out, { catalog, tree }) {
   }
   if (out.kind !== 'do') return [];
   if (out.undo) return [{ action: 'undo' }];
+  if (out.ops.every(op => op.op === 'setting')) return out.ops.map(op => ({ action: 'set', type: op.name, props: { value: op.value } }));
   const after = propose(catalog, [], out.ops, tree), done = new Map(), size = n => 'sml'.indexOf(n.size);
   if (!after.nodes.length) return [{ action: 'clear' }];
   for (const op of out.ops) {
+    if (op.op === 'setting') { done.set('page' + op.name, { action: 'set', type: op.name, props: { value: op.value } }); continue; }
     if (op.op === 'density') { done.set('screen', { action: op.value === 'compact' ? 'compact' : 'roomy' }); continue; }
     const was = tree.nodes.find(n => n.id === op.id), now = after.nodes.find(n => n.id === op.id), node = now ?? was;
     const action = op.op === 'remove' ? 'remove' : op.op === 'move' ? op.after === 'start' ? 'first' : 'last' : op.op === 'resize' ? size(now) > size(was) ? 'bigger' : 'smaller' : 'add';
@@ -73,13 +76,26 @@ function report(name, rows, bar) {
 
 const apps = Object.fromEntries(APPS.map(n => [n, app(`data/heldout/test_${n}.txt`)])), passed = [];
 passed.push(report('three hidden apps', (await Promise.all(APPS.map(n => singles(apps[n], n)))).flat(), BAR.apps));
-passed.push(report('shop, requests never used here', await singles(shop('dev', catalogs[1]), 'shop'), BAR.shop));
+passed.push(report('shop, requests never used here', await singles(shop('dev', oldShop), 'shop'), BAR.shop));
 const lines = readFileSync('data/several/test.txt', 'utf8').trim().split('\n').map(l => l.split('|'));
 passed.push(report('several changes at once', await pool(lines, async ([name, list, text]) => {
   const a = apps[name], want = list.split(' + ').sort(), out = dry ? null : await interpret({ text, catalog: a.catalog, tree: a.tree, about: a.about }, decide);
   const got = dry ? want : [...new Set(changes(out, a).map(c => `${c.action}:${c.type}`))].sort(), extra = got.filter(g => !want.includes(g));
   return { name, text, can: true, want: want.join(' + '), got: got.join(' + ') || out.kind, verdict: extra.length ? 'wrong' : got.length === want.length ? 'right' : got.length ? 'partly' : out.kind === 'ask' ? 'asked' : 'declined' };
 }), BAR.several));
-const old = await singles(shop('test', catalogs[1]), 'shop'); report('for information: shop, seen before', old, BAR.shop);
+/* The website's dashboard as it is now, with requests written by someone who hadn't seen how it works. */
+const site = { catalog: catalogs[1], tree: resolve(catalogs[1], []).tree, about: 'Dashboard of an online shop' };
+passed.push(report('the new demo', await pool(readFileSync('data/demo/test.txt', 'utf8').trim().split('\n').map(l => l.split('|')), async ([action, widget, value, text]) => {
+  const types = widget.split('/'), want = { show: 'add', none: 'other' }[action] ?? action, can = action !== 'none', key = { Kpi: 'metric', TrendChart: 'metric', OrdersTable: 'status', TopProducts: 'by' };
+  const out = dry ? null : await interpret({ text, ...site, place: 'start' }, decide), did = dry ? [] : changes(out, site), on = types.some(t => site.tree.nodes.some(n => n.type === t));
+  let verdict;
+  if (dry) verdict = 'right';
+  else if (!did.length) verdict = can ? out.kind === 'ask' ? 'asked' : 'declined' : 'right';
+  else if (!can || did.length > 1) verdict = 'wrong';
+  else if (action === 'theme' || action === 'period') verdict = did[0].action === 'set' && did[0].type === action && did[0].props.value === value ? 'right' : 'wrong';
+  else verdict = (did[0].action === want || !on && did[0].action === 'add') && (widget === '-' || types.includes(did[0].type)) && (value === '-' || did[0].props[key[did[0].type]] === value) ? 'right' : 'wrong';
+  return { name: 'demo', text, can, want: `${action} ${widget} ${value}`, got: out?.label ?? out?.kind, verdict };
+}), BAR.demo));
+const old = await singles(shop('test', oldShop), 'shop'); report('for information: shop, seen before', old, BAR.shop);
 if (times.length) { times.sort((x, y) => x - y); console.log(`${times[times.length >> 1].toFixed()} ms median a call, ${times[Math.floor(times.length * .95)].toFixed()} ms 95th; ${(tokens.reduce((x, y) => x + y, 0) / tokens.length).toFixed()} tokens; ${used().toFixed()} neurons used today`); }
 console.log(passed.every(Boolean) ? 'RESULT: good enough to release' : 'RESULT: not good enough to release');
