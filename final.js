@@ -1,6 +1,6 @@
 /* The last check before a release: runs what ships, end to end, and compares it with a bar set beforehand.
 
-     node final.js         needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and uses about 7,500 neurons
+     node final.js         needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and uses about 8,500 neurons
      node final.js --dry   checks the scoring itself, with made-up perfect answers
 
    It calls `interpret` with the shipped limits and the website's own shop catalog, applies the result, and
@@ -12,9 +12,9 @@ import { catalogs } from '../website/public/shop.js';
 import { catalog as oldShop } from './data/shop/catalog.js';
 import { app, asker, shop, times, tokens, used } from './tests.js';
 
-const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 8500), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
+const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 9300), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
 /* Set on 22 December 2026, before any of these numbers were known. */
-const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 }, demo: { right: .80, wrong: 7 }, followups: { right: .85, wrong: 2 }, pages: { right: .80, wrong: 3 } };
+const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 }, demo: { right: .80, wrong: 7 }, followups: { right: .85, wrong: 2 }, pages: { right: .80, wrong: 3 }, layout: { right: .80, wrong: 5 } };
 
 /** What an outcome did, as a list of { action, type, props }. */
 function changes(out, { catalog, tree }) {
@@ -114,6 +114,22 @@ passed.push(report('pages and the sidebar', await pool(readFileSync('data/demo/p
   const right = action === 'locked' ? out?.kind === 'cant' && out.reason === 'locked' : did.length === 1 && (action === 'theme' ? d.type === 'theme' && d.props.value === what : action === 'widget' ? !['go', 'pin', 'unpin', 'dock'].includes(d.action) : d.action === action && d.type === what) || action === 'widget' && out?.kind === 'same';
   return { name: 'pages', text, can: true, want: `${action} ${what} on ${on}`, got: out?.label ?? out?.reason ?? out?.kind, verdict: dry || right ? 'right' : did.length ? 'wrong' : out.kind === 'ask' ? 'asked' : 'declined' };
 }), BAR.pages));
+/* Where tiles go, how wide they are, and the order of the pages, with requests written by someone who hadn't seen how it works. */
+const tile = (id, type, props) => ({ op: 'insert', id, type, ...(props && { props }) }), WIDTH = { s: 3, m: 6, l: 12 };
+const tiled = [{ id: 'a', base: 1, why: 'x', page: 'home', ops: [...['overview', 'orders', 'stock', 'marketing'].map(page => ({ op: 'pin', page })), tile('rev', 'Kpi', { metric: 'revenue' }), tile('best', 'TopProducts'), tile('chart', 'TrendChart', { metric: 'orders' }), tile('map', 'WorldMap'), tile('low', 'LowStock'), tile('list', 'OrdersTable')] }];
+const cells = nodes => { let row = 0, used = 0; return Object.fromEntries(nodes.map(n => { if (used + WIDTH[n.size] > 12) { row++; used = 0; } const at = [row, used]; used += WIDTH[n.size]; return [n.id, at]; })); };
+passed.push(report('places, sizes and the order of pages', await pool(readFileSync('data/demo/layout.txt', 'utf8').trim().split('\n').map(l => l.split('|')), async ([action, a, detail, text]) => {
+  const catalog = openPage(catalogs[1], 'home'), wants = { quarter: 's', half: 'm', full: 'l' }[detail], down = detail === 'down' || detail === 'quarter';
+  // Something to make smaller has to be larger first.
+  const deltas = action === 'size' && down ? [...tiled, { id: 'b', base: 1, why: 'x', page: 'home', ops: [{ op: 'resize', id: a, size: 'l' }] }] : tiled, { tree } = resolve(catalog, deltas);
+  if (dry) return { name: 'layout', text, can: true, want: '', got: '', verdict: 'right' };
+  const out = await interpret({ text, catalog, tree, last: [], about: site.about, place: 'start' }, decide), after = out.kind === 'do' && out.ops.length ? propose(catalog, deltas, out.ops) : tree;
+  const nodes = t => t.nodes.filter(n => !n.side), was = nodes(tree), now = nodes(after), at = cells(now), size = t => t.nodes.find(n => n.id === a)?.size, new_ = { '+reviews': 'Reviews', '+goal': 'Goal', '+refunds': 'Kpi' }[a];
+  const x = at[new_ ? now.find(n => n.type === new_ && !was.some(w => w.id === n.id))?.id : a], y = at[detail], ids = list => list.map(n => n.id);
+  const right = action === 'pills' ? after.pills.join(' ') === detail : action === 'size' ? wants ? size(after) === wants : 'sml'.indexOf(size(after)) - 'sml'.indexOf(size(tree)) === (down ? -1 : 1)
+    : action === 'swap' ? ids(now).indexOf(a) === ids(was).indexOf(detail) && ids(now).indexOf(detail) === ids(was).indexOf(a) : !!x && !!y && { beside: x[0] === y[0], above: x[0] < y[0], below: x[0] > y[0], left: x[0] === y[0] && x[1] < y[1] }[action];
+  return { name: 'layout', text, can: true, want: `${action} ${a} ${detail}`, got: out.label ?? out.kind, verdict: right && (out.kind === 'do' || out.kind === 'same') ? 'right' : out.kind === 'do' ? 'wrong' : out.kind === 'ask' ? 'asked' : 'declined' };
+}), BAR.layout));
 const old = await singles(shop('test', oldShop), 'shop'); report('for information: shop, seen before', old, BAR.shop);
 if (times.length) { times.sort((x, y) => x - y); console.log(`${times[times.length >> 1].toFixed()} ms median a call, ${times[Math.floor(times.length * .95)].toFixed()} ms 95th; ${(tokens.reduce((x, y) => x + y, 0) / tokens.length).toFixed()} tokens; ${used().toFixed()} neurons used today`); }
 console.log(passed.every(Boolean) ? 'RESULT: good enough to release' : 'RESULT: not good enough to release');

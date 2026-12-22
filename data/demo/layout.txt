@@ -1,0 +1,60 @@
+beside|map|rev|put the world map next to revenue
+beside|low|best|can u move low stock beside the top products
+beside|chart|list|i want the orders per day graph right beside the latest orders
+beside|rev|chart|revenue shoud sit next to the daily orders chart
+beside|list|map|latest orders next to the map pls
+above|rev|map|move the big revenue number above the map
+above|low|list|the running low stuff needs to go above the recent orders list
+above|chart|best|graph goes above best sellers thx
+above|list|chart|Could you place the list of latest orders above the chart?
+above|best|low|top prodcuts above the low stock thing
+below|map|list|drop the map below the newest orders
+below|best|rev|best sellers under the revenue plz
+below|list|low|recent orders list shld be underneath whats running low
+below|low|chart|chuck the low stock box under the graph
+below|chart|rev|i'd rather have the daily orders chart directly below revenue
+left|rev|best|revenue to the left of top products
+left|map|chart|shift the map so its on the left of the orders graph
+left|low|map|put almost sold out items left of the world map
+left|best|list|bestsellers on the left side of the latest orders please
+swap|rev|map|swap revenue and the map
+swap|chart|best|can the chart and the top products trade places
+swap|list|low|switch round the latest orders list and the low stock box
+swap|best|map|best sellers where the map is and the map where best sellers is
+swap|low|rev|low stock n revenue shoud swap spots
+above|+goal|chart|add my monthly sales goal above the orders chart
+left|+refunds|rev|show how many refunds we had, to the left of revenue
+below|+reviews|best|i wanna see customer reviews under the top products
+beside|+goal|rev|put a sales target for the month next to the revenue
+size|rev|quarter|revenue only needs a quarter of the row
+size|low|quarter|make low stock quarter width
+size|best|quarter|top products can be just 1/4 of the row wide
+size|map|half|map at half width pls
+size|chart|half|orders graph should take up half the row
+size|list|half|set the latest orders to 50% of the row width
+size|best|half|best sellers half a row wide thanks
+size|chart|full|strech the chart all the way across
+size|map|full|i want the world map full width
+size|list|full|let the recent orders fill the entire row
+size|rev|full|give revenue a whole row to itself, edge to edge
+size|rev|up|make the revenue a bit bigger
+size|low|up|low stock box is too small, bump it up a size
+size|map|up|map needs a little more room
+size|best|up|can top products be one size wider
+size|chart|down|shrink the graph a bit
+size|list|down|latest orders is taking too much space, make it smaller
+size|map|down|the map is kinda huge, go one size down
+pills|-|marketing overview orders stock|move marketing to the top of the sidebar
+pills|-|overview stock orders marketing|stock page should come right before the orders page
+pills|-|orders stock marketing overview|put overview at the very bottom of the menu
+pills|-|overview marketing stock orders|swap the orders and marketing tabs
+pills|-|overview marketing orders stock|i want the marketing page straight after overview in the sidebar
+pills|-|orders overview stock marketing|orders shoud be the first tab
+pills|-|overview orders marketing stock|stick the stock page last in the side menu
+pills|-|orders marketing stock overview|menu order: orders, marketing, stock, overview
+pills|-|stock orders overview marketing|switch the overview and stock pages around
+pills|-|overview stock marketing orders|make orders the last page in the sidebar
+pills|-|marketing stock orders overview|flip the whole sidebar menu upside down, last page first
+pills|-|overview orders marketing stock|marketing tab above the stock tab pls
+pills|-|stock overview orders marketing|can the stock page go at the top of my sidebar
+pills|-|orders overview stock marketing|overview and orders pages need to trade places in the menu
