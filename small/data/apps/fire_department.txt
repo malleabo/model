@@ -1,0 +1,117 @@
+# Fire department
+W ActiveIncidents: Fires and accidents being worked on now
+T ActiveIncidents: Happening now
+W IncidentCount: Number of call-outs in a period
+T IncidentCount: Call-outs
+P IncidentCount.period: today, week, month, year
+W IncidentChart: Call-outs over time by kind
+P IncidentChart.kind: all, fire, accident, rescue, false_alarm
+P IncidentChart.style: line, bar
+W IncidentReports: Written reports after each call-out
+T IncidentReports: Reports
+P IncidentReports.status: all, missing, draft, filed
+P IncidentReports.limit: 5..50
+W TruckStatus: Fire engines with state and location
+T TruckStatus: Engines
+P TruckStatus.state: all, ready, out, repair
+W CrewOnDuty: Firefighters on shift at each station
+P CrewOnDuty.station: all, central, harbor, hill
+W TurnoutTimes: Seconds from alarm to leaving the station
+P TurnoutTimes.station: all, central, harbor, hill
+W HydrantMap: Hydrants and whether they work
+T HydrantMap: Hydrants
+P HydrantMap.state: all, working, broken
+W GearChecks: Masks, hoses and suits with next inspection date
+T GearChecks: Equipment checks
+W TrainingRecords: Courses and drills done per firefighter
+W BuildingInspections: Fire safety inspections of buildings
+P BuildingInspections.result: all, passed, failed, due
+W BurnBans: Areas where open fires are forbidden
+N ActiveIncidents||what's burning
+N IncidentCount||how often we rolled out
+N IncidentCount|period=year|jobs this year
+N IncidentChart||the callout graph
+N IncidentChart|kind=false_alarm|burnt toast alarms over time
+N IncidentReports||the paperwork
+N IncidentReports|status=missing|write-ups nobody did
+N TruckStatus||the rigs
+N TruckStatus|state=repair|engines in the shop
+N CrewOnDuty||who's at the station
+N CrewOnDuty|station=harbor|harbor guys on shift
+N TurnoutTimes||how quick we're out the door
+N HydrantMap||water points
+N HydrantMap|state=broken|dead hydrants
+N GearChecks||kit due for testing
+N TrainingRecords||drills
+N BuildingInspections|result=failed|places that flunked
+N BurnBans||no bonfire zones
+R add|ActiveIncidents||whats going on
+R add|ActiveIncidents||i hear sirens all over town
+R add|ActiveIncidents||fires right now
+R add|IncidentCount|period=month|callouts this month
+R add|IncidentCount|period=today|how many times did we go out today
+R add|IncidentCount||council thinks we play cards all day, give me a number to shut them up
+R add|IncidentChart|kind=false_alarm|we're out for nothing every other night, is that getting worse
+R add|IncidentChart|kind=accident;style=bar|car accidents as bars
+R add|IncidentChart||call outs over time
+R add|IncidentChart|kind=fire|are there fewer fires than there used to be
+R add|IncidentReports||reports
+R add|IncidentReports|status=missing|who still owes me a write up
+R add|IncidentReports|limit=10|10 newest reports
+R add|IncidentReports||insurance man is asking about the barn on Mill Road, what did we write down
+R add|TruckStatus|state=ready|which trucks can go
+R add|TruckStatus|state=repair|is the ladder truck back from the mechanic
+R add|TruckStatus||engines
+R add|TruckStatus||the hall is empty, where did they all go
+R add|CrewOnDuty||who's on tonight
+R add|CrewOnDuty|station=hill|hill station crew
+R add|CrewOnDuty||two guys off with flu, do we still have enough hands
+R add|TurnoutTimes||how long till we're out of the door
+R add|TurnoutTimes|station=central|central turnout times
+R add|TurnoutTimes||the boys were still pulling up their boots when i got there, unacceptable
+R add|HydrantMap|state=broken|hydrants that dont work
+R add|HydrantMap||where do we get water around the old factory
+R add|HydrantMap||hydrant map
+R add|GearChecks||when were the masks last tested
+R add|GearChecks||a hose burst on us yesterday, does anybody look at these things?
+R add|TrainingRecords||who hasnt done the smoke drill
+R add|TrainingRecords||can the new girl drive the big engine yet
+R add|BuildingInspections|result=due|buildings we still have to inspect
+R add|BuildingInspections|result=failed|failed inspections
+R add|BuildingInspections||that nightclub on 5th looks like a death trap
+R add|BurnBans||farmer wants to burn his branches, may he
+R add|?||pension fund
+R add|?||tickets sold for the firemen's ball
+R add|?||diesel use per truck
+R add|?||who's cooking tonight
+R add|?||volunteer applications
+R add|?||wind direction
+R add|?||smoke detectors we handed out for free
+R remove|BurnBans||it's january, nobody needs the fire bans
+R remove|TrainingRecords||drills are kept in a binder, remove them here
+R remove|TurnoutTimes||the turnout seconds only cause fights at the station, hide them
+R remove|IncidentChart||no callout graph please
+R remove|it||toss it
+R remove|it||that can go, thanks
+R bigger|ActiveIncidents||what's burning has to be the biggest thing on the wall
+R bigger|HydrantMap||zoom the hydrants up, i can't see street names from the cab
+R bigger|it||way bigger
+R bigger|CrewOnDuty||crew names too small to read
+R smaller|IncidentReports||paperwork list smaller
+R smaller|BuildingInspections||inspections are eating up the screen
+R smaller|it||shrink
+R smaller|IncidentCount||callout number doesn't have to be that fat
+R first|ActiveIncidents||live fires on top of everything
+R first|TruckStatus||when the bell goes i only look for a ready engine, so engines first
+R first|it||this belongs at the top
+R last|GearChecks||gear checks bottom
+R last|IncidentReports||reports last, i hate them anyway
+R last|it||push this to the bottom
+R change|CrewOnDuty|station=central|crew list only for central
+R change|it|period=year|do the whole year on that one
+R other|-||how do i put out a grease fire
+R other|-||send engine 3 to the harbor
+R other|-||why do we have so few women applying
+R other|-||order six new helmets
+R other|-||do we need a second ladder truck, honest opinion
+R other|-||happy birthday chief!

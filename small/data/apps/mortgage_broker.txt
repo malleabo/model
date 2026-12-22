@@ -1,0 +1,115 @@
+# Mortgage broker office
+W PipelineBoard: Mortgage applications by stage
+T PipelineBoard: My cases
+P PipelineBoard.stage: all, lead, submitted, approved, completed, declined
+W PipelineValue: Total loan amount of all open applications
+W PipelineFunnel: How many applications make it from one stage to the next
+T PipelineFunnel: Drop-off by stage
+P PipelineFunnel.period: month, quarter, year
+W RateTable: Current mortgage rates per lender
+T RateTable: Today's rates
+P RateTable.term: 5..40
+P RateTable.type: fixed, variable
+W RateHistory: Average mortgage rate over time
+P RateHistory.months: 3..60
+W CommissionChart: Commission earned per month
+T CommissionChart: My earnings
+P CommissionChart.style: line, bar
+W CommissionDue: Commission lenders still have to pay out
+W ExpiringDeals: Clients whose fixed rate ends soon
+T ExpiringDeals: Up for renewal
+P ExpiringDeals.months: 1..24
+W DocumentChecklist: Papers still missing per application
+W AffordabilityCalculator: Work out how much a client can borrow
+W AppointmentList: Upcoming client meetings
+T AppointmentList: Meetings
+P AppointmentList.range: today, week, month
+W LenderSpeed: Average days each lender takes to decide
+N PipelineBoard||my open files
+N PipelineBoard|stage=declined|the ones the bank said no to
+N PipelineBoard|stage=lead|people who only asked so far
+N PipelineValue||total lending in progress
+N PipelineFunnel||where we lose people
+N RateTable||who's cheapest
+N RateTable|type=fixed|fixed deals from all the banks
+N RateTable|term=30|thirty year rates
+N RateHistory||the interest curve
+N RateHistory|months=12|rates over the past 12 months
+N CommissionChart||what i made each month
+N CommissionDue||unpaid commission
+N ExpiringDeals||clients coming off their fix
+N ExpiringDeals|months=6|renewals in the next six months
+N DocumentChecklist||missing payslips and such
+N AffordabilityCalculator||the borrowing sum
+N AppointmentList|range=today|who's coming in today
+N LenderSpeed||slow banks and quick banks
+R add|PipelineBoard||all my cases
+R add|PipelineBoard|stage=submitted|which ones are with the lender now
+R add|PipelineBoard|stage=declined|did anybody get turned down
+R add|PipelineBoard||where has the Ferreira file got to
+R add|PipelineBoard|stage=approved|who can i phone with good news
+R add|PipelineValue||total amount of loans on the go
+R add|PipelineValue||in pounds, how much have i got in the works
+R add|PipelineFunnel||loads of enquiries and hardly any of them end up with a house, where does it go wrong
+R add|PipelineFunnel|period=quarter|conversion per stage this quarter
+R add|PipelineFunnel||drop off
+R add|RateTable||best rate right now?
+R add|RateTable|type=variable|variable rates by lender
+R add|RateTable|term=25;type=fixed|fixed 25 year, all banks
+R add|RateTable|term=15|he wants to be done in 15 years, what would that cost him in interest
+R add|RateHistory||are they going up or down
+R add|RateHistory|months=36|interest rates last 36 months
+R add|RateHistory||client asks if she should have bought last spring when it was cheaper, can i show her
+R add|CommissionChart||what did i earn
+R add|CommissionChart|style=bar|commission in bars per month
+R add|CommissionChart||having a slow year or is it just me
+R add|CommissionDue||which bank still owes me money
+R add|CommissionDue||commision not paid out yet
+R add|CommissionDue||completed four in october and saw nothing on my account
+R add|ExpiringDeals||fixed rates ending soon
+R add|ExpiringDeals|months=3|whose deal runs out within 3 months
+R add|ExpiringDeals||who could i ring for some repeat business
+R add|DocumentChecklist||what paperwork am i still waiting for
+R add|DocumentChecklist||the bank sent it back AGAIN, something wasn't attached
+R add|DocumentChecklist||missing docs
+R add|AffordabilityCalculator||couple earning 62k together, what's the max for them
+R add|AffordabilityCalculator||calculator
+R add|AppointmentList|range=today|when's my next client
+R add|AppointmentList|range=week|meetings for the week please
+R add|LenderSpeed||who gives an answer quickest
+R add|LenderSpeed||they need to exchange by the 14th so i want a bank that doesn't dawdle
+R add|?||house prices in the area
+R add|?||life insurance policies ive sold
+R add|?||google reviews from clients
+R add|?||which estate agents send me the most people
+R add|?||my licence renewal date
+R add|?||solicitor contact list
+R add|?||how many calls did i make this week
+R remove|AffordabilityCalculator||i do the sums on paper, calculator can go
+R remove|PipelineFunnel||that drop-off picture depresses me, off
+R remove|RateHistory||old interest rates arent useful to me
+R remove|LenderSpeed||no need for how long each lender takes
+R remove|it||bin it
+R remove|it||okay I have seen it, you may take it away again
+R bigger|RateTable||today's rates bigger so the client can see from across the desk
+R bigger|PipelineBoard||i'd like my cases across the full width
+R bigger|it||stretch that out
+R bigger|DocumentChecklist||cant see all the missing papers, it cuts off after three
+R smaller|CommissionChart||shrink my earnings, clients sit right next to me
+R smaller|PipelineValue||loan total is way too big on my phone
+R smaller|it||can you make it more compact
+R smaller|ExpiringDeals||renewals only need a small corner
+R first|AppointmentList||start with my meetings
+R first|ExpiringDeals||renewals are my bread and butter, nothing should be above them
+R first|it||put it before everything
+R last|CommissionDue||what the banks owe me can go last
+R last|LenderSpeed||push lender decision times to the bottom
+R last|it||at the end is fine for this
+R change|RateTable|type=fixed|only fixed ones in the rates table
+R change|it|style=line|a line would be nicer there
+R other|-||should i advise them to fix for 5 or 10
+R other|-||why did the bank reject the Ferreiras
+R other|-||submit the application to the lender
+R other|-||book mr Lam in for thursday 3pm
+R other|-||do you think rates will drop next year
+R other|-||ok thanks that's all

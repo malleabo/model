@@ -1,0 +1,115 @@
+# Clinical trial management
+W EnrollmentTotal: Participants enrolled against the target
+T EnrollmentTotal: Enrolled so far
+W EnrollmentChart: Enrolment over time
+P EnrollmentChart.period: month, quarter, year
+P EnrollmentChart.style: line, bar
+W SiteTable: Hospitals taking part with their enrolment
+T SiteTable: Study sites
+P SiteTable.sort: enrolled, name, dropouts
+W ParticipantList: Participants with ID, arm and status
+P ParticipantList.status: all, screening, active, completed, withdrawn
+P ParticipantList.limit: 10..200
+W DropoutReasons: Why participants left the study
+T DropoutReasons: Reasons for leaving
+W SideEffects: Reported side effects by severity
+T SideEffects: Adverse events
+P SideEffects.severity: all, mild, moderate, severe
+W VisitCalendar: Planned study visits
+P VisitCalendar.view: day, week, month
+W MissedVisits: Participants who missed a study visit
+W DrugStock: Study drug doses left per site
+T DrugStock: Medication supply
+W DataQueries: Missing or odd entries that need correcting
+T DataQueries: Data to fix
+P DataQueries.status: open, answered, closed
+W ConsentForms: Signed consent forms and their version
+W MilestoneTimeline: Study phases and planned dates
+N EnrollmentTotal||how many we've recruited
+N EnrollmentChart||the recruitment curve
+N EnrollmentChart|period=quarter|recruits by quarter
+N SiteTable||the hospitals
+N SiteTable|sort=dropouts|clinics that lose the most people
+N ParticipantList||subjects
+N ParticipantList|status=withdrawn|the ones who pulled out
+N ParticipantList|status=screening|still being checked for eligibility
+N DropoutReasons||why they quit
+N SideEffects||bad reactions
+N SideEffects|severity=severe|serious reactions
+N VisitCalendar||who comes in when
+N MissedVisits||skipped appointments
+N DrugStock||vials left
+N DataQueries||messy data
+N DataQueries|status=open|entries nobody has corrected
+N ConsentForms||signatures
+N MilestoneTimeline||the study plan
+R add|EnrollmentTotal||how many have we got
+R add|EnrollmentTotal||the sponsor is calling at ten and will ask if we're at 300 yet
+R add|EnrollmentTotal||recruited vs target
+R add|EnrollmentChart|style=line|enrolment line
+R add|EnrollmentChart||at this pace will we ever fill the study
+R add|EnrollmentChart|period=month|new participants month by month
+R add|EnrollmentChart||did the radio ad bring people in
+R add|SiteTable||sites
+R add|SiteTable|sort=enrolled|which hospital recruits best
+R add|SiteTable|sort=dropouts|somewhere they're scaring people off, which clinic is it
+R add|SiteTable||has Lisbon started at all
+R add|ParticipantList||subject list
+R add|ParticipantList|status=active;limit=50|50 active participants
+R add|ParticipantList|status=withdrawn|who dropped out
+R add|ParticipantList|status=screening|people in screening right now
+R add|ParticipantList||what happened with 0417
+R add|DropoutReasons||they keep leaving us, was it the needles?
+R add|DropoutReasons||reasons for quitting
+R add|SideEffects||side effects
+R add|SideEffects|severity=severe|anyone landed in hospital because of the drug
+R add|SideEffects|severity=mild|mild reactions so far
+R add|SideEffects||two people phoned about a rash
+R add|SideEffects||is this stuff safe
+R add|VisitCalendar|view=day|who's coming in today
+R add|VisitCalendar||study visits
+R add|VisitCalendar||need to book the MRI around our people, when are they here
+R add|MissedVisits||who didnt come to their visit
+R add|MissedVisits||I waited all morning for a participant and nobody appeared
+R add|DrugStock||doses left
+R add|DrugStock||Will Oslo run dry before the next shipment?
+R add|DataQueries|status=open|open queries
+R add|DataQueries||somebody typed 720 kilos for a body weight
+R add|ConsentForms||did everyone sign the new version
+R add|ConsentForms||auditor tomorrow, first thing she wants is signatures
+R add|MilestoneTimeline||when are we supposed to be finished
+R add|?||what has the study cost up to now
+R add|?||blood sample freezer temperature
+R add|?||how are the other companies' drugs selling
+R add|?||other trials running for the same disease
+R add|?||training certificates of the nurses
+R add|?||travel refunds for participants
+R add|?||draft of the paper
+R remove|ConsentForms||signatures are kept on paper here, remove that part
+R remove|MilestoneTimeline||hide the timeline, its out of date anyway
+R remove|DrugStock||pharmacy looks after the vials, i don't have to see them
+R remove|DropoutReasons||reasons they left, no longer needed
+R remove|it||please to delete this one
+R remove|it||nope, out
+R bigger|SideEffects||adverse events need to be bigger, safety people are looking over my shoulder
+R bigger|SiteTable||hospital names are cut off, give the table more width
+R bigger|it||double the size
+R bigger|EnrollmentChart||recruitment curve larger for the meeting
+R smaller|DataQueries||the data problems list is swallowing the page
+R smaller|EnrollmentTotal||enrolled number smaller
+R smaller|it||reduce this
+R smaller|VisitCalendar||calendar need not be so large
+R first|SideEffects||safety first, literally, reactions at the top
+R first|EnrollmentTotal||begin with how many we have enrolled
+R first|it||i would like this one at the beginning
+R last|ConsentForms||consent at the end
+R last|MissedVisits||skipped visits further down, right at the bottom
+R last|it||last place for that
+R change|SideEffects|severity=moderate|adverse events, just the moderate ones please
+R change|it|period=quarter|by quarter would be clearer
+R other|-||what p value do we need
+R other|-||email the Oslo team about shipping
+R other|-||why are participants so hard to find
+R other|-||enrol patient 0533
+R other|-||how do you explain randomisation to a grandmother
+R other|-||ok thank you very much

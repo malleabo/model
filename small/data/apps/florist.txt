@@ -1,0 +1,115 @@
+# Flower shop
+W OrderTotal: Number of orders today
+W OrdersTable: Orders with customer, bouquet and status
+T OrdersTable: Orders
+P OrdersTable.status: new, making, ready, delivered, cancelled
+P OrdersTable.limit: 5..50
+W OrdersChart: Orders over time
+P OrdersChart.period: week, month, year
+P OrdersChart.style: line, bar
+W DeliveryMap: Today's delivery stops on a map
+T DeliveryMap: Delivery route
+W DeliveryList: Deliveries with address, time slot and driver
+P DeliveryList.day: today, tomorrow, week
+W StemStock: Flowers in the cooler with quantity and age in days
+T StemStock: Cooler
+P StemStock.sort: name, quantity, age
+W WasteReport: Value of flowers thrown away
+T WasteReport: Spoilage
+P WasteReport.period: week, month
+W BestSellers: Most sold bouquets
+P BestSellers.limit: 3..20
+W StandingOrders: Businesses with a weekly or monthly flower subscription
+W EventBookings: Weddings and other events we do the flowers for
+T EventBookings: Events
+W SupplierPrices: Wholesale price per stem from each supplier
+W CardMessages: Texts to print on the gift cards
+T CardMessages: Cards to write
+N OrderTotal||order count
+N OrdersTable||the order book
+N OrdersTable|status=ready|bouquets waiting for pick up
+N OrdersTable|status=making|what's on the bench
+N OrdersChart||sales trend
+N OrdersChart|style=bar|orders as columns
+N DeliveryMap||the van's route
+N DeliveryList|day=tomorrow|tomorrow's drop offs
+N DeliveryList||addresses for the driver
+N StemStock||flowers in the fridge
+N StemStock|sort=age|oldest stems first
+N WasteReport||what we binned
+N BestSellers||most popular bunches
+N BestSellers|limit=5|top five arrangements
+N StandingOrders||our regular offices and hotels
+N EventBookings||weddings
+N SupplierPrices||auction prices
+N CardMessages||little notes for the bouquets
+R add|OrdersTable|status=new|anything come in overnight
+R add|OrdersTable||orders
+R add|OrdersTable|status=ready|theres a man here to collect something, is it done
+R add|OrdersTable|status=cancelled|cancelled ones
+R add|OrdersTable|limit=20|last 20 orders pls
+R add|OrdersTable|status=making|what are the girls working on right now
+R add|OrderTotal||how many orders so far today
+R add|OrderTotal||is it as mad today as it feels
+R add|OrdersChart|period=year|does it always go quiet in august
+R add|OrdersChart|period=month;style=line|line chart of this months orders
+R add|OrdersChart||are orders going up or down
+R add|DeliveryMap||where does the van go today, on a map
+R add|DeliveryMap||tom drove back and forth across town three times yesterday
+R add|DeliveryList||Mrs Blum says nothing has arrived at her sisters yet
+R add|DeliveryList|day=tomorrow|deliverys tomorow
+R add|DeliveryList,DeliveryMap|day=today|todays stops
+R add|DeliveryList|day=week|all the drop offs for the week in a list
+R add|StemStock||do we have enough white roses for a big funeral piece
+R add|StemStock|sort=age|whats about to go off
+R add|StemStock||cooler contents
+R add|StemStock|sort=quantity|sort the flowers by how many we got
+R add|WasteReport||i feel like im just throwing money in the compost
+R add|WasteReport|period=month|waste for the month
+R add|BestSellers||what do people actually buy from us
+R add|BestSellers|limit=10|top 10 bouquets
+R add|BestSellers||new girl asked me what to put in the window and honestly i just guess
+R add|StandingOrders||hotel subscriptions
+R add|StandingOrders||did we ever do the lobby flowers for the bank or did they stop
+R add|EventBookings||which weddings are coming
+R add|EventBookings||june is going to kill me isnt it, all those brides
+R add|EventBookings||event jobs
+R add|SupplierPrices||peonies cost what now??
+R add|SupplierPrices||who is cheapest for eucalyptus
+R add|CardMessages||what did the husband want written on it
+R add|CardMessages||card texts
+R add|?||vase and ribbon stock
+R add|?||how many followers do we have on insta
+R add|?||who is working valentines day
+R add|?||cash in the till
+R add|?||the weather for saturday
+R add|?||parking fines on the van
+R add|?||complaints about wilted flowers
+R remove|SupplierPrices||i order by phone anyway, the wholesale prices are just noise
+R remove|DeliveryMap||lose the map
+R remove|OrdersChart||that orders graph makes me sad, off with it
+R remove|WasteReport||dont want to see what we threw out any more
+R remove|it||don't need this
+R remove|it||scrap that one
+R bigger|CardMessages||i cant read the card texts from the workbench
+R bigger|OrdersTable||make orders full width
+R bigger|it||bigger
+R bigger|DeliveryMap||street names on the route are too tiny
+R smaller|BestSellers||popular bouquets is hogging the page
+R smaller|StandingOrders||subscriptions could be half that size
+R smaller|EventBookings||squash the weddings box a little
+R smaller|it||make it more compact
+R first|DeliveryList||driver looks at the addresses first thing so they go on top
+R first|StemStock||cooler to the top
+R first|it||i want that before all the rest
+R last|OrderTotal||order count can hang out at the bottom
+R last|SupplierPrices||prices from the auction last
+R last|it||put it under everything else
+R change|OrdersChart|style=bar|orders graph with bars not a line
+R change|WasteReport|period=week|spoilage just for this week
+R other|-||how do i keep hydrangeas from drooping
+R other|-||order 200 red roses from the dutch guy
+R other|-||tell mrs blum her flowers are on the way
+R other|-||why does everyone want pampas grass
+R other|-||print the cards
+R other|-||ugh what a day

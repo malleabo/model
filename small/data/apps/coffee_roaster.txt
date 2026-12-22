@@ -1,0 +1,117 @@
+# Coffee roaster selling to cafes and subscribers
+W GreenBeans: Sacks of unroasted beans by origin with kilos left
+P GreenBeans.origin: all, ethiopia, colombia, brazil, kenya, guatemala
+T GreenBeans: Raw beans
+W RoastedBags: Roasted bags ready for sale with roast date
+P RoastedBags.size: all, 250g, 500g, 1kg
+P RoastedBags.age: 0..60
+T RoastedBags: Bags on the shelf
+W RoastPlan: Batches to roast and on which day
+P RoastPlan.view: today, week
+W RoastCurve: Bean temperature during a roast
+P RoastCurve.batch: current, previous, best
+T RoastCurve: Roast profile
+W RoastLoss: Weight lost in roasting per batch
+W KilosSold: Total kilos sold
+P KilosSold.period: week, month, year
+P KilosSold.buyer: all, cafes, subscribers, webshop
+T KilosSold: Kilos out the door
+W KilosTrend: Kilos sold over time per blend
+W CafeOrders: Standing orders from cafes and their delivery day
+P CafeOrders.status: open, packed, sent
+T CafeOrders: Cafes
+W Subscribers: People with a monthly coffee subscription
+P Subscribers.status: active, paused, stopped
+W TastingScores: Cupping scores and flavour notes per batch
+P TastingScores.minimum: 60..95
+T TastingScores: Cupping
+W GrinderRepairs: Cafe machines and grinders we maintain
+W HarvestPrices: Market price of green coffee per origin
+N GreenBeans||sacks in the store
+N GreenBeans|origin=kenya|kenyan raw stuff
+N RoastedBags||coffee ready to go
+N RoastedBags|size=1kg|the big bags
+N RoastPlan||what goes in the drum
+N RoastPlan|view=today|batches for today
+N RoastCurve||the temperature line
+N RoastCurve|batch=best|our best roast to copy
+N RoastLoss||shrinkage
+N KilosSold||how many kilos we sold
+N KilosSold|buyer=subscribers|weight that went to subscribers
+N KilosTrend||blends going up or down
+N CafeOrders||wholesale
+N CafeOrders|status=open|coffee shops waiting for beans
+N Subscribers|status=paused|people on a coffee break
+N TastingScores||how it tastes
+N GrinderRepairs||espresso machines we look after
+N HarvestPrices||cost of green on the market
+R add|GreenBeans||do i need to call the importer
+R add|GreenBeans|origin=brazil|brazil sacks left
+R add|GreenBeans||how long can we go on with what is lying in the store
+R add|GreenBeans|origin=ethiopia|is there enough yirgacheffe for xmas blend
+R add|RoastedBags||anything fresh i can sell the lady at the door
+R add|RoastedBags|size=250g|small bags
+R add|RoastedBags|age=30|bags up to 30 days old
+R add|RoastedBags||coffee ready for sale
+R add|RoastPlan|view=today|what am i firing up today
+R add|RoastPlan||is tomorrow full or can i squeeze in another decaf
+R add|RoastPlan|view=week|weekly roasting plan
+R add|RoastCurve|batch=current|how hot is the drum
+R add|RoastCurve||it smelled burnt halfway through, i want to see when it went too fast
+R add|RoastCurve|batch=previous|previous batch profile
+R add|RoastLoss||20 kilo goes in, how much comes out
+R add|RoastLoss||weight loss of the batches
+R add|KilosSold|period=month|kilos this month
+R add|KilosSold|buyer=webshop|how much goes out through the website
+R add|KilosSold|period=year;buyer=cafes|total kilos cafes took this year
+R add|KilosTrend||is the house blend losing its fans
+R add|KilosTrend||my partner wants to drop the dark one but i believe its picking up
+R add|KilosTrend||sales by blend over time
+R add|CafeOrders|status=open|cafes that are still waiting
+R add|CafeOrders||has blue door had their beans yet, he is ringing non stop
+R add|CafeOrders|status=packed|packed for the coffee shops
+R add|CafeOrders||who gets a drop on wednesday
+R add|Subscribers|status=stopped|who gave up on our monthly box
+R add|Subscribers||subscribers
+R add|Subscribers|status=active|how many get a parcel from us every month
+R add|TastingScores||is the new kenyan any good
+R add|TastingScores|minimum=85|only batches above 85 points
+R add|TastingScores||someone said it was sour, what did we write down when we tried it
+R add|GrinderRepairs||which cafe has a broken machine
+R add|GrinderRepairs||grinders to service
+R add|HarvestPrices||frost in brazil, are we going to pay more
+R add|?||barista course signups
+R add|?||paper cups and lids
+R add|?||how much gas does the roaster use
+R add|?||organic certificate papers
+R add|?||what do other roasters charge per kilo
+R add|?||website visitors
+R add|?||tea sales
+R remove|HarvestPrices||market price of coffee only gives me a headache, away
+R remove|RoastLoss||shrinkage off please
+R remove|GrinderRepairs||we gave the machine service to another firm so it can disappear
+R remove|KilosTrend||one kilo widget is enough, remove the blend graph
+R remove|it||not this one, remove it
+R remove|it||i dont want to look at that
+R bigger|RoastCurve||i stand two metres from the screen when roasting so the curve must be big
+R bigger|RoastPlan||roast plan full width
+R bigger|it||increase the size
+R bigger|it||hard to read, bigger
+R smaller|Subscribers||subscriber table should take less space
+R smaller|GreenBeans||raw beans thing is too tall now
+R smaller|it||cut it down to half width
+R smaller|it||that doesnt need so much room
+R first|RoastPlan||before i switch on the drum i need todays batches, so that one on top
+R first|CafeOrders||cafes first, they pay the bills
+R first|it||start the page with this
+R last|TastingScores||cupping notes below the other things
+R last|KilosSold||kilos out the door down at the end
+R last|it||drop that to the very bottom
+R change|RoastedBags|size=500g|bags on the shelf but only half kilos
+R change|RoastCurve|batch=best|change the curve to our best batch
+R other|-||what grind for a moka pot
+R other|-||order five sacks from colombia
+R other|-||why does decaf taste so flat
+R other|-||tell blue door the van is on its way
+R other|-||should we do cans of cold brew this summer
+R other|-||need a coffee haha

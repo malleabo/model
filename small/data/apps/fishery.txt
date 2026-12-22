@@ -1,0 +1,117 @@
+# Fishing cooperative with boats and fish auction
+W CatchTotal: Kilos of fish landed in the period
+T CatchTotal: Landed
+P CatchTotal.period: today, week, month, season
+W CatchChart: Landed fish over time
+P CatchChart.period: week, month, year
+P CatchChart.style: line, bar
+W CatchBySpecies: Landed kilos split by type of fish
+T CatchBySpecies: Catch by fish
+P CatchBySpecies.species: all, cod, haddock, mackerel, shrimp, crab
+W CatchByBoat: Boats ranked by landed kilos
+P CatchByBoat.limit: 3..20
+W QuotaLeft: How much of the yearly quota is left per fish type
+T QuotaLeft: Quota
+P QuotaLeft.species: all, cod, haddock, mackerel, shrimp, crab
+W BoatsAtSea: Boats that are out with last known position and return time
+T BoatsAtSea: Out at sea
+W AuctionPrices: Today's price per kilo at the fish auction
+T AuctionPrices: Fish prices
+P AuctionPrices.species: all, cod, haddock, mackerel, shrimp, crab
+W ColdStorage: Fish in cold storage with temperature and age
+T ColdStorage: Cold store
+W IceStock: Tonnes of ice available
+W GearRepairs: Nets, winches and engines waiting for repair
+P GearRepairs.gear: all, nets, winches, engines
+W BuyerOrders: Orders from fish buyers
+P BuyerOrders.status: open, packed, sent
+W MarineWeather: Wind, waves and tide forecast
+T MarineWeather: Weather at sea
+N CatchTotal||what we brought in
+N CatchTotal|period=season|kilos since the season opened
+N CatchChart||the landings graph
+N CatchChart|style=bar|landings in bars
+N CatchBySpecies||cod versus the rest
+N CatchBySpecies|species=crab|how much crab we got
+N CatchByBoat||who caught the most
+N CatchByBoat|limit=5|the five luckiest skippers
+N QuotaLeft||what we're still allowed to catch
+N QuotaLeft|species=mackerel|mackerel allowance
+N BoatsAtSea||who's still out
+N AuctionPrices||going rate per kilo
+N AuctionPrices|species=cod|what cod fetches
+N ColdStorage||fish in the freezer hall
+N IceStock||ice
+N GearRepairs|gear=nets|torn nets
+N BuyerOrders||what the restaurants ordered
+N MarineWeather||the tides and wind
+R add|CatchTotal,CatchChart||how much fish did we land
+R add|CatchTotal|period=today|kilos today
+R add|CatchTotal|period=season|season total so far
+R add|CatchTotal|period=today|was it a good haul this morning
+R add|CatchChart||are the fish disappearing
+R add|CatchChart|period=year|landings all year
+R add|CatchChart|style=line|catch over time as line
+R add|CatchChart||my father always said march is the best month and I want to see if he was right
+R add|CatchBySpecies||what sort of fish came in
+R add|CatchBySpecies|species=shrimp|shrimp kilos
+R add|CatchBySpecies||mostly haddock in the nets again or something that pays
+R add|CatchBySpecies||catch per species
+R add|CatchByBoat||which boat did best
+R add|CatchByBoat|limit=3|top 3 boats
+R add|CatchByBoat||old Henrik keeps bragging in the pub, does he really bring in more than us
+R add|QuotaLeft||may we keep fishing till christmas
+R add|QuotaLeft|species=cod|cod quota left
+R add|QuotaLeft||quota
+R add|QuotaLeft||I don't want another fine for going over
+R add|BoatsAtSea||is everybody home
+R add|BoatsAtSea||boats out now
+R add|BoatsAtSea||Lisbeth's wife is here with the kids asking when he will be back
+R add|AuctionPrices||is it worth selling today or shall we wait
+R add|AuctionPrices|species=crab|crab price
+R add|AuctionPrices||prises per kilo
+R add|AuctionPrices||what are they paying
+R add|ColdStorage||anything in there going off
+R add|ColdStorage||cold store temp
+R add|IceStock||enough ice for two boats?
+R add|IceStock||ice left
+R add|GearRepairs|gear=engines|motors that need fixing
+R add|GearRepairs||what's lying in the shed waiting to be mended
+R add|BuyerOrders|status=open|orders we still have to pack
+R add|BuyerOrders||the hotel chef wanted something for friday and I can't find my note
+R add|MarineWeather||can we go out tomorrow or will it blow
+R add|?||fuel per boat
+R add|?||crew wages
+R add|?||seal sightings
+R add|?||when do the fishing licences run out
+R add|?||what do the norwegians land
+R add|?||harbour fees
+R add|?||how is our fish shop doing
+R remove|IceStock||ice machine man looks after that, take the ice off
+R remove|CatchChart||graph of landings, out
+R remove|MarineWeather||i've got a window for weather, delete
+R remove|BuyerOrders||please remove the buyers' orders
+R remove|it||overboard with that
+R remove|it||I pressed the wrong thing, that shouldn't be there
+R bigger|QuotaLeft||quota numbers bigger, the whole crew looks at them
+R bigger|it||larger letters on that, son
+R bigger|BoatsAtSea||cant make out the times for the boats that are out
+R bigger|AuctionPrices||fish prices across the entire row
+R smaller|GearRepairs||repairs smaller
+R smaller|it||it's a whale, slim it down
+R smaller|CatchTotal||landed kilos fills up too much
+R smaller|ColdStorage||the cold store list could do with fewer inches
+R first|BoatsAtSea||I want to know who's out before I know anything else, so top
+R first|AuctionPrices||prices first
+R first|it||hoist that right up
+R last|GearRepairs||broken gear to the end
+R last|it||sink it to the bottom
+R last|CatchByBoat||boat ranking only starts fights, keep it but all the way down
+R change|CatchChart|period=month|landings graph for just a month
+R change|CatchBySpecies|species=mackerel|catch by fish on mackerel only
+R other|-||tell the auction we're coming in late
+R other|-||why is haddock so cheap this year
+R other|-||shall I sell the old boat
+R other|-||wake up skipper
+R other|-||get two tonnes of ice delivered
+R other|-||what bait works for crab

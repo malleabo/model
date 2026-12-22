@@ -1,0 +1,115 @@
+# App store review tracker
+W ReviewList: Reviews with stars, text and reply state
+T ReviewList: What people wrote
+P ReviewList.stars: 1..5
+P ReviewList.store: all, apple, google
+P ReviewList.sort: newest, helpful
+W AverageRating: Current average star rating
+P AverageRating.store: all, apple, google
+W RatingChart: Average star rating over time
+T RatingChart: Rating history
+P RatingChart.period: month, quarter, year
+W StarBreakdown: How many reviews per number of stars
+T StarBreakdown: Stars
+W UnansweredReviews: Reviews nobody has replied to yet
+P UnansweredReviews.limit: 5..50
+W ReviewCount: Number of new reviews
+P ReviewCount.period: today, week, month
+W TopicList: Subjects mentioned most in reviews
+T TopicList: Common themes
+P TopicList.mood: all, praise, complaint
+W VersionRatings: Average rating for each app version
+W CountryRatings: Average rating by country
+T CountryRatings: Around the world
+W CompetitorRatings: Our rating next to rival apps
+W DownloadChart: App downloads per day
+T DownloadChart: Installs
+P DownloadChart.days: 7..90
+N ReviewList||the comments
+N ReviewList|stars=1|one star rants
+N ReviewList|store=google|play store reviews
+N ReviewList|sort=newest|fresh reviews
+N AverageRating||our score
+N AverageRating|store=apple|iphone rating
+N RatingChart||the rating line
+N RatingChart|period=year|stars across the year
+N StarBreakdown||fives versus ones
+N UnansweredReviews||people we ignored
+N UnansweredReviews||replies to do
+N ReviewCount||how many came in
+N TopicList|mood=complaint|the usual moans
+N TopicList|mood=praise|things they love
+N VersionRatings||score per release
+N CountryRatings||ratings map
+N CompetitorRatings||us against the others
+N DownloadChart||new installs
+R add|ReviewList||reviews
+R add|ReviewList|stars=1|let me see the really angry ones
+R add|ReviewList|stars=5|5 star reviews for the website
+R add|ReviewList|store=apple;sort=newest|newest from the app store
+R add|ReviewList,TopicList||what are ppl saying
+R add|ReviewList|store=google|what do android users write about us
+R add|ReviewList|sort=helpful|reviews others found helpful
+R add|AverageRating||how many stars do we have
+R add|AverageRating||overall score
+R add|AverageRating|store=google|are we still above 4 on google play
+R add|RatingChart||are we going up or down in the ratings
+R add|RatingChart|period=quarter|rating over the quarter
+R add|RatingChart||We were at 4.6 when I started here. I'd like to see how it went since then.
+R add|StarBreakdown||how many ones and how many fives
+R add|StarBreakdown||star split
+R add|StarBreakdown||is everybody just lukewarm or do they either love or hate it
+R add|UnansweredReviews||who still needs a reply
+R add|UnansweredReviews|limit=20|20 unanswered
+R add|UnansweredReviews||i was off sick all last week, hope nobody has been left hanging
+R add|ReviewCount,ReviewList|period=today|anything new today
+R add|ReviewCount|period=month|number of reviews this month
+R add|ReviewCount||review count
+R add|TopicList||what comes up again and again
+R add|TopicList|mood=complaint|what are they moaning about most
+R add|TopicList|mood=praise|what do they like
+R add|TopicList||is it always about the login or do they mention other things too
+R add|VersionRatings||did 3.2 annoy people
+R add|VersionRatings||rating by version
+R add|VersionRatings||which update was the best received
+R add|CountryRatings||where do they hate us
+R add|CountryRatings||germans are always strict, how do they rate compared with spain
+R add|CompetitorRatings||are the others doing better than us
+R add|CompetitorRatings||rival scores
+R add|DownloadChart||downloads
+R add|DownloadChart|days=14|how many installed it in the past 14 days
+R add|?||crash reports
+R add|?||in app purchase revenue
+R add|?||our position for the keyword budget
+R add|?||how many deleted the app
+R add|?||tweets about the new version
+R add|?||when is the next release going out
+R add|?||average session length
+R remove|CountryRatings||country stuff out
+R remove|CompetitorRatings||seeing the competition every day depresses me, take it off
+R remove|DownloadChart||dont need installs here
+R remove|StarBreakdown||hide the stars split
+R remove|it||delete that box
+R remove|it||we don't need this
+R bigger|ReviewList||long comments get chopped, make that list larger
+R bigger|RatingChart||rating history wider
+R bigger|it||too small for my eyes
+R bigger|TopicList||more space for the themes
+R smaller|AverageRating||that giant 4.3 can shrink a bit
+R smaller|CountryRatings||world ratings smaller
+R smaller|it||half the size is plenty
+R smaller|DownloadChart||the installs graph pushes everything else off my phone screen
+R first|UnansweredReviews||replies are my job so what i have to answer should come first
+R first|AverageRating||score at the top
+R first|it||up up up
+R last|VersionRatings||versions at the bottom
+R last|ReviewCount||new review count is not that important, end of the page
+R last|it||you can put that last
+R change|ReviewList|stars=2|only two star ones in the review list
+R change|RatingChart|period=year|stretch the rating line over a full year
+R other|-||reply to that angry guy from yesterday
+R other|-||how do i get a fake review taken down
+R other|-||why did apple reject us
+R other|-||ask happy users to leave a review
+R other|-||is 4.2 any good
+R other|-||haha people are brutal

@@ -1,0 +1,115 @@
+# Debt collection agency
+W DebtorTable: Debtors with amount owed, age and status
+T DebtorTable: Accounts
+P DebtorTable.status: all, new, contacted, promised, disputed, legal, closed
+P DebtorTable.limit: 10..200
+W DebtTotal: Total amount still to be collected
+T DebtTotal: Still out there
+W DebtAging: Outstanding debt grouped by how old it is
+P DebtAging.style: bar, pie
+W RecoveredChart: Money recovered per week or month
+T RecoveredChart: Collected
+P RecoveredChart.by: week, month
+W RecoveryRate: Share of debt recovered per client company
+W PromiseList: Debtors who promised to pay and on which date
+T PromiseList: Promises to pay
+P PromiseList.state: upcoming, kept, broken
+W CallQueue: Debtors to phone next
+T CallQueue: Call list
+W CallLog: Calls made with their outcome
+P CallLog.outcome: all, reached, no_answer, hung_up
+W AgentScores: Collectors ranked by amount recovered
+P AgentScores.period: today, week, month
+W DisputeList: Debtors who say the claim is wrong
+W LetterTracker: Reminder and demand letters sent or returned
+P LetterTracker.state: sent, returned
+W CourtCases: Debts taken to court with hearing dates
+T CourtCases: Legal
+N DebtorTable||everyone who owes
+N DebtorTable|status=new|fresh cases
+N DebtTotal||the open balance of all accounts
+N DebtAging||old debt versus new debt
+N RecoveredChart||what we got back
+N RecoveredChart|by=week|weekly recoveries
+N RecoveryRate||success rate for each client
+N PromiseList||payment promises
+N PromiseList|state=broken|people who broke their word
+N CallQueue||who to ring next
+N CallLog||calls we've made
+N CallLog|outcome=hung_up|folks who slammed the phone down
+N AgentScores||top collectors
+N DisputeList||people who deny the debt
+N LetterTracker||demand letters
+N LetterTracker|state=returned|letters that bounced back
+N CourtCases||court dates
+N DebtAging|style=pie|aging pie
+R add|DebtorTable||all debtors
+R add|DebtorTable|status=contacted|people we've already spoken to
+R add|DebtorTable|limit=50|50 biggest accounts
+R add|DebtorTable|status=new|what came in new
+R add|DebtorTable||lady on line 2 says she owes nothing at all, need to look up her balance
+R add|DebtTotal||how much is still out there in total
+R add|DebtTotal||one figure for the open debt
+R add|DebtTotal,DebtAging||how deep is the hole
+R add|DebtAging||is it mostly ancient stuff we'll never see a penny of
+R add|DebtAging|style=bar|debt by age in bars
+R add|DebtAging||over 90 days vs under
+R add|RecoveredChart||are we bringing in more than we used to
+R add|RecoveredChart|by=month|recovered per month
+R add|RecoveredChart||money colected
+R add|RecoveryRate||the gym chain wants to know if hiring us pays off
+R add|RecoveryRate||recovery percentage by client
+R add|PromiseList|state=upcoming|who said they'd pay this week
+R add|PromiseList|state=broken|he swore on his mother he'd transfer it monday. of course he didn't. who else lied
+R add|PromiseList||promises
+R add|PromiseList|state=kept|which debtors did what they promised
+R add|CallQueue||who do i ring now
+R add|CallQueue||just clocked in, where do i start
+R add|CallQueue||next calls
+R add|CallLog|outcome=no_answer|who never picks up
+R add|CallLog||did anybody talk to Mr Bianchi already
+R add|CallLog|outcome=hung_up|hang ups
+R add|AgentScores||who's getting the bonus
+R add|AgentScores|period=today|best collector today
+R add|AgentScores|period=month|ranking of the team for the month
+R add|DisputeList||people who say it isn't theirs
+R add|DisputeList||disputes
+R add|LetterTracker|state=returned|we must have a lot of wrong addresses
+R add|LetterTracker|state=sent|letters sent out
+R add|CourtCases||when do we have to be in front of the judge
+R add|CourtCases||anything going to court
+R add|?||credit score of a debtor
+R add|?||complaints about our agents
+R add|?||bankruptcies announced this week
+R add|?||what commission do we get per client
+R add|?||call recordings
+R add|?||social media profiles of debtors
+R add|?||staff on shift tonight
+R remove|AgentScores||that ranking puts pressure on people, take it down
+R remove|LetterTracker||we dont send letters anymore so hide them
+R remove|RecoveryRate||success per client off my screen please
+R remove|CourtCases||legal isnt my department
+R remove|it||kick it out
+R remove|it||remove
+R bigger|CallQueue||call list has to be readable from my chair, bigger
+R bigger|it||expand it
+R bigger|DebtorTable||accounts wider, amounts are hidden
+R bigger|PromiseList||more rows for the promises to pay
+R smaller|DebtAging||old versus new debt chart is a monster
+R smaller|it||too large for me
+R smaller|CallLog||past calls in a smaller box
+R smaller|RecoveredChart||the collected graph hogs everything, trim it
+R first|CallQueue||i work from the call list all day so nothing goes above it
+R first|it||shove it up to the top
+R first|PromiseList||start the page with who promised to pay
+R last|DisputeList||disputes to the very end
+R last|DebtTotal||total debt can be underneath
+R last|it||not important, bottom
+R change|PromiseList|state=broken|switch promises to the broken ones
+R change|it|period=week|this week instead of today
+R other|-||what can i legally say on the phone
+R other|-||send Bianchi a final demand
+R other|-||offer him 20 percent off if he pays today
+R other|-||why do people ignore letters
+R other|-||mark her account as settled
+R other|-||ugh what a day

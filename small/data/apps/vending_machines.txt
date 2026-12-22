@@ -1,0 +1,114 @@
+# Vending machine operator
+W MachineMap: Map of all machines coloured by status
+P MachineMap.status: all, working, offline, jammed
+T MachineMap: Where they are
+W MachineList: Table of machines with location, status and last visit
+P MachineList.sort: location, last visit, income
+T MachineList: All machines
+W FaultAlerts: Live alerts from machines with a problem
+P FaultAlerts.type: all, jam, card reader, cooling, power
+T FaultAlerts: Trouble
+W CoinBox: Cash inside each machine waiting to be collected
+P CoinBox.above: 20..500
+W VendsPerMachine: Items sold per machine
+P VendsPerMachine.period: day, week, month
+P VendsPerMachine.limit: 3..50
+W SnackRanking: Which snacks and drinks sell best
+P SnackRanking.type: all, drinks, chocolate, crisps, healthy
+T SnackRanking: Best and worst snacks
+W FillLevels: How full each slot is
+P FillLevels.below: 5..75
+T FillLevels: How full
+W RefillRoute: Today's driving route for refilling
+W ExpiringSnacks: Snacks in machines close to their date
+W SiteContracts: Buildings that host a machine and the rent we pay
+T SiteContracts: Locations and rent
+W RefundClaims: People who paid and got nothing
+N MachineMap||machines on a map
+N MachineMap|status=offline|the dead ones on the map
+N MachineList||list of every machine
+N MachineList|sort=income|machines by what they earn
+N FaultAlerts||things going wrong
+N FaultAlerts|type=card reader|card payment trouble
+N CoinBox||coins to empty
+N CoinBox|above=200|boxes with over 200 in them
+N VendsPerMachine||sales by machine
+N VendsPerMachine|period=week|vends for the week
+N SnackRanking||favourite snacks
+N SnackRanking|type=drinks|which cans go fastest
+N FillLevels||empty spirals
+N FillLevels|below=25|slots under a quarter
+N RefillRoute||the driver's round
+N ExpiringSnacks||old sandwiches
+N SiteContracts||landlords
+N RefundClaims||machine ate my money
+R add|MachineMap||where have we got them all
+R add|MachineMap|status=jammed|jammed ones, on a map
+R add|MachineMap||im near the station, is there one of ours close by
+R add|MachineList|sort=last visit|which one has nobody been to in ages
+R add|MachineList||all machines in a table
+R add|MachineList||new driver, he doesnt know the locations yet
+R add|FaultAlerts||something is broken at the hospital again, what is it
+R add|FaultAlerts|type=cooling|warm drinks complaints, is a fridge out
+R add|FaultAlerts|type=power|any without power
+R add|FaultAlerts||alerts
+R add|FaultAlerts|type=jam|stuck spirals
+R add|CoinBox||how much change is sitting out there
+R add|CoinBox|above=100|machines holding more than 100 in cash
+R add|CoinBox||one got broken into last night, and i want to know which others are worth robbing
+R add|VendsPerMachine||is the one at the school worth keeping
+R add|VendsPerMachine|limit=5|5 machines that sell the most
+R add|VendsPerMachine|period=month|sold per machine, month
+R add|VendsPerMachine|period=day|how did they each do today
+R add|SnackRanking||what does nobody buy
+R add|SnackRanking|type=healthy|are those protein bars and nuts going anywhere or just taking a slot
+R add|SnackRanking|type=chocolate|kitkat or snickers
+R add|SnackRanking||top snacks
+R add|FillLevels||office on 5th says theres no water left in it
+R add|FillLevels|below=10|slots under 10 percent
+R add|FillLevels||which are almost empty
+R add|RefillRoute||where do i drive first
+R add|RefillRoute||todays round
+R add|RefillRoute||if i leave at 7 will i make it home for lunch, how many stops
+R add|ExpiringSnacks||someone got a mouldy wrap from us
+R add|ExpiringSnacks||short date items inside machines
+R add|SiteContracts||what does the gym charge us for the corner
+R add|SiteContracts||rents we pay
+R add|RefundClaims||a woman phoned, she put in two euro and nothing dropped
+R add|RefundClaims||refund requests
+R add|MachineMap,MachineList,FaultAlerts||are they all up and running
+R add|?||van fuel costs
+R add|?||electricity each machine burns
+R add|?||coffee beans left in the hot drink ones
+R add|?||video of the guy who kicked it
+R add|?||new sites that asked for a machine
+R add|?||wholesale price of cola
+R add|?||are my drivers speeding
+R remove|SiteContracts||rent and landlords i do on paper, take off
+R remove|MachineMap||map loads slow on my phone, no map
+R remove|SnackRanking||dont want the snack chart
+R remove|RefundClaims||my wife handles people wanting money back so drop it from mine
+R remove|it||out
+R remove|it||no use for that, clear it
+R bigger|RefillRoute||route bigger, im looking at it while driving
+R bigger|FillLevels||how full bars are too thin to read
+R bigger|FaultAlerts||make trouble larger
+R bigger|it||more size on that
+R smaller|MachineList||that table with all the machines is endless, make it compact
+R smaller|VendsPerMachine||sales per machine less wide
+R smaller|it||small version of this please
+R smaller|it||it covers everything on my phone, shrink it
+R first|RefillRoute||my round first
+R first|CoinBox||cash waiting to be picked up should lead the page
+R first|it||that is most important, put it above the others
+R last|ExpiringSnacks||old snacks lower down, right at the end
+R last|SiteContracts||locations and rent last
+R last|it||down to the bottom it goes
+R change|FillLevels|below=30|let the fill thing show only under 30
+R change|it|status=offline|only show the offline ones there
+R other|-||reboot the machine at the library
+R other|-||where can i buy cheap crisps in bulk
+R other|-||why does it always jam on the crisps
+R other|-||pay the lady back her two euro
+R other|-||is a coffee machine a good investment
+R other|-||hello?? anyone there

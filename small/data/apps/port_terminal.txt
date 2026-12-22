@@ -1,0 +1,113 @@
+# Container port terminal
+W BerthPlan: Which ship is at which berth and until when
+T BerthPlan: Berths
+P BerthPlan.view: day, week
+W VesselArrivals: Ships expected to arrive with their estimated times
+P VesselArrivals.status: all, on time, delayed, anchored
+P VesselArrivals.days: 1..14
+W YardCount: Number of containers in the yard right now
+T YardCount: Boxes in yard
+W YardMap: Map of the container stacks and how full each block is
+W YardTrend: Chart of containers in the yard over time
+P YardTrend.period: week, month, quarter
+P YardTrend.style: line, bar
+W LongStayBoxes: Containers that have stayed past their free days
+T LongStayBoxes: Overdue containers
+P LongStayBoxes.limit: 5..50
+W GateQueue: Trucks waiting at the gate and the current waiting time
+T GateQueue: Gate
+W CraneStatus: Quay cranes with their state and moves per hour
+P CraneStatus.status: all, working, idle, broken
+W ReeferAlarms: Refrigerated containers with temperature or power alarms
+T ReeferAlarms: Reefer alerts
+W CustomsHolds: Containers blocked by customs inspection
+W WindGauge: Current wind speed and gusts at the quay
+T WindGauge: Wind
+N BerthPlan||the quay schedule
+N BerthPlan|view=week|this week's parking plan for ships
+N VesselArrivals||incoming boats
+N VesselArrivals|status=delayed|late ships
+N VesselArrivals|status=anchored|the ones sitting outside at anchor
+N YardCount||box total
+N YardMap||the stacks
+N YardMap||block layout
+N YardTrend||how the yard has been filling up
+N YardTrend|period=quarter|three months of yard levels
+N LongStayBoxes||forgotten boxes
+N LongStayBoxes||stuff nobody collected
+N GateQueue||lorry line
+N CraneStatus|status=broken|cranes that are down
+N CraneStatus|status=idle|cranes doing nothing
+N ReeferAlarms||fridge warnings
+N CustomsHolds||things customs won't release
+N WindGauge||gusts
+R add|YardCount,YardMap||how full are we
+R add|YardCount||boxes on site
+R add|YardCount||just the number of containers please, not a graph, the boss wants one figure
+R add|YardMap||where is there still space to put 200 empties
+R add|YardMap||block C looks packed from my window, is it
+R add|YardMap||map of the stacks
+R add|YardTrend||is the yard getting worse or better lately
+R add|YardTrend|period=month|yard levels past month
+R add|YardTrend|style=bar|containers over time in bars
+R add|LongStayBoxes||who's using us as free storage
+R add|LongStayBoxes|limit=20|20 boxes that overstayed
+R add|LongStayBoxes||some of these containers have been here since summer I swear, nobody picks them up
+R add|LongStayBoxes||demurrage
+R add|BerthPlan||is berth 3 free tonight
+R add|BerthPlan|view=week|berths whole week
+R add|BerthPlan||captain on the phone asking where he should tie up
+R add|VesselArrivals,BerthPlan||what's coming in
+R add|VesselArrivals|status=delayed|any ship running late?
+R add|VesselArrivals|days=3|arrivals next 3 days
+R add|VesselArrivals||I need to call in dockers for the weekend and I don't know which ships will be here
+R add|VesselArrivals|status=anchored|vesels waiting at anchor
+R add|GateQueue||drivers are shouting at reception again, how long are they standing out there
+R add|GateQueue||trucks outside
+R add|GateQueue||gate wait time
+R add|CraneStatus||cranes
+R add|CraneStatus|status=broken|which crane is kaput
+R add|CraneStatus|status=idle|why am I paying operators, which of them are sitting still
+R add|CraneStatus||moves per hour
+R add|ReeferAlarms||is the fish still cold
+R add|ReeferAlarms||last month we lost a whole load of bananas because a plug came out, I don't want that again
+R add|ReeferAlarms||reefers w problems
+R add|CustomsHolds||customer says his box is not released, is it the inspectors again
+R add|CustomsHolds||stuck in customs
+R add|WindGauge||windy?
+R add|WindGauge||do we have to stop lifting this afternoon, it is blowing hard at the quay
+R add|?||tide tables
+R add|?||how much diesel do the straddle carriers burn
+R add|?||which dockers are on night shift
+R add|?||invoices the shipping lines haven't paid
+R add|?||cctv from the north fence
+R add|?||have the pilots and tugs been booked for the big one tomorrow
+R add|?||accidents this year
+R remove|WindGauge||take the wind off, we have a real one on the roof
+R remove|YardMap||the stack map confuses everybody
+R remove|CustomsHolds||customs stuff is for the agents not me, get rid
+R remove|YardTrend||i never look at the yard history
+R remove|it||don't want this
+R remove|it||that one is no use to me, please clear it away
+R bigger|BerthPlan||can't read the ship names on the berth plan
+R bigger|GateQueue||gate queue larger
+R bigger|it||make it huge, it goes on the control room wall
+R bigger|ReeferAlarms||my eyes are bad and the fridge alarms are tiny
+R smaller|CraneStatus||cranes take over the whole screen
+R smaller|YardCount||one number does not need half the page, the box count i mean
+R smaller|it||tighten that up a bit
+R smaller|VesselArrivals||arrivals list less tall please
+R first|VesselArrivals||incoming ships is what I check every morning before coffee
+R first|it||top of the page
+R first|ReeferAlarms||reefer alerts above everything else
+R last|LongStayBoxes||overdue boxes can wait, put them underneath the rest
+R last|it||shove that to the end
+R last|WindGauge||wind at the bottom
+R change|YardTrend|period=quarter|yard chart should go back a whole quarter
+R change|CraneStatus|status=working|only list cranes that are actually running
+R other|-||tell the Maersk agent we're running two hours behind
+R other|-||why is productivity always so poor on mondays
+R other|-||book a tug for 6am
+R other|-||thank you dear
+R other|-||is it worth buying a fourth crane
+R other|-||email this to the harbour master

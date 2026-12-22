@@ -1,0 +1,114 @@
+# Developer portal for a public API
+W RequestTotal: Number of API calls made
+P RequestTotal.period: today, week, month
+W RequestChart: API calls over time
+T RequestChart: Traffic
+P RequestChart.period: day, week, month
+P RequestChart.style: line, bar
+W RequestLog: Individual API calls with status code and response time
+T RequestLog: Recent calls
+P RequestLog.result: all, success, failed
+P RequestLog.limit: 10..200
+W ErrorRate: Share of API calls that fail
+W TopEndpoints: Endpoints ranked by number of calls
+T TopEndpoints: Popular endpoints
+P TopEndpoints.limit: 3..25
+W ApiKeys: API keys with owner and last use
+P ApiKeys.status: active, unused, revoked
+W QuotaUsage: How much of the monthly call allowance is used
+T QuotaUsage: Your plan limit
+W WebhookDeliveries: Webhooks sent and whether they arrived
+P WebhookDeliveries.status: all, delivered, failed
+W RegisteredApps: Apps built by outside developers
+T RegisteredApps: Integrations
+W Changelog: Recent changes to the API
+T Changelog: What's new
+W DocSearches: What developers search for in the docs
+N RequestTotal||call count
+N RequestTotal|period=today|hits so far today
+N RequestChart||the traffic graph
+N RequestChart|period=week|seven days of api traffic
+N RequestLog||the raw calls
+N RequestLog|result=failed|the 500s and 404s
+N ErrorRate||failure percentage
+N ErrorRate||how much is breaking
+N TopEndpoints||busiest routes
+N ApiKeys||tokens
+N ApiKeys|status=unused|keys that are just lying around
+N ApiKeys|status=revoked|killed credentials
+N QuotaUsage||how much we have left
+N WebhookDeliveries||callbacks
+N WebhookDeliveries|status=failed|hooks that bounced
+N RegisteredApps||third party apps
+N Changelog||release notes
+N DocSearches||what devs can't find
+R add|RequestTotal||total calls
+R add|RequestTotal|period=month|how many times did we get hit this month
+R add|RequestTotal|period=today|requests today
+R add|RequestChart||is traffic up
+R add|RequestChart|period=day;style=bar|bars of calls over the day
+R add|RequestChart|period=month|api usage over the month
+R add|RequestChart||marketing says the launch brought in loads of developers, i'd like to see if there's a bump
+R add|RequestLog||logs
+R add|RequestLog|limit=100|last 100 requests
+R add|RequestLog|result=failed|a customer is on the phone saying his calls dont go through
+R add|RequestLog|result=failed;limit=50|50 most recent errors pls
+R add|RequestLog||how long did that slow call from this morning actually take
+R add|RequestLog|result=success|only the ones that worked
+R add|ErrorRate||are we failing a lot
+R add|ErrorRate||percent of 5xx
+R add|ErrorRate||is it just me or is the api flaky today
+R add|TopEndpoints||which routes do people use
+R add|TopEndpoints|limit=5|top 5 endpoints
+R add|TopEndpoints||thinking about killing the v1 search call, does anybody still use it
+R add|ApiKeys||api keys
+R add|ApiKeys||whose token is this one ending in 9f2
+R add|ApiKeys|status=unused|security guy wants a list of credentials nobody has touched
+R add|ApiKeys|status=revoked|switched off keys
+R add|QuotaUsage||are we gonna hit the cap before the 31st
+R add|QuotaUsage||how much of our plan is gone
+R add|QuotaUsage||remaining calls
+R add|WebhookDeliveries||webhooks
+R add|WebhookDeliveries|status=failed|partner says they never got our notification
+R add|WebhookDeliveries|status=delivered|callbacks that got there ok
+R add|RegisteredApps||who's building on us
+R add|RegisteredApps||I would like to see the applications other companies have made with our interface
+R add|Changelog||what changed
+R add|Changelog||my code worked friday and now it doesn't, did you guys update something
+R add|DocSearches||what are people struggling to find in the documentation
+R add|DocSearches||docs search terms
+R add|?||stars on our github repo
+R add|?||revenue from paid api plans
+R add|?||forum questions waiting for a reply
+R add|?||sdk downloads
+R add|?||is the status page green in all regions
+R add|?||who is coming to the hackathon
+R add|?||open pull requests on the python library
+R remove|DocSearches||get rid of the docs searches
+R remove|WebhookDeliveries||we dont use webhooks so why is that there, take it off
+R remove|Changelog||hide release notes
+R remove|QuotaUsage||were on unlimited now, dont need the limit meter
+R remove|it||kill that one
+R remove|it||not needed, thanks
+R bigger|RequestLog||the call log is tiny, i cant see the full urls
+R bigger|RequestChart||traffic chart larger
+R bigger|it||wider please
+R bigger|ApiKeys||stretch the keys list out so the names fit
+R smaller|RegisteredApps||integrations takes over the whole screen
+R smaller|ErrorRate||error rate can be a small box
+R smaller|it||too big, tone it down
+R smaller|TopEndpoints||less room for the endpoint ranking
+R first|ErrorRate||whenever my pager goes off i look at the failure rate, so have that right at the top
+R first|QuotaUsage||limit first
+R first|it||top of the page with it
+R last|ApiKeys||tokens at the bottom please
+R last|RegisteredApps||i hardly care about third party apps, below everything else
+R last|it||send this one all the way down
+R change|RequestLog|result=failed|filter the calls so i only get the broken ones
+R change|it|style=bar|do that as bars instead
+R other|-||make me a new key for the staging server
+R other|-||why am i getting a 401
+R other|-||is graphql better than rest
+R other|-||upgrade us to the next plan
+R other|-||how do I paginate results
+R other|-||lol this api is cursed

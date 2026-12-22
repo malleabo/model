@@ -1,0 +1,113 @@
+# Parcel courier depot, last mile delivery
+W ParcelsLeft: Number of parcels still to be delivered today
+T ParcelsLeft: Still to go
+W ParcelList: Parcels with address and delivery status
+T ParcelList: All parcels
+P ParcelList.status: all, in depot, out, delivered, returned
+W DeliveryChart: Chart of delivered parcels per day
+P DeliveryChart.period: week, month, year
+W FailedDeliveries: Parcels that could not be delivered and why
+T FailedDeliveries: Not delivered
+P FailedDeliveries.reason: all, not home, wrong address, refused
+W RouteMap: Map of today's delivery routes
+W RouteProgress: Stops done and left for each driver
+T RouteProgress: Driver progress
+P RouteProgress.sort: name, stops left, delay
+W VanList: Vans with mileage, load and condition
+P VanList.status: all, on road, parked, workshop
+W LockerFill: How full each parcel locker is
+T LockerFill: Lockers
+W DamageClaims: Claims for lost or damaged parcels
+P DamageClaims.type: all, lost, damaged
+W PickupRequests: Parcels to be collected from senders
+T PickupRequests: Collections
+W OnTimeRate: Share of parcels delivered within the promised window
+P OnTimeRate.period: today, week, month
+N ParcelsLeft||what's left for today
+N ParcelsLeft||remaining number
+N ParcelList|status=in depot|packages still on our floor
+N ParcelList|status=returned|stuff going back to sender
+N DeliveryChart||daily drops graph
+N DeliveryChart|period=year|deliveries across the year
+N FailedDeliveries||missed drops
+N FailedDeliveries|reason=not home|nobody at the door
+N RouteMap||the rounds
+N RouteMap||where each van goes
+N RouteProgress||how far along the drivers are
+N RouteProgress|sort=delay|drivers most behind
+N VanList|status=workshop|vans being fixed
+N LockerFill||pickup boxes
+N DamageClaims|type=lost|packages that vanished
+N DamageClaims||broken parcel cases
+N PickupRequests||things to fetch from shops
+N OnTimeRate||punctuality
+R add|ParcelsLeft,RouteProgress||will we be done before six
+R add|ParcelsLeft||how many still to deliver
+R add|ParcelsLeft||parcels to go
+R add|ParcelList||a man is at the counter without his tracking slip and I need to look him up
+R add|ParcelList|status=in depot|parcels not loaded yet
+R add|ParcelList||all packages
+R add|ParcelList|status=returned|returns
+R add|ParcelList|status=out|whats out with drivers
+R add|DeliveryChart||was black friday really that crazy
+R add|DeliveryChart|period=month|deliveries per day last month
+R add|DeliveryChart||daily volume
+R add|DeliveryChart||my boss wants to see that we handle more than last spring
+R add|FailedDeliveries||what's coming back tonight and why
+R add|FailedDeliveries|reason=wrong address|bad adresses
+R add|FailedDeliveries|reason=not home|people who weren't in
+R add|FailedDeliveries||so many of those we have to try twice
+R add|RouteMap||which way is Dino going today
+R add|RouteMap||routes on a map
+R add|RouteMap||two vans were in the same street again, are the rounds overlapping
+R add|RouteProgress||who needs help finishing
+R add|RouteProgress|sort=stops left|drivers by stops left
+R add|RouteProgress||stops done
+R add|RouteProgress|sort=delay|who's furthest behind schedule
+R add|VanList|status=workshop|vans at the mechanic
+R add|VanList||can I squeeze a sofa into any of them
+R add|VanList|status=parked|is there a spare van standing around
+R add|LockerFill||station box says no room, are the others like that too
+R add|LockerFill||locker space
+R add|DamageClaims|type=lost|lost parcels
+R add|DamageClaims||someone sent me a photo of a smashed vase, what else have we got like that
+R add|DamageClaims||claims
+R add|PickupRequests||which shops do we have to swing by this afternoon
+R add|PickupRequests||collections pls
+R add|OnTimeRate|period=week|on time percent this week
+R add|OnTimeRate||are we keeping our promises to customers
+R add|?||price list for heavy parcels
+R add|?||driver overtime
+R add|?||parking tickets
+R add|?||how many boxes and labels have we got left
+R add|?||which customer ships the most with us
+R add|?||signature photo gallery
+R add|?||what the subcontractors cost us
+R remove|OnTimeRate||percentage thing gone please, it is depressing
+R remove|LockerFill||lockers are run by another firm now
+R remove|VanList||remove vans
+R remove|DeliveryChart||i know the volumes by heart, the chart is wasted on me
+R remove|it||clear that
+R remove|it||that was a mistake, take it back off
+R bigger|RouteMap||street names are unreadable on the routes map
+R bigger|RouteProgress||driver progress across the full width
+R bigger|it||increase the size of this one
+R bigger|ParcelsLeft||I want to see the remaining parcels from the loading bay, so really large
+R smaller|DamageClaims||claims dont need so much room
+R smaller|it||shrink
+R smaller|ParcelList||the parcel list goes on forever, make it shorter
+R smaller|PickupRequests||collections in a small box is enough
+R first|FailedDeliveries||not delivered goes first, customers start calling at eight
+R first|it||bring this up to the top
+R first|RouteProgress||driver progress top
+R last|DamageClaims||claims at the very end
+R last|it||i rarely need it, stick it at the back
+R last|DeliveryChart||graph under everything else
+R change|ParcelList|status=delivered|parcel list with delivered only
+R change|it|period=month|can that show the month
+R other|-||tell Dino to skip the last stop
+R other|-||why do people order cat litter online
+R other|-||good evening
+R other|-||schedule a redelivery for mrs Jansen
+R other|-||would electric vans pay off for us
+R other|-||hire two people for december

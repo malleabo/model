@@ -1,0 +1,114 @@
+# Machine learning training run tracker
+W RunTable: Training runs with status, owner and best score
+T RunTable: Experiments
+P RunTable.status: running, finished, failed, queued
+P RunTable.limit: 5..100
+W RunningCount: Number of runs in progress right now
+W RunTimeline: When each run started and ended, on a time axis
+T RunTimeline: Schedule
+W LossChart: Training and validation loss per step
+T LossChart: Loss curves
+P LossChart.scale: linear, log
+P LossChart.split: train, validation, both
+W AccuracyChart: Validation accuracy per epoch
+W Leaderboard: Best models ranked by test score
+T Leaderboard: Best so far
+P Leaderboard.limit: 3..20
+W GpuUsage: Load and memory of each graphics card
+T GpuUsage: Hardware
+W GpuCost: Money spent on compute
+P GpuCost.period: day, week, month
+W DatasetList: Datasets with size and version
+W CheckpointList: Saved model files with size and step
+T CheckpointList: Saved weights
+P CheckpointList.sort: newest, best, largest
+W HyperparamCompare: Settings of several runs side by side
+W FailureLog: Error messages from crashed runs
+N RunTable||the list of experiments
+N RunTable|status=queued|jobs waiting their turn
+N RunTable|status=running|whats training
+N RunningCount||how many are going
+N RunTimeline||the gantt thing
+N LossChart||the loss
+N LossChart|scale=log|loss on a log axis
+N LossChart|split=validation|val loss
+N AccuracyChart||acc per epoch
+N Leaderboard||our best models
+N GpuUsage||the cards
+N GpuUsage||vram
+N GpuCost||the cloud bill
+N GpuCost|period=month|this month's compute money
+N DatasetList||our data
+N CheckpointList||the ckpts
+N HyperparamCompare||learning rates next to each other
+N FailureLog||stack traces
+R add|RunTable||all runs
+R add|RunTable|status=running|is my job still going
+R add|RunTable|status=queued|been waiting since lunch, what's ahead of me in line
+R add|RunTable|status=finished;limit=20|last 20 completed experiments
+R add|RunTable,FailureLog|status=failed|which ones died overnight
+R add|RunTable||who started all these jobs
+R add|RunningCount||how many jobs at once atm
+R add|RunningCount||number of active runs
+R add|RunTimeline||when did everything run
+R add|RunTimeline||how long did tuesdays run take compared with the one before it
+R add|RunTimeline||run schedule
+R add|LossChart||loss
+R add|LossChart||is it still learning or has it gone flat
+R add|LossChart|split=both|i think we are overfitting, can i see train against val
+R add|LossChart|scale=log|the curve is squashed at the end so give me the loss in log scale
+R add|LossChart|split=validation|validation loss
+R add|AccuracyChart||accuracy
+R add|AccuracyChart||does it get more answers right after each epoch
+R add|Leaderboard||which model wins
+R add|Leaderboard|limit=3|top three
+R add|Leaderboard||boss wants to know what the best score is we ever got
+R add|Leaderboard|limit=10|10 best models by test score
+R add|GpuUsage||gpus
+R add|GpuUsage||any card free for me?
+R add|GpuUsage||the machine is loud today, is somebody maxing out the memory
+R add|GpuCost||what is all this training costing us
+R add|GpuCost|period=week|compute spend this week
+R add|GpuCost|period=day|hope i didnt burn a fortune since yesterday
+R add|DatasetList||which version of the data do we have
+R add|DatasetList||datasets
+R add|CheckpointList|sort=largest|disk is nearly full, which saved models are the fattest
+R add|CheckpointList|sort=newest|latest checkpoint
+R add|HyperparamCompare||what did i set differently between the two runs
+R add|HyperparamCompare||batch size and lr of each run together
+R add|FailureLog||It crashed again. Please show me the error.
+R add|?||papers on arxiv this week
+R add|?||labelling progress of the annotators
+R add|?||traffic on the deployed model
+R add|?||git commits
+R add|?||who has the lab room on thursday
+R add|?||latency of our endpoint in production
+R add|?||how warm is the server room
+R remove|GpuCost||hide the spending, students get nervous
+R remove|DatasetList||no datasets
+R remove|RunTimeline||the timeline is a mess of coloured lines, i dont need it
+R remove|AccuracyChart||drop accuracy we only look at loss
+R remove|it||remove
+R remove|it||that can go
+R bigger|LossChart||blow up the loss curve
+R bigger|FailureLog||error text is cut in the middle, make room for it
+R bigger|it||can hardly see it from my chair
+R bigger|HyperparamCompare||comparing settings needs the whole width of the page
+R smaller|RunTable||experiments list half the size
+R smaller|GpuUsage||hardware takes over the entire screen, my god
+R smaller|it||make this smaller plz
+R smaller|RunningCount||a single number doesn't deserve such a big box, the active jobs one i mean
+R first|LossChart||loss is the first thing i open every morning so put it there
+R first|Leaderboard||ranking up top
+R first|it||this belongs at the start
+R last|CheckpointList||saved weights to the bottom
+R last|GpuCost||put the money stuff under everything
+R last|it||last place for that
+R change|LossChart|scale=linear|loss back to a normal axis
+R change|Leaderboard|limit=5|cut the leaderboard down to 5
+R other|-||what learning rate should i use for 7b
+R other|-||stop run 214
+R other|-||why is my loss nan
+R other|-||launch the same job with a bigger batch
+R other|-||is it worth buying h100s or keep renting
+R other|-||ugh i need coffee

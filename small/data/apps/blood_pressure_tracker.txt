@@ -1,0 +1,115 @@
+# Blood pressure tracker
+W LatestReading: Most recent blood pressure measurement
+T LatestReading: Last measurement
+W AveragePressure: Average blood pressure over a period
+T AveragePressure: Your average
+P AveragePressure.days: 3..90
+W PressureChart: Upper and lower blood pressure over time
+P PressureChart.period: week, month, year
+P PressureChart.time: all, morning, evening
+W ReadingLog: Every measurement with date, time and note
+T ReadingLog: All measurements
+P ReadingLog.level: all, normal, high, low
+P ReadingLog.limit: 5..100
+W PulseChart: Heart rate over time
+P PulseChart.period: week, month, year
+W GoalGauge: How close you are to the target pressure
+T GoalGauge: Target
+W PillChecklist: Tablets to take today and whether taken
+T PillChecklist: Today's tablets
+W PillHistory: Days on which tablets were taken or forgotten
+P PillHistory.status: all, taken, missed
+W SaltDiary: Salt eaten per day
+W WeightChart: Body weight over time
+T WeightChart: Weight
+P WeightChart.unit: kg, lb
+W SymptomNotes: Headaches, dizziness and other complaints written down
+W DoctorDates: Next check-ups
+N LatestReading||where i'm at right now
+N AveragePressure||my typical number
+N AveragePressure|days=14|two week average
+N PressureChart||the ups and downs
+N PressureChart|time=morning|mornings only curve
+N PressureChart|period=year|my pressure across the year
+N ReadingLog||the logbook
+N ReadingLog|level=high|the bad readings
+N ReadingLog|limit=10|last ten measurements
+N PulseChart||heartbeats
+N GoalGauge||how far from 130 over 80
+N PillChecklist||did i swallow them
+N PillHistory|status=missed|days i forgot my pills
+N PillHistory||pill record
+N SaltDiary||sodium
+N WeightChart|unit=lb|weight in pounds
+N SymptomNotes||how i've been feeling
+N DoctorDates||cardiologist appointments
+R add|LatestReading||what was it just now
+R add|LatestReading||last reading
+R add|LatestReading||my wife wants to know what the machine said this morning
+R add|AveragePressure||average
+R add|AveragePressure|days=30|avg over 30 days
+R add|AveragePressure|days=7|doctor asked for a 7 day average
+R add|PressureChart||is it going down at all
+R add|PressureChart|period=month|bp graph this month
+R add|PressureChart|time=evening|how does it look at night before bed
+R add|PressureChart|period=year;time=morning|mornings, whole year, as a graph
+R add|PressureChart||Since I quit smoking in March, has anything changed?
+R add|ReadingLog||all my measurements
+R add|ReadingLog|level=high|when was it too high
+R add|ReadingLog|limit=20|show last 20 readings
+R add|ReadingLog|level=low|i nearly fainted at church, has it been dropping too far sometimes
+R add|ReadingLog||what did i have on my birthday
+R add|PulseChart||pulse
+R add|PulseChart|period=week|heart rate for the week
+R add|PulseChart||my heart was racing on the stairs again
+R add|GoalGauge||am i there yet
+R add|GoalGauge||how far am i from what the doctor wants
+R add|PillChecklist||did i already take the white one
+R add|PillChecklist||todays pills
+R add|PillChecklist||I'm 81 and I can't remember if I had my tablets with breakfast
+R add|PillHistory|status=missed|how often do i forget them
+R add|PillHistory||have i been good about taking my medicine this whole time
+R add|SaltDiary||too many crisps this week i think
+R add|SaltDiary||salt per day
+R add|WeightChart|unit=kg|weight in kilos
+R add|WeightChart||my trousers are getting tight
+R add|WeightChart||did loosing weight work
+R add|SymptomNotes||when did i last have one of those headaches
+R add|SymptomNotes||dizzy spells
+R add|DoctorDates||when do i see Dr Novak
+R add|DoctorDates||next checkup
+R add|?||cholesterol
+R add|?||how many steps did i do
+R add|?||blood sugar levels pls
+R add|?||how did i sleep
+R add|?||coffee per day
+R add|?||how much water did i drink today
+R add|?||when do i run out of tablets
+R remove|SaltDiary||i'm not writing down salt anymore, take it off
+R remove|WeightChart||please don't show me my weight
+R remove|PulseChart||no need for the heartbeat one
+R remove|GoalGauge||the target thing just makes me feel bad
+R remove|it||away with this
+R remove|it||delete that from my screen
+R bigger|LatestReading||the last measurement in really big numbers please, my eyes are poor
+R bigger|PressureChart||pressure graph is too squashed
+R bigger|it||make this one bigger for me
+R bigger|PillChecklist||i keep missing the tablets box because its so small
+R smaller|ReadingLog||the log goes on forever, make it smaller
+R smaller|WeightChart||weight can be small
+R smaller|it||a bit smaller
+R smaller|SymptomNotes||complaints box takes too much room
+R first|PillChecklist||tablets first thing, otherwise i forget
+R first|LatestReading||my newest number right at the top
+R first|it||can this go up top dear
+R last|DoctorDates||appointments at the bottom
+R last|SaltDiary||put the salt stuff last, dont care much
+R last|it||move that all the way down
+R change|PressureChart|period=week|the curve only for this week not the year
+R change|it|unit=lb|pounds not kilos
+R other|-||is 145 over 92 dangerous
+R other|-||can i drink wine with these pills
+R other|-||send this to my doctor
+R other|-||why is it always higher at the clinic
+R other|-||book me a check up
+R other|-||feeling good today :)

@@ -1,0 +1,115 @@
+# Wedding photographer
+W WeddingCalendar: Booked weddings on a calendar
+T WeddingCalendar: Wedding dates
+P WeddingCalendar.view: month, season, year
+W NextWedding: Countdown and details of the next wedding
+T NextWedding: Up next
+W WeddingList: All weddings with couple, venue and package
+P WeddingList.package: half_day, full_day, weekend
+P WeddingList.limit: 3..30
+W InquiryInbox: Couples who asked about a date or price
+T InquiryInbox: Inquiries
+P InquiryInbox.state: new, answered, booked, lost
+W EditingQueue: Weddings whose photos still have to be edited
+T EditingQueue: To edit
+P EditingQueue.sort: deadline, date, photos
+W GalleryDelivery: Online galleries sent to couples and if they opened them
+T GalleryDelivery: Galleries
+W AlbumOrders: Printed albums ordered, at the printer or shipped
+P AlbumOrders.status: design, printing, shipped
+W PaymentPlan: Payments per couple, received and still to come
+T PaymentPlan: Payments
+P PaymentPlan.status: received, due, overdue
+W IncomeByMonth: Income per month
+P IncomeByMonth.year: 2020..2035
+W GearChecklist: Cameras, lenses and batteries to pack
+W StorageSpace: Free space on the photo drives
+W ShotList: Photos the couple asked for on the day
+N WeddingCalendar||dates I'm taken
+N WeddingCalendar|view=season|the summer season
+N NextWedding||days until the next one
+N WeddingList||my couples
+N WeddingList|package=weekend|the three day weddings
+N InquiryInbox||people asking for a quote
+N InquiryInbox|state=lost|couples who picked someone else
+N EditingQueue||photos I still have to work on
+N EditingQueue|sort=deadline|edits by due date
+N GalleryDelivery||links I sent to couples
+N AlbumOrders||wedding books
+N AlbumOrders|status=printing|books at the printer
+N PaymentPlan||instalments
+N PaymentPlan|status=due|money still coming
+N IncomeByMonth||what I earn
+N GearChecklist||my camera bag
+N StorageSpace||disk space
+N ShotList||must have pictures
+R add|WeddingCalendar||am i free the second saturday of june
+R add|WeddingCalendar|view=year|whole year of weddings on a calendar
+R add|WeddingCalendar||dates
+R add|WeddingCalendar||my sister wants me at her birthday and i bet im working
+R add|NextWedding||whats the next one
+R add|NextWedding||how many days till i have to shoot again
+R add|NextWedding||where do i need to drive to saturday, i forgot the venue
+R add|WeddingList|package=full_day|full day weddings
+R add|WeddingList||all my couples
+R add|WeddingList|limit=5|just five weddings in a list
+R add|WeddingList||which package did Mia and Tom take
+R add|InquiryInbox|state=new|anyone write to me this week
+R add|InquiryInbox||inquiries
+R add|InquiryInbox|state=lost|who decided to go with another photographer
+R add|InquiryInbox||next season looks really empty, is anybody even asking
+R add|EditingQueue|sort=photos|to edit, sorted by number of pics
+R add|EditingQueue||im so behind on lightroom
+R add|EditingQueue||a bride has emailed me four times asking when shell get her pictures
+R add|EditingQueue|sort=deadline|which edit is due first
+R add|GalleryDelivery||did they even look at the photos
+R add|GalleryDelivery||galleries sent
+R add|GalleryDelivery||she says she never got the link
+R add|AlbumOrders|status=shipped|albums on their way
+R add|AlbumOrders||grandma wants to know where the book is
+R add|AlbumOrders||album orders pls
+R add|PaymentPlan|status=overdue|couples late with paying me
+R add|PaymentPlan||has the second half from the Lees arrived
+R add|PaymentPlan||payments
+R add|IncomeByMonth|year=2025|earnings for 2025
+R add|IncomeByMonth||can I live from this or do I need the school portraits again
+R add|GearChecklist||last time i got there with one battery
+R add|GearChecklist||packing list
+R add|StorageSpace||lightroom says it cant save
+R add|StorageSpace||room left on the drives
+R add|ShotList||did they want one with the dog
+R add|?||pinterest boards from the couples
+R add|?||weather on the wedding day
+R add|?||drone permits
+R add|?||second shooters and their rates
+R add|?||what other photographers charge
+R add|?||website visitors
+R add|?||mileage i can deduct
+R remove|IncomeByMonth||earnings make me anxious so hide it
+R remove|GearChecklist||i know my bag by heart. dont need the packing thing
+R remove|AlbumOrders||i stopped doing printed books, remove
+R remove|NextWedding||countdown is stressing me out
+R remove|it||not that. take away
+R remove|it||i can live without this one
+R bigger|ShotList||shot list has to be readable at arms length while im holding a camera
+R bigger|WeddingCalendar||wedding dates much larger pls
+R bigger|it||i want it to fill the row
+R bigger|EditingQueue||more room for the stuff i need to edit
+R smaller|StorageSpace||disk space can be a tiny thing
+R smaller|GalleryDelivery||galleries is way oversized
+R smaller|it||smaller
+R smaller|InquiryInbox||people asking for quotes shouldnt take half the page
+R first|EditingQueue||edits come first, if i don't see them i pretend they dont exist
+R first|NextWedding||lead with the next wedding
+R first|it||pin that to the top
+R last|PaymentPlan||instalments at the bottom, clients peek over my shoulder
+R last|StorageSpace||drives to the end pls
+R last|it||that goes all the way down
+R change|WeddingCalendar|view=season|calendar by season would be nicer
+R change|AlbumOrders|status=design|albums, just the ones i still have to design
+R other|-||what lens for a dark church
+R other|-||tell the Lees their gallery is live
+R other|-||how do i pose a shy groom
+R other|-||why do couples ghost me after the price
+R other|-||back up the photos from saturday
+R other|-||omg im so tired

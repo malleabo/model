@@ -1,0 +1,113 @@
+# Domain name registrar account
+W DomainList: All domains with status and expiry date
+T DomainList: My domains
+P DomainList.status: active, expired, locked
+P DomainList.sort: name, expiry, newest
+W ExpiringSoon: Domains that run out soon
+T ExpiringSoon: About to expire
+P ExpiringSoon.days: 7..90
+W RenewalCalendar: Renewal dates on a calendar
+W DomainCount: Number of domains in the account
+W RenewalCost: What the coming renewals will cost
+T RenewalCost: Upcoming bill
+P RenewalCost.period: month, quarter, year
+W InvoiceList: Past invoices and payments
+P InvoiceList.status: paid, unpaid
+W DnsRecords: DNS records per domain
+T DnsRecords: Where it points
+P DnsRecords.type: all, a, mx, cname, txt
+W TransferStatus: Domains moving in or out
+T TransferStatus: Moves
+P TransferStatus.direction: in, out
+W CertificateList: Security certificates and when they end
+T CertificateList: Padlocks
+W ForwardingRules: Domains and mailboxes that forward elsewhere
+W ActivityLog: Changes made in the account and by whom
+N DomainList||all my web addresses
+N DomainList|status=expired|names that lapsed
+N DomainList|sort=newest|the latest names i bought
+N ExpiringSoon||names running out
+N ExpiringSoon|days=30|what ends in the next 30 days
+N RenewalCalendar||renewal dates
+N DomainCount||how many names we own
+N RenewalCost||what renewing will cost
+N RenewalCost|period=year|a year of renewal fees
+N InvoiceList||bills
+N InvoiceList|status=unpaid|open invoices
+N DnsRecords||nameserver stuff
+N DnsRecords|type=mx|mail records
+N TransferStatus||names on the move
+N CertificateList||ssl
+N ForwardingRules||redirects
+N ActivityLog||who changed what
+N ActivityLog||account history
+R add|DomainList||domains
+R add|DomainList||do we own the .co.uk as well
+R add|DomainList|sort=expiry|names in order of when they end
+R add|DomainList|status=locked|locked domains
+R add|DomainList|sort=newest|i bought something at 2am last night and can't remember what
+R add|DomainList|status=expired|which ones did we let go
+R add|ExpiringSoon||anything about to run out
+R add|ExpiringSoon|days=60|domains ending within 60 days
+R add|ExpiringSoon||Last year we lost our website because nobody was paying attention. Is that going to happen again?
+R add|ExpiringSoon||expiring
+R add|RenewalCalendar||calendar with the renewals
+R add|RenewalCalendar||which day does our main one renew
+R add|RenewalCalendar||renewal dates by month so i can plan
+R add|DomainCount||how many have i got
+R add|DomainCount||domain total
+R add|RenewalCost||what will all this cost me
+R add|RenewalCost|period=year|renewal costs for the year
+R add|RenewalCost|period=quarter|budget is due, whats coming up for the quarter in fees
+R add|InvoiceList||invoices
+R add|InvoiceList|status=unpaid|do i owe you guys anything
+R add|InvoiceList|status=paid|what have i paid already
+R add|InvoiceList||accountant wants the receipt from may
+R add|DnsRecords||dns
+R add|DnsRecords|type=mx|emails arent coming in, i think the mail settings are off
+R add|DnsRecords|type=txt|txt records
+R add|DnsRecords||which server does our site point to
+R add|TransferStatus||has the move come through yet
+R add|TransferStatus|direction=in|domains coming in
+R add|TransferStatus|direction=out|is somebody taking names away from us
+R add|CertificateList||browser says not secure??
+R add|CertificateList||ssl certs
+R add|ForwardingRules||where does info@ end up
+R add|ForwardingRules||forwards
+R add|ActivityLog||who messed with the settings
+R add|ActivityLog||recent changes on the account
+R add|?||how many people visit my website
+R add|?||is the shop site down
+R add|?||disk space of the hosting package
+R add|?||offers people made on my names
+R add|?||newsletter signups
+R add|?||spam caught in the mailbox
+R add|?||where do we rank on google
+R remove|ForwardingRules||forwarding away
+R remove|DomainCount||i know how many i have, the count can go
+R remove|CertificateList||dont show the padlocks
+R remove|TransferStatus||all the moves are finished so you can take that part off now
+R remove|it||please remove that
+R remove|it||never use it, lose it
+R bigger|DomainList||my domains much wider, some names are really long
+R bigger|DnsRecords||dns bigger
+R bigger|it||expand this
+R bigger|RenewalCalendar||calendar is so small that the dates run into each other
+R smaller|InvoiceList||bills smaller
+R smaller|ActivityLog||the account history fills my whole laptop
+R smaller|it||doesnt need this much space
+R smaller|RenewalCost||upcoming bill can be a little box in the corner
+R first|ExpiringSoon||whatever is about to lapse must be the very first thing on here
+R first|DomainList||names at the top
+R first|it||first spot
+R last|ForwardingRules||redirects to the end
+R last|ActivityLog||history of changes can sit under everything else
+R last|it||drop it to the bottom
+R change|DnsRecords|type=cname|only cnames in the dns bit
+R change|ExpiringSoon|days=14|set the expiring one to 14 days
+R other|-||renew all of them
+R other|-||is .io better than .com
+R other|-||buy bakkerijjansen.nl
+R other|-||why is renewal so much more than the first year
+R other|-||how do i point it to wix
+R other|-||my son normally does this for me

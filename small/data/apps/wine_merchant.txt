@@ -1,0 +1,114 @@
+# Wine merchant with a cellar and trade accounts
+W CellarList: Every wine in the cellar with bottles left
+P CellarList.colour: all, red, white, rose, sparkling
+P CellarList.sort: name, vintage, bottles, price
+T CellarList: In the cellar
+W CellarValue: Total value of all bottles in stock
+T CellarValue: What the cellar is worth
+W CellarClimate: Temperature and humidity in the cellar
+P CellarClimate.period: now, day, week
+W DrinkSoon: Wines that are near the end of their drinking window
+T DrinkSoon: Drink up
+W CaseSales: Cases sold over time
+P CaseSales.period: week, month, quarter, year
+P CaseSales.channel: all, shop, trade, online
+W RegionMap: Sales by wine region on a map
+W TradeAccounts: Restaurants and bars that buy from us and their spend
+P TradeAccounts.limit: 5..40
+T TradeAccounts: Restaurants and bars
+W UnpaidInvoices: Trade invoices not yet paid
+P UnpaidInvoices.age: all, 30 days, 60 days, 90 days
+W TastingBookings: Tasting evenings and the guests signed up
+T TastingBookings: Tastings
+W ImportShipments: Pallets on their way from growers and customs state
+P ImportShipments.stage: ordered, at sea, customs, delivered
+W CorkedReturns: Bottles brought back as faulty
+T CorkedReturns: Bad bottles
+N CellarList|colour=red|the reds
+N CellarList|colour=sparkling|fizz we've got
+N CellarList||bottle inventory
+N CellarList|sort=vintage|oldest wines in order
+N CellarValue||money tied up downstairs
+N CellarClimate||how warm it is down there
+N CellarClimate|period=week|cellar temperature this past week
+N DrinkSoon||wines going over the hill
+N CaseSales||boxes sold
+N CaseSales|channel=trade|what we sold to restaurants
+N RegionMap||burgundy, rioja and so on, on a map
+N TradeAccounts||our horeca clients
+N TradeAccounts|limit=10|ten biggest restaurant buyers
+N UnpaidInvoices||bars who havent paid
+N UnpaidInvoices|age=90 days|the three month late payers
+N TastingBookings||who's coming to taste
+N ImportShipments|stage=customs|stuck at the border
+N CorkedReturns||undrinkable ones
+R add|CellarList||do we still have any of the 2015 barolo
+R add|CellarList|colour=white|white wines
+R add|CellarList|colour=sparkling|wedding on saturday, they want bubbles for 80, what can i offer
+R add|CellarList|sort=price|everything we hold, by price
+R add|CellarList|colour=rose|summer is coming how much pink have we got
+R add|CellarValue||insurance man wants one figure for the whole stock
+R add|CellarValue||how much cash is lying in those racks
+R add|CellarClimate|period=now|is it too hot down there right now
+R add|CellarClimate||the cooling was making a noise again yesterday and i am a bit worried about the bordeaux
+R add|CellarClimate|period=day|humidity last 24 hours
+R add|DrinkSoon||which ones will turn to vinegar if i leave them
+R add|DrinkSoon||past their best soon
+R add|DrinkSoon||what should i open for staff before it is wasted
+R add|CaseSales||how many cases went out
+R add|CaseSales|period=quarter;channel=trade|trade cases per quarter
+R add|CaseSales|channel=online|is the webshop shifting any boxes at all
+R add|CaseSales|period=year|a year of sales please
+R add|RegionMap||are people over french wine now
+R add|RegionMap||where in the world does our best seller come from
+R add|RegionMap||wine countrys map
+R add|TradeAccounts||which restaurants buy the most from us
+R add|TradeAccounts|limit=15|15 best trade customers
+R add|TradeAccounts||has the bistro on mill lane gone quiet on us
+R add|UnpaidInvoices||who is drinking on my credit
+R add|UnpaidInvoices|age=60 days|two months overdue bills
+R add|UnpaidInvoices||accountant here, need the open receivables
+R add|TastingBookings||how many glasses do i polish for thursday
+R add|TastingBookings||is the port night full yet
+R add|TastingBookings||tasting guests
+R add|ImportShipments|stage=at sea|whats still on the boat
+R add|ImportShipments|stage=customs|has the chianti cleared yet or are they sitting on it again
+R add|ImportShipments||pallets coming
+R add|CorkedReturns||a gentleman just gave me back a bottle that smells of wet dog, is that a pattern
+R add|CorkedReturns||faulty bottles by grower
+R add|TradeAccounts,UnpaidInvoices||need to have a word with the hotel, pull up where we stand with them
+R add|?||glass hire
+R add|?||what do critics score our riojas
+R add|?||duty we owe the taxman
+R add|?||van mileage
+R add|?||who has keys to the bonded store
+R add|?||how many follow us on instagram
+R add|?||cheese pairings that sold
+R remove|RegionMap||pretty map but useless, off
+R remove|CellarValue||please dont show the cellar worth, staff can see this screen
+R remove|TastingBookings||we stopped doing tastings in march
+R remove|CorkedReturns||no more bad bottles
+R remove|it||bin that
+R remove|it||i do not need this, remove please
+R bigger|CellarList||i need glasses to read the bottle list
+R bigger|ImportShipments||shipments wider, the port names are cut off
+R bigger|CellarClimate||make the temperature big enough to see from the stairs
+R bigger|it||grow this one
+R smaller|CaseSales||case graph is hogging everything
+R smaller|TradeAccounts||tighten up the restaurants table
+R smaller|it||half that size would do
+R smaller|it||reduce it slightly, thank you
+R first|UnpaidInvoices||whoever owes me money goes at the very top
+R first|CellarClimate||cellar temp before anything else, a bad night costs me thousands
+R first|it||up to the top with that
+R last|RegionMap||regions down below
+R last|DrinkSoon||wines to drink up, move that under the rest
+R last|it||this can go at the end
+R change|CellarList|sort=bottles|sort the cellar by how many bottles are left
+R change|UnpaidInvoices|age=90 days|only the 90 day old bills in the unpaid list
+R other|-||what goes with roast duck
+R other|-||send the hotel a reminder
+R other|-||should i buy en primeur this year
+R other|-||why is champagne so slow in february
+R other|-||reserve two seats for the port night under jensen
+R other|-||cheers

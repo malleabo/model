@@ -1,0 +1,114 @@
+# Charity thrift store
+W RaisedForCharity: Total money raised for the charity
+P RaisedForCharity.period: week, month, year
+T RaisedForCharity: Raised so far
+W DailyTill: Till income per day
+P DailyTill.days: 7..60
+P DailyTill.style: line, bar
+W CategoryIncome: Which kinds of goods bring in money
+T CategoryIncome: What earns
+W DonationDropoffs: Bags and boxes handed in by the public
+P DonationDropoffs.period: today, week, month
+T DonationDropoffs: Bags in
+W SortingPile: Donated bags waiting to be sorted and priced
+P SortingPile.kind: all, clothes, books, toys, homeware
+T SortingPile: To sort
+W RackAge: Items on the rail by weeks since they were put out
+P RackAge.weeks: 1..12
+W RagWeight: Kilos of unsellable textiles sold to the rag dealer
+W ValuableFinds: Donated items that may be worth more
+T ValuableFinds: Treasures
+W VolunteerHours: Volunteers and the hours they gave
+P VolunteerHours.sort: name, hours
+W VolunteerShifts: Planned volunteer shifts with empty places
+P VolunteerShifts.view: day, week
+T VolunteerShifts: Helpers this week
+W PickupRequests: People who want large items collected from home
+N RaisedForCharity||the good cause total
+N RaisedForCharity|period=year|what we gave the charity this year
+N DailyTill||day by day money
+N DailyTill|days=30|thirty days of till income
+N CategoryIncome||clothes versus bric a brac
+N DonationDropoffs||what people handed in
+N DonationDropoffs|period=today|bags dropped off today
+N SortingPile||the mountain in the back
+N SortingPile|kind=books|unsorted books
+N RackAge||stuff hanging too long
+N RackAge|weeks=6|on the rail six weeks
+N RagWeight||rags sold by the kilo
+N ValuableFinds||possible antiques
+N VolunteerHours||who gave how much time
+N VolunteerHours|sort=hours|most hardworking volunteers
+N VolunteerShifts||helper rota
+N VolunteerShifts|view=day|helpers in today
+N PickupRequests||sofas to fetch
+R add|RaisedForCharity||what have we managed for the hospice so far
+R add|RaisedForCharity|period=month|raised this month
+R add|RaisedForCharity|period=year|The trustees would like the figure for the full year, if you would
+R add|DailyTill||which days are slow
+R add|DailyTill|style=bar|bars of the daily till
+R add|DailyTill|days=14|till for the past 14 days
+R add|DailyTill||rain keeps everybody home doesn't it, i'd like to see that in the money
+R add|CategoryIncome||is it frocks or teacups that pay the rent
+R add|CategoryIncome||do toys even sell
+R add|CategoryIncome||best kinds of goods
+R add|DonationDropoffs||are folk still giving
+R add|DonationDropoffs|period=week|donations handed in this week
+R add|DonationDropoffs||there were black sacks piled up against the door this morning, was it like that all week
+R add|DonationDropoffs||bags in
+R add|SortingPile||i cant get to the kettle for all these sacks
+R add|SortingPile|kind=clothes|clothes not priced yet
+R add|SortingPile||how much is still waiting in the back room
+R add|SortingPile|kind=toys|toys to be sorted
+R add|RackAge||what do we knock down to a pound
+R add|RackAge|weeks=4|hanging there for 4 weeks
+R add|RackAge||that brown coat has been here since easter i swear
+R add|RagWeight||how many kilos went to the rag man
+R add|RagWeight||rags
+R add|RagWeight||so much of what we get is torn and stained, how much ends up as waste cloth
+R add|ValuableFinds||did anyone hand in something special
+R add|ValuableFinds||margaret thinks that vase is real ming
+R add|ValuableFinds||treasures
+R add|VolunteerHours|sort=hours|who should get the thank you flowers this year
+R add|VolunteerHours||volunteer hours
+R add|VolunteerHours||one of the students needs a proof of how long she helped here
+R add|VolunteerShifts||is anyone coming tuesday or am i alone again
+R add|VolunteerShifts|view=week|week plan of the helpers
+R add|VolunteerShifts||gaps in the rota
+R add|PickupRequests||who wants us to come and get a wardrobe
+R add|PickupRequests||van day tomorrow, which houses
+R add|?||gift aid declarations signed
+R add|?||customers through the door
+R add|?||what do other charity shops ask for a coat
+R add|?||ebay listings
+R add|?||lost property
+R add|?||did we have any thefts from the jewellery cabinet
+R add|?||letters from the council about the bins
+R remove|RagWeight||i dont care about rag kilos
+R remove|ValuableFinds||take treasures down, people peek over the counter
+R remove|PickupRequests||we have no van since june so home collections can go
+R remove|VolunteerHours||hours per volunteer makes people jealous, please hide
+R remove|it||remove please, thank you love
+R remove|it||oops didnt want this one
+R bigger|VolunteerShifts||nobody can read the helper plan from the sofa, make it bigger
+R bigger|RaisedForCharity||the raised amount should be nice and large, it cheers us up
+R bigger|SortingPile||to sort list larger
+R bigger|it||a size up please
+R smaller|DailyTill||daily money graph smaller
+R smaller|CategoryIncome||what earns doesnt deserve so much space
+R smaller|it||could you make that a little smaller dear
+R smaller|it||too wide
+R first|SortingPile||i start with the sacks every morning so have them up top
+R first|RaisedForCharity||charity total as the very first thing
+R first|it||put it at the top will you
+R last|RackAge||old rail items to the bottom
+R last|DonationDropoffs||what came in can sit under the others
+R last|it||move it all the way down
+R change|VolunteerHours|sort=name|put the volunteer hours in order of name
+R change|DailyTill|style=line|till graph as a line instead
+R other|-||what's a fair price for a wedding dress
+R other|-||call the lady about her piano
+R other|-||why do people donate broken things
+R other|-||put a thank you note on the door
+R other|-||could we take card payments
+R other|-||good morning everybody

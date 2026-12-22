@@ -1,0 +1,114 @@
+# Family hardware store
+W DayBook: Every sale rung up at the counter
+P DayBook.payment: all, cash, card, account
+P DayBook.limit: 10..100
+T DayBook: Counter sales
+W DayTotal: Total of counter sales for the day compared with yesterday
+T DayTotal: Till so far
+W MonthlySales: Sales per month as a chart
+P MonthlySales.months: 3..36
+W StockByBin: Parts and fixings with bin number and quantity
+P StockByBin.category: all, fixings, tools, paint, plumbing, electrical, timber
+T StockByBin: Bins
+W ReorderList: Items below their minimum quantity
+P ReorderList.supplier: all, bosch, stanley, makita, local
+T ReorderList: To reorder
+W ToolHire: Rented machines and when they are due back
+P ToolHire.status: available, out, late
+W KeyCutting: Keys cut and keys waiting to be collected
+W TradeTabs: Builders with an account and their running balance
+T TradeTabs: On the slate
+W PaintMixes: Saved paint colour recipes per customer
+W FaultyGoods: Broken tools handed back by customers under guarantee
+P FaultyGoods.state: received, at maker, replaced, refunded
+T FaultyGoods: Guarantee claims
+W SeasonalDemand: Which products sell in which season
+P SeasonalDemand.season: spring, summer, autumn, winter
+N DayBook||what went over the counter
+N DayBook|payment=cash|cash sales
+N DayTotal||how much is in the drawer so far
+N MonthlySales||sales by month
+N MonthlySales|months=12|last twelve months of trade
+N StockByBin||nuts and bolts count
+N StockByBin|category=paint|tins of paint we have
+N StockByBin|category=timber|wood in the yard
+N ReorderList||shopping list for the rep
+N ReorderList|supplier=makita|makita bits to order
+N ToolHire|status=late|machines not brought back
+N ToolHire||rentals
+N KeyCutting||keys waiting for pickup
+N TradeTabs||builders' slate
+N PaintMixes||colour formulas
+N FaultyGoods||duff drills
+N FaultyGoods|state=at maker|sent off for repair to the factory
+N SeasonalDemand|season=winter|what flies out when it snows
+R add|DayBook||what have i sold since opening
+R add|DayBook|payment=account|sales put on account
+R add|DayBook|limit=50|last 50 sales
+R add|DayBook||bloke says he paid for two boxes of screws and only got one, need to check
+R add|DayTotal||good day or bad day?
+R add|DayTotal||day total
+R add|DayTotal||are we ahead of yesterday
+R add|MonthlySales|months=24|two years of sales by month
+R add|MonthlySales||dad reckons business was better before the big shed opened by the motorway, is that so
+R add|MonthlySales||month by month
+R add|StockByBin||which drawer are the m8 washers in
+R add|StockByBin|category=plumbing|elbows, pipe, all that plumbing gear
+R add|StockByBin||got any 40mm hinges
+R add|StockByBin|category=electrical|electrical stock
+R add|StockByBin||i sent the boy to look for wall plugs twenty minutes ago
+R add|ReorderList||rep is coming at two what do i tell him we need
+R add|ReorderList|supplier=stanley|stanley items running short
+R add|ReorderList||what's low
+R add|ToolHire|status=late|who still has my cement mixer
+R add|ToolHire|status=available|can i rent someone a floor sander today
+R add|ToolHire||hire machines
+R add|ToolHire|status=out|which ones are out on a job at the moment
+R add|KeyCutting||a lady is here for her front door key, is it done
+R add|KeyCutting||keys
+R add|TradeTabs||how deep in is murphy the plasterer
+R add|TradeTabs||builders accounts please
+R add|TradeTabs||these lads take and take and never settle up
+R add|PaintMixes||mrs doyle wants the same green as her hallway in 2021
+R add|PaintMixes||paint recipes
+R add|PaintMixes||he lost the little sticker from the lid and cannot remember what we mixed
+R add|FaultyGoods||third angle grinder this month that comes back smoking
+R add|FaultyGoods|state=replaced|tools we already swapped for people
+R add|FaultyGoods||has the factory answered about that saw yet
+R add|SeasonalDemand|season=spring|what do folk buy once the gardening starts
+R add|SeasonalDemand||when should i get the salt and shovels in
+R add|?||opening hours of the tip
+R add|?||wood offcuts given away
+R add|?||who parked in the loading bay
+R add|?||how to videos people watched
+R add|?||propane bottle deposits
+R add|?||wages for the saturday boys
+R add|?||planning permissions granted around here
+R remove|SeasonalDemand||i know my seasons after 30 years, ditch it
+R remove|PaintMixes||paint machine stores the colours itself now so take the recipes off
+R remove|KeyCutting||no keys on this page
+R remove|DayTotal||hide the drawer amount
+R remove|it||scrap this
+R remove|it||i dont know what this is, take it off
+R bigger|StockByBin||bin numbers are too titchy, i'm 67
+R bigger|ToolHire||rentals a bit larger please
+R bigger|TradeTabs||can't make out the names on the slate
+R bigger|it||widen it
+R smaller|MonthlySales||why does the months chart need the whole width, half will do
+R smaller|FaultyGoods||guarantee claims in a smaller box
+R smaller|it||shrink
+R smaller|it||that could be a lot smaller
+R first|ReorderList||before i ring anybody i look at what's short, so top spot for that
+R first|ToolHire||hire stuff first
+R first|it||put this right at the start
+R last|DayBook||counter sales can go under everything else
+R last|KeyCutting||move key jobs to the foot of the page
+R last|it||bottom please
+R change|FaultyGoods|state=refunded|show just the refunded ones in guarantee claims
+R change|MonthlySales|months=6|cut the monthly chart down to 6 months
+R other|-||which drill is best for concrete
+R other|-||tell murphy no more credit
+R other|-||should we stop cutting keys altogether
+R other|-||order 200 bags of grit
+R other|-||why does the card machine keep dropping out
+R other|-||right, kettle's on

@@ -1,0 +1,115 @@
+# Online course platform
+W RevenueTotal: Money earned from course sales
+T RevenueTotal: Earnings
+P RevenueTotal.period: today, week, month, year
+W RevenueChart: Course sales income over time
+P RevenueChart.period: week, month, year
+P RevenueChart.style: line, bar, area
+W SalesList: Individual purchases with buyer, course and price
+T SalesList: Recent orders
+P SalesList.status: all, completed, refunded
+P SalesList.limit: 5..50
+W CourseTable: All courses with enrolments and rating
+P CourseTable.sort: enrolments, rating, newest
+P CourseTable.status: all, published, draft
+W CompletionFunnel: Share of students who reach each lesson
+T CompletionFunnel: Where students stop
+W StudentList: Enrolled students with progress
+T StudentList: Learners
+P StudentList.progress: all, not_started, in_progress, finished
+W ReviewFeed: Latest course reviews
+P ReviewFeed.stars: 1..5
+W QuestionInbox: Student questions waiting for an answer
+T QuestionInbox: Unanswered questions
+W QuizScores: Average quiz results per lesson
+W CountryMap: Students by country
+T CountryMap: Around the world
+W CouponTable: Discount codes and how often they were used
+N RevenueTotal||what we made
+N RevenueTotal|period=today|today's takings
+N RevenueChart||the income curve
+N RevenueChart|period=year|twelve months of sales as a graph
+N SalesList||purchases
+N SalesList|status=refunded|people who wanted their money back
+N CourseTable||my classes
+N CourseTable|status=draft|unfinished courses
+N CourseTable|sort=rating|the best liked ones
+N CompletionFunnel||the drop-off thing
+N StudentList||who's enrolled
+N StudentList|progress=not_started|bought it and never opened it
+N ReviewFeed||feedback
+N ReviewFeed|stars=1|the nasty comments
+N QuestionInbox||students stuck on something
+N QuizScores||test results
+N CountryMap||where they live
+N CouponTable||promo codes
+R add|RevenueTotal||how much have i made
+R add|RevenueTotal|period=month|this months earnings
+R add|RevenueTotal|period=today|did anything come in today, money wise
+R add|RevenueTotal,RevenueChart||can i quit my day job yet
+R add|RevenueChart|style=area;period=year|area graph of income, full year
+R add|RevenueChart||is it going up or down since the launch
+R add|RevenueChart|period=week|sales trend this week
+R add|SalesList||who bought something
+R add|SalesList|limit=20|last 20 orders
+R add|SalesList|status=refunded|refunds
+R add|SalesList||a guy named Tomas says he paid twice
+R add|SalesList|status=refunded|paypal keeps clawing money back from me and i don't know for what
+R add|CourseTable||my courses
+R add|CourseTable|sort=enrolments|which one is the bestseller
+R add|CourseTable|status=draft|what did i start recording and never publish
+R add|CourseTable|sort=rating|courses by rating
+R add|CompletionFunnel||at which lesson do they give up
+R add|CompletionFunnel||i have the feeling everybody gets bored after the second video
+R add|CompletionFunnel||dropoff
+R add|StudentList||students
+R add|StudentList|progress=not_started|who paid and hasn't even watched the intro
+R add|StudentList|progress=finished|I need to print certificates, who made it to the end?
+R add|StudentList||how is Priya getting on
+R add|ReviewFeed||what are folks saying
+R add|ReviewFeed|stars=1|show me the one star ones, i can take it
+R add|ReviewFeed|stars=5|need nice quotes for the landing page so the 5 star reviews
+R add|ReviewFeed||my rating dropped overnight, somebody must have written something
+R add|QuestionInbox||anyone waiting on a reply from me
+R add|QuestionInbox||I was on holiday for two weeks and I'm afraid I left people hanging
+R add|QuizScores||quiz averages
+R add|QuizScores||is the test in module 4 too hard?
+R add|CountryMap||were are my students from
+R add|CountryMap||thinking about spanish subtitles, do we have many from over there
+R add|CouponTable||did the black friday code do anything
+R add|CouponTable||somebody leaked a discount i think, too many cheap signups
+R add|?||youtube subscribers
+R add|?||how much am i spending on ads
+R add|?||video hosting storage left
+R add|?||newsletter open rate please
+R add|?||payouts to my co-teachers
+R add|?||when is my next live webinar
+R add|?||which sites send us the visitors
+R remove|CountryMap||hide the map
+R remove|CouponTable||we stopped doing discounts so that table can go
+R remove|QuizScores||i don't use quizzes
+R remove|ReviewFeed||reading comments ruins my mood, take them away
+R remove|it||bye bye to that one
+R remove|it||remove
+R bigger|CompletionFunnel||drop off chart is too small to see the lesson names
+R bigger|RevenueChart||give the income graph the full width
+R bigger|it||enlarge this please
+R bigger|QuestionInbox||can only see two questions at a time, needs more room
+R smaller|RevenueTotal||the earnings number is screaming at me, tone it down in size
+R smaller|StudentList||learner list more compact
+R smaller|it||that's way too large
+R smaller|CountryMap||the world map eats my whole laptop screen
+R first|QuestionInbox||i want to see unanswered stuff before anything else
+R first|RevenueTotal||money at the top obviously
+R first|it||this should come first
+R last|CouponTable||promo codes to the bottom
+R last|ReviewFeed||reviews can sit under everything else
+R last|it||stick it at the end
+R change|CourseTable|sort=newest|newest course on top in that course table
+R change|it|style=bar|make it bars
+R other|-||what topic should i teach next
+R other|-||send a reminder to everybody who hasn't finished
+R other|-||why does nobody buy on weekends
+R other|-||create a 20% off code for friends
+R other|-||thanks, you're a star
+R other|-||is 49 dollars too much for a beginner course

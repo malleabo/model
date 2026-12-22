@@ -1,0 +1,117 @@
+# Independent record label
+W StreamTotal: Total streams across all artists
+T StreamTotal: Total streams
+P StreamTotal.period: week, month, all_time
+W StreamChart: Streams per day
+P StreamChart.service: all, spotify, apple, youtube
+P StreamChart.style: line, area
+W TrackRanking: Songs ranked by streams
+T TrackRanking: Top songs
+P TrackRanking.limit: 5..100
+W ListenerMap: Listeners by country and city
+W ArtistRoster: Signed artists with contract details
+T ArtistRoster: Our artists
+P ArtistRoster.status: active, on_break, leaving
+W ReleasePlan: Upcoming singles and albums with dates
+P ReleasePlan.type: single, ep, album
+W RoyaltyPayouts: Artist shares to be paid out
+T RoyaltyPayouts: Artist payouts
+P RoyaltyPayouts.status: due, paid, disputed
+W VinylStock: Records, CDs and shirts in storage
+W PlaylistAdds: Playlists that picked up our songs
+T PlaylistAdds: Playlist adds
+W DemoInbox: Demos sent by unsigned acts
+P DemoInbox.status: new, liked, passed
+P DemoInbox.limit: 5..40
+W StudioBookings: Recording sessions by day
+P StudioBookings.view: week, month
+W TourDates: Concerts of our artists
+T TourDates: Gigs
+N StreamTotal||plays altogether
+N StreamTotal|period=all_time|plays since we started
+N StreamChart||plays per day
+N StreamChart|service=youtube|youtube curve
+N TrackRanking||our biggest tunes
+N ListenerMap||where the fans live
+N ArtistRoster||everyone signed to us
+N ArtistRoster|status=leaving|acts on their way out
+N ReleasePlan||the drop schedule
+N ReleasePlan|type=album|lps in the pipeline
+N RoyaltyPayouts|status=due|what we owe the bands
+N RoyaltyPayouts|status=disputed|payout arguments
+N VinylStock||boxes of records out back
+N PlaylistAdds||playlist love
+N DemoInbox||tapes from hopefuls
+N DemoInbox|status=liked|demos we want to follow up
+N StudioBookings||studio time
+N TourDates||who's on the road
+R add|StreamTotal||are people listening to us at all
+R add|StreamTotal|period=month|streams this month, one figure
+R add|StreamTotal||total plays
+R add|StreamChart||did the video make a spike
+R add|StreamChart|service=spotify|spotify over time
+R add|StreamChart|service=apple|does anybody even use apple for our stuff, show me the days
+R add|StreamChart,TrackRanking||hows the new single doing
+R add|TrackRanking||which song pays the rent
+R add|TrackRanking|limit=20|top 20 songs
+R add|TrackRanking||biggest tracks
+R add|ListenerMap||where should we tour
+R add|ListenerMap||someone told me we're huge in brazil, is it real
+R add|ListenerMap||fans by country
+R add|ArtistRoster|status=leaving|who is about to walk
+R add|ArtistRoster||artists
+R add|ArtistRoster|status=on_break|which acts are having a rest just now
+R add|ReleasePlan||whats dropping next
+R add|ReleasePlan|type=album|albums coming
+R add|ReleasePlan||please tell me we dont have two things out on the same friday
+R add|RoyaltyPayouts|status=due|drummer is asking where his money is
+R add|RoyaltyPayouts|status=disputed|who's arguing with us about splits
+R add|RoyaltyPayouts||payouts
+R add|VinylStock||can we still send 200 lps to the tokyo shop
+R add|VinylStock||vinyl left
+R add|VinylStock||running low on hoodies?
+R add|PlaylistAdds||did any curator pick us up
+R add|PlaylistAdds||playlists
+R add|PlaylistAdds||streams jumped on tuesday and nobody pitched anything, who featured us
+R add|DemoInbox|status=new|anything fresh from bedroom producers
+R add|DemoInbox||demos
+R add|DemoInbox|status=liked;limit=10|10 demos we liked
+R add|StudioBookings||is the big room free wednesday night
+R add|StudioBookings|view=month|studio, whole month
+R add|TourDates||where are the boys playing this weekend
+R add|TourDates||gigs
+R add|?||tiktok videos using our sounds
+R add|?||grammy submissions
+R add|?||what we pay for the office
+R add|?||radio plays
+R add|?||which samples havent been cleared
+R add|?||broken mics
+R add|?||mailing list growth
+R remove|VinylStock||fulfilment does the shipping now so scrap the storage counts
+R remove|DemoInbox||demos off, im drowning
+R remove|ListenerMap||hide the map
+R remove|StudioBookings||we sold the studio lol, dont need its bookings
+R remove|it||bye to that
+R remove|it||please make it disappear
+R bigger|TrackRanking||want the top songs to fill the wall screen in the office
+R bigger|ReleasePlan||release dates bigger
+R bigger|it||give it more width
+R bigger|TourDates||the gigs box cuts off the city names
+R smaller|StreamChart||plays graph is way too dominant
+R smaller|ArtistRoster||artists list smaller
+R smaller|it||smol
+R smaller|PlaylistAdds||playlist thing half as tall
+R first|ReleasePlan||everything here revolves around release dates, so theyre first
+R first|StreamTotal||total streams highest up
+R first|it||shift it to the top
+R last|RoyaltyPayouts||payouts at the end i hate looking at them
+R last|DemoInbox||demo pile bottom
+R last|it||let it sit below the rest
+R change|StreamChart|service=youtube|switch the plays graph to youtube only
+R change|StudioBookings|view=week|studio sessions one week at a time
+R other|-||is this chorus catchy
+R other|-||pitch the single to spotify editors
+R other|-||why did the last ep flop
+R other|-||sign them!!
+R other|-||what split do other labels give
+R other|-||order 500 more of the blue vinyl

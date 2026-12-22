@@ -1,0 +1,115 @@
+# Funeral home management
+W ServiceCalendar: Funerals and viewings on a calendar
+T ServiceCalendar: Upcoming services
+P ServiceCalendar.view: day, week, month
+W ServiceList: Services as a list with family, time and chapel
+P ServiceList.status: planned, confirmed, completed, cancelled
+P ServiceList.limit: 5..40
+W ServiceCount: Number of services held in a period
+P ServiceCount.period: week, month, quarter, year
+W ChapelSchedule: When each chapel or viewing room is occupied
+T ChapelSchedule: Room bookings
+W FamilyBalances: Families with an unpaid invoice and the amount
+T FamilyBalances: Outstanding accounts
+P FamilyBalances.age: under30, 30to60, over60
+P FamilyBalances.limit: 3..30
+W RevenueChart: Income per month
+P RevenueChart.split: none, burial, cremation
+W PaperworkChecklist: Death certificates and permits still missing per case
+T PaperworkChecklist: Paperwork
+P PaperworkChecklist.type: certificate, burial_permit, cremation_permit
+W CasketStock: Caskets and urns in stock
+T CasketStock: Merchandise
+P CasketStock.kind: caskets, urns
+W HearseRota: Vehicles and drivers assigned to each service
+W PrePlanList: People who arranged and paid for their own funeral in advance
+T PrePlanList: Pre-need plans
+W ObituaryDrafts: Obituaries waiting for the family's approval
+N ServiceCalendar||the diary
+N ServiceCalendar|view=month|month at a glance
+N ServiceList||all the funerals we have booked in
+N ServiceList|status=cancelled|the ones that got called off
+N ServiceList|status=confirmed|funerals the family has signed off
+N ServiceCount||number of funerals
+N ServiceCount|period=year|yearly total of services
+N ChapelSchedule||chapel times
+N ChapelSchedule||which room is free
+N FamilyBalances||families who havent settled
+N FamilyBalances|age=over60|bills more than two months old
+N RevenueChart||takings
+N RevenueChart|split=cremation|cremation income
+N PaperworkChecklist||missing documents
+N PaperworkChecklist|type=certificate|death certs we're waiting on
+N CasketStock|kind=urns|the urns
+N HearseRota||cars and drivers
+N ObituaryDrafts||notices for the paper
+R add|FamilyBalances||who still owes
+R add|FamilyBalances|age=over60|i hate chasing grieving people but some of these are from the summer, anything older than 60 days
+R add|FamilyBalances|limit=5|five biggest unpaid accounts
+R add|ServiceCalendar|view=week|this weeks funerals on a calender
+R add|ServiceCalendar,ServiceList||what have we got coming up
+R add|ServiceCalendar|view=day|whats happening today
+R add|ServiceList|status=planned|which ones are still not confirmed
+R add|ServiceList|limit=10|list the next 10 services please
+R add|ServiceList|status=cancelled|did the hendersons call it off in the end
+R add|ServiceList||what time are the Okafors
+R add|ServiceCount|period=month|how many did we do this month
+R add|ServiceCount|period=year|my father says we used to do two hundred a year, where are we now
+R add|ServiceCount||service total
+R add|ChapelSchedule||I've got a family on the phone asking for thursday at 2, is the small room taken
+R add|ChapelSchedule||chapel bookings
+R add|ChapelSchedule||last week two families turned up for the same room and it was mortifying
+R add|RevenueChart||are we making any money
+R add|RevenueChart|split=burial|income just from burials
+R add|RevenueChart||graph of earnings by month
+R add|RevenueChart|split=cremation|how much are cremations bringing in
+R add|PaperworkChecklist||the registrar keeps ringing me
+R add|PaperworkChecklist|type=cremation_permit|crematorium wont take mr Doyle without his form, who else is missing theirs
+R add|PaperworkChecklist||paperwork
+R add|PaperworkChecklist|type=burial_permit|burial permits outstanding
+R add|CasketStock||do we have any oak left
+R add|CasketStock|kind=urns|urns pls
+R add|CasketStock|kind=caskets|the lady wants to choose tomorrow and im not sure what we have in the back, coffins i mean
+R add|HearseRota||whos driving saturday
+R add|HearseRota||nobody told Pete he was needed this morning
+R add|HearseRota||cars
+R add|PrePlanList||a gentleman says his mother already paid us years ago for hers
+R add|PrePlanList||prepaid funerals
+R add|ObituaryDrafts||has the family okayed the wording yet
+R add|ObituaryDrafts||newspaper deadline is noon, what are we still waiting on
+R add|ObituaryDrafts||obits
+R add|?||flower deliveries for the services
+R add|?||reviews from families
+R add|?||which staff are off sick
+R add|?||grave plots left at st marys
+R add|?||donations collected for charity
+R add|?||what temperature is the cold room at
+R add|?||catering orders for the wakes
+R remove|RevenueChart||please take the income graph away, families can see this screen
+R remove|HearseRota||pete keeps the car list on paper, i dont need it here
+R remove|CasketStock||no more casket stock
+R remove|PrePlanList||i never look at the prepaid people
+R remove|it||that can go
+R remove|it||oh no not that one, take it away
+R bigger|ServiceCalendar||my eyes arent what they were, the calendar is tiny
+R bigger|PaperworkChecklist||give the documents list more room
+R bigger|it||can you enlarge this please dear
+R bigger|FamilyBalances||names are getting cut off on the unpaid accounts
+R smaller|ServiceCount||the number of services doesnt need half the page
+R smaller|ObituaryDrafts||obituaries a bit narrower
+R smaller|it||too large that
+R smaller|ChapelSchedule||room bookings take over the whole screen
+R first|ServiceList||i open this every morning just for the list of services so put it top
+R first|PaperworkChecklist||missing forms above everything else
+R first|it||move it up to the start
+R last|CasketStock||coffins at the bottom please
+R last|RevenueChart||money stuff can sit at the end
+R last|it||that one right down the bottom
+R change|ServiceCalendar|view=month|make the calendar show the whole month instead
+R change|it|period=quarter|do that per quarter
+R other|-||what do you say to someone who lost a child
+R other|-||send the doyle family their invoice
+R other|-||why are cremations getting more popular
+R other|-||book the small chapel for friday 11am
+R other|-||should we offer payment plans
+R other|-||thank you, you've been very helpful

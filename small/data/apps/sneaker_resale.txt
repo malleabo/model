@@ -1,0 +1,115 @@
+# Sneaker resale and consignment
+W PairsInVault: All pairs we hold with size, condition and asking price
+P PairsInVault.condition: all, deadstock, used, beat
+P PairsInVault.size: 36..48
+T PairsInVault: The vault
+W PairsFlipped: Pairs sold with buy price, sell price and margin
+P PairsFlipped.limit: 5..100
+T PairsFlipped: Flips
+W ProfitCounter: Total profit after fees
+P ProfitCounter.period: today, week, month, all time
+W ProfitChart: Profit over time
+P ProfitChart.period: week, month, year
+P ProfitChart.style: line, candles, bar
+W MarketPrices: Current market price for a model across platforms
+T MarketPrices: Going rate
+W DropCalendar: Upcoming releases with date and retail price
+P DropCalendar.brand: all, nike, adidas, new balance, asics
+T DropCalendar: Drops
+W AuthQueue: Pairs waiting to be checked for fakes
+P AuthQueue.result: waiting, passed, failed
+W ConsignorPayouts: Money owed to people who sell through us
+P ConsignorPayouts.state: due, sent
+T ConsignorPayouts: Consignors
+W OpenOffers: Bids from buyers that need an answer
+W HypeIndex: Models gaining or losing search interest
+W ShippingLabels: Sold pairs that still need to be posted
+T ShippingLabels: To ship
+N PairsInVault||our heat
+N PairsInVault|condition=deadstock|brand new in box pairs
+N PairsInVault|size=44|the 44s
+N PairsFlipped||what sold and for how much
+N ProfitCounter||total bag
+N ProfitCounter|period=all time|profit since we started
+N ProfitChart||gains graph
+N ProfitChart|style=candles|crypto looking profit chart
+N MarketPrices||resell value
+N DropCalendar||release dates
+N DropCalendar|brand=asics|new asics coming out
+N AuthQueue||legit check
+N AuthQueue|result=failed|fakes we caught
+N ConsignorPayouts|state=due|sellers waiting on their cut
+N ConsignorPayouts||consignment money
+N OpenOffers||lowballs
+N HypeIndex||whats hot and whats dead
+N ShippingLabels||parcels to post
+R add|PairsInVault|size=43|got anything in a 43
+R add|PairsInVault|condition=beat|the trashed pairs
+R add|PairsInVault||kid at the counter wants pandas, do we have em
+R add|PairsInVault|condition=used;size=41|worn ones in size 41
+R add|PairsInVault||inventory
+R add|PairsFlipped||what did we get for the travis scotts in the end
+R add|PairsFlipped|limit=25|last 25 flips
+R add|PairsFlipped||did i lose money on any of these
+R add|ProfitCounter|period=today|we up or down today
+R add|ProfitCounter||how much have we actually made after stockx takes its cut
+R add|ProfitCounter|period=month|month profit just the number
+R add|ProfitChart||feels like the margins are getting thinner all the time
+R add|ProfitChart|style=candles|candlestick view of profits
+R add|ProfitChart|period=year|graph the whole year of earnings
+R add|MarketPrices||whats a chicago 1 worth rn
+R add|MarketPrices||guy wants 300 for his dunks, is that fair or is he dreaming
+R add|MarketPrices||price check
+R add|DropCalendar||what's releasing saturday
+R add|DropCalendar|brand=nike|nike drops
+R add|DropCalendar|brand=new balance|do i need to queue for any NB this month
+R add|DropCalendar||my cousin says there's something big coming out on the 14th
+R add|AuthQueue|result=waiting|which boxes havent been checked yet
+R add|AuthQueue|result=failed|reps that came in
+R add|AuthQueue||the stitching on this pair looks off to me, has anyone had a look at it
+R add|ConsignorPayouts|state=due|who am i supposed to pay out
+R add|ConsignorPayouts||marco is texting me every hour asking where his money is
+R add|ConsignorPayouts|state=sent|payments already made to sellers
+R add|OpenOffers||anyone bid on the yeezys
+R add|OpenOffers||offers
+R add|OpenOffers||some buyers waiting for answer from me i think
+R add|HypeIndex||are yeezys dead
+R add|HypeIndex||which model should i be stocking up on before it blows up
+R add|HypeIndex||trending kicks
+R add|ShippingLabels||what has to go to the post office before 5
+R add|ShippingLabels||buyer says his shoes never left, did we forget him
+R add|?||tiktok views
+R add|?||how much we spend on boxes and tape
+R add|?||streetwear hoodies in stock
+R add|?||bot success rate last drop
+R add|?||security camera in the back room
+R add|?||customers who come back again and again
+R add|?||chargebacks
+R remove|HypeIndex||hype thing is always wrong, lose it
+R remove|ProfitCounter||hide total profit when people are in the shop pls
+R remove|OpenOffers||stop showing me lowball offers
+R remove|DropCalendar||dont do retail anymore so no release dates
+R remove|it||kill it
+R remove|it||nah dont want that
+R bigger|PairsInVault||vault needs way more room, i cant see the sizes
+R bigger|MarketPrices||blow up the going rates so customers can see too
+R bigger|it||bigger
+R bigger|it||scale that up bro
+R smaller|ProfitChart||profit graph dont need to be that massive
+R smaller|AuthQueue||legit checks smaller
+R smaller|ConsignorPayouts||consignor list is taking half my phone screen
+R smaller|it||make it tiny
+R first|ShippingLabels||stuff to ship on top, i keep missing the pickup
+R first|DropCalendar||drops is what i open this for every morning
+R first|it||pin that up top
+R last|PairsFlipped||old flips go to the bottom
+R last|HypeIndex||trends under everything
+R last|it||throw it down the end
+R change|DropCalendar|brand=adidas|just adidas on the release calendar
+R change|ProfitChart|style=bar|swap the profit line for bars
+R other|-||should i hold or sell the jordans
+R other|-||accept the 250 offer
+R other|-||how do i get creases out
+R other|-||why did the panda price crash
+R other|-||pay marco now
+R other|-||yo

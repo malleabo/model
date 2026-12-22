@@ -1,0 +1,116 @@
+# EV charging station network
+W EnergyDelivered: Total kilowatt hours charged in the period
+T EnergyDelivered: Energy sold
+P EnergyDelivered.period: today, week, month, year
+W EnergyChart: Energy charged over time
+P EnergyChart.period: day, week, month, year
+P EnergyChart.style: line, bar
+W EnergyByStation: Stations ranked by energy charged
+T EnergyByStation: Best stations
+P EnergyByStation.limit: 3..30
+P EnergyByStation.order: most, least
+W StationMap: Map of stations with free and occupied plugs
+T StationMap: Station map
+P StationMap.status: all, free, occupied, offline
+W FaultyChargers: Chargers that are offline or report an error
+T FaultyChargers: Broken chargers
+W LiveSessions: Cars charging right now with power and time
+T LiveSessions: Charging now
+W RevenueCard: Income from charging
+P RevenueCard.period: today, week, month, year
+W PeakHours: Usage by hour of the day
+W PowerPrice: Current price we pay for electricity
+W FailedPayments: Charging sessions where the payment failed
+P FailedPayments.limit: 5..50
+W BlockedPlugs: Cars still plugged in after they finished charging
+T BlockedPlugs: Plug hogs
+W DriverReviews: Ratings and comments from drivers
+P DriverReviews.stars: 1..5
+N EnergyDelivered||kilowatts sold
+N EnergyDelivered|period=month|this month's juice
+N EnergyChart||power use graph
+N EnergyChart|period=day|energy through the day
+N EnergyByStation||which sites do the most
+N EnergyByStation|order=least|sites hardly used
+N StationMap||where our chargers are
+N StationMap|status=free|open plugs on the map
+N FaultyChargers||dead units
+N FaultyChargers||posts that need an engineer
+N LiveSessions||cars on the plug
+N RevenueCard||what we earned
+N RevenueCard|period=year|income this year
+N PeakHours||the busiest hours
+N PowerPrice||what electricity costs us
+N FailedPayments||cards that got declined
+N BlockedPlugs||people who don't move their car
+N DriverReviews|stars=5|happy drivers
+R add|EnergyDelivered||total kwh
+R add|EnergyDelivered|period=year|how much power have we sold this year
+R add|EnergyDelivered||for the grant form I have to fill in our kilowatt hours, where do I get that
+R add|EnergyChart||is usage growing
+R add|EnergyChart|period=month;style=bar|bars of kwh for the month
+R add|EnergyChart|period=week|energy graph week
+R add|EnergyChart||did that cold spell make a dent in what people charge
+R add|EnergyByStation||which location was a mistake
+R add|EnergyByStation|limit=8|8 strongest stations
+R add|EnergyByStation|order=least|stations nobody goes to
+R add|EnergyByStation||stations by kwh
+R add|StationMap||station map
+R add|StationMap|status=free|free plug near the mall
+R add|StationMap|status=offline|where are the offline ones on the map
+R add|StationMap||I'm on the A9 with 6 percent, help
+R add|FaultyChargers,StationMap||which ones are dead
+R add|FaultyChargers||engineer is free this afternoon, where shall he go
+R add|FaultyChargers||error chargers
+R add|FaultyChargers||a lady says the screen at the cinema one is black
+R add|LiveSessions||who's plugged in
+R add|LiveSessions||cars charging
+R add|LiveSessions||can I switch the depot off for ten minutes or is somebody using it
+R add|RevenueCard|period=week|income this week
+R add|RevenueCard||do we earn anything with this
+R add|RevenueCard|period=today|euros today
+R add|PeakHours||when should we do the maintenance so it bothers nobody
+R add|PeakHours||busy hours
+R add|PowerPrice||are we paying too much for the juice at the moment
+R add|PowerPrice||electricity price
+R add|FailedPayments|limit=20|20 payments that didnt go thru
+R add|FailedPayments||some people are charging for free because the card reader hiccups
+R add|BlockedPlugs||that grey tesla has been full since noon and won't budge, are there others
+R add|BlockedPlugs||cars done but still hooked up
+R add|DriverReviews|stars=2|two star comments
+R add|DriverReviews||what do drivers say of us
+R add|?||planning permission for the new sites
+R add|?||how many app downloads
+R add|?||rent we pay the landowners
+R add|?||co2 saved
+R add|?||which car brands charge here
+R add|?||what the competition asks per kwh
+R add|?||stolen cables
+R remove|DriverReviews||reviews out
+R remove|PowerPrice||we have a fixed contract now, the electricity price is pointless
+R remove|EnergyByStation||station ranking makes the site owners jealous so please hide it
+R remove|it||undo that, I don't want it here
+R remove|it||off
+R remove|PeakHours||drop the hourly usage
+R bigger|StationMap||the map is a postage stamp
+R bigger|it||could you widen that for me please
+R bigger|LiveSessions||charging now, bigger
+R bigger|FaultyChargers||broken chargers need twice the space, addresses don't fit
+R smaller|RevenueCard||income card smaller
+R smaller|EnergyChart||energy graph is dominating the page
+R smaller|it||scale it down
+R smaller|FailedPayments||payments that failed don't deserve that much room
+R first|FaultyChargers||first thing on my mind each day is what broke overnight, start with that
+R first|it||above the others
+R first|RevenueCard||money first
+R last|BlockedPlugs||plug hogs to the bottom
+R last|it||put it lowest
+R last|EnergyDelivered||total energy is fine at the end, it hardly changes
+R change|EnergyChart|period=year|stretch the energy graph out to a year
+R change|EnergyByStation|limit=15|list 15 stations in the ranking
+R other|-||restart the charger at the cinema
+R other|-||why is fast charging so expensive
+R other|-||refund that guy his 12 euros
+R other|-||is it smart to add solar roofs
+R other|-||hi! nice screen
+R other|-||make everything dark mode

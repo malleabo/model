@@ -1,0 +1,117 @@
+# Online payment processor
+W PaymentsTable: Individual payments with amount, method and result
+T PaymentsTable: Transactions
+P PaymentsTable.result: all, succeeded, failed, pending, refunded
+P PaymentsTable.method: all, card, wallet, bank_transfer
+P PaymentsTable.limit: 10..100
+W VolumeChart: Payment volume over time
+T VolumeChart: Money coming through
+P VolumeChart.range: day, week, month, year
+P VolumeChart.style: line, bar
+W VolumeTotal: Total amount processed today
+W MethodSplit: Payments split by payment method
+W SuccessRate: Share of payment attempts that go through
+T SuccessRate: Acceptance
+W DeclineReasons: Why card payments were refused
+T DeclineReasons: Why cards fail
+W DisputeTable: Chargebacks filed by cardholders
+T DisputeTable: Chargebacks
+P DisputeTable.status: all, needs_reply, under_review, won, lost
+W PayoutList: Transfers to the merchant's bank account
+T PayoutList: To your bank
+P PayoutList.status: all, scheduled, sent, failed
+W FeesSummary: Processing fees charged
+P FeesSummary.period: month, quarter, year
+W FraudAlerts: Payments flagged as suspicious
+T FraudAlerts: Looks fishy
+W CountryMap: Payments by country of the customer
+W ApiStatus: Whether the payment service is up and how fast it answers
+W SubscriptionList: Recurring payments and their next charge
+N PaymentsTable||every single payment
+N PaymentsTable|result=failed|payments that didn't work
+N PaymentsTable|result=refunded|money we gave back
+N VolumeChart||sales through the system over time
+N VolumeChart|range=year|volume for the year
+N VolumeTotal||today's take
+N MethodSplit||card versus paypal and so on
+N SuccessRate||approval percentage
+N DeclineReasons||reasons for refused cards
+N DisputeTable||chargeback cases
+N DisputeTable|status=needs_reply|disputes i must answer
+N PayoutList||transfers to my account
+N PayoutList|status=scheduled|payout that's on its way next
+N FeesSummary||what you charge me
+N FraudAlerts||suspicious payments
+N CountryMap||where the buyers are
+N ApiStatus||is the system up
+N SubscriptionList||repeat charges
+R add|PaymentsTable||payments
+R add|PaymentsTable|result=failed|customer says her card didnt work, can i see it
+R add|PaymentsTable|limit=20|latest 20 transactions
+R add|PaymentsTable|result=refunded|refunds
+R add|PaymentsTable|method=bank_transfer;result=pending|bank transfers still pending
+R add|PaymentsTable||a man insists he got charged twice for one pair of shoes
+R add|VolumeChart||is it going up
+R add|VolumeChart|range=month;style=bar|bars of volume for the month
+R add|VolumeChart|range=week|how was this week compared day by day
+R add|VolumeChart||did the black friday mail do anything
+R add|VolumeTotal||how much today
+R add|VolumeTotal||today total only
+R add|MethodSplit||do people still use cards or is it all apple pay
+R add|MethodSplit||split by method
+R add|SuccessRate||how many attempts go through, in percent
+R add|SuccessRate||i have the feeling loads of buyers give up at checkout because it says no
+R add|SuccessRate||acceptance rate
+R add|DeclineReasons||why do their cards get refused
+R add|DeclineReasons||is it insufficient funds or typos mostly
+R add|DisputeTable||chargebacks
+R add|DisputeTable|status=needs_reply|anything i have to respond to before the bank decides
+R add|DisputeTable|status=lost|chargebacks we lost
+R add|DisputeTable||someone got his money clawed back and kept the phone!!
+R add|PayoutList||when does it hit my bank
+R add|PayoutList|status=scheduled|next payout
+R add|PayoutList|status=failed|a transfer to our bank bounced i think
+R add|FeesSummary||how much are you lot taking off me
+R add|FeesSummary|period=quarter|fees this quarter
+R add|FraudAlerts||nine orders from the same guy in ten minutes, thats not normal
+R add|FraudAlerts||fraud
+R add|FraudAlerts||any stolen cards being used
+R add|CountryMap||do we sell to foreigners at all
+R add|CountryMap||payments per country
+R add|ApiStatus||nothing has come in for an hour, are you guys down
+R add|SubscriptionList||who gets charged again next week
+R add|?||visitors on my website
+R add|?||stock of my products
+R add|?||exchange rates
+R add|?||abandoned carts
+R add|?||email open rates
+R add|?||parcels on the way to customers
+R add|?||vat i need to file
+R remove|CountryMap||we only sell locally, drop the map
+R remove|ApiStatus||that uptime thing is for techies, remove
+R remove|MethodSplit||dont care how they pay
+R remove|SubscriptionList||no recurring payments here so hide that
+R remove|it||no thanks, away
+R remove|it||trash this one
+R bigger|PaymentsTable||transactions too narrow, amounts run off the side
+R bigger|FraudAlerts||looks fishy deserves a bigger spot
+R bigger|it||blow it up
+R bigger|VolumeTotal||i want todays number so large the whole shop can see it
+R smaller|FeesSummary||fees smaller pls
+R smaller|DeclineReasons||why cards fail is far too big
+R smaller|it||squish it
+R smaller|it||that could be much narrower
+R first|DisputeTable||chargebacks have deadlines, i want them up first
+R first|VolumeTotal||what we made today at the top
+R first|it||bring that to the top
+R last|SuccessRate||acceptance at the foot of the page
+R last|CountryMap||countries map to the end please
+R last|it||send it to the back
+R change|VolumeChart|style=line|money coming through as a line not bars
+R change|it|status=won|show the ones we won there
+R other|-||refund order 5521
+R other|-||why are your fees higher than the other company
+R other|-||how do i accept paypal
+R other|-||should i ship before the money lands
+R other|-||pay me out right now
+R other|-||is there a human i can talk to

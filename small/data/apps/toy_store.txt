@@ -1,0 +1,115 @@
+# Toy store
+W ToysSoldToday: Number of toys sold today
+W HourlySales: Sales per hour of the day
+P HourlySales.day: today, yesterday, saturday, sunday
+T HourlySales: By the hour
+W HotToys: Fastest selling toys right now
+P HotToys.age: all, baby, toddler, 4 to 7, 8 to 12, teen
+P HotToys.count: 3..25
+T HotToys: Flying off the shelves
+W AgeGroupSales: Sales split by the child's age group
+P AgeGroupSales.style: donut, bar
+W StockRoom: Boxes per toy in the stock room
+P StockRoom.brand: all, lego, playmobil, barbie, ravensburger, own
+T StockRoom: Stock room
+W BackInStock: Sold out toys and the date they return
+T BackInStock: Sold out
+W WishLists: Birthday wish lists that parents saved
+W ChristmasCountdown: Christmas sales so far compared with last year
+T ChristmasCountdown: Christmas so far
+W ReturnsDesk: Toys brought back and why
+P ReturnsDesk.reason: all, broken, duplicate gift, missing parts
+W SafetyRecalls: Toys recalled for safety with batch numbers
+P SafetyRecalls.state: open, handled
+T SafetyRecalls: Recalls
+W PlayCornerBookings: Birthday parties and demo afternoons in the play corner
+P PlayCornerBookings.view: week, month
+W GiftWrapQueue: Presents waiting to be wrapped
+N ToysSoldToday||how many toys went out today
+N HourlySales||busiest time at the till
+N HourlySales|day=saturday|saturday hour by hour
+N HotToys||what every kid wants
+N HotToys|age=toddler|favourites for two year olds
+N AgeGroupSales||babies versus big kids
+N AgeGroupSales|style=donut|age ring chart
+N StockRoom||boxes out back
+N StockRoom|brand=lego|lego sets we hold
+N BackInStock||things we ran out of
+N WishLists||what the birthday kids asked for
+N ChristmasCountdown||xmas compared to last xmas
+N ReturnsDesk||toys coming back over the counter
+N ReturnsDesk|reason=missing parts|puzzles with a piece gone
+N SafetyRecalls||dangerous toys
+N PlayCornerBookings||kids parties
+N PlayCornerBookings|view=month|the month of parties
+N GiftWrapQueue||presents to wrap
+R add|ToysSoldToday||how many so far today
+R add|ToysSoldToday||has anybody bought a single thing since we opened
+R add|ToysSoldToday||toys sold
+R add|HourlySales||when does the after school rush start
+R add|HourlySales|day=yesterday|yesterday by hour
+R add|HourlySales||i want to take my lunch when its calm, when is that
+R add|HourlySales|day=sunday|is it worth it on sundays after 3
+R add|HotToys||whats the craze this month
+R add|HotToys|age=8 to 12|a dad needs something for a girl of ten and has no clue
+R add|HotToys|count=10|top 10 toys
+R add|HotToys|age=baby|popular baby things
+R add|HotToys||what should i put on the table by the entrance
+R add|AgeGroupSales||do teenagers still buy from us or have they all gone to phones
+R add|AgeGroupSales|style=bar|age groups in bars
+R add|AgeGroupSales||which ages
+R add|StockRoom|brand=playmobil|playmobil boxes left
+R add|StockRoom||do we have another one of the big dinosaur in the back
+R add|StockRoom|brand=ravensburger|puzzles from ravensburger, how many
+R add|StockRoom||stock pls
+R add|BackInStock||mum on the phone, son is in tears because the unicorn was gone, when do we get more
+R add|BackInStock||empty hooks everywhere, whats coming back
+R add|BackInStock||sold out toys
+R add|WishLists||what did little emma ask for
+R add|WishLists||granny is here and doesnt know what he has already
+R add|WishLists||birthday lists
+R add|ChristmasCountdown||are we beating last december
+R add|ChristmasCountdown||december worries me, everyone says they shop online this year
+R add|ReturnsDesk|reason=broken|toys that broke straight away
+R add|ReturnsDesk|reason=duplicate gift|got the same present twice
+R add|ReturnsDesk||what are people handing back after the holidays
+R add|SafetyRecalls|state=open|anything we have to pull off the shelf
+R add|SafetyRecalls||a button came off a teddy and the baby had it in her mouth, is that one known
+R add|PlayCornerBookings|view=week|parties this week
+R add|PlayCornerBookings||is the corner free on the 9th
+R add|GiftWrapQueue||how many presents still need paper and a bow
+R add|?||puppet show ticket sales
+R add|?||kids who got lost in the shop
+R add|?||balloon and helium supply
+R add|?||teacher discount customers
+R add|?||what are toys going for on amazon
+R add|?||who opens up tomorrow
+R add|?||youtube unboxing mentions
+R remove|WishLists||wishlists no thanks
+R remove|ChristmasCountdown||its january, stop with the christmas
+R remove|GiftWrapQueue||we dont wrap any more so that queue can go
+R remove|AgeGroupSales||never understood the age chart, take it out
+R remove|it||go away
+R remove|it||pls hide this
+R bigger|HotToys||best selling toys bigger so the staff notice
+R bigger|SafetyRecalls||recall batch numbers are unreadable at this size
+R bigger|it||make it big big
+R bigger|it||can it take up two columns
+R smaller|HourlySales||by the hour is way too tall
+R smaller|StockRoom||please make stock room table smaller, i must scroll too much
+R smaller|PlayCornerBookings||party calendar less space
+R smaller|it||little bit smaller
+R first|SafetyRecalls||anything dangerous has to be the first thing we see
+R first|BackInStock||sold out up top, parents ask me all day long
+R first|it||top pls
+R last|ReturnsDesk||brought back toys at the very end
+R last|ToysSoldToday||number of toys today can go to the bottom
+R last|it||stick it underneath the others
+R change|HotToys|age=teen|make the hot list about teens
+R change|AgeGroupSales|style=donut|age split as a donut instead of bars
+R other|-||what do you give a boy who has everything
+R other|-||order more unicorns
+R other|-||why do kids cry in here so much lol
+R other|-||tell the smith family their party is confirmed
+R other|-||should i dress up as santa
+R other|-||print me a price tag

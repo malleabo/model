@@ -8,7 +8,8 @@
 - **On the demo shop, which has the most training data, it handles 128 of 146 with 3 mistakes.** The original model managed 50 with 11.
 - **Data matters more than size.** Better phrases took the 72 KB model from 50 to 105. A network 3.6 times larger added 2 of 93.
 - **A manifest of about 60 phrases per app barely helped the general model** (33 to 35), within the noise.
-- **54% on a new customer is not ready to sell.** All text here, tests included, was written by AI. No real user has been measured.
+- **Best so far: a small model in front of a hosted one** (experiment 9). On the demo shop it gets more right than the hosted one alone, with 61% fewer requests sent out.
+- All text here, tests included, was written by AI. No real user has been measured.
 
 ## How it is measured
 
@@ -162,7 +163,47 @@ The shop did badly for a clear reason: its number widget was described as "one b
 
 A request takes about 240 ms and 1,700 tokens, or $0.07 per 1,000.
 
-### Where that leaves us
+### 9. A small model again, in front of the hosted one
+
+22 December 2026. The hosted model stays, but only for what a small one isn't sure of. Three changes made the small one better:
+
+- **More apps.** 158 instead of 60, with 9,394 requests instead of 2,533.
+- **A base that was built small.** The old one was a 12-layer model cut to 3 layers, which lost language knowledge.
+- **It scores the product's own options**, comparing word by word as well as whole texts.
+
+First guesses on nine development apps it never trained on, after 1,500 steps:
+
+| Base | Size | First guess right | Handled at most 4% wrong |
+| --- | --- | --- | --- |
+| bge-micro, 3 layers, 60 apps, 900 steps | 7 MB | 66% | 30% |
+| bge-micro, 3 layers | 7 MB | 76% | 47% |
+| arctic-xs, 6 layers | about 13 MB | 76% | 54% |
+| **MiniLM, 6 layers** | 13 MB | 80% | 64% |
+| BGE-small, 12 layers | 24 MB | 84% | 72% |
+
+A 12-layer teacher was handling 70% at 2% wrong after 1,300 more steps, when it was stopped to free the GPU. Teaching MiniLM with it is the next thing to try.
+
+Hidden tests, each looked at once with a cutoff chosen on development data, through the real package:
+
+| Test | Handled alone | Wrong |
+| --- | --- | --- |
+| Marina, auction house and wind farm, never trained on them | 54 of 93 (58%) | 2 of 120 |
+| The same, old general model | 33 of 93 | 8 |
+| The same, old models trained for each app | 50 of 93 | 1 |
+| Demo shop, trained on it, every kind of request | 138 of 224 (62%) | 9 of 240 |
+
+What a visitor of the demo shop gets, on the same 240 requests:
+
+| | Right | Wrong | Requests sent to Clef |
+| --- | --- | --- | --- |
+| Clef-flash alone | 167 of 224 | 29 | 240 |
+| Small model, then Clef-flash | 188 of 224 | 28 | 93 |
+
+Of the 9 that the small model got wrong, Clef got 3 right. The shop's training and test requests were written by different agents of the same AI family, which flatters the small model. The three hidden apps had been scored once before with the older models, but nothing was tuned on them.
+
+A request takes about 45 ms on a desktop. With the processor slowed down 6 times it takes 0.3 to 1 second, after more than 14 seconds of getting ready in the background.
+
+### Where that left us before experiment 9
 
 | | Hosted decision model | Model trained for the app |
 | --- | --- | --- |
@@ -172,7 +213,7 @@ A request takes about 240 ms and 1,700 tokens, or $0.07 per 1,000.
 | Time per request | About 240 ms | About 25 ms |
 | What users type | Sent to the model's company | Stays on the device |
 
-The product now uses a hosted model. A trained model still makes sense for customers who can't send text out, or need it offline.
+A trained model still makes sense for customers who can't send text out, or need it offline.
 
 ## Why to be careful with these numbers
 
@@ -199,4 +240,4 @@ The product now uses a hosted model. A trained model still makes sense for custo
 5. **The manifest as an open standard** that also feeds custom training.
 6. **Licensing.** Check Anthropic's terms on selling models trained on Claude-written text, or generate the data with an openly licensed model.
 
-The README has the commands to reproduce this. Training is random, so expect small differences.
+The README has the commands for experiment 9. For the earlier ones, check out the tag `embedded-model`. Training is random, so expect small differences.

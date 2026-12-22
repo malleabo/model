@@ -1,0 +1,115 @@
+# Database monitoring
+W SlowQueries: Queries that took too long, with duration and text
+T SlowQueries: Slowest queries
+P SlowQueries.limit: 5..50
+P SlowQueries.database: all, orders, users, reporting
+W QueryTimeChart: Average query time over time
+P QueryTimeChart.period: hour, day, week
+W RunningQueries: Queries running at this moment
+T RunningQueries: Live activity
+W QueriesPerSecond: Current number of queries per second
+W ConnectionCount: Open connections against the maximum
+T ConnectionCount: Connections
+W DiskUsage: Disk space used and free
+P DiskUsage.style: gauge, bar
+W TableSizes: Tables ranked by size on disk
+T TableSizes: Biggest tables
+P TableSizes.limit: 5..100
+W StorageForecast: When the disk will be full at current growth
+W ReplicationLag: How far each replica is behind the primary
+T ReplicationLag: Replicas
+W LockList: Queries blocked by other queries
+W BackupHistory: Backups with time, size and result
+P BackupHistory.result: all, ok, failed
+W AlertList: Warnings raised by the monitor
+T AlertList: Problems
+P AlertList.severity: info, warning, critical
+W IndexAdvice: Missing and unused indexes
+N SlowQueries||the sluggish ones
+N SlowQueries|database=reporting|slow reporting sql
+N QueryTimeChart||response times
+N QueryTimeChart|period=hour|the past hour of query speed
+N RunningQueries||what it's chewing on
+N QueriesPerSecond||qps
+N ConnectionCount||open sessions
+N DiskUsage||free space
+N DiskUsage|style=gauge|the disk dial
+N TableSizes||the fat tables
+N StorageForecast||days until it's full
+N ReplicationLag||the standby servers
+N ReplicationLag||slave delay
+N LockList||who is blocking who
+N BackupHistory||nightly dumps
+N BackupHistory|result=failed|backups that didn't work
+N AlertList|severity=critical|the red ones
+N IndexAdvice||index hints
+R add|SlowQueries||slow queries
+R add|SlowQueries|limit=10|ten worst queries
+R add|SlowQueries|database=orders|the shop checkout takes ages, something in the orders db must be crawling
+R add|SlowQueries||which sql is eating all the time
+R add|SlowQueries|database=users;limit=25|25 slowest on the users database
+R add|QueryTimeChart||are we slower than usual
+R add|QueryTimeChart|period=week|response time this week
+R add|QueryTimeChart|period=day|did it get worse after last nights deploy
+R add|QueryTimeChart||avg query time graph
+R add|RunningQueries||whats it doing right now
+R add|RunningQueries||someone started a huge report i think, is it still going
+R add|RunningQueries||live queries
+R add|QueriesPerSecond,RunningQueries||how busy is the db
+R add|QueriesPerSecond||queries a second
+R add|ConnectionCount||too many clients error again, how close are we to the max
+R add|ConnectionCount||open connections
+R add|DiskUsage||disk
+R add|DiskUsage||is there room for another 200 gigs
+R add|DiskUsage|style=bar|storage as a bar
+R add|TableSizes||what is taking all that space
+R add|TableSizes|limit=20|20 largest tables
+R add|TableSizes||how big has the events table become
+R add|StorageForecast||when do we run out
+R add|StorageForecast||need to tell finance if we should order more drives this quarter
+R add|StorageForecast||disk growth forecast
+R add|ReplicationLag||is the copy in frankfurt up to date
+R add|ReplicationLag||replica lag
+R add|ReplicationLag||Customers see old data after saving, perhaps the second server is behind?
+R add|LockList||deadlocks
+R add|LockList||everything is just hanging, whos holding it up
+R add|BackupHistory||did the backup run
+R add|BackupHistory|result=failed|any nights where the dump went wrong
+R add|AlertList||anything wrong
+R add|AlertList|severity=critical|only stuff thats properly on fire
+R add|IndexAdvice||which indexes could i drop
+R add|?||cpu temperature of the host
+R add|?||how much is aws charging for this instance
+R add|?||user logins with wrong password
+R add|?||web server traffic
+R add|?||who is on call this weekend
+R add|?||schema migrations waiting to go out
+R add|?||redis hit rate
+R remove|IndexAdvice||i dont need advice on indexes
+R remove|QueriesPerSecond||bin the qps number
+R remove|ReplicationLag||we only have one server now so the replicas box is always empty, take it out
+R remove|StorageForecast||no forecast
+R remove|it||off with that
+R remove|it||please hide it, it confuses me
+R bigger|SlowQueries||cant read the sql in the slow list, more width
+R bigger|QueryTimeChart||bigger speed graph
+R bigger|it||enlarge that
+R bigger|AlertList||warnings need to be larger so i can see them from the other desk
+R smaller|TableSizes||table sizes is hogging the page
+R smaller|BackupHistory||backups smaller
+R smaller|it||that's way too tall
+R smaller|ConnectionCount||connections doesnt have to be so huge, just a little tile
+R first|AlertList||if there are problems i want them staring me in the face at the top
+R first|LockList||locks first
+R first|it||have it before the others
+R last|BackupHistory||dumps can go to the bottom, they always work anyway
+R last|DiskUsage||disk space last
+R last|it||stick it down below
+R change|QueryTimeChart|period=hour|speed chart just the last hour
+R change|it|limit=50|show 50 there instead
+R other|-||kill query 8812
+R other|-||postgres or mysql for a new project?
+R other|-||why does count star take so long
+R other|-||restore yesterday's backup
+R other|-||add an index on customer_id
+R other|-||thanks thats all

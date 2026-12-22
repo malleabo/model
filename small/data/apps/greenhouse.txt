@@ -1,0 +1,119 @@
+# Commercial greenhouse for vegetables and flowers
+W TemperatureNow: Current temperature in each greenhouse
+T TemperatureNow: Temperature
+P TemperatureNow.house: all, north, south, nursery
+W TemperatureChart: Temperature over time
+P TemperatureChart.range: day, week, month
+P TemperatureChart.house: all, north, south, nursery
+W ClimateAlarms: Warnings for heat, cold and humidity outside limits
+T ClimateAlarms: Climate alarms
+P ClimateAlarms.type: all, heat, cold, humidity
+W HumidityGauge: Current air humidity in percent
+W WateringSchedule: When each bed is watered next
+T WateringSchedule: Watering
+W WaterUse: Litres of water used over time
+P WaterUse.period: day, week, month
+W CropCalendar: Sowing, potting and harvest dates per crop
+T CropCalendar: Growing plan
+P CropCalendar.stage: all, sowing, potting, harvest
+W HarvestCount: Crates harvested in the period
+T HarvestCount: Crates picked
+P HarvestCount.period: today, week, month
+W PestReports: Pests and plant diseases found, by bed
+T PestReports: Pests
+W FertilizerStock: Fertilizer, soil and pots in store
+P FertilizerStock.level: all, low
+W PlantOrders: Orders from garden shops and supermarkets
+P PlantOrders.days: 1..30
+W EnergyCost: Heating and lighting cost over time
+T EnergyCost: Heating and light
+P EnergyCost.period: week, month, year
+W VentState: Which roof vents and screens are open
+N TemperatureNow||how warm it is in there
+N TemperatureNow|house=nursery|warmth for the seedlings
+N TemperatureChart||the heat curve
+N TemperatureChart|range=day|degrees over the day
+N ClimateAlarms||too hot too cold warnings
+N ClimateAlarms|type=cold|frost warnings inside
+N HumidityGauge||how damp the air is
+N WateringSchedule||the sprinkler times
+N WaterUse||water meter graph
+N CropCalendar||what gets planted when
+N CropCalendar|stage=harvest|what's ready to pick
+N HarvestCount|period=week|boxes picked this week
+N PestReports||bugs
+N PestReports||sick plants
+N FertilizerStock||feed and soil in the shed
+N PlantOrders||what the shops want
+N EnergyCost||gas bill
+N VentState||the roof windows
+R add|TemperatureNow||how hot is it
+R add|TemperatureNow|house=nursery|are the babies warm enough
+R add|TemperatureNow|house=south|temp south house
+R add|TemperatureNow||I'm sitting at home and it is snowing, just tell me the degrees in there
+R add|TemperatureChart|range=day|did it get cold during the night
+R add|TemperatureChart|range=week|temperature line for the week
+R add|TemperatureChart|house=north|north house temps over time
+R add|TemperatureChart||tomatoes split again, I think it swings too much between noon and midnight
+R add|ClimateAlarms,TemperatureNow||anything out of range
+R add|ClimateAlarms|type=heat|overheating alerts
+R add|ClimateAlarms||alarms
+R add|ClimateAlarms||my phone beeped at 4 in the morning and I swiped it away, what was it
+R add|HumidityGauge||is it too damp in there
+R add|HumidityGauge||humidty
+R add|WateringSchedule||when do the peppers get a drink
+R add|WateringSchedule||watering times
+R add|WateringSchedule||bed 9 is bone dry, did we forget it
+R add|WaterUse|period=month|litres this month
+R add|WaterUse||there must be a leak somewhere, we can't be using that much
+R add|CropCalendar||what goes in the ground next
+R add|CropCalendar|stage=harvest|when can we pick the cucumbers
+R add|CropCalendar|stage=sowing|sowing dates
+R add|CropCalendar||will the poinsettias make it before christmas
+R add|HarvestCount|period=today|crates today
+R add|HarvestCount||how much did we pick
+R add|PestReports||white flies again?
+R add|PestReports||leaves in the back are curling and sticky, did anyone else notice
+R add|PestReports||plant diseases
+R add|FertilizerStock|level=low|which supplies are running short
+R add|FertilizerStock||potting soil left
+R add|PlantOrders||who is waiting for plants
+R add|PlantOrders|days=7|orders for the coming 7 days
+R add|EnergyCost||heating costs
+R add|EnergyCost|period=year|what did lamps and gas swallow this year
+R add|VentState||it's starting to rain, is the roof shut
+R add|?||bee hives
+R add|?||who's working in the packing hall
+R add|?||tomato price at the market
+R add|?||outside weather for the weekend
+R add|?||solar panel output
+R add|?||how much we throw away
+R add|?||organic certificate status
+R remove|VentState||vents run by themselves, no need to show them
+R remove|PlantOrders||orders off here
+R remove|EnergyCost||don't show my workers what the heating costs
+R remove|WaterUse||water graph can be removed
+R remove|it||weed that out
+R remove|it||that is too much for me, make it go away
+R bigger|TemperatureNow||temperature so big I can read it through the glass
+R bigger|CropCalendar||growing plan needs more width, it's all abbreviations
+R bigger|it||this one could grow
+R bigger|WateringSchedule||watering bigger
+R smaller|HumidityGauge||humidity is a single percent and covers a quarter of the screen
+R smaller|it||trim that
+R smaller|PestReports||less space for pests pls
+R smaller|FertilizerStock||fertiliser list compact
+R first|ClimateAlarms||if something is wrong with the climate I have to see that before the rest
+R first|TemperatureNow||temperature at the top
+R first|it||have this one lead
+R last|HarvestCount||picked crates last
+R last|it||bottom shelf for that
+R last|EnergyCost||the heating bill can wait til the end of the page
+R change|TemperatureChart|range=month|show a month in the temperature chart
+R change|ClimateAlarms|type=humidity|humidity alarms only in the alarm box
+R other|-||open the vents
+R other|-||why do my basil plants always die
+R other|-||led or sodium lamps
+R other|-||turn the heating up two degrees in the nursery
+R other|-||you're a star
+R other|-||order ladybirds from the usual shop

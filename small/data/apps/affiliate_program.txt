@@ -1,0 +1,114 @@
+# Affiliate program manager
+W PartnerTable: Affiliates with clicks, sales and commission
+T PartnerTable: Partners
+P PartnerTable.status: active, inactive, blocked
+P PartnerTable.sort: clicks, sales, commission
+P PartnerTable.limit: 5..100
+W TopPartners: Bar ranking of the best affiliates
+P TopPartners.limit: 3..20
+W PartnerApplications: People who applied to become an affiliate
+T PartnerApplications: Requests to join
+W ClickChart: Clicks on affiliate links over time
+P ClickChart.period: week, month, quarter
+W ConversionRate: Share of clicks that became a sale
+T ConversionRate: Clicks that buy
+W ReferredSales: Sales that came through affiliates
+P ReferredSales.period: today, week, month, quarter
+W CommissionOwed: Total commission not yet paid
+T CommissionOwed: We owe
+W PayoutHistory: Commission payments made to affiliates
+T PayoutHistory: Paid out
+P PayoutHistory.method: all, bank, paypal
+W FraudAlerts: Suspicious clicks and self-referrals
+W LinkList: Tracking links with their clicks
+P LinkList.state: working, broken
+W BannerStats: How each banner performs
+T BannerStats: Banners
+N PartnerTable||the affiliates
+N PartnerTable|status=inactive|sleeping partners
+N PartnerTable|sort=commission|who earns the most off us
+N TopPartners||our stars
+N TopPartners|limit=5|the best 5 bloggers
+N PartnerApplications||new applicants
+N ClickChart||link traffic
+N ClickChart|period=month|a month of clicks
+N ConversionRate||the hit rate
+N ReferredSales||what they brought in
+N ReferredSales|period=today|orders from partners today
+N CommissionOwed||what we still have to pay them
+N PayoutHistory||past commission payments
+N PayoutHistory|method=paypal|paypal transfers
+N FraudAlerts||cheaters
+N LinkList||the tracking urls
+N LinkList|state=broken|dead links
+N BannerStats||the ads we give them
+R add|PartnerTable||affiliates
+R add|PartnerTable|status=inactive|who signed up and then never did anything
+R add|PartnerTable|sort=clicks;limit=50|50 partners by clicks
+R add|PartnerTable|status=blocked|blocked ones
+R add|PartnerTable||need to look up a youtuber called dan something, he's one of ours
+R add|TopPartners,PartnerTable||whos pulling their weight
+R add|TopPartners|limit=10|top 10
+R add|TopPartners||best partners chart
+R add|TopPartners||i want to send a christmas hamper to whoever did best
+R add|PartnerApplications||who wants to join
+R add|PartnerApplications||new requests
+R add|PartnerApplications||A gentleman wrote that he applied two weeks ago and heard nothing.
+R add|ClickChart||clicks
+R add|ClickChart|period=week|link clicks this week
+R add|ClickChart||is anybody even following those links
+R add|ClickChart|period=quarter|clicks over the last quarter as a graph
+R add|ConversionRate||loads of clicks but do they buy
+R add|ConversionRate||conversion
+R add|ConversionRate||out of a hundred people they send us how many order
+R add|ReferredSales||is this program worth it, what does it bring in
+R add|ReferredSales|period=month|affiliate sales this month
+R add|ReferredSales|period=today|sold anything via partners today?
+R add|CommissionOwed||how much do we owe them
+R add|CommissionOwed||unpaid commission total
+R add|CommissionOwed||bookkeeper needs to know how much cash to keep aside for the partners
+R add|PayoutHistory||payouts
+R add|PayoutHistory|method=bank|paid by bank transfer
+R add|PayoutHistory||did we already pay jenny for november
+R add|FraudAlerts||somebody is clicking his own link, i'm sure of it
+R add|FraudAlerts||fraud
+R add|FraudAlerts||anything fishy
+R add|LinkList||tracking links
+R add|LinkList|state=broken|people land on an error page, which urls are bad
+R add|BannerStats||which banner works best
+R add|BannerStats||does anybody use the pictures our designer made
+R add|?||our google ranking
+R add|?||stock left of the promoted products
+R add|?||partner birthdays
+R add|?||customer reviews
+R add|?||how much we spend on google ads compared
+R add|?||tax forms of the affiliates
+R add|?||email open rate of the partner newsletter
+R remove|BannerStats||banners off
+R remove|ClickChart||we get paid for sales not clicks so ditch the click graph
+R remove|PayoutHistory||i dont want to look at old payouts
+R remove|LinkList||no links list
+R remove|it||hide it for now
+R remove|it||no need for that anymore
+R bigger|PartnerTable||partner table full width
+R bigger|TopPartners||the names under the ranking bars overlap, give it more space
+R bigger|it||make it larger
+R bigger|FraudAlerts||cheater warnings should be larger, i missed one yesterday
+R smaller|ConversionRate||conversion number can be tiny
+R smaller|PartnerApplications||join requests smaller, there's never more than two
+R smaller|it||oof way too big
+R smaller|ReferredSales||narrow down the referred sales box
+R first|CommissionOwed||what we owe goes first
+R first|FraudAlerts||i check for cheating before i do anything else in the day
+R first|it||at the top please
+R last|BannerStats||banner numbers can sit at the bottom
+R last|LinkList||links down
+R last|it||put this one behind all the others
+R change|ClickChart|period=month|let the clicks cover a month
+R change|it|status=active|only active ones in there
+R other|-||pay everyone out
+R other|-||what percentage do other companies give
+R other|-||reject that casino site
+R other|-||how do i find good influencers
+R other|-||why did sales from the blogs dry up
+R other|-||you're doing great

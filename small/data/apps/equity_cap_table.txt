@@ -1,0 +1,115 @@
+# Company shares and cap table
+W CapTable: All shareholders with shares and percentage
+T CapTable: Shareholders
+P CapTable.holder: all, founders, investors, employees
+P CapTable.view: outstanding, fully_diluted
+W OwnershipPie: Ownership split as a pie
+T OwnershipPie: Who owns what
+P OwnershipPie.group: holder, share_class
+W OwnershipHistory: How ownership changed after each round
+W OptionGrants: Stock options given to employees
+T OptionGrants: Staff options
+P OptionGrants.status: all, draft, signed, exercised, expired
+W OptionPool: Options still available to hand out
+W VestingSchedule: Options and shares vesting over time per person
+T VestingSchedule: Vesting
+P VestingSchedule.months: 3..48
+W FundingRounds: Investment rounds with amount and price
+P FundingRounds.round: all, seed, series_a, series_b
+W ValuationChart: Company valuation over time
+T ValuationChart: What we're worth
+W RoundSimulator: Try out a new round and see the dilution
+T RoundSimulator: What if
+W ConvertibleNotes: Convertible loans that will turn into shares
+W ExitWaterfall: Who gets how much if the company is sold
+T ExitWaterfall: Payout on sale
+P ExitWaterfall.price_millions: 1..500
+W ShareTransfers: Shares sold or moved between holders
+N CapTable||the shareholder register
+N CapTable|holder=investors|the investors' stakes
+N CapTable|view=fully_diluted|ownership counting all options
+N OwnershipPie||the slices of the company
+N OwnershipPie|group=share_class|common versus preferred
+N OwnershipHistory||how our stakes shrank
+N OptionGrants||options people got
+N OptionGrants|status=exercised|options turned into shares
+N OptionPool||what's left in the pool
+N VestingSchedule||who has earned their shares
+N VestingSchedule|months=12|what vests in the next year
+N FundingRounds||money we raised
+N FundingRounds|round=seed|the seed round
+N ValuationChart||company value graph
+N RoundSimulator||the dilution calculator
+N ConvertibleNotes||loans that become shares
+N ExitWaterfall||split of the money if we sell
+N ShareTransfers||shares that changed hands
+R add|CapTable||cap table
+R add|CapTable|view=fully_diluted|fully diluted please
+R add|CapTable|holder=founders|how much have us founders got left
+R add|CapTable||the lawyer needs exact share numbers for everyone
+R add|CapTable|holder=employees|shares held by staff
+R add|OwnershipPie||who owns this company actually
+R add|OwnershipPie|group=share_class|pie by share class
+R add|OwnershipPie,CapTable||do i still have the majority
+R add|OwnershipHistory||i started with sixty percent, where did it go
+R add|OwnershipHistory||ownership after every round
+R add|OwnershipHistory||dilution so far
+R add|OptionGrants||option grants
+R add|OptionGrants|status=draft|which option letters haven't gone out to people
+R add|OptionGrants||what did we promise Priya when she joined
+R add|OptionGrants|status=expired|did anyones options lapse
+R add|OptionPool||can we still give the new cto a decent package
+R add|OptionPool||options left
+R add|OptionPool||hiring five engineers in spring and all of them will want a piece
+R add|VestingSchedule||when am i allowed to walk away with my shares
+R add|VestingSchedule|months=6|vesting next 6 months
+R add|VestingSchedule||Tom quits friday, how much of his is really his
+R add|FundingRounds||how much have we raised
+R add|FundingRounds|round=series_a|series a details
+R add|FundingRounds||price per share in each round
+R add|ValuationChart||what are we worth these days
+R add|ValuationChart||valuation
+R add|RoundSimulator||if we take 3 million at 12 pre what happens to me
+R add|RoundSimulator||want to play with some numbers for the next raise
+R add|RoundSimulator||model a series b
+R add|ConvertibleNotes||my aunt lent us money at the start, does she get shares for that
+R add|ConvertibleNotes||convertible notes
+R add|ExitWaterfall|price_millions=40|say someone offers 40 million, who walks away with what
+R add|ExitWaterfall||will there be anything for the staff when we get bought
+R add|ExitWaterfall||exit payouts
+R add|ShareTransfers||did somebody sell their stake behind our back
+R add|?||cash runway
+R add|?||salaries of the leadership
+R add|?||board meeting dates
+R add|?||revenue this quarter
+R add|?||investors we should pitch to
+R add|?||stock price of our competitor
+R add|?||signed ndas
+R remove|ValuationChart||hide what we're worth, staff are watching this screen
+R remove|ShareTransfers||transfers never happen so ditch that list
+R remove|ConvertibleNotes||notes have all converted, no need for them
+R remove|OwnershipHistory||i do not wish to see how my stake shrank
+R remove|it||off please
+R remove|it||okay close that one
+R bigger|CapTable||shareholders wider, i can't see the percentages
+R bigger|it||make it bigger for the board
+R bigger|VestingSchedule||dates in vesting are microscopic
+R bigger|it||use more of the screen for this
+R smaller|OwnershipPie||pie is comically large
+R smaller|OptionPool||the pool number needs only a tiny tile
+R smaller|it||scale it down
+R smaller|FundingRounds||raised money section is too long, make it compact
+R first|OwnershipPie||who owns what goes on top
+R first|OptionGrants||HR here, i only really need staff options so start with those
+R first|it||lead with this one
+R last|RoundSimulator||what if can live at the bottom
+R last|ExitWaterfall||payout on sale last, nobody's buying us
+R last|it||to the bottom
+R change|CapTable|holder=investors|shareholders table with just the investors
+R change|it|months=24|stretch it to 24 months
+R other|-||is it smart to raise now
+R other|-||give Priya 2000 options
+R other|-||what does cliff mean
+R other|-||why do investors want preferred shares
+R other|-||send the cap table to our lawyer
+R other|-||congrats to us i guess

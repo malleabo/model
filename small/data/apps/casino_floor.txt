@@ -1,0 +1,116 @@
+# Casino floor management
+W FloorWin: House winnings for the current day
+T FloorWin: House win today
+W WinChart: House winnings over time
+P WinChart.period: day, week, month, year
+P WinChart.game: all, slots, tables
+W TableResults: Each gaming table with drop and win
+T TableResults: Table results
+P TableResults.game: blackjack, roulette, poker, baccarat
+P TableResults.sort: best, worst
+W SlotPerformance: Slot machines with income per machine
+P SlotPerformance.limit: 5..100
+P SlotPerformance.sort: best, worst
+W SlotFaults: Slot machines out of order
+T SlotFaults: Machine faults
+W HighRollers: Big players on the floor and their play
+T HighRollers: VIP players
+P HighRollers.limit: 3..25
+W BigPayouts: Large wins paid to players
+P BigPayouts.status: paid, awaiting_approval
+W DealerRota: Dealers by table and break
+T DealerRota: Dealers
+P DealerRota.status: dealing, on_break, off
+W ChipCount: Chips at each table and in the cage
+W SecurityAlerts: Suspicious play and incidents
+T SecurityAlerts: Alerts
+P SecurityAlerts.level: low, high
+W BannedGuests: People not allowed in
+N FloorWin||what we've made off them today
+N WinChart||the house's takings curve
+N WinChart|game=slots|slots money over time
+N TableResults||how the tables are doing
+N TableResults|game=roulette|the wheels
+N TableResults|sort=worst|tables bleeding money
+N SlotPerformance||machine earnings
+N SlotPerformance|sort=worst|slots nobody touches
+N SlotFaults||dead machines
+N HighRollers||whales
+N BigPayouts||jackpots
+N BigPayouts|status=awaiting_approval|jackpots i have to sign off
+N DealerRota||croupiers
+N DealerRota|status=on_break|who's on their smoke break
+N ChipCount||what's in the cage
+N SecurityAlerts||funny business
+N SecurityAlerts|level=high|the serious alerts
+N BannedGuests||the blacklist
+R add|FloorWin||are we up or down tonight
+R add|FloorWin||todays win
+R add|FloorWin,WinChart||how is the house doing
+R add|WinChart|period=month|was this month as bad as everyone says
+R add|WinChart|game=tables|win over time, only tables
+R add|WinChart|period=year;game=slots|slots across the year
+R add|WinChart||win graph
+R add|TableResults|sort=worst|which table is killing us
+R add|TableResults|game=blackjack|blackjack
+R add|TableResults||someone on number 6 is on a crazy streak
+R add|TableResults|game=baccarat|how much did baccarat bring in per table
+R add|TableResults|sort=best|strongest tables
+R add|SlotPerformance|sort=worst;limit=10|10 machines that earn the least
+R add|SlotPerformance||is the new egyptian one worth the floor space
+R add|SlotPerformance||slot income
+R add|SlotPerformance|sort=best|which machines do they love
+R add|SlotFaults||old lady says it swallowed her twenty
+R add|SlotFaults||machines down
+R add|SlotFaults||tech is here for an hour, what should he look at
+R add|HighRollers||anybody important in the building
+R add|HighRollers||whales
+R add|HighRollers|limit=5|5 biggest spenders here now
+R add|BigPayouts|status=awaiting_approval|a man at the cage is waiting for his jackpot
+R add|BigPayouts||large wins
+R add|BigPayouts|status=paid|which jackpots went out
+R add|DealerRota|status=on_break|where have all my croupiers gone
+R add|DealerRota||dealers
+R add|DealerRota||maria has been standing for three hours who can relieve her
+R add|ChipCount||does the cage have enough for the weekend
+R add|ChipCount||chips
+R add|ChipCount||pit 2 is asking for a refill, are they really short
+R add|SecurityAlerts|level=high|anything serious i should know about
+R add|SecurityAlerts||think the guy in the hat is counting cards
+R add|SecurityAlerts||alerts
+R add|BannedGuests||is this fellow at the door allowed in
+R add|?||bar tabs
+R add|?||hotel suites comped tonight
+R add|?||valet waiting time
+R add|?||poker tournament signups
+R add|?||loyalty points handed out
+R add|?||how long til the next gaming licence inspection
+R add|?||camera feeds
+R remove|BannedGuests||the blacklist has faces and names on it, i dont want that lying open
+R remove|ChipCount||chips out of my view
+R remove|HighRollers||hide vip players
+R remove|WinChart||take the takings graph away, i only care about tonight
+R remove|it||i want it gone
+R remove|it||no thx remove
+R bigger|SecurityAlerts||i missed an alert last night because the box is so little
+R bigger|TableResults||table results wider
+R bigger|it||bump the size up
+R bigger|DealerRota||cant see all my dealers at once
+R smaller|SlotPerformance||machine earnings is a monster, shrink it
+R smaller|FloorWin||house win smaller
+R smaller|it||it should be compact
+R smaller|SlotFaults||faults only needs a little box
+R first|SecurityAlerts||alerts always on top
+R first|FloorWin||the boss only wants to know what we made, put that where he sees it first
+R first|it||place that at the top for me
+R last|SlotFaults||broken machines to the bottom
+R last|BannedGuests||banned people i check maybe once a week, put them under the rest
+R last|it||it can be the last one
+R change|WinChart|period=week|takings chart per week please
+R change|it|sort=worst|flip it so the worst come first
+R other|-||what are the odds on a split pair of eights
+R other|-||throw him out
+R other|-||why do mondays lose money
+R other|-||comp room 804 a dinner
+R other|-||should we raise the minimum on roulette
+R other|-||feeling lucky tonight

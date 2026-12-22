@@ -1,0 +1,114 @@
+# Comic convention organiser
+W BadgeTotal: Number of badges sold
+T BadgeTotal: Badges sold
+W BadgeSalesChart: Badges sold per week
+P BadgeSalesChart.compare: none, last_year
+W BadgeTypes: Badges sold split by type
+T BadgeTypes: Badges by type
+P BadgeTypes.type: day, weekend, vip, kids
+W CheckInDesk: Badge pickup and people entering per hour
+W PanelSchedule: Talks and signings by room and hour
+T PanelSchedule: Panels
+P PanelSchedule.day: friday, saturday, sunday
+W GuestStars: Invited actors and artists with travel state
+P GuestStars.status: invited, confirmed, arrived, cancelled
+W VendorBooths: Stands in the hall with their tenants
+T VendorBooths: Booths
+P VendorBooths.status: free, booked, unpaid
+P VendorBooths.hall: 1..5
+W FloorPlan: Map of the halls and stands
+W VolunteerShifts: Volunteers with their posts and hours
+T VolunteerShifts: Volunteers
+P VolunteerShifts.status: filled, open, no_show
+W CosplayEntries: People signed up for the costume contest
+P CosplayEntries.limit: 5..60
+W LostAndFound: Items found in the halls
+T LostAndFound: Lost & found
+N BadgeTotal||how many are coming
+N BadgeSalesChart||are badges selling
+N BadgeSalesChart|compare=last_year|this year against last
+N BadgeTypes||which passes people buy
+N BadgeTypes|type=vip|the expensive passes
+N CheckInDesk||the entrance line
+N PanelSchedule||the programme
+N PanelSchedule|day=saturday|saturday's talks
+N GuestStars||the celebrities
+N GuestStars|status=cancelled|names who dropped out
+N VendorBooths||the dealers
+N VendorBooths|status=free|tables going spare
+N VendorBooths|status=unpaid|traders who haven't paid
+N FloorPlan||where everything is
+N VolunteerShifts||helpers
+N VolunteerShifts|status=open|gaps nobody's covering
+N CosplayEntries||costume contest names
+N LostAndFound||left behind things
+R add|BadgeTotal||is it going to be empty
+R add|BadgeTotal||badge count
+R add|BadgeTotal,BadgeSalesChart||how are we selling
+R add|BadgeSalesChart|compare=last_year|are we behind where we were 12 months ago
+R add|BadgeSalesChart||badges per week
+R add|BadgeSalesChart||did announcing the wizard guy shift any passes
+R add|BadgeTypes|type=kids|how many little ones should we expect
+R add|BadgeTypes||split by pass
+R add|BadgeTypes|type=vip|vips
+R add|CheckInDesk||queue goes round the block, how fast are we getting them in
+R add|CheckInDesk||entry per hour
+R add|CheckInDesk||did most people pick up their pass already
+R add|PanelSchedule||what's in room b at 4
+R add|PanelSchedule|day=sunday|sunday panels
+R add|PanelSchedule||two talks booked in the same room i think
+R add|PanelSchedule|day=friday|friday programme pls
+R add|GuestStars|status=confirmed|who can we put on the poster for certain
+R add|GuestStars||has the robot actor landed
+R add|GuestStars||celebs
+R add|GuestStars|status=cancelled|who bailed on us
+R add|VendorBooths|status=free|a guy selling dice wants in, got a spot?
+R add|VendorBooths|status=unpaid|which traders still owe for their table
+R add|VendorBooths|hall=3|hall 3 stands
+R add|VendorBooths||vendors
+R add|FloorPlan||where are the toilets
+R add|FloorPlan||somebody asks me every minute how to get to artist alley and i have no idea
+R add|FloorPlan||map
+R add|VolunteerShifts|status=no_show|which helpers didnt turn up this morning
+R add|VolunteerShifts|status=open|nobody is on the cloakroom!!
+R add|VolunteerShifts||volunteers
+R add|CosplayEntries||how many spidermen this time
+R add|CosplayEntries||contest signups
+R add|CosplayEntries|limit=25|25 names for the costume competition
+R add|LostAndFound||a girl left her foam sword somewhere
+R add|LostAndFound||found stuff
+R add|?||parking
+R add|?||hotel rooms in our block
+R add|?||food truck waiting times
+R add|?||mentions on social media
+R add|?||wifi problems in the halls
+R add|?||what were autograph sales
+R add|?||security incidents
+R remove|CosplayEntries||contest is over so those names can go
+R remove|BadgeTypes||dont need the split by type
+R remove|LostAndFound||lost n found away
+R remove|GuestStars||too many people peek at this laptop, hide the celebrities
+R remove|it||remove
+R remove|it||yeah no, ditch that
+R bigger|FloorPlan||map is useless at this size
+R bigger|PanelSchedule||panels full width pls
+R bigger|it||make it fill the screen
+R bigger|CheckInDesk||i need the entrance numbers visible while standing
+R smaller|VendorBooths||booths list is crowding out the rest
+R smaller|BadgeSalesChart||weekly badge graph smaller
+R smaller|it||tone the size down
+R smaller|VolunteerShifts||can the helpers table be a bit tighter
+R first|CheckInDesk||on opening day entry goes first
+R first|PanelSchedule||programme at the top, thats what everybody at the info desk wants
+R first|it||move up to first place
+R last|BadgeTotal||badges sold is old news now, bottom
+R last|LostAndFound||lost and found last
+R last|it||all the way down please
+R change|PanelSchedule|day=saturday|panels for saturday now
+R change|BadgeSalesChart|compare=last_year|put last year next to it on the badge graph
+R other|-||who would win, batman or iron man
+R other|-||book a van for the arcade machines
+R other|-||mail the vendors their load in times
+R other|-||why do guests cancel so late
+R other|-||is 45 too much for a day pass
+R other|-||my feet hurt

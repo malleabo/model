@@ -1,0 +1,116 @@
+# Ambulance dispatch
+W OpenCallsCount: Number of emergencies not yet closed
+T OpenCallsCount: Open emergencies
+W CallQueue: Emergency calls waiting for a vehicle
+T CallQueue: Waiting for ambulance
+P CallQueue.priority: all, critical, urgent, routine
+P CallQueue.limit: 3..30
+W CallVolume: Emergency calls per hour or day
+P CallVolume.period: today, week, month
+P CallVolume.style: line, bar
+W VehicleMap: Live position of ambulances
+T VehicleMap: Where they are
+W VehicleStatus: Ambulances with their current state
+P VehicleStatus.state: all, free, on_call, at_hospital, out_of_service
+W ResponseTimes: Minutes from call to arrival
+T ResponseTimes: Time to arrive
+P ResponseTimes.period: today, week, month
+P ResponseTimes.by: district, crew, hour
+W HospitalBeds: Free emergency beds per hospital
+T HospitalBeds: Hospital space
+W CrewRoster: Paramedics and drivers on shift
+P CrewRoster.shift: day, night
+W HandoverDelays: Time ambulances wait at hospitals
+T HandoverDelays: Stuck at hospital
+W SupplyLevels: Oxygen, drugs and bandages per vehicle
+W TrafficAlerts: Road closures and jams
+W IncidentTypes: Emergencies by kind
+P IncidentTypes.style: pie, bar
+N OpenCallsCount||how many are live
+N CallQueue||jobs without a rig
+N CallQueue|priority=critical|the life or death ones
+N CallVolume||how busy the phones are
+N CallVolume|period=today|calls so far today
+N VehicleMap||the map
+N VehicleStatus||the fleet
+N VehicleStatus|state=free|units ready to roll
+N VehicleStatus|state=out_of_service|vans in the garage
+N ResponseTimes||how fast we get there
+N ResponseTimes|by=district|arrival minutes per area
+N HospitalBeds||who can take patients
+N CrewRoster||who's riding
+N CrewRoster|shift=night|night medics
+N HandoverDelays||queues at the ER door
+N SupplyLevels||stock on board
+N TrafficAlerts||blocked roads
+N IncidentTypes||what kind of calls
+R add|OpenCallsCount||how many open
+R add|OpenCallsCount||are we drowning or is it ok
+R add|CallQueue||whos waiting
+R add|CallQueue|priority=critical|critical ones only
+R add|CallQueue||an old man rang back, says nobody came
+R add|CallQueue|limit=5|next 5 in the queue
+R add|CallQueue|priority=routine|non urgent transports still waiting
+R add|CallVolume||call load
+R add|CallVolume|period=week;style=bar|calls this week bar chart
+R add|CallVolume||phones haven't stopped since noon, is this normal?
+R add|CallVolume|period=month|I have to justify a second dispatcher, how many calls in the month
+R add|VehicleMap||where is everybody
+R add|VehicleMap||who's closest to the stadium
+R add|VehicleMap||unit 12 isn't answering the radio
+R add|VehicleStatus|state=free|who's free
+R add|VehicleStatus|state=out_of_service|which vans are off the road
+R add|VehicleStatus|state=at_hospital|units sitting at a hospital
+R add|VehicleStatus||have we got anything left to send
+R add|ResponseTimes||arrival times
+R add|ResponseTimes|by=district|the mayor of Northfield claims his people always wait longest
+R add|ResponseTimes|period=month;by=crew|which crew was quickest this month
+R add|ResponseTimes|period=today|are we slow today
+R add|ResponseTimes||a reporter is asking how long people wait for us
+R add|HospitalBeds||who has space
+R add|HospitalBeds||got a stroke on board and St Mary's says no, where do i send them
+R add|HospitalBeds||er beds
+R add|CrewRoster|shift=night|night shift names
+R add|CrewRoster||Dave called in sick, who can jump in
+R add|HandoverDelays||why are three rigs parked outside General for an hour
+R add|HandoverDelays||waiting time at hospitals pls
+R add|SupplyLevels||did anyone refill the oxygen on 7
+R add|SupplyLevels||morphine left per van
+R add|TrafficAlerts||is the bridge still shut
+R add|IncidentTypes||is it mostly drunks or mostly falls
+R add|IncidentTypes|style=pie|emergencies by type as a pie
+R add|?||fuel costs
+R add|?||crew overtime pay
+R add|?||weather radar, looks like ice tonight
+R add|?||recordings of the calls
+R add|?||where the fire trucks are
+R add|?||thank you letters from patients
+R add|?||who still needs cpr recertification
+R remove|IncidentTypes||kinds of emergencies pie, useless on shift, out
+R remove|SupplyLevels||stock is the crews' job not mine, hide it
+R remove|CallVolume||dont need the calls graph
+R remove|TrafficAlerts||the road stuff keeps blinking, get it off
+R remove|it||gone please, fast
+R remove|it||clear that
+R bigger|VehicleMap||map on the full screen
+R bigger|CallQueue||i can't see who is waiting, need the queue much bigger
+R bigger|it||larger
+R bigger|HospitalBeds||hospital space readable from the back row please
+R smaller|CrewRoster||roster smaller
+R smaller|ResponseTimes||arrival times are using up space i need
+R smaller|it||scale it back
+R smaller|OpenCallsCount||that giant number of open emergencies is making everybody panic, make it modest
+R first|CallQueue||waiting calls on top, no discussion
+R first|VehicleStatus||which units are free is what i look at a hundred times per shift, start with it
+R first|it||up to the top now
+R last|HandoverDelays||hospital waits at the bottom
+R last|SupplyLevels||bandages and oxygen can be last
+R last|it||bottom
+R change|VehicleStatus|state=on_call|only show the units out on a job in the fleet list
+R change|it|by=hour|split it per hour
+R other|-||send unit 4 to Elm street
+R other|-||how do i calm down a screaming caller
+R other|-||call St Mary's for me
+R other|-||why is it always crazy at full moon
+R other|-||what's the protocol for a snake bite
+R other|-||testing testing one two

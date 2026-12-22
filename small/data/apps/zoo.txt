@@ -1,0 +1,116 @@
+# Zoo
+W VisitorsNow: Number of visitors inside the zoo at the moment
+T VisitorsNow: Guests inside
+W VisitorChart: Visitors per day
+T VisitorChart: Visitors over time
+P VisitorChart.period: week, month, season, year
+P VisitorChart.style: line, bar
+W TicketSales: Tickets sold by type
+P TicketSales.type: all, adult, child, family, annual_pass
+W CrowdMap: How busy each area of the zoo is
+T CrowdMap: Crowds by area
+W AnimalRegister: All animals with species, age and enclosure
+T AnimalRegister: Our animals
+P AnimalRegister.group: all, mammals, birds, reptiles, fish
+W FeedingSchedule: Feeding times and food per enclosure
+T FeedingSchedule: Feeding times
+P FeedingSchedule.time: all, morning, afternoon, evening
+W HealthAlerts: Animals that are sick or being watched
+W BirthsDeaths: Newborn animals and deaths
+P BirthsDeaths.kind: all, births, deaths
+W EnclosureConditions: Temperature and humidity per enclosure
+P EnclosureConditions.unit: celsius, fahrenheit
+W KeeperRoster: Keepers on duty by section
+T KeeperRoster: Keepers
+W RepairJobs: Broken fences, doors and pumps
+P RepairJobs.urgency: all, high, low
+P RepairJobs.limit: 3..25
+W ShowTimes: Public shows and keeper talks
+N VisitorsNow||people in the park
+N VisitorChart||gate numbers
+N VisitorChart|period=season|the season so far, visitor wise
+N TicketSales||what we sold at the gate
+N TicketSales|type=annual_pass|season card holders
+N CrowdMap||where the people are bunching up
+N AnimalRegister||the stock book
+N AnimalRegister|group=reptiles|snakes and lizards
+N AnimalRegister|group=birds|everything with feathers
+N FeedingSchedule||who eats when
+N FeedingSchedule|time=evening|night feeds
+N HealthAlerts||the sick bay
+N BirthsDeaths|kind=births|babies
+N BirthsDeaths|kind=deaths|the ones we lost
+N EnclosureConditions||how warm it is in the tropical house
+N KeeperRoster||who's looking after what
+N RepairJobs||things to fix
+N ShowTimes||the seal show and so on
+R add|VisitorsNow||how many inside right now
+R add|VisitorsNow||closing in ten minutes, is everybody out
+R add|VisitorsNow||guest count
+R add|VisitorChart|period=month|visitors this month
+R add|VisitorChart||did the baby panda actually pull people in
+R add|VisitorChart|period=year;style=bar|visitors for the year with bars
+R add|VisitorChart||was it worth opening in february
+R add|TicketSales||tickets
+R add|TicketSales|type=family|how many family tickets we sell
+R add|TicketSales|type=annual_pass|annual passes sold
+R add|CrowdMap||mums with prams are stuck somewhere, where is the jam
+R add|CrowdMap||where should i park the ice cream cart
+R add|CrowdMap||busiest areas
+R add|AnimalRegister||how old is the big tortoise
+R add|AnimalRegister|group=birds|list of birds
+R add|AnimalRegister||a school class wants to know how many species there are
+R add|AnimalRegister|group=fish|whats in the aquarium
+R add|FeedingSchedule||when do the penguins get their fish
+R add|FeedingSchedule|time=morning|morning feeding
+R add|FeedingSchedule||lions are roaring like mad, have they eaten
+R add|FeedingSchedule||new trainee here, what do i carry to the otters and when
+R add|HealthAlerts||who's ill
+R add|HealthAlerts||Kiko hasn't touched his bananas since tuesday
+R add|HealthAlerts||visitors keep telling us the wolf is limping
+R add|BirthsDeaths|kind=births|newborns
+R add|BirthsDeaths|kind=deaths|did we lose any over the winter
+R add|BirthsDeaths||paper wants a cute story for saturday, anything small and fluffy arrived?
+R add|EnclosureConditions||is it to cold for the snakes
+R add|EnclosureConditions|unit=fahrenheit|enclosure temps in fahrenheit
+R add|EnclosureConditions||the glass in the reptile house is all steamed up
+R add|KeeperRoster||who has the elephants today
+R add|KeeperRoster||keepers on duty
+R add|RepairJobs|urgency=high|urgent repairs
+R add|RepairJobs||there's a hole near the goats and a boy put his arm through
+R add|ShowTimes||kids are nagging me, when are the seals on
+R add|?||parking lot
+R add|?||how much did the cafe make
+R add|?||gift shop best sellers
+R add|?||animals on loan to other zoos
+R add|?||who sponsors the giraffes
+R add|?||lost children at the info desk
+R add|?||hay prices
+R remove|ShowTimes||shows are cancelled for winter, drop that box
+R remove|TicketSales||cashier does tickets, i'm a vet, i dont want them
+R remove|CrowdMap||crowd map away
+R remove|BirthsDeaths||not the births and deaths, it's on a public monitor
+R remove|it||make it disappear
+R remove|it||don't want to see this any more
+R bigger|FeedingSchedule||feeding times poster size, my gloves are on and i stand far off
+R bigger|HealthAlerts||sick animals bigger pls
+R bigger|it||stretch that out
+R bigger|CrowdMap||i can't tell the areas apart on that crowds picture
+R smaller|AnimalRegister||the animals table goes on for miles, shrink
+R smaller|VisitorChart||gate graph smaller
+R smaller|it||not so huge please
+R smaller|KeeperRoster||keepers box is bigger than it deserves
+R first|HealthAlerts||first i want to know who's sick
+R first|VisitorsNow||people inside, very top
+R first|it||have that lead the page
+R last|RepairJobs||broken stuff to the bottom
+R last|TicketSales||i hardly glance at tickets so they can be at the end
+R last|it||drop it to the bottom
+R change|RepairJobs|limit=10|keep the fix list to 10
+R change|it|unit=celsius|celsius please, i'm european
+R other|-||do tigers get lonely
+R other|-||call the vet for Kiko
+R other|-||why did the flamingos turn pale
+R other|-||should we build a bigger bear pit
+R other|-||close the north gate
+R other|-||hi there zoo computer

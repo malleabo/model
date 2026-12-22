@@ -1,0 +1,115 @@
+# Fundraising campaign manager
+W GoalThermometer: Amount raised so far against the target
+T GoalThermometer: How far are we
+W DonationChart: Donations received per day or week
+P DonationChart.by: day, week, month
+P DonationChart.style: line, bar
+W DonationFeed: Newest donations as they come in, with name and message
+T DonationFeed: Just in
+W DonorTable: Donors with their total given and last gift
+T DonorTable: Supporters
+P DonorTable.type: all, one_off, monthly, lapsed, major
+P DonorTable.limit: 5..100
+W PledgeList: Promised gifts that have not been paid yet
+T PledgeList: Promises
+W CampaignComparison: Results of this campaign next to earlier ones
+P CampaignComparison.years: 2..10
+W ChannelBreakdown: Where donations come from
+T ChannelBreakdown: Sources
+P ChannelBreakdown.metric: amount, donors
+W EventList: Fundraising events with tickets sold and money raised
+P EventList.when: upcoming, past
+W VolunteerRota: Volunteers and the shifts they signed up for
+W ThankYouList: Donors who have not been thanked yet
+T ThankYouList: Still to thank
+W AverageGift: Average size of a donation
+W GrantTracker: Grant applications to foundations and their state
+P GrantTracker.status: all, writing, submitted, awarded, declined
+N GoalThermometer||the thermometer
+N GoalThermometer||percent of target
+N DonationChart||gifts over time
+N DonationChart|by=week|weekly giving
+N DonationFeed||live donations
+N DonorTable||our givers
+N DonorTable|type=lapsed|people who stopped giving
+N DonorTable|type=monthly|standing order folks
+N DonorTable|type=major|big donors
+N PledgeList||money promised but not here
+N CampaignComparison||this year against last year
+N ChannelBreakdown||online versus mail versus street
+N EventList|when=upcoming|bake sales and galas coming up
+N EventList||events
+N VolunteerRota||helpers and their shifts
+N ThankYouList||cards left to write
+N AverageGift||typical donation
+N GrantTracker|status=awarded|grants we won
+R add|GoalThermometer||will we make it
+R add|GoalThermometer||how much more do we need for the new minibus
+R add|GoalThermometer||progress to goal
+R add|DonationChart|by=day|donations per day
+R add|DonationChart||did that radio interview do anything for us
+R add|DonationChart|by=month;style=bar|monthly gifts bar chart
+R add|DonationChart||are people getting tired of giving
+R add|DonationFeed||has anyone given in the last hour
+R add|DonationFeed||newest donations with the messages
+R add|DonationFeed||love reading the sweet little notes people leave
+R add|DonorTable||supporters list
+R add|DonorTable|type=lapsed|who used to give and doesnt anymore
+R add|DonorTable|type=major|who are the really generous ones, i want to invite them for dinner
+R add|DonorTable|limit=25|25 biggest donors
+R add|DonorTable|type=monthly|how many regular monthly givers
+R add|DonorTable||when did old Mrs Pettersson last send us something
+R add|PledgeList||who promised but hasn't paid
+R add|PledgeList||the mayor said two hundred on stage and I have not seen it
+R add|PledgeList||outstanding pledges
+R add|CampaignComparison||are we doing better than last time
+R add|CampaignComparison|years=5|compare the last 5 years
+R add|CampaignComparison||past campaigns
+R add|ChannelBreakdown||is it the website or the letters that bring it in
+R add|ChannelBreakdown|metric=donors|number of donors per source
+R add|ChannelBreakdown||stood in the rain with a bucket for six hours was it even worth it compared to online
+R add|EventList|when=upcoming|what have we got coming up
+R add|EventList|when=past|how much did the quiz night make
+R add|EventList||ticket sales for the events
+R add|VolunteerRota||whos helping saturday
+R add|VolunteerRota||volunteers and shifts
+R add|ThankYouList||who have we not said thank you to
+R add|ThankYouList||i feel terrible, a lady gave fifty euros and never heard back from us
+R add|AverageGift||what does a normal person give
+R add|GrantTracker||any word from the lottery fund
+R add|GrantTracker|status=submitted|applications we sent to foundations
+R add|?||instagram followers
+R add|?||what did we spend on posters
+R add|?||how many opened the newsletter
+R add|?||t-shirts left in stock
+R add|?||children helped so far
+R add|?||bank balance of the charity
+R add|?||petition signatures
+R remove|AverageGift||average gift isn't telling me anything
+R remove|DonationFeed||turn off the just in thing, too jumpy
+R remove|CampaignComparison||stop showing old campaigns
+R remove|GrantTracker||grants are handled by Leila so not needed here
+R remove|it||don't need it
+R remove|it||please clear that off
+R bigger|GoalThermometer||we're putting this on the hall projector so how far are we has to be huge
+R bigger|it||increase the size
+R bigger|DonorTable||supporters table wider, half the names are chopped
+R bigger|VolunteerRota||i squint at the shifts every time
+R smaller|ChannelBreakdown||sources smaller
+R smaller|EventList||events list is so long i have to scroll past it
+R smaller|it||make it tiny
+R smaller|DonationChart||less room for the giving graph
+R first|GoalThermometer||the target is the only thing the board asks about so lead with it
+R first|ThankYouList||still to thank goes at the top or i'll forget
+R first|it||first please
+R last|PledgeList||promises can go to the end
+R last|VolunteerRota||shift list down at the bottom, someone else does that now
+R last|it||that belongs lower, right at the bottom
+R change|DonationChart|style=line|draw the gifts as a line
+R change|DonorTable|type=one_off|supporters who gave just once, filter it to those
+R other|-||write a thank you letter to Mrs Pettersson
+R other|-||how do i ask a rich person for money
+R other|-||why do people give less in summer
+R other|-||id like to donate 20 euros
+R other|-||send the newsletter out tonight
+R other|-||you're a star, thanks

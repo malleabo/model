@@ -1,0 +1,115 @@
+# Landlord with rental flats
+W RentTracker: Rent per tenant for one month, paid or not
+T RentTracker: Rent this month
+P RentTracker.status: all, paid, late, partial
+W RentIncomeChart: Rent received per month
+P RentIncomeChart.months: 3..36
+P RentIncomeChart.style: line, bar
+W RentTotal: Total rent received this month
+W VacancyList: Flats that are empty or about to be
+T VacancyList: Empty flats
+P VacancyList.show: empty_now, soon
+W TenantList: Tenants with phone number, flat and move-in date
+T TenantList: People
+W LeaseExpiry: Rental contracts and when they end
+T LeaseExpiry: Contracts ending
+P LeaseExpiry.months: 1..12
+W RepairRequests: Repairs reported by tenants
+T RepairRequests: Things to fix
+P RepairRequests.status: all, new, scheduled, done
+P RepairRequests.urgency: all, urgent, normal
+W CostsChart: Money spent per building on repairs, tax and insurance
+P CostsChart.by: building, type
+W DepositLedger: Security deposits held for each tenant
+W MeterReadings: Water, gas and electricity readings per flat
+P MeterReadings.meter: all, water, gas, electricity
+W SafetyCertificates: Gas, fire and electrical checks with expiry dates
+T SafetyCertificates: Inspections
+N RentTracker||who paid and who didn't
+N RentTracker|status=late|tenants behind on rent
+N RentIncomeChart||rent over the months
+N RentIncomeChart|months=12|a year of rent
+N RentTotal||rent sum for the month
+N VacancyList||units with nobody in them
+N VacancyList|show=soon|flats about to come free
+N TenantList||renters and their numbers
+N LeaseExpiry||leases running out
+N LeaseExpiry|months=2|contracts up in two months
+N RepairRequests||what's broken
+N RepairRequests|urgency=urgent|leaks and other emergencies
+N CostsChart||what the buildings cost me
+N CostsChart|by=type|costs split by kind
+N DepositLedger||the deposits i'm holding
+N MeterReadings|meter=water|water meter numbers
+N SafetyCertificates||gas and fire checks
+N RentTracker|status=partial|people who paid only some of it
+R add|RentTracker|status=late|who hasn't paid
+R add|RentTracker||did the guy in 3B pay yet
+R add|RentTracker|status=late|it's the 9th already and I'm still short, who is it this time
+R add|RentTracker||rent
+R add|RentTracker|status=partial|anyone who only sent part of the money
+R add|RentIncomeChart||rent coming in month by month
+R add|RentIncomeChart|months=24|last 24 months of rent
+R add|RentIncomeChart||my wife says we earned more before we renovated, is that true
+R add|RentIncomeChart|style=bar|rent income bars
+R add|RentTotal||total rent in so far
+R add|RentTotal||have i got enough in this month to cover the mortgage
+R add|VacancyList|show=empty_now|anything standing empty
+R add|VacancyList|show=soon|who's moving out
+R add|VacancyList||my nephew needs a place to live, do i have something
+R add|TenantList||tenant phone numbers
+R add|TenantList||who lives above the shop again
+R add|TenantList||how long has mrs Kaya been with us
+R add|LeaseExpiry||whose contract do i need to renew
+R add|LeaseExpiry|months=6|leases ending in 6 months
+R add|LeaseExpiry||can i raise anyone's rent soon or are they all locked in
+R add|RepairRequests||repairs
+R add|RepairRequests|status=new|any new complaints about the flats
+R add|RepairRequests|urgency=urgent|what can't wait
+R add|RepairRequests|status=scheduled|when is the plumber going where
+R add|RepairRequests||somebody left me a voicemail about a boiler, couldnt make out who
+R add|CostsChart|by=building|which house is a money pit
+R add|CostsChart||expenses
+R add|CostsChart|by=type|spend by type, repairs tax insurance
+R add|DepositLedger||how much do i have to give back to the students when they go
+R add|DepositLedger||deposits held
+R add|MeterReadings|meter=gas|gas readings
+R add|MeterReadings||one of them is using crazy amounts of something, the bill was double
+R add|MeterReadings|meter=electricity|electricty meters per flat
+R add|SafetyCertificates||am i going to get fined by the council
+R add|SafetyCertificates||when's the fire alarm check due
+R add|?||market rents around here
+R add|?||mortgage balance on each building
+R add|?||who's parking in the garage
+R add|?||applicants for the top floor
+R add|?||bin collection days
+R add|?||spare keys, who has them
+R add|?||smart thermostat temperatures
+R remove|MeterReadings||meters are read by the company now so off with that
+R remove|DepositLedger||dont show deposits
+R remove|CostsChart||the costs graph just upsets me
+R remove|RentTotal||no need for the rent sum, i can add up myself
+R remove|it||throw that out
+R remove|it||wrong thing, lose it
+R bigger|RentTracker||eyes aren't what they were, rent this month needs to be larger
+R bigger|it||can you widen that
+R bigger|RepairRequests||things to fix is cut off on the right
+R bigger|it||make this one large
+R smaller|TenantList||people takes over the entire page
+R smaller|RentIncomeChart||rent graph smaller please
+R smaller|it||that's too much, make it less big
+R smaller|SafetyCertificates||inspections in a little box is plenty
+R first|RentTracker||who paid is what i open this for, top spot
+R first|RepairRequests||fixes up first
+R first|it||i want this to be the very first thing
+R last|VacancyList||everything is let so empty flats can go last
+R last|LeaseExpiry||contracts ending down at the bottom
+R last|it||lowest place for this one
+R change|RentIncomeChart|months=6|rent graph for 6 months only
+R change|RepairRequests|status=new|let things to fix show just the new ones
+R other|-||can i throw someone out for not paying two months
+R other|-||tell 3B to pay up
+R other|-||how much should i ask for a studio
+R other|-||call the plumber for me
+R other|-||why is insurance so expensive now
+R other|-||good evening

@@ -1,0 +1,116 @@
+# Municipal tax office
+W CollectedTotal: Tax money received so far this year
+T CollectedTotal: Received this year
+W RevenueChart: Tax received per month compared with the budget
+P RevenueChart.tax: all, property, business, vehicle, dog
+P RevenueChart.style: line, bar
+W PaymentLog: Individual tax payments as they come in
+T PaymentLog: Latest payments
+P PaymentLog.limit: 5..100
+W ArrearsList: Taxpayers with unpaid tax and the amount
+T ArrearsList: Outstanding
+P ArrearsList.tax: all, property, business, vehicle, dog
+P ArrearsList.limit: 5..100
+W ReturnsQueue: Filed returns waiting to be assessed
+P ReturnsQueue.status: new, in_progress, query, assessed
+W RefundQueue: Refunds owed to taxpayers and their approval state
+T RefundQueue: Money back
+P RefundQueue.status: all, requested, approved, paid
+W AppealsList: Objections against tax assessments
+P AppealsList.status: all, open, upheld, rejected
+W PaymentPlans: Taxpayers paying in instalments and missed instalments
+W CounterQueue: People waiting at the counter and waiting time now
+T CounterQueue: Waiting room
+W AppointmentCalendar: Booked appointments with taxpayers
+P AppointmentCalendar.view: day, week, month
+W NonFilers: Taxpayers who have not sent in a return
+T NonFilers: No return received
+P NonFilers.year: 2020..2026
+N CollectedTotal||the year's takings
+N CollectedTotal||how much is in the pot
+N RevenueChart||receipts versus budget
+N RevenueChart|tax=property|property tax income by month
+N PaymentLog||money that just arrived
+N PaymentLog|limit=50|last fifty payments
+N ArrearsList||people who owe tax
+N ArrearsList|tax=dog|dog owners who haven't paid
+N ReturnsQueue||the assessment backlog
+N ReturnsQueue|status=query|returns with questions on them
+N RefundQueue||overpaid tax going back
+N RefundQueue|status=requested|refund claims nobody approved
+N AppealsList|status=open|objections still undecided
+N PaymentPlans||instalment deals
+N CounterQueue||the line downstairs
+N AppointmentCalendar|view=day|today's visitors
+N NonFilers||the ones who never filed
+N NonFilers|year=2024|missing 2024 returns
+R add|CollectedTotal||total collected
+R add|CollectedTotal||the mayor wants one number for what we've taken in this year
+R add|CollectedTotal,RevenueChart||is there enough coming in to cover the new school roof
+R add|RevenueChart||are we behind budget
+R add|RevenueChart|tax=business|business tax month by month
+R add|RevenueChart|style=bar|monthly receipts, bars please
+R add|RevenueChart|tax=vehicle;style=line|line for car tax
+R add|PaymentLog||a gentleman swears he transferred it this morning, did it arrive
+R add|PaymentLog|limit=20|20 most recent payments
+R add|PaymentLog||what came in just now
+R add|ArrearsList||who hasnt paid
+R add|ArrearsList|tax=property|house owners behind on their tax
+R add|ArrearsList|limit=30|the thirty who owe us most
+R add|ArrearsList|tax=dog|somebody with three labradors and not one cent from him I bet
+R add|ArrearsList|tax=business|shops that don't pay up
+R add|ReturnsQueue||how far behind are we with processing
+R add|ReturnsQueue|status=new|returns nobody has opened
+R add|ReturnsQueue|status=query|declarations where we asked for more info
+R add|ReturnsQueue||what should i work on next
+R add|RefundQueue||refunds
+R add|RefundQueue|status=approved|approved refunds that still have to go out
+R add|RefundQueue||Mrs Okafor is on the phone again, she paid twice and wants to know where her money is
+R add|RefundQueue|status=paid|which refunds have we sent
+R add|AppealsList||people unhappy with their bill
+R add|AppealsList|status=open|who is fighting us at the moment
+R add|AppealsList|status=upheld|objections we lost
+R add|PaymentPlans||who is paying bit by bit
+R add|PaymentPlans||did anybody break their arrangement
+R add|PaymentPlans||instalments
+R add|CounterQueue||is it full downstairs
+R add|CounterQueue||do i have time for lunch or are there still folks in line
+R add|AppointmentCalendar|view=week|appointments this week
+R add|AppointmentCalendar|view=day|who am i seeing today
+R add|NonFilers||somebody must be keeping quiet about their income
+R add|NonFilers|year=2023|who never sent in anything for 2023
+R add|?||parking fines
+R add|?||building permits waiting
+R add|?||which letters came back undeliverable
+R add|?||court cases we have running
+R add|?||colleagues off sick today
+R add|?||rating of our website by citizens
+R add|?||number of phone calls we missed
+R remove|CounterQueue||i work upstairs, waiting room is no use to me
+R remove|PaymentLog||the payments keep jumping about, take it away
+R remove|RevenueChart||dont need the budget graph
+R remove|AppealsList||objections belong to legal, please drop them
+R remove|it||away with it
+R remove|it||i dont use this one
+R bigger|ArrearsList||the outstanding list is tiny, i have to scroll forever
+R bigger|RevenueChart||can't read the months on the revenue chart
+R bigger|it||make this as wide as it goes
+R bigger|AppointmentCalendar||calendar is so small the names dont fit
+R smaller|PaymentLog||latest payments should take less space
+R smaller|CollectedTotal||that giant number of what we received, half the size would do
+R smaller|it||too big
+R smaller|NonFilers||i only need a peek at who hasn't filed, not a full page
+R first|CounterQueue||I look at the waiting room every five minutes so have it up top
+R first|ReturnsQueue||the backlog before all the rest
+R first|it||this one goes first
+R last|RefundQueue||money back can go underneath the others
+R last|AppealsList||appeals all the way down, they hardly ever change
+R last|it||bottom please
+R change|NonFilers|year=2025|set the no return list to 2025
+R change|AppointmentCalendar|view=month|can the appointments show a whole month instead
+R other|-||why did property tax go up so much
+R other|-||send a reminder to all who are late
+R other|-||can i deduct my home office
+R other|-||how do i handle a very angry person at the desk
+R other|-||pay back Mrs Okafor her 120 euro
+R other|-||is it friday yet

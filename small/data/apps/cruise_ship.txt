@@ -1,0 +1,116 @@
+# Cruise ship operations
+W CabinOccupancy: Share of cabins that are taken
+T CabinOccupancy: Cabins filled
+W CabinMap: Decks with taken, empty and blocked cabins
+P CabinMap.deck: 1..14
+W CabinList: Cabins with guests and cleaning state
+T CabinList: Cabins
+P CabinList.status: ready, dirty, empty, blocked
+P CabinList.limit: 5..100
+W PassengersAboard: Guests on the ship or still ashore
+T PassengersAboard: Who's aboard
+P PassengersAboard.status: aboard, ashore, missing
+W PortSchedule: Ports with arrival and departure times
+P PortSchedule.show: today, whole_cruise
+W ExcursionBookings: Shore trips with places sold
+T ExcursionBookings: Shore trips
+P ExcursionBookings.status: open, full, cancelled
+W RestaurantSeating: Tables and dinner sittings
+P RestaurantSeating.sitting: early, late
+W OnboardSpend: Money spent on bar, spa, shop and casino
+T OnboardSpend: Onboard spending
+P OnboardSpend.place: all, bar, spa, shop, casino
+W MedicalCases: Sick or injured passengers and crew
+W CrewShifts: Crew members with duty hours
+P CrewShifts.department: deck, engine, galley, housekeeping
+W SeaWeather: Waves, wind and visibility on the route
+T SeaWeather: Sea conditions
+W FuelAndWater: Fuel and fresh water left in the tanks
+N CabinOccupancy||how full the ship is
+N CabinMap||deck plan
+N CabinMap|deck=9|plan of deck nine
+N CabinList||rooms
+N CabinList|status=dirty|rooms still to be cleaned
+N CabinList|status=empty|unsold cabins
+N PassengersAboard||people on board
+N PassengersAboard|status=ashore|guests still in town
+N PortSchedule||where we stop
+N PortSchedule|show=whole_cruise|the full route
+N ExcursionBookings||bus tours and snorkelling
+N ExcursionBookings|status=full|trips with no seats left
+N RestaurantSeating|sitting=late|second dinner
+N OnboardSpend||what they spend with us
+N MedicalCases||who's poorly
+N CrewShifts|department=galley|kitchen hours
+N SeaWeather||how rough it is
+N FuelAndWater||the tanks
+R add|CabinOccupancy||did we fill her up
+R add|CabinOccupancy||occupancy
+R add|CabinOccupancy,CabinList||how many rooms went unsold this sailing
+R add|CabinMap|deck=7|deck 7 layout
+R add|CabinMap||couple want to move next to their friends, what's around there
+R add|CabinMap||deck plan
+R add|CabinList|status=empty|guest has a leak in the ceiling, where can i put her
+R add|CabinList|status=dirty|which rooms arent done yet
+R add|CabinList||cabins
+R add|CabinList|status=ready;limit=30|30 cabins ready to hand over
+R add|PassengersAboard|status=ashore|we sail in 20 minutes who isnt back
+R add|PassengersAboard|status=missing|missing people
+R add|PassengersAboard||is mrs alvarez on the ship
+R add|PassengersAboard||head count
+R add|PortSchedule|show=today|what time do we leave here
+R add|PortSchedule||ports
+R add|PortSchedule|show=whole_cruise|all stops til the end of the trip
+R add|PortSchedule||everybody asks me what day we are in naples
+R add|ExcursionBookings|status=open|a family of six wants to do something in crete, whats still got room
+R add|ExcursionBookings||shore trips
+R add|ExcursionBookings|status=cancelled|which tours got called off
+R add|RestaurantSeating||table for two by the window possible?
+R add|RestaurantSeating|sitting=early|first sitting
+R add|RestaurantSeating||why was there a line outside the dining room last night
+R add|OnboardSpend|place=spa|is anyone going for massages
+R add|OnboardSpend|place=bar|bar money
+R add|OnboardSpend||are they opening their wallets this week
+R add|MedicalCases||theres a tummy bug going round deck 5 i think
+R add|MedicalCases||sick people
+R add|CrewShifts|department=housekeeping|I am two cleaners short, who is on duty now
+R add|CrewShifts|department=engine|engine room hours
+R add|CrewShifts||crew working too long without rest, inspector will notice
+R add|SeaWeather||should i tell them to take the seasick pills
+R add|SeaWeather||waves
+R add|FuelAndWater||will we make it to lisbon without bunkering
+R add|?||wifi packages sold
+R add|?||tonights show in the theatre
+R add|?||luggage that never made it
+R add|?||lifeboat inspection dates
+R add|?||how many bottles of champagne are left
+R add|?||guest ratings from last trip
+R add|?||kids club register
+R remove|OnboardSpend||purser follows the spending, not me, so out with it
+R remove|SeaWeather||bridge has the weather, dont need it twice
+R remove|ExcursionBookings||trips off
+R remove|MedicalCases||patient names shouldnt be up on this screen
+R remove|it||no longer needed
+R remove|it||clear this away
+R bigger|PassengersAboard||at the gangway i must see from far who is on board
+R bigger|CabinMap||deck plan is so small the numbers blur
+R bigger|it||twice as big please
+R bigger|PortSchedule||port times larger
+R smaller|CabinList||cabin list never ends, cut its size
+R smaller|FuelAndWater||tanks smaller
+R smaller|it||doesnt need to be that wide
+R smaller|CrewShifts||crew hours swallows the whole display
+R first|PassengersAboard||who's aboard at the top on port days
+R first|PortSchedule||first thing i check with my coffee is the port times
+R first|it||top please
+R last|RestaurantSeating||dinner tables at the bottom
+R last|FuelAndWater||engineer watches the fuel anyway, so it can sit right at the end for me
+R last|it||bottom of the list for that one
+R change|CabinMap|deck=10|deck plan for deck 10 instead
+R change|OnboardSpend|place=casino|only casino in the spending one
+R other|-||tell guests in 512 their bags are at reception
+R other|-||what do you do against seasickness
+R other|-||turn the pool heating up
+R other|-||why is everyone so grumpy on day 3
+R other|-||is it worth stopping in malta next season
+R other|-||ahoy captain

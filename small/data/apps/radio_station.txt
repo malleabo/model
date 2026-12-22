@@ -1,0 +1,114 @@
+# Local radio station
+W ListenerCount: People listening live right now
+T ListenerCount: Listening now
+W ListenerChart: Listeners over time
+P ListenerChart.period: day, week, month, year
+W ShowRatings: Shows ranked by average listeners
+T ShowRatings: Audience by show
+P ShowRatings.slot: breakfast, daytime, drivetime, night
+P ShowRatings.limit: 3..20
+W ProgramSchedule: Shows and presenters by day and hour
+P ProgramSchedule.view: day, week
+W Playlist: Songs played and coming up
+T Playlist: Songs
+P Playlist.when: played, upcoming
+P Playlist.limit: 5..50
+W SongRequests: Songs asked for by listeners
+W AdSlots: Advert breaks with sold and unsold spots
+T AdSlots: Ad breaks
+P AdSlots.status: all, sold, unsold
+W SponsorInvoices: Bills sent to advertisers
+P SponsorInvoices.status: draft, sent, paid, overdue
+W TransmitterStatus: Signal strength and faults at each mast
+T TransmitterStatus: Masts
+W CallerQueue: Callers waiting to go on air
+W NewsBulletins: News scripts ready to be read out
+T NewsBulletins: Bulletins
+N ListenerCount||the live number
+N ListenerChart||audience trend
+N ListenerChart|period=year|our listeners across the year
+N ShowRatings||league table of shows
+N ShowRatings|slot=breakfast|how the morning lot are doing
+N ShowRatings|slot=night|late show figures
+N ProgramSchedule||the grid
+N ProgramSchedule|view=day|today's running order
+N Playlist||tracks
+N Playlist|when=upcoming|what's up next
+N Playlist|when=played|songs we already had on
+N SongRequests||tunes people want
+N AdSlots|status=unsold|gaps in the ad breaks
+N SponsorInvoices||advertiser bills
+N SponsorInvoices|status=overdue|sponsors who haven't coughed up
+N TransmitterStatus||the signal
+N CallerQueue||people holding on the line
+N NewsBulletins||the headlines
+R add|ListenerCount||is anybody out there
+R add|ListenerCount||listeners now
+R add|ListenerCount||how many people can hear me this second
+R add|ListenerChart|period=year|the board thinks we're losing people, i want to see the last year
+R add|ListenerChart|period=day|when did they all switch off today
+R add|ListenerChart||audience graph
+R add|ListenerChart,ShowRatings||are we growing at all
+R add|ShowRatings||which presenter is dragging us down
+R add|ShowRatings|limit=5|top 5 shows
+R add|ShowRatings|slot=drivetime|does anyone tune in on the way home from work
+R add|ShowRatings||best and worst programmes
+R add|ProgramSchedule||who's on after me
+R add|ProgramSchedule|view=week|full week of shows
+R add|ProgramSchedule||Dave is off sick, who could I be swapping him with on thursday at 3
+R add|ProgramSchedule|view=day|todays shows
+R add|Playlist|when=played|a lady phoned asking what that song was about ten minutes ago
+R add|Playlist|when=upcoming|next songs
+R add|Playlist|when=played;limit=20|last 20 tracks
+R add|Playlist||i feel like we play abba every hour
+R add|SongRequests||what do people want to hear
+R add|SongRequests||requests
+R add|SongRequests||someone wanted something for their mums 80th, cant find the message
+R add|AdSlots|status=unsold|where can i still squeeze in the carpet warehouse
+R add|AdSlots||commercial breaks
+R add|AdSlots|status=sold|spots we already sold
+R add|SponsorInvoices|status=overdue|which businesses are late with our money
+R add|SponsorInvoices||advertiser billing
+R add|SponsorInvoices|status=paid|has the garage paid for their jingle yet
+R add|TransmitterStatus||people up in the hills are getting nothing but hiss
+R add|TransmitterStatus||are we even on air??
+R add|TransmitterStatus||mast faults
+R add|CallerQueue||whos holding
+R add|CallerQueue||is there anybody interesting on line two or shall i put another record on
+R add|NewsBulletins||what am i reading at the top of the hour
+R add|NewsBulletins||news scripts
+R add|?||royalties we owe per song
+R add|?||facebook likes
+R add|?||traffic jams
+R add|?||podcast downloads of the breakfast show
+R add|?||competition winners who havent collected
+R add|?||how much electric the studio is using
+R add|?||which volunteers have done their training
+R remove|SponsorInvoices||Linda does the bills, I shouldn't be looking at them
+R remove|NewsBulletins||bin the bulletins
+R remove|CallerQueue||we stopped doing phone ins so no need for the callers
+R remove|ListenerCount||that live number makes me nervous when im presenting
+R remove|it||away with that
+R remove|it||hide it please thank you
+R bigger|Playlist||i cant read the song titles from the mic
+R bigger|ProgramSchedule||grid needs more space
+R bigger|it||bigger
+R bigger|CallerQueue||make the list of callers taller i can only see two
+R smaller|ShowRatings||show rankings are hogging the page
+R smaller|TransmitterStatus||shrink the mast thing
+R smaller|it||could that be a little narrower, dear
+R smaller|AdSlots||adverts dont need all that space
+R first|Playlist||songs on top, always
+R first|CallerQueue||during the phone in i need the waiting callers before anything else
+R first|it||put this first
+R last|SponsorInvoices||invoices to the bottom
+R last|ListenerChart||i hardly ever look at the audience curve so shove it down below
+R last|it||move it right down
+R change|Playlist|when=upcoming|flip the songs to the ones coming up
+R change|ListenerChart|period=month|listener graph by month instead
+R other|-||play some queen
+R other|-||why does the signal drop when it rains
+R other|-||write me a funny link into the weather
+R other|-||invoice the pizza place for december
+R other|-||is it worth having a show in polish
+R other|-||testing testing one two

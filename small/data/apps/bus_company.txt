@@ -1,0 +1,117 @@
+# Regional bus company
+W RidershipTotal: Number of passengers carried
+T RidershipTotal: Riders
+P RidershipTotal.period: today, week, month
+W RidershipChart: Passengers per day over time
+P RidershipChart.period: week, month, year
+P RidershipChart.style: line, bar
+W RidershipByRoute: Bus lines ranked by number of passengers
+T RidershipByRoute: Busiest lines
+P RidershipByRoute.order: busiest, emptiest
+P RidershipByRoute.limit: 3..20
+W BusMap: Live map of all buses on the road
+W LateBuses: Buses running behind timetable
+T LateBuses: Delays
+P LateBuses.minutes: 2..30
+W Timetable: Departure times per line and stop
+P Timetable.day: weekday, saturday, sunday
+W DriverRoster: Which driver has which bus and shift
+T DriverRoster: Driver plan
+P DriverRoster.day: today, tomorrow, week
+W OpenShifts: Shifts with no driver assigned
+W BusRepairs: Buses in the depot for repair
+T BusRepairs: Depot
+P BusRepairs.status: waiting, in work, done
+W TicketSales: Ticket income by ticket type
+P TicketSales.type: all, single, day pass, monthly pass, school
+W SchoolRuns: School and charter trips with bus and driver
+T SchoolRuns: School and hire trips
+W PassengerFeedback: Comments and complaints from passengers
+N RidershipTotal||how many we carried
+N RidershipTotal|period=month|people moved this month
+N RidershipChart||the passenger curve
+N RidershipChart|style=bar|passenger bars
+N RidershipByRoute||which lines pull their weight
+N RidershipByRoute|order=emptiest|the empty lines
+N BusMap||where the buses are
+N LateBuses||what's behind time
+N LateBuses|minutes=10|anything 10 minutes late or worse
+N Timetable||departure times
+N Timetable|day=sunday|the sunday service
+N DriverRoster||who drives what
+N OpenShifts||holes in the rota
+N OpenShifts||duties nobody has
+N BusRepairs||broken buses
+N TicketSales|type=monthly pass|income from month cards
+N SchoolRuns||trips for the schools
+N PassengerFeedback||letters from riders
+R add|RidershipTotal,RidershipChart||passengers carried
+R add|RidershipTotal|period=today|how many people got on today
+R add|RidershipTotal||council wants a figure for how many folks we move, only the figure
+R add|RidershipChart||are fewer people taking the bus than before
+R add|RidershipChart|style=line;period=year|riders over the year as a line
+R add|RidershipChart||daily riders graph
+R add|RidershipChart|period=month|day by day passengers this month
+R add|RidershipByRoute|order=emptiest|which line could we scrap and nobody would notice
+R add|RidershipByRoute|limit=5|5 most used lines
+R add|RidershipByRoute||lines by passengers
+R add|RidershipByRoute||line 8 is always packed with people standing, is it our worst one for that
+R add|BusMap||map with buses
+R add|BusMap||a mother says her son is on the 42 and not answering, where would that bus be
+R add|BusMap||where's bus 17
+R add|LateBuses||anything late
+R add|LateBuses|minutes=5|more than 5 minutes behind
+R add|LateBuses||someone at the station stop is furious, he's been waiting since quarter past
+R add|Timetable||when does the last one go to Birkdale
+R add|Timetable|day=saturday|saturday times
+R add|Timetable||timetabel
+R add|DriverRoster|day=tomorrow|who drives tomorrow
+R add|DriverRoster||is Marta on the early or the late
+R add|DriverRoster||roster
+R add|OpenShifts||do I have to drive myself again on thursday
+R add|OpenShifts||uncovered duties
+R add|OpenShifts,DriverRoster||where are we short of people
+R add|BusRepairs||buses at the mechanics
+R add|BusRepairs|status=done|which ones are fixed and can go out again
+R add|BusRepairs||the smoky one, did they start on it already
+R add|TicketSales|type=day pass|day pass income
+R add|TicketSales||ticket money
+R add|TicketSales||is it even worth still selling singles on board
+R add|SchoolRuns||headteacher asks if the coach for the swimming trip is arranged
+R add|SchoolRuns||charter jobs
+R add|PassengerFeedback||what are riders moaning about
+R add|?||roadworks on our routes
+R add|?||diesel spend
+R add|?||how many fare dodgers got caught
+R add|?||things left on the seats
+R add|?||which stops have a broken shelter
+R add|?||how much subsidy is left from the county
+R add|?||driving licences that run out soon
+R remove|SchoolRuns||we stopped doing school trips so that can come off
+R remove|PassengerFeedback||comments away
+R remove|Timetable||times I know in my sleep, remove them
+R remove|it||throw it out
+R remove|it||i didn't ask for this one
+R remove|RidershipChart||drop the daily passenger graph but nothing else
+R bigger|BusMap||map as large as possible
+R bigger|DriverRoster||my reading glasses are at home, make the driver plan bigger
+R bigger|it||needs to be taller
+R bigger|LateBuses||delays table cuts off the stop names
+R smaller|TicketSales||ticket income smaller please
+R smaller|it||squeeze it a little
+R smaller|BusRepairs||depot is huge for two buses
+R smaller|RidershipTotal||the riders number is way oversized
+R first|OpenShifts||empty shifts are what keeps me up at night, put them at the top
+R first|it||move to the front
+R first|LateBuses||delays first
+R last|RidershipByRoute||busiest lines at the foot of the page
+R last|PassengerFeedback||what passengers write can come after the rest
+R last|it||last place for that one
+R change|RidershipByRoute|order=emptiest|flip the lines so the empty ones come first
+R change|it|style=bar|bars instead of the line
+R other|-||put Marta on the late shift
+R other|-||why do teenagers never pay
+R other|-||are minibuses cheaper on the evening lines
+R other|-||bye for today
+R other|-||tweet that line 3 is cancelled
+R other|-||reorder uniforms

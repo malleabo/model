@@ -1,0 +1,200 @@
+show:Kpi/TrendChart=revenue|sales
+show:Kpi/TrendChart=revenue|how much did we make
+show:Kpi/TrendChart=revenue|are we earning anything at all with this shop?
+show:Kpi/TrendChart=revenue|money in pls
+show:Kpi/TrendChart=revenue|my husband keeps asking what the shop brings in so i need that figure somewhere
+show:Kpi=revenue|just the total turnover, one figure, no chart
+show:TrendChart=revenue|sales per day
+show:TrendChart=revenue|is the income going up or down lately
+show:TrendChart=revenue|I'd like to see a graph of our takings, if that's possible
+show:TrendChart=revenue|which days did we earn the most
+show:Kpi/TrendChart=orders|how many orders did we get
+show:Kpi/TrendChart=orders|number of orders
+show:Kpi=orders|order count, big digits so I can read it from across the room
+show:TrendChart=orders|orders day by day
+show:TrendChart=orders|did the orders pick up after the newsletter went out, some kind of curve would help
+show:Kpi/TrendChart=visits|visitors
+show:Kpi/TrendChart=visits|is anyone even looking at my shop
+show:Kpi/TrendChart=visits|trafic
+show:TrendChart=visits|visits graph
+show:TrendChart=visits|we had a mention in the local paper and I wonder if you can see a peak in people coming to the site
+show:Kpi/TrendChart=refunds|returns
+show:Kpi/TrendChart=refunds|how much stuff is coming back
+show:Kpi/TrendChart=refunds|do we have many refunds
+show:TrendChart=refunds|are returns getting worse over time?
+show:Kpi=aov|average basket
+show:Kpi=aov|what does one customer spend on average when they order
+show:Kpi=aov|avg order valeu
+show:Kpi=conversion|conversion rate
+show:Kpi=conversion|out of 100 visitors how many buy
+show:Kpi=conversion|percentage of people that actualy buy something
+show:OrdersTable|orders list
+show:OrdersTable=all|latest orders
+show:OrdersTable=all|who ordered today
+show:OrdersTable|a lady on the phone says she bought something this morning, where can i look her up
+show:OrdersTable=all|what just came in
+show:OrdersTable=unfulfilled|what do i need to ship
+show:OrdersTable=unfulfilled|to pack
+show:OrdersTable=unfulfilled|open orders
+show:OrdersTable=unfulfilled|post office closes at five, which parcels still have to go out
+show:OrdersTable=unfulfilled|is there anybody still waiting for their package from us
+show:OrdersTable=unfulfilled|not sent yet
+show:OrdersTable=fulfilled|orders already shipped
+show:OrdersTable=fulfilled|did we send out Mrs Hansens order or not, show me the ones that left
+show:OrdersTable=refunded|which orders were refunded
+show:OrdersTable=refunded|who got their money back
+show:WorldMap|map
+show:WorldMap|where are my customers from
+show:WorldMap|which countries buy from us
+show:WorldMap|do we sell anything in germany
+show:WorldMap|I am thinking about shipping to more countries so I want to know where the orders go now
+show:WorldMap|orders by city
+show:WorldMap|the globe thing
+show:WorldMap|what places we are selling to
+show:LowStock|low stock
+show:LowStock|what do I need to reorder
+show:LowStock|running out
+show:LowStock|calling the supplier in ten minutes what are we short of
+show:LowStock|which products are almost gone
+show:LowStock|is something nearly sold out?
+show:LowStock|inventory warnings
+show:LowStock|tell me what must be bought again before it is empty
+show:BusyHours|busiest time of day
+show:BusyHours|when do people shop
+show:BusyHours|rush hours
+show:BusyHours|is monday or friday better for us
+show:BusyHours|I want to plan my staff, so at what times do we get most of the buying
+show:BusyHours|do ppl buy more in the evening
+show:BusyHours|best weekday
+show:Channels|where do visitors come from, google or facebook
+show:Channels|how do people find us
+show:Channels|traffic sources
+show:Channels|is instagram worth it
+show:Channels|does the newsletter bring anybody to the shop
+show:Channels|social vs search
+show:Channels|we pay an agency for seo and I would like to see if people really arrive through search
+show:Funnel|abandoned carts
+show:Funnel|where do we lose people
+show:Funnel|why does nobody finish paying, at which step do they leave
+show:Funnel|checkout
+show:Funnel|how many put it in the basket and then dont buy
+show:Funnel|steps to purchase
+show:Funnel|people look and look but never pay, can I see where they stop
+show:Goal|target
+show:Goal|are we going to make it this month
+show:Goal|how far off our goal are we
+show:Goal|monthly goal please
+show:Goal|boss wants to know if we hit the sales target
+show:Goal|how much still to go till the target
+show:Reviews|reviews
+show:Reviews|what are people saying about us
+show:Reviews|any complaints?
+show:Reviews|star ratings
+show:Reviews|someone told me we got a nasty comment yesterday, let me see it
+show:Reviews|are customers happy
+show:TopCustomers|best customers
+show:TopCustomers|who spends the most with us
+show:TopCustomers|vips
+show:TopCustomers|I'd like to send a christmas card to our most loyal buyers, who are they
+show:TopCustomers|big spenders
+show:LiveNow|who is on the site now
+show:LiveNow|anybody in the shop at the moment
+show:LiveNow|live
+show:LiveNow|just posted the sale on insta, are they coming in right now??
+show:TopProducts|best sellers
+show:TopProducts|what sells well
+show:TopProducts|whats our most popular product
+show:TopProducts=units|which items do we sell the most pieces of
+show:TopProducts=revenue|which products make us the most money
+show:TopProducts|top 10 articles
+show:TopProducts|doing the shop window tomorrow and need to know what everyone is buying
+remove:WorldMap|hide the map
+remove:WorldMap|we only sell in this country so the map is useless to me
+remove:Reviews|get rid of reviews
+remove:BusyHours|dont need the hours thing
+remove:Funnel|checkout steps away
+remove:LiveNow|Please take off the live visitors, it makes me nervous
+remove:it|delete this
+remove:it|no not that one, take it away again
+remove:Kpi=refunds|remove the refunds number
+remove:Channels|channels can go
+bigger:it|make it bigger
+bigger:OrdersTable|orders list is too small i can't read the names
+bigger:TrendChart|bigger chart
+bigger:WorldMap|can the map be wider
+bigger:TrendChart=revenue|stretch the sales graph over the whole width
+bigger:LowStock|enlarge low stock
+smaller:it|a bit smaller please
+smaller:Reviews|reviews take up way too much room
+smaller:WorldMap|shrink map
+smaller:Goal|the goal doesn't have to be that huge
+smaller:TopProducts|make best sellers half the size
+first:Goal|goal on top
+first:OrdersTable=unfulfilled|I always start with packing so put the unshipped orders at the very top
+first:Kpi=revenue|revenue number first
+first:LowStock|move the stock warnings up to the beginning
+first:it|put that at the top
+last:Reviews|reviews to the bottom
+last:TopCustomers|best customers can sit all the way down, I hardly look at it
+last:it|move this one to the end
+last:Channels|traffic sources at the bottom pls
+theme:dark|dark mode
+theme:dark|it's too bright, my eyes hurt at night
+theme:light|back to the white background
+theme:sunset|sunset colours
+theme:forest|can i have it green like a forest
+theme:candy|something pink and sweet
+period:7 days|last week
+period:7 days|only the past 7 days please
+period:30 days|last 30 days
+period:30 days|show everything for the last month
+period:90 days|last three months
+period:90 days|I need to look back a whole quarter not just a few weeks
+compact|too much empty space between the boxes
+compact|squeeze it all closer together so i dont have to scroll
+roomy|everything is so cramped, give it some air
+undo|oops go back
+undo|undo
+clear|throw everything out, I want to start with an empty page
+show:Kpi/TrendChart=revenue + show:Kpi/TrendChart=orders|sales and orders
+show:LowStock + show:TopProducts|what sells best and what is running out
+show:Kpi/TrendChart=revenue + period:7 days|how much did we sell this past week
+remove:WorldMap + show:Channels|swap the map out for where the visitors come from, google and so on
+remove:Reviews + remove:LiveNow|reviews and live visitors both gone please
+show:OrdersTable=unfulfilled + first:OrdersTable=unfulfilled|orders to ship, right at the top
+show:TrendChart=visits + bigger:TrendChart=visits|big graph of visitors
+theme:dark + compact|dark and tighter
+show:Goal + show:Kpi/TrendChart=revenue + show:TopCustomers|for the meeting i need target, turnover and our best clients
+clear + show:OrdersTable=all|wipe it all and just give me the newest orders
+bigger:TrendChart + smaller:WorldMap|chart larger, map smaller
+show:Kpi/TrendChart=refunds + show:OrdersTable=refunded|how many returns do we have and which orders are they
+first:Goal + last:BusyHours|goal up top and busy hours down at the bottom
+show:Reviews + theme:light|show me the ratings and make the screen light again
+page|new page for christmas
+page|go to stock
+page|put the menu on the right
+page|can the page buttons be along the top instead of the side
+page|rename Marketing to Ads
+page|delete the month end page, my accountant does that
+page|open marketing
+page|where did my sidebar go, i want it on the left again
+place|put the map next to the orders
+place|low stock under best sellers
+place|swap the goal and the reviews
+place|I'd like the visitor chart right beside the sales chart so I can compare them
+place|busy hours above channels
+place|can the live visitors go below the big number
+missing|profit after costs
+missing|how much vat do i owe
+missing|weather
+missing|who is working tomorrow
+missing|what did we spend on google ads
+missing|unpaid invoices
+missing|when does the delivery from the supplier arrive
+none|hello
+none|how can I get more customers
+none|email this to my accountant
+none|make it better
+none|Change the price of the blue mug to 12 euros
+none|why were sales so bad in november
+none|thanks that looks nice

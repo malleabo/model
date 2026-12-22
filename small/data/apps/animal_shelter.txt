@@ -1,0 +1,119 @@
+# Animal shelter
+W AnimalCount: Number of animals in the shelter
+T AnimalCount: Animals here
+P AnimalCount.species: all, dogs, cats, rabbits, birds
+W IntakeChart: Animals arriving and leaving per month
+T IntakeChart: In and out
+P IntakeChart.months: 3..24
+W AnimalList: Animals with name, breed, age and photo
+P AnimalList.species: all, dogs, cats, rabbits, birds
+P AnimalList.status: all, available, reserved, quarantine
+P AnimalList.sort: name, age, arrival
+W LongStay: Animals that have been here longest
+T LongStay: Still waiting for a home
+P LongStay.limit: 3..20
+W AdoptionList: Completed adoptions with new owner
+T AdoptionList: Gone home
+W ApplicationQueue: People applying to adopt
+P ApplicationQueue.status: new, checked, approved, refused
+W KennelMap: Which kennel holds which animal
+W VetSchedule: Vaccinations, operations and check-ups planned
+T VetSchedule: Vet
+P VetSchedule.kind: all, vaccination, surgery, checkup
+W FeedStock: Food left by type
+T FeedStock: Food supplies
+W DonationTotal: Money donated this period
+P DonationTotal.period: week, month, year
+W DonorList: People who gave money
+W VolunteerShifts: Dog walkers and helpers by day
+T VolunteerShifts: Volunteers
+P VolunteerShifts.day: today, tomorrow, weekend
+W LostFoundReports: Pets reported missing or found
+N AnimalCount|species=cats|how many cats
+N AnimalCount||number of mouths to feed
+N IntakeChart||arrivals versus departures
+N AnimalList||our furry guests
+N AnimalList|status=quarantine|the ones in isolation
+N AnimalList|species=dogs;status=available|dogs ready to go home
+N LongStay||the forgotten ones
+N AdoptionList||happy endings
+N ApplicationQueue||people who want a pet
+N ApplicationQueue|status=new|applications no one has opened
+N KennelMap||who's in which cage
+N VetSchedule||jabs and snips
+N VetSchedule|kind=surgery|animals getting operated
+N FeedStock||kibble
+N DonationTotal|period=year|gifts over the year
+N DonorList||our generous friends
+N VolunteerShifts||the dog walkers
+N LostFoundReports||missing pets
+R add|AnimalCount||how many animals now
+R add|AnimalCount|species=dogs|dog count
+R add|AnimalCount||are we full? police wants to bring six more
+R add|IntakeChart|months=12|ins and outs over 12 months
+R add|IntakeChart||is it always this mad after the holidays
+R add|IntakeChart||more coming in than going out??
+R add|AnimalList|species=cats|cats we have
+R add|AnimalList|species=rabbits;status=available|family is here asking for a bunny
+R add|AnimalList|status=reserved|which ones are already promised to somebody
+R add|AnimalList|sort=age|oldest and youngest, sort them by age
+R add|AnimalList||what's that three legged one called again
+R add|AnimalList|status=quarantine|who's in quarantine
+R add|LongStay||who's been here forever
+R add|LongStay|limit=5|5 longest waiting
+R add|LongStay||it breaks my heart, some of them never get picked
+R add|AdoptionList||adoptions
+R add|AdoptionList||did Biscuit find a family
+R add|AdoptionList||need some good news for the newsletter, who went home lately
+R add|ApplicationQueue|status=new|new applications
+R add|ApplicationQueue||a lady says she wrote to us three weeks ago about the beagle and heard nothing
+R add|ApplicationQueue|status=approved|people we said yes to
+R add|KennelMap||what cage is Rex in
+R add|KennelMap||cant put the two males next to each other, who's where
+R add|KennelMap||kennels
+R add|VetSchedule|kind=vaccination|who needs shots
+R add|VetSchedule||when's the vet here
+R add|VetSchedule|kind=surgery|which cats get spayed this week
+R add|FeedStock||puppy food left?
+R add|FeedStock||the shelves look empty to me
+R add|DonationTotal|period=month|donations this month
+R add|DonationTotal||can we afford the new roof
+R add|DonorList||who do i have to write thank you cards to
+R add|VolunteerShifts|day=weekend|who's helping on the weekend
+R add|VolunteerShifts||nobody took the big dogs out this morning
+R add|LostFoundReports||little girl at the desk crying about her tabby
+R add|?||vet bills, total
+R add|?||instagram likes on the puppy video
+R add|?||cctv from the back gate
+R add|?||which staff are on vacation
+R add|?||cleaning rota
+R add|?||microchip registry
+R add|?||entries for the charity run
+R remove|DonorList||donor names shouldn't be on the public screen
+R remove|KennelMap||we painted numbers on the doors so i dont need the cage plan
+R remove|LongStay||i can't look at the long waiting ones anymore, too sad
+R remove|IntakeChart||arrivals chart off
+R remove|it||put that away please love
+R remove|it||trash this one
+R bigger|AnimalList||photos in the animals list are like stamps, bigger please
+R bigger|VolunteerShifts||helpers list wants more room
+R bigger|it||can you enlarge
+R bigger|VetSchedule||i cant read the vet times
+R smaller|DonationTotal||donations number smaller
+R smaller|FeedStock||food takes a quarter of the screen, silly
+R smaller|it||smaller
+R smaller|AdoptionList||the gone home list has got too long, shrink it
+R first|ApplicationQueue||people wanting to adopt should be on top
+R first|VetSchedule||each day starts with the vet so put it first
+R first|it||top of the page for that
+R last|LostFoundReports||missing pets at the end
+R last|DonorList||donors last thing on the page
+R last|it||lower it to the bottom
+R change|AnimalCount|species=birds|the number up there, make it count only birds
+R change|it|day=tomorrow|same but tomorrow
+R other|-||how do i get a scared cat out from under a shelf
+R other|-||call the people who want the beagle
+R other|-||why do people dump kittens
+R other|-||order 40 kilos of dog food
+R other|-||name ideas for a grumpy parrot
+R other|-||woof

@@ -1,0 +1,115 @@
+# Online marketplace seller management
+W SellerCount: Number of sellers on the marketplace
+P SellerCount.status: all, active, paused, banned
+W SellerTable: Sellers with status, sales and rating
+T SellerTable: All shops
+P SellerTable.status: all, active, paused, banned
+P SellerTable.sort: sales, rating, newest
+P SellerTable.limit: 5..100
+W NewSellersChart: Sellers who joined per month
+T NewSellersChart: Growth
+W PendingApplications: Sellers waiting to be approved
+T PendingApplications: Waiting for approval
+W SalesBySeller: Bar ranking of sellers by sales
+P SalesBySeller.period: week, month, year
+W CommissionTotal: Commission we earned
+T CommissionTotal: Our cut
+P CommissionTotal.period: week, month, year
+W PayoutSchedule: Upcoming payments to sellers
+P PayoutSchedule.status: due, sent, blocked
+W LateShipments: Orders sellers have not shipped in time
+T LateShipments: Overdue parcels
+W DisputeList: Open disputes between buyers and sellers
+P DisputeList.status: open, resolved
+W ReportedListings: Products flagged as fake or forbidden
+T ReportedListings: Flagged items
+W CategoryShare: Sales split by product category
+P CategoryShare.style: pie, bar
+N SellerCount||how many shops
+N SellerCount|status=active|number of vendors trading
+N SellerTable||the vendors
+N SellerTable|status=banned|people we kicked out
+N SellerTable|sort=rating|best rated merchants
+N NewSellersChart||joins per month
+N PendingApplications||wannabe sellers
+N PendingApplications||applications to go through
+N SalesBySeller||top merchants
+N CommissionTotal||our fee income
+N CommissionTotal|period=year|what we took this year
+N PayoutSchedule||what we owe the shops
+N PayoutSchedule|status=blocked|stuck payments
+N LateShipments||slow senders
+N DisputeList||arguments
+N ReportedListings||dodgy products
+N ReportedListings||the fakes
+N CategoryShare||what kind of things sell
+R add|SellerCount||how many sellers have we got
+R add|SellerCount|status=active|active vendors, just the number
+R add|SellerCount|status=banned|how many did we have to kick off
+R add|SellerTable||sellers
+R add|SellerTable|sort=newest|newest shops
+R add|SellerTable|sort=rating;limit=10|10 merchants with the best reviews
+R add|SellerTable|status=paused|who went on holiday and closed their shop
+R add|SellerTable|status=banned|list the banned ones
+R add|SellerTable||looking for a guy who sells lamps, cant remember what his shop is called
+R add|NewSellersChart||are we still attracting new shops
+R add|NewSellersChart||new sellers by month
+R add|PendingApplications||who wants in
+R add|PendingApplications||A lady emailed me twice that she's still not been let in to sell
+R add|PendingApplications||approvals
+R add|SalesBySeller,SellerTable||who sells the most
+R add|SalesBySeller|period=week|best sellers this week
+R add|SalesBySeller|period=year|biggest shops of the year
+R add|CommissionTotal||what do we make on all this
+R add|CommissionTotal|period=month|commission this month
+R add|CommissionTotal||our percentage
+R add|PayoutSchedule|status=due|who needs paying
+R add|PayoutSchedule||seller payments
+R add|PayoutSchedule|status=blocked|one shop says their money never arrived, is it stuck
+R add|PayoutSchedule|status=sent|payouts already gone out
+R add|LateShipments||who is sitting on orders
+R add|LateShipments||buyers keep writing to us asking where their stuff is
+R add|LateShipments||not shipped yet
+R add|DisputeList|status=open|any fights going on
+R add|DisputeList|status=resolved|settled disputes
+R add|DisputeList||buyer versus seller cases
+R add|ReportedListings||is somebody flogging fake nikes again
+R add|ReportedListings||flagged products
+R add|ReportedListings||legal wants to know what forbidden stuff turned up
+R add|CategoryShare||clothes or gadgets, what brings in more
+R add|CategoryShare|style=pie|pie of the categories
+R add|?||visitors on the homepage
+R add|?||how much we spend on facebook ads
+R add|?||warehouse stock levels
+R add|?||newsletter subscribers
+R add|?||how quick is support answering
+R add|?||where our buyers live
+R add|?||abandoned baskets
+R remove|CategoryShare||category pie away
+R remove|NewSellersChart||hide growth
+R remove|SellerCount||the seller number tells me nothing, get rid of it please
+R remove|DisputeList||disputes go to legal, i dont need them here anymore
+R remove|it||scrap it
+R remove|it||why is this here, take it away
+R bigger|SellerTable||all shops needs to be a lot wider, i can only see half of the columns
+R bigger|PendingApplications||bigger approvals box
+R bigger|it||make it full size
+R bigger|SalesBySeller||shop names are unreadable in the ranking, enlarge
+R smaller|CommissionTotal||our cut smaller
+R smaller|ReportedListings||flagged stuff is eating the screen
+R smaller|it||this could be a lot less tall
+R smaller|PayoutSchedule||shrink payouts
+R first|LateShipments||late parcels are my biggest headache so lets start the page with them
+R first|PendingApplications||applications first please
+R first|it||to the front
+R last|SellerCount||put the shop total at the very end
+R last|CategoryShare||categories bottom
+R last|it||doesnt matter much, last
+R change|SellerTable|sort=sales|sort the shops by how much they sell
+R change|CategoryShare|style=bar|bars not pie for the categories
+R other|-||approve all the waiting ones
+R other|-||is 12 percent commission too much
+R other|-||ban that lamp guy
+R other|-||how do we attract better sellers
+R other|-||why are sellers leaving for etsy
+R other|-||cheers, have a good weekend

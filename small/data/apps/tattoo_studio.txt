@@ -1,0 +1,115 @@
+# Tattoo studio
+W AppointmentBook: Appointments per artist in a calendar
+T AppointmentBook: Bookings
+P AppointmentBook.view: day, week, month
+W AppointmentList: Appointments as a list with client, design and status
+P AppointmentList.status: requested, confirmed, finished, no_show
+P AppointmentList.limit: 5..30
+W FreeSlots: Open gaps in the artists' schedules
+T FreeSlots: Openings
+P FreeSlots.length: 1h, 3h, full_day
+W DepositTable: Deposits paid or still due per booking
+T DepositTable: Deposits
+P DepositTable.status: paid, due, refunded
+W ArtistEarnings: Money each artist brought in
+P ArtistEarnings.period: day, week, month, year
+W StudioIncome: Total income of the studio over time
+P StudioIncome.style: line, bar
+W ConsentForms: Signed and missing consent forms
+T ConsentForms: Waivers
+P ConsentForms.state: signed, missing
+W InkInventory: Ink, needles and gloves in stock
+T InkInventory: Supplies
+W HealingCheckups: Clients due for a touch-up or healing check
+W DesignGallery: Finished tattoos and flash designs as pictures
+T DesignGallery: Portfolio
+P DesignGallery.style: blackwork, traditional, fineline, colour
+W SterilizationLog: Autoclave runs with date and result
+N AppointmentBook||the book
+N AppointmentBook|view=day|who's in the chair today
+N AppointmentList|status=requested|new requests
+N AppointmentList|status=no_show|ghosters
+N FreeSlots||gaps we could fill
+N FreeSlots|length=full_day|whole days still open
+N DepositTable||down payments
+N DepositTable|status=due|people who haven't sent their deposit
+N ArtistEarnings||what each artist made
+N ArtistEarnings|period=week|weekly split per artist
+N StudioIncome||shop revenue
+N ConsentForms|state=missing|unsigned waivers
+N InkInventory||inks and needles
+N HealingCheckups||touch ups
+N DesignGallery||photos of our work
+N DesignGallery|style=fineline|the tiny delicate ones
+N DesignGallery|style=blackwork|solid black pieces
+N SterilizationLog||autoclave records
+R add|AppointmentBook|view=day|who have i got today
+R add|AppointmentBook||calender
+R add|AppointmentBook|view=month|all of march, laid out as a calendar... wait no just this month
+R add|AppointmentBook,AppointmentList||when is jess coming back for her sleeve
+R add|AppointmentList|status=requested|anyone ask for a new piece
+R add|AppointmentList|status=no_show|third time this month someone just doesnt show and i set up the whole station
+R add|AppointmentList|limit=10|next 10 clients
+R add|AppointmentList|status=confirmed|confirmed appts
+R add|FreeSlots||some guy just walked in wants a small anchor can we squeeze him in
+R add|FreeSlots|length=full_day|when could we do a full back piece, needs an entire day
+R add|FreeSlots||open times
+R add|FreeSlots|length=1h|1 hour gaps
+R add|DepositTable|status=due|im not drawing anything until they send me the money up front
+R add|DepositTable||deposits
+R add|DepositTable|status=refunded|who did we give their deposit back to
+R add|DepositTable||did marcus put anything down
+R add|ArtistEarnings||what did everybody make
+R add|ArtistEarnings|period=month|gotta pay the guys their cut for the month
+R add|ArtistEarnings|period=year|kai says he carries this place. all year numbers per artist
+R add|StudioIncome||is the shop doing ok
+R add|StudioIncome|style=bar|income in bars
+R add|StudioIncome||rent went up and im kinda stressed about it
+R add|ConsentForms|state=missing|who hasnt signed yet
+R add|ConsentForms||the inspector wants to see that everybody agreed in writing
+R add|ConsentForms||waivers
+R add|InkInventory||are we out of black again
+R add|InkInventory||needles left?
+R add|InkInventory||i went to grab 9 mags and the drawer was empty
+R add|HealingCheckups||touchup list
+R add|HealingCheckups||i want to know how lenas wrist came out after the scabs fell off
+R add|DesignGallery||she wants to see stuff we did before she decides
+R add|DesignGallery|style=traditional|old school pieces, anchors and roses and that
+R add|DesignGallery|style=colour|our color work
+R add|SterilizationLog||when did we last run the autoclave
+R add|SterilizationLog||health dept is coming thursday, proof that our tools are clean
+R add|?||instagram likes on the last post
+R add|?||piercing jewelry sales
+R add|?||gift cards sold
+R add|?||guest artist travel plans
+R add|?||what song is playing
+R add|?||tips from yesterday
+R add|?||laser removal clients
+R remove|StudioIncome||get the revenue off the front screen, clients are looking
+R remove|HealingCheckups||healing stuff can go nobody uses it
+R remove|DesignGallery||pics slow my phone down, kick em out
+R remove|SterilizationLog||kai does the autoclave book by hand so drop it
+R remove|it||nope bin it
+R remove|it||i dont wanna see this
+R bigger|DesignGallery||blow up the tattoo photos
+R bigger|AppointmentBook||bookings need way more width, names all cut off
+R bigger|it||make this huge
+R bigger|FreeSlots||i squint every time at the open slots
+R smaller|InkInventory||supplies are eating my screen
+R smaller|ConsentForms||waivers can be tiny tbh
+R smaller|it||less big
+R smaller|ArtistEarnings||scale down what the artists made
+R first|DepositTable||money up front goes up front lol, deposits first
+R first|AppointmentList||client list at the very top
+R first|it||this is the one i live in, top spot
+R last|SterilizationLog||autoclave thing down the bottom
+R last|StudioIncome||shop income at the end of the page
+R last|it||last place for that
+R change|DesignGallery|style=blackwork|only the blackwork in the portfolio
+R change|it|period=week|weekly instead
+R other|-||how much should i charge for a hand sized piece
+R other|-||text jess that im running 20 late
+R other|-||draw me a snake with a dagger
+R other|-||why does red ink always itch
+R other|-||order more gloves
+R other|-||yo

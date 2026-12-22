@@ -1,0 +1,115 @@
+# Book publisher
+W CopiesSold: Total copies sold this year
+T CopiesSold: Copies sold
+P CopiesSold.format: all, hardback, paperback, ebook, audio
+W SalesChart: Copies sold over time
+T SalesChart: Sales over time
+P SalesChart.period: week, month, year
+P SalesChart.style: line, bar
+W BestsellerList: Titles ranked by copies sold
+P BestsellerList.limit: 3..50
+W StockLevels: Printed copies in the warehouse per title
+T StockLevels: Warehouse stock
+P StockLevels.status: all, low, out
+W ReturnsList: Unsold copies sent back by shops
+W ManuscriptInbox: Manuscripts sent in by authors and agents
+T ManuscriptInbox: Submissions
+P ManuscriptInbox.status: unread, reading, accepted, rejected
+W EditingPipeline: Books by stage from edit to print
+P EditingPipeline.stage: editing, proofreading, cover, printing
+W ReleaseCalendar: Publication dates
+T ReleaseCalendar: Coming out
+P ReleaseCalendar.view: month, quarter, year
+W RoyaltyStatements: Money owed to authors
+P RoyaltyStatements.status: due, paid
+W ReviewFeed: Reviews in papers and online
+T ReviewFeed: Press reviews
+W RightsDeals: Foreign and film rights sold or on offer
+N CopiesSold||how many books we've moved
+N CopiesSold|format=ebook|kindle sales number
+N SalesChart||how sales are trending
+N SalesChart|period=year|the year in sales
+N BestsellerList||our top titles
+N StockLevels||books in the warehouse
+N StockLevels|status=low|titles we need to reprint
+N StockLevels|status=out|books we've run out of
+N ReturnsList||what the shops sent back
+N ManuscriptInbox||the slush pile
+N ManuscriptInbox|status=unread|stuff nobody's opened
+N EditingPipeline||where each book is at
+N EditingPipeline|stage=cover|books waiting for a jacket
+N ReleaseCalendar||pub dates
+N RoyaltyStatements||author money
+N RoyaltyStatements|status=due|authors we need to pay
+N ReviewFeed||what the critics say
+N RightsDeals||translations
+R add|CopiesSold||have we sold anything this year
+R add|CopiesSold|format=audio|audiobooks sold
+R add|CopiesSold|format=paperback|total paperbacks
+R add|SalesChart||did the radio interview help
+R add|SalesChart|period=month|sales this month, over time
+R add|SalesChart|period=year;style=bar|yearly sales as bars
+R add|BestsellerList,CopiesSold||how are the books doing
+R add|BestsellerList||what's carrying the company right now
+R add|BestsellerList|limit=10|top ten
+R add|BestsellerList||best sellers
+R add|BestsellerList||i want to know if the cat book is beating the war book
+R add|StockLevels|status=out|bookshop in leeds cant get the gardening one anywhere
+R add|StockLevels|status=low|what is about to run out before christmas
+R add|StockLevels||warehouse
+R add|ReturnsList||shops are dumping boxes back on us
+R add|ReturnsList||returns
+R add|ReturnsList||which title came back the most
+R add|ManuscriptInbox|status=unread|an agent is cross that nobody replied since june, what's lying around unopened
+R add|ManuscriptInbox||submissions
+R add|ManuscriptInbox||anything good come in
+R add|ManuscriptInbox|status=accepted|the ones we said yes to
+R add|EditingPipeline|stage=proofreading|whats with the proofreaders
+R add|EditingPipeline||is the cookbook going to be late again
+R add|EditingPipeline|stage=printing|at the printers
+R add|EditingPipeline||progress on each book
+R add|ReleaseCalendar||when does the poetry one come out, his mother has asked me twice
+R add|ReleaseCalendar|view=quarter|releases this quarter
+R add|ReleaseCalendar||launch dates
+R add|RoyaltyStatements|status=due|author rang, says she hasnt seen a cheque
+R add|RoyaltyStatements||royalties
+R add|RoyaltyStatements|status=paid|which writers got their money
+R add|ReviewFeed||did the guardian like it
+R add|ReviewFeed||reviews
+R add|RightsDeals||do the germans want it
+R add|RightsDeals||is there any chance one of ours becomes a movie
+R add|?||paper prices
+R add|?||newsletter subscribers
+R add|?||who's coming to the launch party
+R add|?||piracy sites with our pdfs
+R add|?||bookshop visits our rep has planned
+R add|?||amazon ad spend
+R add|?||literary prizes we entered
+R remove|ReviewFeed||authors get upset by the reviews, away with them
+R remove|RightsDeals||rights out
+R remove|SalesChart||i don't understand the sales graph and i dont need it
+R remove|StockLevels||warehouse people handle the stock so not here
+R remove|it||pls remove
+R remove|it||that wasnt what i was after, take it off again
+R bigger|ManuscriptInbox||so many submissions and i see four of them, make it longer
+R bigger|ReleaseCalendar||larger calendar for pub dates
+R bigger|it||i need this to be larger
+R bigger|EditingPipeline||book stages is all squashed up
+R smaller|CopiesSold||copies sold doesnt need to be that loud
+R smaller|ReviewFeed||make reviews narrow
+R smaller|it||less of that
+R smaller|BestsellerList||the bestsellers take so much space i lose everything else
+R first|EditingPipeline||where each book is should greet me when i log in
+R first|ManuscriptInbox||submissions at top
+R first|it||can it go before the others
+R last|ReturnsList||returns are bad news, bottom
+R last|RoyaltyStatements||royalties twice a year only so put it below
+R last|it||to the end
+R change|SalesChart|style=line|line instead of bars for sales
+R change|it|status=rejected|show rejected ones on that instead
+R other|-||is this a good opening sentence
+R other|-||reprint 3000 of the cat book
+R other|-||why did nobody buy the memoir
+R other|-||write a rejection letter, a kind one
+R other|-||should ebooks be cheaper than paperbacks
+R other|-||pay margaret her advance

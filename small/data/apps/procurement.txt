@@ -1,0 +1,117 @@
+# Company purchasing department
+W OrderTable: Purchase orders with supplier, amount and status
+T OrderTable: Purchase orders
+P OrderTable.status: all, draft, sent, confirmed, received, cancelled
+P OrderTable.limit: 5..100
+W RequestInbox: Purchase requests from colleagues waiting for a decision
+T RequestInbox: People asking for things
+P RequestInbox.urgency: all, urgent, normal
+W DeliveryTracker: Ordered goods on their way with expected date
+T DeliveryTracker: On its way
+P DeliveryTracker.state: all, on_time, late, arrived
+W SpendTotal: Total purchasing spend this year
+W SpendChart: Purchasing spend per month
+P SpendChart.style: line, bar
+P SpendChart.months: 3..24
+W SpendBySupplier: Suppliers ranked by how much we buy from them
+T SpendBySupplier: Where the money goes
+P SpendBySupplier.limit: 3..30
+W SupplierDirectory: Approved suppliers with contact person
+W SupplierScores: Suppliers rated on quality, price and punctuality
+T SupplierScores: Report card
+P SupplierScores.by: quality, price, punctuality
+W ContractList: Supplier contracts with end dates
+P ContractList.ending_within_days: 7..365
+W QuoteComparison: Offers from several suppliers side by side
+T QuoteComparison: Quotes
+W SavingsTracker: Money saved by negotiating against the target
+W InvoiceMatching: Supplier invoices that do not match the order
+T InvoiceMatching: Doesn't add up
+N OrderTable||POs
+N OrderTable|status=draft|orders not sent yet
+N RequestInbox||wish list from the departments
+N RequestInbox|urgency=urgent|rush requests
+N DeliveryTracker||stuff in transit
+N DeliveryTracker|state=late|overdue shipments
+N SpendTotal||this year's spend as one number
+N SpendChart||spending month by month
+N SpendChart|months=12|a year of purchasing costs
+N SpendBySupplier||our biggest vendors
+N SupplierDirectory||vendor contacts
+N SupplierScores||vendor ratings
+N SupplierScores|by=punctuality|who delivers on time
+N ContractList||agreements with suppliers
+N ContractList|ending_within_days=90|contracts up in 90 days
+N QuoteComparison||offers next to each other
+N SavingsTracker||what we haggled off
+N InvoiceMatching||bills that don't fit the order
+R add|OrderTable||purchase orders
+R add|OrderTable||did we ever order those chairs
+R add|OrderTable|status=draft|POs still in draft
+R add|OrderTable|limit=15;status=received|last 15 orders received
+R add|OrderTable|status=cancelled|cancelled ones
+R add|RequestInbox||what does everybody want from me now
+R add|RequestInbox|urgency=urgent|which requests are urgent
+R add|RequestInbox||requests
+R add|RequestInbox||the lab is moaning that i've been ignoring them for a week
+R add|DeliveryTracker||where are my screws
+R add|DeliveryTracker|state=late|what should have been here already
+R add|DeliveryTracker|state=arrived|what turned up at the dock
+R add|DeliveryTracker||line 3 stops on wednesday if the steel isn't in, is it coming?
+R add|DeliveryTracker||deliverys
+R add|SpendTotal||total spend this yr
+R add|SpendTotal||cfo on the phone, how much have we blown through since january
+R add|SpendChart|months=18|spend over 18 months
+R add|SpendChart|style=bar|bar chart monthly purchasing
+R add|SpendChart||are we buying more than we used to
+R add|SpendBySupplier||who gets most of our money
+R add|SpendBySupplier|limit=10|top ten vendors by spend
+R add|SpendBySupplier||what if one of them goes bust, who are we leaning on too much
+R add|SupplierDirectory||who do i call about the packaging
+R add|SupplierDirectory||supplier contacts
+R add|SupplierScores||which ones are rubbish
+R add|SupplierScores|by=quality|supplier quality scores
+R add|SupplierScores|by=price|who is cheap and who isn't
+R add|ContractList||contracts
+R add|ContractList|ending_within_days=30|anything expiring within 30 days
+R add|ContractList||last year the cleaning deal renewed itself because no one noticed
+R add|QuoteComparison||three companies sent me a price for the forklift, which is best
+R add|QuoteComparison||compare offers
+R add|SavingsTracker||has all my haggling paid off
+R add|SavingsTracker||savings vs target
+R add|InvoiceMatching||they billed us for 200 and we got 150
+R add|?||what's left in the warehouse
+R add|?||steel price on the world market
+R add|?||customers' orders
+R add|?||carbon footprint of our suppliers
+R add|?||tenders the city published
+R add|?||my team's holidays
+R add|?||warranty dates for the machines
+R remove|SavingsTracker||savings is just for show, delete
+R remove|QuoteComparison||done choosing, the quotes can go away
+R remove|SpendTotal||i never look at the yearly total
+R remove|SupplierDirectory||all those contacts are in my phone, hide them
+R remove|it||not needed
+R remove|it||would you kindly take this off
+R bigger|DeliveryTracker||warehouse guys can't read what's on its way from the forklift
+R bigger|QuoteComparison||more width for the quotes, five offers don't fit
+R bigger|it||this should be the big one
+R bigger|it||make taller
+R smaller|SpendChart||spending graph less big
+R smaller|ContractList||contracts dominates the page
+R smaller|it||smaller thx
+R smaller|SupplierScores||report card could shrink by half
+R first|RequestInbox||people asking for things, that's my morning, put it first
+R first|InvoiceMatching||bills that don't add up go to the top till they're sorted
+R first|it||above the others with this
+R last|SpendBySupplier||where the money goes can sit at the bottom
+R last|OrderTable||orders last
+R last|it||tuck it in at the end
+R change|SupplierScores|by=punctuality|sort the report card by who's on time
+R change|it|state=late|only late ones in there
+R other|-||order 500 more boxes
+R other|-||how do i get a better price out of them
+R other|-||why is steel so expensive
+R other|-||approve the lab's request
+R other|-||is it better to have one supplier or two
+R other|-||happy new year

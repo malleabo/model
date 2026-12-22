@@ -1,0 +1,115 @@
+# Feature flag management
+W FlagList: All flags with state, owner and age
+T FlagList: Switches
+P FlagList.state: on, off, partial
+P FlagList.environment: production, staging, development
+P FlagList.sort: name, newest, oldest
+W ActiveFlagCount: Number of flags that are on
+P ActiveFlagCount.environment: production, staging, development
+W StaleFlags: Flags nobody changed for a long time
+T StaleFlags: Ready to clean up
+P StaleFlags.days: 30..365
+W RolloutProgress: Share of users who get each new feature
+T RolloutProgress: Rollouts
+W ChangeHistory: Who switched which flag and when
+P ChangeHistory.limit: 10..100
+W ScheduledChanges: Flags set to switch at a later time
+T ScheduledChanges: Coming up
+W ApprovalQueue: Flag changes waiting for a second person
+T ApprovalQueue: Needs a yes
+W ExperimentResults: Results of A/B tests
+T ExperimentResults: Tests
+P ExperimentResults.status: running, finished
+W ErrorsByFlag: Errors seen by users with a flag on
+W UserSegments: Groups of users that flags can target
+T UserSegments: Audiences
+W EvaluationChart: How often flags are checked by the apps
+P EvaluationChart.period: hour, day, week
+N FlagList||the toggles
+N FlagList|state=off|everything switched off
+N FlagList|environment=staging|staging toggles
+N FlagList|sort=oldest|our most ancient flags
+N ActiveFlagCount||how many are switched on
+N StaleFlags||forgotten flags
+N StaleFlags||leftover toggles
+N RolloutProgress||the percentages
+N RolloutProgress||who has the new stuff so far
+N ChangeHistory||the audit trail
+N ScheduledChanges||planned switches
+N ApprovalQueue||changes to sign off
+N ExperimentResults||ab tests
+N ExperimentResults|status=finished|tests that are done
+N ErrorsByFlag||features that break things
+N UserSegments||beta testers and other groups
+N EvaluationChart||flag lookups
+N EvaluationChart|period=hour|checks in the last hour
+R add|FlagList||flags
+R add|FlagList|state=on;environment=production|what is live on prod
+R add|FlagList|state=off|turned off ones
+R add|FlagList||is dark mode switched on or not
+R add|FlagList|sort=newest|newest toggles
+R add|FlagList|environment=development|dev flags
+R add|FlagList|state=partial|only half on
+R add|ActiveFlagCount||how many are on
+R add|ActiveFlagCount|environment=production|number of active flags in production
+R add|ActiveFlagCount||cto wants us under 40 switched on, are we there
+R add|StaleFlags||what can we delete
+R add|StaleFlags|days=180|flags untouched for 180 days
+R add|StaleFlags||the code is full of old ifs that nobody dares to throw away
+R add|StaleFlags||stale
+R add|RolloutProgress||how many people have the new checkout now
+R add|RolloutProgress||rollouts
+R add|RolloutProgress||Support is asking whether everybody already sees the new menu.
+R add|ChangeHistory||who turned that off
+R add|ChangeHistory|limit=25|last 25 changes
+R add|ChangeHistory||something changed around 3 this afternoon and now the site looks different, who was that
+R add|ChangeHistory||history
+R add|ScheduledChanges||what goes live tonight
+R add|ScheduledChanges||scheduled switches
+R add|ScheduledChanges||is anything going to flip by itself while im on holiday
+R add|ApprovalQueue||is someone waiting on me
+R add|ApprovalQueue||pending approvals
+R add|ApprovalQueue||marta says her change is stuck because nobody has ok'd it
+R add|ExperimentResults||did the green button win
+R add|ExperimentResults|status=running|tests still going
+R add|ExperimentResults||a/b results
+R add|ErrorsByFlag||which feature is making everything crash
+R add|ErrorsByFlag||errors per flag
+R add|UserSegments||who are our beta people
+R add|UserSegments||user groups
+R add|EvaluationChart|period=day|flag checks per day
+R add|?||open bugs
+R add|?||server costs
+R add|?||did the build pass
+R add|?||how many new signups yesterday
+R add|?||sprint board
+R add|?||which customers complained about the new checkout
+R add|?||test coverage
+R remove|EvaluationChart||lookups chart away
+R remove|UserSegments||no audiences
+R remove|ExperimentResults||product looks at the tests somewhere else, so i dont want them on here
+R remove|ActiveFlagCount||the number of on flags doesn't help me, drop it
+R remove|it||get that off
+R remove|it||hide that one please it's distracting
+R bigger|FlagList||flag names are super long, the list has to be wider
+R bigger|RolloutProgress||rollouts larger
+R bigger|it||i need this one big for the meeting
+R bigger|ChangeHistory||who did what needs more height
+R smaller|ScheduledChanges||coming up is nearly always empty and still takes a third of the page
+R smaller|StaleFlags||cleanup list smaller
+R smaller|it||compact version of it
+R smaller|ErrorsByFlag||errors by flag, not so big please
+R first|ApprovalQueue||things that need my yes go on top
+R first|ErrorsByFlag||errors first
+R first|it||in first place please
+R last|StaleFlags||cleaning up is for rainy days so that belongs at the bottom
+R last|EvaluationChart||checks graph last
+R last|it||shove it to the end
+R change|FlagList|environment=staging|toggles for staging instead
+R change|EvaluationChart|period=hour|zoom the lookups in to the last hour
+R other|-||turn off the new checkout NOW
+R other|-||how long should a flag live
+R other|-||why do we even use flags
+R other|-||roll it out to 50 percent
+R other|-||approve martas change
+R other|-||its friday, nobody touch anything

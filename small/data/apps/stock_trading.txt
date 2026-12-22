@@ -1,0 +1,116 @@
+# Stock trading and portfolio app
+W PortfolioValue: Current total value of the account
+T PortfolioValue: Net worth
+W PortfolioChart: Account value over time
+P PortfolioChart.range: day, week, month, year, all
+P PortfolioChart.style: line, candles
+W HoldingsTable: Shares currently owned with gain or loss
+T HoldingsTable: Positions
+P HoldingsTable.sort: value, gain, loss, name
+W AllocationPie: Share of the portfolio per sector or country
+P AllocationPie.by: sector, country, currency
+W OrderList: Buy and sell orders and their state
+T OrderList: Orders
+P OrderList.status: all, open, filled, cancelled
+W TradeHistory: Past completed trades with profit per trade
+P TradeHistory.limit: 5..200
+W Watchlist: Shares being followed but not owned, with live price
+T Watchlist: Keeping an eye on
+W MarketMovers: Biggest risers and fallers on the market today
+P MarketMovers.direction: up, down, both
+P MarketMovers.limit: 3..30
+W NewsFeed: News about companies in the portfolio
+W DividendCalendar: Upcoming and past dividend payments
+T DividendCalendar: Payouts
+W CashBalance: Uninvested money available for trading
+T CashBalance: Buying power
+W PriceAlerts: Price levels at which the user wants a warning
+W MarketHours: Which stock exchanges are open now
+N PortfolioValue||what it's all worth
+N PortfolioChart||my performance graph
+N PortfolioChart|range=year|how my account did over the year
+N PortfolioChart|style=candles|candles of my account
+N HoldingsTable||the shares i have
+N HoldingsTable|sort=loss|my worst picks
+N AllocationPie||how spread out i am
+N AllocationPie|by=country|money per country
+N OrderList|status=open|orders that haven't gone through
+N TradeHistory||old trades
+N TradeHistory|limit=20|my last 20 trades
+N Watchlist||stocks i might buy
+N MarketMovers|direction=down|today's losers
+N MarketMovers||what's moving
+N NewsFeed||headlines
+N DividendCalendar||dividend dates
+N CashBalance||money lying around uninvested
+N PriceAlerts||my warnings
+R add|PortfolioValue||what am i worth
+R add|PortfolioValue||just tell me the total, no graph
+R add|PortfolioValue,PortfolioChart||am i rich yet lol
+R add|PortfolioChart|range=month|my account over the past month
+R add|PortfolioChart|range=all|how have i done since the very beginning
+R add|PortfolioChart|range=day|did i lose money today
+R add|PortfolioChart|style=candles;range=week|weekly candles portfolio
+R add|HoldingsTable||what do i own
+R add|HoldingsTable|sort=gain|which of my shares made the most
+R add|HoldingsTable|sort=loss|what is dragging me down
+R add|HoldingsTable||positions
+R add|HoldingsTable||do i still have any nokia or did i dump it
+R add|AllocationPie||too many eggs in one basket?
+R add|AllocationPie|by=sector|how much of it is tech
+R add|AllocationPie|by=currency|the dollar is falling and I would like to know how much I hold in dollars
+R add|OrderList||orders
+R add|OrderList|status=open|is my tesla buy still waiting
+R add|OrderList|status=cancelled|cancelled orders
+R add|OrderList|status=filled|which orders went through
+R add|TradeHistory|limit=50|last 50 trades
+R add|TradeHistory||the accountant needs everything i bought and sold with the profit on each
+R add|TradeHistory||was selling apple a mistake, what did i get for it
+R add|Watchlist||stocks im following
+R add|Watchlist||has that chip maker i was eyeing got any cheaper
+R add|MarketMovers||what's hot today
+R add|MarketMovers|direction=down|everything crashing? what fell the most
+R add|MarketMovers|direction=up;limit=5|top 5 gainers
+R add|NewsFeed||why's everyone on about nvidia, did something happen
+R add|NewsFeed||news on my companies
+R add|DividendCalendar||when do i get paid just for sitting on these
+R add|DividendCalendar||dividends
+R add|CashBalance||can i afford another ten shares
+R add|CashBalance||cash left
+R add|PriceAlerts||at what price did i ask to be warned
+R add|MarketHours||is new york awake yet
+R add|?||bitcoin price
+R add|?||what are other people on here buying
+R add|?||tax i'll owe on my profits
+R add|?||mortgage rates
+R add|?||analyst ratings for my stocks
+R add|?||fees ive paid you this year
+R add|?||oil and gold prices
+R remove|NewsFeed||the headlines make me panic sell, kill them
+R remove|MarketHours||i know when wall street opens thank you, remove
+R remove|MarketMovers||not interested in risers and fallers
+R remove|PortfolioValue||i don't want to see my net worth every time i open this
+R remove|it||delete that from my screen
+R remove|it||nope
+R bigger|PortfolioChart||performance graph is a postage stamp on my monitor
+R bigger|HoldingsTable||positions full width
+R bigger|it||a lot larger plz
+R bigger|Watchlist||cant read the prices in keeping an eye on
+R smaller|AllocationPie||that pie is gigantic
+R smaller|NewsFeed||news takes up half my phone
+R smaller|it||shrink it a touch
+R smaller|DividendCalendar||payouts doesnt need that much space
+R first|CashBalance||buying power on top, i need it before every trade
+R first|Watchlist||the ones i'm following are what i open the app for
+R first|it||move to the front
+R last|TradeHistory||past trades down below
+R last|PriceAlerts||warnings to the bottom i set them once and forget
+R last|it||put this under all the others
+R change|AllocationPie|by=country|split the pie by country instead
+R change|it|range=year|now for the whole year
+R other|-||buy 10 microsoft at market
+R other|-||should i sell now or wait
+R other|-||what is a stop loss
+R other|-||transfer 500 to my bank account
+R other|-||why did the market drop after the fed speech
+R other|-||i hate mondays

@@ -1,0 +1,113 @@
+# Employee expense reports
+W SpendTotal: Total of all expense claims this month
+T SpendTotal: Claimed this month
+W SpendByCategory: Expenses split by category
+P SpendByCategory.style: pie, bar
+P SpendByCategory.period: month, quarter, year
+W SpendByPerson: Employees ranked by how much they claimed
+T SpendByPerson: Who claims what
+P SpendByPerson.limit: 3..50
+W ClaimsTable: Expense claims with amount, date and status
+T ClaimsTable: Claims
+P ClaimsTable.status: all, draft, submitted, approved, rejected, paid
+P ClaimsTable.category: all, travel, meals, hotel, equipment, mileage
+W ApprovalQueue: Claims waiting for a manager to approve
+W MissingReceipts: Claims without a receipt attached
+T MissingReceipts: Proof needed
+W PolicyViolations: Claims that break the spending rules
+T PolicyViolations: Out of policy
+P PolicyViolations.rule: all, over_limit, duplicate, weekend, alcohol
+W BudgetGauge: Spending against budget per department
+W PayoutSchedule: When approved claims are paid back to staff
+T PayoutSchedule: Reimbursements
+W CardTransactions: Purchases made on company credit cards
+P CardTransactions.matched: all, matched, unmatched
+W MileageLog: Business trips by car with distance
+N SpendTotal||the month's expenses in one figure
+N SpendByCategory||what the money goes on
+N SpendByCategory|style=pie|expense pie
+N SpendByPerson||biggest spenders
+N SpendByPerson|limit=5|five most expensive colleagues
+N ClaimsTable||everybody's expenses
+N ClaimsTable|status=rejected|claims that got knocked back
+N ClaimsTable|category=hotel|hotel bills
+N ApprovalQueue||stuff i have to okay
+N MissingReceipts||claims with no slip
+N PolicyViolations||dodgy expenses
+N PolicyViolations|rule=duplicate|things claimed twice
+N BudgetGauge||how much each department has left
+N PayoutSchedule||when people get their money back
+N CardTransactions||company card purchases
+N CardTransactions|matched=unmatched|card payments nobody explained
+N MileageLog||kilometres driven
+N ClaimsTable|category=meals|lunches and dinners
+R add|SpendTotal||total claimed
+R add|SpendTotal||how bad is it this month, one number
+R add|SpendByCategory||where does it all go
+R add|SpendByCategory|style=bar;period=quarter|bar chart of categories for the quarter
+R add|SpendByCategory|period=year|expenses by type over the year
+R add|SpendByCategory||do we spend more on flights or on restaurants
+R add|SpendByPerson||who's living it up on our dime
+R add|SpendByPerson|limit=10|top 10 claimers
+R add|SpendByPerson||expenses per employee
+R add|ClaimsTable||all claims
+R add|ClaimsTable|category=travel|travel claims
+R add|ClaimsTable|status=rejected|my dinner got refused i think
+R add|ClaimsTable|status=draft|did i leave something half finished
+R add|ClaimsTable|category=equipment;status=approved|laptops and gear we said yes to
+R add|ClaimsTable|category=meals|the boss thinks we eat out too much, let me see what people put in for food
+R add|ClaimsTable|status=paid|expenses already paid back
+R add|ApprovalQueue||what needs my signature
+R add|ApprovalQueue||people are nagging me that i'm holding up their money
+R add|ApprovalQueue||waiting for approval
+R add|MissingReceipts||auditor comes on tuesday and he will want paper for every single thing
+R add|MissingReceipts||who forgot to upload the reciept
+R add|MissingReceipts||no receipts
+R add|PolicyViolations||is anybody taking the mickey
+R add|PolicyViolations|rule=alcohol|did someone put beer on expenses again
+R add|PolicyViolations|rule=over_limit|claims above the limit
+R add|PolicyViolations|rule=duplicate|same taxi submitted two times?
+R add|BudgetGauge||has marketing got anything left
+R add|BudgetGauge||budgets by department
+R add|BudgetGauge||can we still send three people to the lisbon conference
+R add|PayoutSchedule||when do i get my money back
+R add|PayoutSchedule||next reimbursement run
+R add|CardTransactions||company card
+R add|CardTransactions|matched=unmatched|card charges without a claim
+R add|MileageLog||how far have the sales guys been driving
+R add|MileageLog||car trips
+R add|?||flight bookings for next month
+R add|?||salaries
+R add|?||which supplier invoices are open
+R add|?||how much co2 our trips produce
+R add|?||exchange rate for swiss francs
+R add|?||remaining holiday days
+R add|?||fleet cars due for service
+R remove|MileageLog||nobody here drives, take the mileage away
+R remove|SpendByPerson||please hide who claims what, it causes gossip
+R remove|CardTransactions||we handed in the cards so that list is pointless
+R remove|SpendTotal||dont want the monthly total
+R remove|it||scrap that one
+R remove|it||hide this please
+R bigger|ApprovalQueue||give the approvals more space, i do forty a day
+R bigger|SpendByCategory||labels on the category chart are unreadable
+R bigger|it||enlarge this
+R bigger|ClaimsTable||claims all the way across
+R smaller|BudgetGauge||budget dials are too tall
+R smaller|PayoutSchedule||reimbursements could be half as big
+R smaller|it||this one's eating my screen
+R smaller|PolicyViolations||make out of policy a bit more modest
+R first|ApprovalQueue||things i must approve should greet me when i log in
+R first|MissingReceipts||proof needed at the top until the audit is over
+R first|it||up there with it, first spot
+R last|SpendByCategory||categories can go down the bottom
+R last|CardTransactions||card purchases after everything else
+R last|it||drop it to the last place
+R change|SpendByCategory|style=pie|i'd rather have the categories as a pie
+R change|ClaimsTable|status=submitted|claims table, only the submitted ones
+R other|-||approve all of Jennys claims
+R other|-||am i allowed to expense a taxi home
+R other|-||why was my hotel rejected
+R other|-||here is my receipt for 23.50 lunch
+R other|-||what's a fair daily meal allowance
+R other|-||remind the sales team to hand in their stuff

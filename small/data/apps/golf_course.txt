@@ -1,0 +1,116 @@
+# Golf course and clubhouse
+W RoundsToday: Number of rounds booked and played today
+T RoundsToday: Rounds today
+W RoundsChart: Rounds played over time
+P RoundsChart.period: week, month, year
+P RoundsChart.players: all, members, visitors
+W TeeSheet: Tee times with names and open slots
+T TeeSheet: Tee times
+P TeeSheet.day: today, tomorrow, weekend
+P TeeSheet.status: all, open, booked
+W NoShowList: Groups that booked and never turned up
+W PaceOfPlay: Where groups are on the course and how long they take
+T PaceOfPlay: Pace on course
+W GreenkeeperTasks: Mowing, watering and repairs by hole
+P GreenkeeperTasks.status: todo, doing, done
+P GreenkeeperTasks.hole: 1..18
+W CartFleet: Golf carts with battery and rental state
+T CartFleet: Carts
+P CartFleet.status: free, out, charging, broken
+W MembershipDues: Members and yearly fees
+P MembershipDues.status: paid, overdue
+W CompetitionBoard: Scores and entries for club competitions
+T CompetitionBoard: Competitions
+W HandicapList: Members with their handicap index
+P HandicapList.limit: 5..50
+W ProShopSales: Money from balls, clubs and clothing
+W LessonBookings: Lessons with the club pro
+T LessonBookings: Lessons
+N RoundsToday||golfers so far
+N RoundsChart||how busy the course has been
+N RoundsChart|players=visitors|green fee trend
+N TeeSheet||the starter's sheet
+N TeeSheet|status=open|gaps to fill
+N TeeSheet|day=tomorrow|who's off tomorrow
+N NoShowList||the ones who didn't bother
+N PaceOfPlay||slow groups
+N GreenkeeperTasks||jobs for the ground staff
+N GreenkeeperTasks|status=done|what the lads have finished
+N CartFleet||buggies
+N CartFleet|status=broken|knackered buggies
+N CartFleet|status=charging|buggies plugged in
+N MembershipDues|status=overdue|members behind with the annual fee
+N CompetitionBoard||the monthly medal
+N HandicapList||everyone's handicap
+N ProShopSales||shop till
+N LessonBookings||people learning with the pro
+R add|TeeSheet|status=open|gentleman on the phone wants to know if we can fit four in
+R add|TeeSheet||tee sheet
+R add|TeeSheet|day=tomorrow|who is first off tomorrow morning
+R add|TeeSheet|day=weekend|weekend times
+R add|TeeSheet|day=today;status=booked|everybody booked on today
+R add|RoundsToday||busy today?
+R add|RoundsToday||rounds today
+R add|RoundsToday,TeeSheet||how many are playing today
+R add|RoundsChart|period=year|was it a good year for golf or did the rain kill it
+R add|RoundsChart|players=visitors|do we still get outsiders playing here, or is it only the members
+R add|RoundsChart|period=month|rounds graph, month
+R add|NoShowList||the 9.20 never came again
+R add|NoShowList||no shows
+R add|NoShowList||which people do i need to start charging a deposit
+R add|PaceOfPlay||people are moaning they waited on every tee
+R add|PaceOfPlay||who's holding everyone up
+R add|PaceOfPlay||where is the group in the yellow trousers now
+R add|GreenkeeperTasks||course maintenance
+R add|GreenkeeperTasks|hole=7|the bunker on 7 is a disgrace is anybody doing something about it
+R add|GreenkeeperTasks|status=todo|what still needs mowing
+R add|CartFleet|status=free|have we a buggy for mrs hollis, her hip is bad
+R add|CartFleet||buggies
+R add|CartFleet|status=broken|any carts out of action
+R add|CartFleet|status=out|which ones havent come back in
+R add|MembershipDues|status=overdue|who is playing on last year's money
+R add|MembershipDues||annual fees
+R add|MembershipDues|status=paid|members all settled
+R add|CompetitionBoard||who won the captains cup
+R add|CompetitionBoard||medal scores
+R add|HandicapList||what does colin play off these days
+R add|HandicapList|limit=20|20 handicaps
+R add|ProShopSales||is anyone buying anything besides tees
+R add|ProShopSales||shop sales
+R add|LessonBookings||has gary got pupils this afternoon
+R add|LessonBookings||lessons
+R add|?||rain radar
+R add|?||restaurant table bookings for sunday lunch
+R add|?||lost property
+R add|?||how much diesel do the mowers use
+R add|?||water level in the irrigation pond
+R add|?||wedding enquiries
+R add|?||driving range ball machine takings
+R remove|ProShopSales||The shop has its own computer, kindly remove its sales from here.
+R remove|HandicapList||handicaps gone pls
+R remove|PaceOfPlay||marshal does the slow play stuff on his ipad i dont need it
+R remove|CompetitionBoard||no more comps til spring, clear that board away
+R remove|it||off
+R remove|it||i didnt want this one
+R bigger|TeeSheet||tee times need the full width
+R bigger|TeeSheet||the starter hasn't got his glasses, times and names should be much larger
+R bigger|it||enlarge that please
+R bigger|CartFleet||bigger buggy list
+R smaller|RoundsChart||why is the rounds graph so enormous, cut it down
+R smaller|MembershipDues||dues smaller
+R smaller|it||that could be half the size
+R smaller|LessonBookings||lessons dont deserve so much of the page
+R first|TeeSheet||i open this thing for tee times and nothing else, so they come first
+R first|GreenkeeperTasks||ground jobs up top
+R first|it||bring that to the front
+R last|NoShowList||no shows at the bottom
+R last|ProShopSales||shop money after everything else
+R last|it||down the page with this
+R change|RoundsChart|players=members|just members on the rounds graph
+R change|TeeSheet|day=tomorrow|move the tee sheet on to tomorrow
+R other|-||why is my slice so bad
+R other|-||book me in for 8.40 sunday
+R other|-||lovely morning isnt it
+R other|-||should we let dogs on the course
+R other|-||send the members a letter about dress code
+R other|-||how do you get rid of moss on a green

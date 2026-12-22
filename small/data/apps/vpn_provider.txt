@@ -1,0 +1,117 @@
+# VPN provider operations
+W OnlineUsers: Number of users connected right now
+T OnlineUsers: Connected now
+W ConnectionsChart: Connected users over time
+P ConnectionsChart.period: day, week, month
+W UsersByCountry: Connected users per country
+T UsersByCountry: Where users are
+P UsersByCountry.style: map, bar
+W ServerTable: Servers with location, state and load
+T ServerTable: Servers
+P ServerTable.state: online, offline, maintenance
+P ServerTable.region: all, europe, america, asia
+W ServerLoad: Busiest servers by load
+P ServerLoad.limit: 3..30
+W BandwidthChart: Data sent through the network over time
+T BandwidthChart: Traffic
+P BandwidthChart.period: day, week, month
+W SpeedTests: Measured speed per location
+T SpeedTests: How fast is it
+W BlockedServices: Websites and streaming services that block our servers
+T BlockedServices: Blocks
+W SubscriptionList: Customers with plan and renewal date
+P SubscriptionList.plan: monthly, yearly, trial
+W AbuseReports: Complaints about misuse of our addresses
+P AbuseReports.status: open, closed
+W AppVersions: Which app versions customers run
+P AppVersions.platform: all, windows, mac, android, ios
+W SupportTickets: Customer questions waiting for an answer
+T SupportTickets: Help requests
+N OnlineUsers||people on right now
+N ConnectionsChart||the connected users graph
+N ConnectionsChart|period=week|a week of connections
+N UsersByCountry||countries they connect from
+N UsersByCountry|style=map|the world map
+N ServerTable||our machines
+N ServerTable|state=offline|dead servers
+N ServerTable|region=asia|boxes in asia
+N ServerLoad||the overworked servers
+N BandwidthChart||gigabytes over time
+N SpeedTests||mbps per city
+N BlockedServices||sites that lock us out
+N SubscriptionList||paying customers
+N SubscriptionList|plan=yearly|people on the annual deal
+N AbuseReports||nasty letters
+N AbuseReports|status=open|abuse cases still open
+N AppVersions||old app installs
+N SupportTickets||the help queue
+R add|OnlineUsers||how many on
+R add|OnlineUsers||users connected at this second
+R add|OnlineUsers||is anybody actually using it at 4 in the morning
+R add|ConnectionsChart||when do people connect the most
+R add|ConnectionsChart|period=month|connected users this month
+R add|ConnectionsChart|period=day|did everyone get kicked off this afternoon or what
+R add|ConnectionsChart||user graph
+R add|UsersByCountry|style=map|map
+R add|UsersByCountry||where are they all connecting from
+R add|UsersByCountry||Heard Turkey banned something again, are we getting more people from there?
+R add|UsersByCountry|style=bar|countries as bars
+R add|ServerTable||server list
+R add|ServerTable|state=offline|whats down
+R add|ServerTable|region=europe|european servers
+R add|ServerTable|state=maintenance;region=america|us boxes being worked on
+R add|ServerTable||did the new one in oslo come up ok
+R add|ServerLoad||which ones are struggling
+R add|ServerLoad|limit=5|5 fullest servers
+R add|ServerLoad||we have money for one more machine, i want to know where it's most crowded
+R add|BandwidthChart||how much data are we pushing
+R add|BandwidthChart|period=week|bandwidth for the week
+R add|BandwidthChart||traffic
+R add|SpeedTests||everybody says london is slow, is it
+R add|SpeedTests||speed per city
+R add|SpeedTests||fastest location
+R add|BlockedServices||does netflix still work with us
+R add|BlockedServices||who's blocking us
+R add|SubscriptionList|plan=trial|people trying it free
+R add|SubscriptionList||a customer says he pays yearly but his renewal is wrong, let me look him up
+R add|SubscriptionList||subscribers
+R add|AbuseReports||has anyone been doing naughty things through our ips
+R add|AbuseReports|status=open|open abuse cases
+R add|AppVersions||who's still on the old version
+R add|AppVersions|platform=android|android app versions
+R add|SupportTickets||what are customers stuck on
+R add|?||monthly revenue
+R add|?||app store rating
+R add|?||what we pay the datacentres
+R add|?||which affiliates bring the most signups
+R add|?||refunds this week
+R add|?||our lawyers' open cases
+R add|?||who from the ops team is on nights
+R remove|AppVersions||app versions out
+R remove|UsersByCountry||for privacy id rather not have the countries on screen
+R remove|BlockedServices||hide blocks
+R remove|SubscriptionList||billing looks after the subscribers, don't need that list
+R remove|it||clear that
+R remove|it||that one's useless to me, take it off
+R bigger|ServerTable||servers list bigger pls we have 200 of them
+R bigger|UsersByCountry||i cant tell belgium from holland on that map
+R bigger|it||double the size
+R bigger|BandwidthChart||widen traffic
+R smaller|OnlineUsers||connected now is just a number, make it little
+R smaller|SupportTickets||help requests smaller
+R smaller|it||can it take up less room
+R smaller|SpeedTests||speed tests are pushing my servers off the page
+R first|ServerLoad||load on top
+R first|AbuseReports||misuse complaints have legal deadlines, i want those before anything else
+R first|it||make that number one on the page
+R last|AppVersions||which app they run, that can be last
+R last|SubscriptionList||customers at the bottom
+R last|it||down it goes
+R change|ConnectionsChart|period=week|connections for a week not a day
+R change|UsersByCountry|style=bar|not a map, bars for the countries
+R other|-||restart the oslo server
+R other|-||is it legal to use a vpn in dubai
+R other|-||why is wireguard faster
+R other|-||refund this customer
+R other|-||should we start keeping logs
+R other|-||nice work on the update

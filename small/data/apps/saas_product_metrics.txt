@@ -1,0 +1,113 @@
+# SaaS product usage and revenue metrics
+W MrrTotal: Current monthly recurring revenue
+T MrrTotal: MRR
+W MrrChart: Monthly recurring revenue over time
+P MrrChart.period: month, quarter, year
+P MrrChart.style: line, bar, area
+W RevenueByPlan: Recurring revenue split by pricing plan
+T RevenueByPlan: Revenue by plan
+W ActiveUsers: Number of people who used the product
+P ActiveUsers.window: today, week, month
+W ActiveUsersChart: Active users per day over time
+T ActiveUsersChart: Usage trend
+P ActiveUsersChart.days: 7..180
+W ChurnedAccounts: Accounts that cancelled, with date and reason
+T ChurnedAccounts: Lost customers
+P ChurnedAccounts.limit: 5..50
+W TrialList: Accounts on a free trial and days left
+P TrialList.status: active, ending, expired
+W SignupFunnel: Drop-off from visit to signup to paid
+T SignupFunnel: Conversion
+W FeatureUsage: How often each product feature is used
+P FeatureUsage.sort: most, least
+W RetentionGrid: Share of each signup month still active later
+W NpsScore: Latest satisfaction survey score and comments
+T NpsScore: How happy are they?
+N MrrTotal||the monthly money number
+N MrrTotal||what comes in every month
+N MrrChart||the revenue curve
+N MrrChart|period=year|twelve months of recurring income
+N MrrChart|style=bar|revenue columns
+N RevenueByPlan||pro vs basic money
+N ActiveUsers||people using it
+N ActiveUsers|window=today|DAU
+N ActiveUsers|window=month|MAU
+N ActiveUsersChart||the daily logins graph
+N ChurnedAccounts||people who left us
+N TrialList||the free ones
+N TrialList|status=ending|trials about to run out
+N SignupFunnel||where people fall off
+N FeatureUsage|sort=least|stuff nobody clicks
+N FeatureUsage||feature popularity
+N RetentionGrid||the cohort triangle
+N NpsScore||survey results
+R add|MrrTotal||mrr
+R add|MrrTotal||how much are we making a month right now
+R add|MrrTotal,MrrChart||are we at 50k yet
+R add|MrrChart||is the money still going up
+R add|MrrChart|period=quarter|recurring revenue, last quarter
+R add|MrrChart|period=year;style=area|filled in chart of the whole year's income for the investor call
+R add|MrrChart|style=bar|revenue as bars
+R add|RevenueByPlan||which tier earns the most
+R add|RevenueByPlan||my cofounder swears the enterprise customers pay for everything, i want to see if that's true
+R add|RevenueByPlan||income per plan
+R add|ActiveUsers|window=today|anybody on today?
+R add|ActiveUsers|window=month|monthly actives
+R add|ActiveUsers|window=week|how many diferent people logged in this week
+R add|ActiveUsersChart||usage graph
+R add|ActiveUsersChart|days=90|daily users for the past 90 days
+R add|ActiveUsersChart||feels like it's gotten quieter since the summer, or am i imagining things
+R add|ActiveUsersChart|days=30|show me 30 days of how many people were on
+R add|ChurnedAccounts||who quit
+R add|ChurnedAccounts|limit=20|the last 20 that cancelled on us
+R add|ChurnedAccounts||Could I please see which companies have stopped their subscription, and what they said about it?
+R add|ChurnedAccounts||someone from acme told me they're gone, did they really cancel
+R add|TrialList||free trials
+R add|TrialList|status=ending|who do i need to call before their two weeks are up
+R add|TrialList|status=expired|ones that tried us and never paid
+R add|TrialList|status=active|who is testing us at this moment
+R add|SignupFunnel||where do we lose them
+R add|SignupFunnel||tons of visitors on the site and hardly anyone buys, i dont get where they vanish
+R add|SignupFunnel||visitor to paid
+R add|FeatureUsage|sort=least|what could we delete without anyone noticing
+R add|FeatureUsage||did anybody even touch the new calendar thing we built
+R add|FeatureUsage|sort=most|most used parts of the app
+R add|RetentionGrid||cohorts
+R add|RetentionGrid||do people who joined in january still use it
+R add|NpsScore||do they like us
+R add|NpsScore||what did people write in the survey
+R add|?||server uptime
+R add|?||how many support tickets are open
+R add|?||what did we spend on google ads last month
+R add|?||runway, like how many months of cash we got
+R add|?||which sales rep closed the most deals
+R add|?||app crashes
+R add|?||what are our competitors charging these days
+R remove|NpsScore||lose the survey thing
+R remove|RetentionGrid||nobody on the team understands that triangle table, take it away
+R remove|FeatureUsage||no feature stats
+R remove|TrialList||we stopped doing free trials in october so that list is pointless now
+R remove|it||hide this
+R remove|it||i never look at that one
+R bigger|MrrChart||revenue graph full width please
+R bigger|SignupFunnel||i can't read the steps in the conversion picture
+R bigger|it||bigger
+R bigger|ChurnedAccounts||give the cancellations more room, the reasons get cut off
+R smaller|MrrTotal||the mrr number doesnt need half my screen
+R smaller|ActiveUsersChart||shrink daily users
+R smaller|it||make it more compact
+R smaller|RevenueByPlan||plan split takes up too much space, half would do
+R first|MrrTotal||monthly revenue is what i check with my coffee, before anything else
+R first|TrialList||trials on top
+R first|it||put it first
+R last|NpsScore||happiness score can go down the bottom
+R last|RetentionGrid||cohorts last, i only need them once a quarter
+R last|it||move that to the end
+R change|MrrChart|period=month|only show this month on the revenue line
+R change|FeatureUsage|sort=least|flip the features so the unpopular ones come first
+R other|-||should we raise the pro price to 49
+R other|-||why did signups tank in march
+R other|-||send the churned ones a discount code
+R other|-||email this to the board
+R other|-||good morning team
+R other|-||how do i get people to stay longer

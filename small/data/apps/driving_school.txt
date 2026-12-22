@@ -1,0 +1,116 @@
+# Driving school
+W LessonPlanner: Driving lessons in a calendar, by instructor
+T LessonPlanner: Lesson calendar
+P LessonPlanner.view: day, week, month
+W LessonList: Lessons with student, instructor and status
+P LessonList.status: booked, done, cancelled, no_show
+P LessonList.limit: 5..50
+W LessonHours: Total hours driven in a period
+T LessonHours: Hours on the road
+P LessonHours.period: week, month, year
+W StudentTable: Students with hours done and progress
+T StudentTable: Learners
+P StudentTable.stage: theory, driving, ready, passed
+P StudentTable.sort: name, hours, start_date
+W PassRate: Percentage of students who pass the driving test
+P PassRate.attempt: first, any
+W ExamDates: Upcoming driving tests per student
+T ExamDates: Test dates
+W TheoryScores: Results of theory practice tests
+W UnpaidLessons: Students with lessons they haven't paid for
+P UnpaidLessons.limit: 3..25
+W PackageSales: Lesson packages sold
+T PackageSales: Packages
+P PackageSales.size: 5, 10, 20
+W CarStatus: Cars with mileage, fuel and next service
+T CarStatus: Fleet
+P CarStatus.gearbox: manual, automatic
+W InstructorRatings: Average student rating per instructor
+N LessonPlanner||the lesson diary
+N LessonPlanner|view=week|this week's timetable
+N LessonList|status=no_show|students who didn't turn up
+N LessonList|status=cancelled|dropped lessons
+N LessonHours||driving time
+N LessonHours|period=year|hours driven this year
+N StudentTable||our pupils
+N StudentTable|stage=ready|people ready for their test
+N StudentTable|stage=theory|the ones still on theory
+N PassRate||success rate
+N PassRate|attempt=first|first time passes
+N ExamDates||who has a test soon
+N TheoryScores||mock exam marks
+N UnpaidLessons||learners in debt
+N PackageSales|size=10|ten lesson bundles
+N CarStatus||the cars
+N CarStatus|gearbox=automatic|automatics
+N InstructorRatings||teacher scores
+R add|LessonPlanner||schedule
+R add|LessonPlanner|view=day|where am i supposed to be today
+R add|LessonPlanner||mum on the phone wants a slot after school, is there anything
+R add|LessonPlanner|view=month|month view of all lessons
+R add|LessonList|status=no_show|sat outside a kids house for 40 minutes AGAIN
+R add|LessonList|status=cancelled|cancelations
+R add|LessonList|limit=15|next 15 lessons in a list
+R add|LessonList||which lessons did ahmed have with us
+R add|LessonHours||how much have we driven
+R add|LessonHours|period=month|total hours this month
+R add|LessonHours|period=week|I'm knackered, feels like I did sixty hours this week
+R add|StudentTable||how is Sofie getting on
+R add|StudentTable|stage=ready|who can we put forward for the test
+R add|StudentTable|sort=hours|students by most hours
+R add|StudentTable|stage=passed|everyone who got their licence with us
+R add|StudentTable|sort=start_date|some of these kids have been with us forever, who started first
+R add|PassRate||are we any good
+R add|PassRate|attempt=first|percentage that pass first go
+R add|PassRate||the other school in town claims 80 percent
+R add|ExamDates||test dates
+R add|ExamDates||when is Lucas up in front of the examiner
+R add|ExamDates||anybody nervous this week, i mean got their exam
+R add|TheoryScores||theory results please
+R add|TheoryScores||they all think they know the road signs and then they dont
+R add|UnpaidLessons||who hasn't paid
+R add|UnpaidLessons|limit=10|10 biggest debts from students
+R add|UnpaidLessons||i am not a charity, some of them have six lessons open
+R add|PackageSales|size=20|how many bought the 20 pack
+R add|PackageSales||are the bundles even selling
+R add|CarStatus||the yaris is making that noise again, when was it last in the garage
+R add|CarStatus|gearbox=automatic|show automatic cars
+R add|CarStatus||mileage on the fleet
+R add|InstructorRatings||do the students like Karin
+R add|InstructorRatings||somebody told me one of our guys shouts at people
+R add|InstructorRatings||instructor stars
+R add|?||speeding tickets from the lessons
+R add|?||petrol receipts
+R add|?||waiting list at the test centre
+R add|?||eye test certificates
+R add|?||google reviews
+R add|?||what did we spend on ads
+R add|?||a live view of where each car is now
+R remove|TheoryScores||theory is done in an app now so drop those scores
+R remove|InstructorRatings||karin gets upset by the ratings, please hide
+R remove|PackageSales||we stopped packages
+R remove|LessonHours||hours thing is useless to me
+R remove|it||hide it
+R remove|it||why is this even here, delete
+R bigger|LessonPlanner||can't see a thing on the lesson calendar on this laptop
+R bigger|StudentTable||widen learners
+R bigger|it||need more space for this
+R bigger|ExamDates||the exam list is squashed, i cant see the names
+R smaller|PassRate||pass percentage smaller pls its one number
+R smaller|CarStatus||cars take up a lot of room
+R smaller|it||shrink
+R smaller|UnpaidLessons||unpaid lessons doesnt have to be so huge when a student sits next to me
+R first|LessonPlanner||the timetable is what i check before i even have coffee, start with that
+R first|ExamDates||tests on top
+R first|it||bring that all the way up
+R last|PackageSales||bundles down at the end
+R last|InstructorRatings||ratings below the rest
+R last|it||to the bottom with it
+R change|LessonPlanner|view=week|show a week on the calendar, one day is not enough
+R change|it|sort=name|alphabetical by name please
+R other|-||how do i teach someone who is scared of roundabouts
+R other|-||move sofies lesson to 4pm
+R other|-||why do so many fail on parallel parking
+R other|-||remind everybody to bring their permit
+R other|-||can i raise the hourly price to 60
+R other|-||ok thx bye

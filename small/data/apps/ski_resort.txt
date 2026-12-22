@@ -1,0 +1,114 @@
+# Ski resort operations
+W SnowDepth: Current snow depth at base and summit
+T SnowDepth: Snow depth
+P SnowDepth.place: base, summit
+W SnowfallChart: Fresh snow per day
+P SnowfallChart.period: week, month, season
+W SnowForecast: Expected snow, wind and temperature
+T SnowForecast: Forecast
+P SnowForecast.days: 1..10
+W SlopeStatus: Runs with open or closed state and grooming
+T SlopeStatus: Runs
+P SlopeStatus.status: all, open, closed, groomed
+P SlopeStatus.level: green, blue, red, black
+W LiftStatus: Lifts running, stopped or on hold
+P LiftStatus.status: running, stopped, wind_hold
+W LiftQueues: Waiting time at each lift
+T LiftQueues: Queue times
+W PassSales: Ski passes sold by type
+P PassSales.type: day, week, season
+W RentalStock: Skis, boots and boards in and out
+T RentalStock: Rental gear
+P RentalStock.item: skis, boots, boards, helmets
+W SkiSchool: Instructors with their lessons and groups
+W PatrolReports: Accidents and rescues on the mountain
+T PatrolReports: Patrol log
+W AvalancheRisk: Danger level by area
+N SnowDepth||how much we've got lying
+N SnowDepth|place=summit|depth up top
+N SnowfallChart||how much came down each day
+N SnowfallChart|period=season|the winter so far in snow
+N SnowForecast||what's coming
+N SlopeStatus||pistes
+N SlopeStatus|status=groomed|freshly bashed runs
+N SlopeStatus|level=black|the scary runs
+N LiftStatus||chairs and gondolas
+N LiftStatus|status=wind_hold|lifts stuck because of wind
+N LiftQueues||lines at the bottom
+N PassSales||ticket window sales
+N PassSales|type=season|season pass people
+N RentalStock||hire shop kit
+N RentalStock|item=boots|boots we have left
+N SkiSchool||lessons
+N PatrolReports||injuries on the hill
+N AvalancheRisk||slide danger
+R add|SnowDepth||is there enough to open at all
+R add|SnowDepth|place=base|how thick is it down in the village
+R add|SnowDepth||cm of snow
+R add|SnowfallChart||did it snow much overnight compared to the other days
+R add|SnowfallChart|period=season|this winter feels poor, show me snow by day since we opened
+R add|SnowfallChart||fresh snow
+R add|SnowForecast||will it snow
+R add|SnowForecast|days=5|next 5 days
+R add|SnowForecast||cannons on tonight or is mother nature going to do it for free
+R add|SnowDepth,SnowfallChart||how's the snow
+R add|SlopeStatus|status=open|what can guests ski today
+R add|SlopeStatus|status=closed|shut runs
+R add|SlopeStatus|level=green|a family with a 4 year old is asking where they can go
+R add|SlopeStatus|status=groomed|which ones did the machines do last night
+R add|SlopeStatus|level=black|black runs
+R add|LiftStatus||why is nobody moving on the north side
+R add|LiftStatus|status=stopped|any lifts down?
+R add|LiftStatus||lifts
+R add|LiftStatus|status=wind_hold|what have we paused for the wind
+R add|LiftQueues||how long are people standing about
+R add|LiftQueues||queues
+R add|LiftQueues||guests complaining they froze for 40 min at the gondola
+R add|PassSales||is anyone buying
+R add|PassSales|type=day|day tickets
+R add|PassSales|type=season|how many locals got the whole winter pass
+R add|RentalStock||rental
+R add|RentalStock|item=helmets|school group of 60 arriving and every one needs something on their head
+R add|RentalStock|item=boards|snowboards left
+R add|SkiSchool||is there a teacher free at 2 who speaks dutch
+R add|SkiSchool||instructors
+R add|PatrolReports||i heard the helicopter, what happened
+R add|PatrolReports||accidents
+R add|PatrolReports||did someone break a leg again on the park
+R add|AvalancheRisk||can we let people off piste today or is it going to come down on them
+R add|AvalancheRisk||avalanche level
+R add|?||hotel rooms still empty
+R add|?||is the road up here open
+R add|?||hot chocolate sales at the mid station
+R add|?||fuel left for the groomers
+R add|?||webcams
+R add|?||lost kids
+R add|?||parking spaces
+R remove|RentalStock||hire shop kit isnt my department
+R remove|SkiSchool||lose the ski school
+R remove|PassSales||dont show pass sales on the screen in the lobby
+R remove|SnowfallChart||the daily snow graph just makes me sad this year
+R remove|it||rid of it
+R remove|it||can you take this one away for me
+R bigger|SlopeStatus||runs list bigger, people read it from the ticket line
+R bigger|LiftStatus||let me see all the lifts without scrolling
+R bigger|it||blow that up
+R bigger|AvalancheRisk||danger level must be very big
+R smaller|SnowForecast||the forecast fills the whole monitor
+R smaller|LiftQueues||queue times a bit smaller
+R smaller|it||too large for me this
+R smaller|PatrolReports||patrol log less tall
+R first|AvalancheRisk||nothing goes above slide danger, ever
+R first|SnowDepth||snow at the top cos thats all anyone asks about
+R first|it||that one needs to be up first
+R last|PassSales||passes down the bottom
+R last|RentalStock||gear is the last thing on my mind in the morning so put it there
+R last|it||tuck it at the end
+R change|SnowForecast|days=3|forecast only 3 days ahead
+R change|it|place=summit|top of the mountain instead of base on that
+R other|-||why does wet snow stick to the skis
+R other|-||close run 12
+R other|-||what wax for minus 10
+R other|-||call the helicopter
+R other|-||should we open a week later next year
+R other|-||brrr

@@ -1,0 +1,115 @@
+# Jewelry shop and goldsmith workshop
+W PieceRegister: Every piece in the shop with metal, stone and price tag
+P PieceRegister.metal: all, gold, silver, platinum
+P PieceRegister.kind: all, rings, necklaces, earrings, bracelets, watches
+T PieceRegister: Our pieces
+W TrayCount: Number of pieces per display tray at opening and closing
+T TrayCount: Tray check
+W SafeValue: Insured value of everything in the safe
+W SoldPieces: Pieces sold with the price paid
+P SoldPieces.period: week, month, year
+P SoldPieces.limit: 5..50
+T SoldPieces: Gone to a new home
+W CommissionJobs: Custom pieces being made in the workshop
+P CommissionJobs.stage: sketch, casting, setting, polishing, ready
+T CommissionJobs: Made to order
+W RepairTickets: Customer jewelry in for repair, resizing or cleaning
+P RepairTickets.state: waiting, in progress, ready
+P RepairTickets.sort: due date, name
+T RepairTickets: Repairs
+W GoldPrice: Live price of gold and silver per gram
+P GoldPrice.period: now, week, year
+W ScrapGold: Old gold bought in from the public
+W Anniversaries: Clients with a wedding anniversary or birthday soon
+P Anniversaries.days: 7..90
+W LayawayPlans: Pieces being paid off in parts
+T LayawayPlans: Paying in parts
+W Appointments: Private viewings booked with clients
+N PieceRegister|kind=rings|all our rings
+N PieceRegister|metal=silver|the silver things
+N PieceRegister||what's in the cabinets
+N TrayCount||evening count of the trays
+N SafeValue||worth of the safe
+N SoldPieces||pieces that went
+N SoldPieces|period=year|sold over the year
+N CommissionJobs||bespoke work
+N CommissionJobs|stage=casting|pieces being cast
+N RepairTickets||broken clasps and resizes
+N RepairTickets|state=ready|fixed and waiting for the owner
+N GoldPrice||what gold is doing
+N GoldPrice|period=year|gold over a year
+N ScrapGold||grandma's old chains we bought
+N Anniversaries||special dates of clients
+N Anniversaries|days=14|birthdays in the next two weeks
+N LayawayPlans||installments
+N Appointments||private viewings
+R add|PieceRegister|metal=platinum|platinum
+R add|PieceRegister|kind=earrings|have we something in pearl for the ears
+R add|PieceRegister|kind=rings;metal=gold|young man, nervous, wants a gold ring, what can i lay out
+R add|PieceRegister||where is the sapphire pendant that was in the window
+R add|PieceRegister|kind=watches|watches we carry
+R add|TrayCount||one is missing from tray six i think
+R add|TrayCount||did everything go back in last night
+R add|TrayCount||count per tray
+R add|SafeValue||if we got robbed tonight how much would that be
+R add|SafeValue||insurer needs the sum of all we keep locked away
+R add|SoldPieces|period=month|what did we sell this month
+R add|SoldPieces|limit=10|the ten latest sales
+R add|SoldPieces||has the big emerald found a buyer
+R add|SoldPieces||feels like nobody has bought anything since the new year
+R add|CommissionJobs||how far is the bench with the hoffmann wedding bands
+R add|CommissionJobs|stage=setting|waiting for stones to be set
+R add|CommissionJobs||custom pieces
+R add|CommissionJobs|stage=ready|made to order and finished
+R add|RepairTickets|state=ready|who can come pick up their mended necklace
+R add|RepairTickets||a lady is crying at the counter about her mother's ring, we had it in for resizing
+R add|RepairTickets|sort=due date|repairs, most urgent first
+R add|RepairTickets|state=waiting|not started yet repairs
+R add|GoldPrice|period=now|gold today
+R add|GoldPrice||is this a good moment to melt
+R add|GoldPrice|period=week|how did the gram price move this week
+R add|ScrapGold||what did we buy in over the counter
+R add|ScrapGold||old broken chains people sold us
+R add|ScrapGold||police want to know who brought in a signet ring last tuesday
+R add|Anniversaries||whose husband do i need to remind
+R add|Anniversaries|days=30|client birthdays coming 30 days
+R add|LayawayPlans||who is still paying off a piece
+R add|LayawayPlans||he puts fifty down every month, how much is left
+R add|Appointments||anybody coming to see diamonds this afternoon
+R add|Appointments||viewings
+R add|Appointments||do i need to chill the champagne
+R add|?||diamond certificates scanned
+R add|?||window cleaning schedule
+R add|?||alarm log from last night
+R add|?||what engraving fonts do we have
+R add|?||how did the magazine ad do
+R add|?||ear piercings done
+R add|?||goldsmith apprentices and their exams
+R remove|SafeValue||the safe amount must not be on this screen, clients can look over
+R remove|GoldPrice||gold rate makes me nervous, off with it
+R remove|ScrapGold||we no longer buy old gold
+R remove|Anniversaries||i keep client dates in my little book so i can do without
+R remove|it||would you kindly remove this
+R remove|it||not needed
+R bigger|RepairTickets||repairs is so small i need my loupe
+R bigger|PieceRegister||let our pieces have the full width
+R bigger|Appointments||viewings larger please
+R bigger|it||this should be twice as big
+R smaller|SoldPieces||the sold list is pushing everything else away
+R smaller|TrayCount||tray check a little smaller if possible
+R smaller|LayawayPlans||installments don't need this much room
+R smaller|it||narrower
+R first|TrayCount||at eight sharp i count trays, please start with that
+R first|CommissionJobs||bespoke orders to the top
+R first|it||let this be the first
+R last|ScrapGold||bought gold at the bottom of the page
+R last|SafeValue||move safe worth down to the end
+R last|it||that one may go last
+R change|GoldPrice|period=year|let the gold price show the whole year
+R change|RepairTickets|sort=name|repairs by customer name please, not date
+R other|-||how do i clean tarnished silver
+R other|-||let ms. hoffmann know her rings are ready
+R other|-||are lab diamonds the future
+R other|-||why is platinum cheaper than gold these days
+R other|-||make an appointment for mr. ricci friday at 3
+R other|-||thank you, that will be all

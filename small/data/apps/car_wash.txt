@@ -1,0 +1,116 @@
+# Car wash
+W CarsToday: Number of cars washed today
+T CarsToday: Cars washed
+W WashChart: Washes over time
+P WashChart.period: day, week, month, year
+P WashChart.style: line, bar
+W WashLog: Every wash with time, plate and program
+T WashLog: Wash history
+P WashLog.program: basic, foam, premium
+P WashLog.limit: 10..100
+W QueueLength: Cars waiting in line right now
+W ProgramShare: Share of each wash program in the total
+P ProgramShare.style: pie, bar
+W MemberPlans: Customers on an unlimited monthly plan
+T MemberPlans: Unlimited club
+P MemberPlans.status: active, paused, cancelled
+W RevenueToday: Money taken today
+W MachineStatus: State of brushes, dryers and pumps
+T MachineStatus: Equipment
+P MachineStatus.state: running, warning, stopped
+W ChemicalLevels: Soap, wax and foam left in the tanks
+T ChemicalLevels: Tanks
+W WaterUse: Water used and recycled
+P WaterUse.period: day, week, month
+W DamageClaims: Customers who report damage to their car
+T DamageClaims: Claims
+P DamageClaims.status: open, settled, rejected
+W VacuumBays: Coins and usage of the self-service vacuums
+N CarsToday||car count
+N WashChart||washes graph
+N WashChart|period=year|the whole year of washes
+N WashLog||cars that came through
+N WashLog|program=premium|everyone who took the expensive wash
+N QueueLength||the line outside
+N ProgramShare||which wash people pick
+N ProgramShare|style=pie|pie of the programs
+N MemberPlans||subscribers
+N MemberPlans|status=cancelled|people who quit the unlimited deal
+N RevenueToday||today's money
+N MachineStatus||the machines
+N MachineStatus|state=stopped|broken down kit
+N ChemicalLevels||soap and wax
+N WaterUse||water meter
+N DamageClaims||scratched cars
+N DamageClaims|status=open|claims nobody dealt with yet
+N VacuumBays||hoovers
+R add|CarsToday||how many cars today
+R add|CarsToday||did we beat yesterday yet, i think were over a hundred
+R add|WashChart|period=week|washes this week
+R add|WashChart||is it always dead when it rains
+R add|WashChart|period=month;style=bar|bar chart with the month
+R add|WashChart|period=year|winter vs summer over the year
+R add|WashLog||guy says he was here at 3 and never got his dryer
+R add|WashLog|limit=50|last 50 cars
+R add|WashLog|program=foam|foam washes list
+R add|WashLog||look up a plate
+R add|QueueLength||is there a line
+R add|QueueLength||people are honking out there, what's going on
+R add|QueueLength||cars waiting
+R add|ProgramShare||does anyone even buy premium
+R add|ProgramShare|style=pie|pie chart of wash types
+R add|ProgramShare||basic vs foam vs premium
+R add|MemberPlans||unlimited members
+R add|MemberPlans|status=cancelled|who dropped the monthly thing
+R add|MemberPlans||this white bmw comes twice a day and i swear he's not paying
+R add|MemberPlans|status=paused|paused plans
+R add|RevenueToday||whats in the till
+R add|RevenueToday||can i afford to close early today
+R add|MachineStatus||the left brush sounds like its dying
+R add|MachineStatus|state=stopped|whats not working
+R add|MachineStatus|state=warning|any warnings on the machines
+R add|MachineStatus||equipment
+R add|ChemicalLevels||customers say the cars come out with no shine
+R add|ChemicalLevels||do i need to order soap
+R add|WaterUse|period=month|water used this month
+R add|WaterUse||council is asking how much we recycle
+R add|DamageClaims||that lady with the mirror is back
+R add|DamageClaims|status=open|open damage claims
+R add|DamageClaims||how often do we wreck someones paint
+R add|VacuumBays||is it worth keeping the vacuums
+R add|VacuumBays||coins from the hoovers
+R add|?||weather forecast
+R add|?||electricity costs
+R add|?||camera at the entrance
+R add|?||who is on shift
+R add|?||air fresheners sold
+R add|?||fleet contracts with the taxi company
+R add|?||what the wash down the road charges
+R remove|VacuumBays||we took the vacuums out last month so
+R remove|WaterUse||water thing is no use to me take it off
+R remove|ProgramShare||i dont understand the pie, away with it
+R remove|DamageClaims||claims go through my lawyer now, hide them
+R remove|it||kill it
+R remove|it||take that off my screen please
+R bigger|QueueLength||make the line counter big enough to see from the booth
+R bigger|WashLog||wash history is too cramped, plates get cut
+R bigger|it||stretch that out
+R bigger|MachineStatus||i got fat fingers and bad eyes, equipment box larger
+R smaller|WashChart||graph of washes doesnt need the entire screen
+R smaller|MemberPlans||trim down the subscribers box
+R smaller|it||way too big this
+R smaller|RevenueToday||shrink todays money so the boys dont stare at it
+R first|MachineStatus||if something breaks i wanna know right away, machines at the top
+R first|CarsToday||start with the car count
+R first|it||put this in front of the others
+R last|ChemicalLevels||tanks to the end
+R last|WashLog||push the list of cars down
+R last|it||low priority that, bottom
+R change|ProgramShare|style=bar|programs as bars instead of a pie
+R change|WashChart|period=year|the washes graph over a year not a month
+R other|-||how do i get tree sap off a car
+R other|-||refund the last customer
+R other|-||shut down bay 2
+R other|-||why is everybody coming on sunday
+R other|-||should we open earlier
+R other|-||lol ok

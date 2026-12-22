@@ -1,0 +1,116 @@
+# Railway track and train maintenance
+W OpenDefects: Number of unrepaired track defects
+T OpenDefects: Open faults
+W DefectList: Track defects with location, severity and age
+T DefectList: Track faults
+P DefectList.severity: all, minor, serious, critical
+P DefectList.limit: 5..40
+W DefectMap: Map of the line with track defects marked
+P DefectMap.severity: all, minor, serious, critical
+W DefectTrend: Chart of track defects found and fixed over time
+T DefectTrend: Faults found vs fixed
+P DefectTrend.period: month, quarter, year
+W SpeedLimits: Temporary speed restrictions currently in force
+T SpeedLimits: Slow zones
+W TrackClosures: Planned track closures for work
+P TrackClosures.range: tonight, week, month
+W CrewRoster: Maintenance crews with their shift and work site
+P CrewRoster.shift: all, day, night
+W TrainRepairs: Trains in the workshop and their repair progress
+T TrainRepairs: Workshop
+P TrainRepairs.status: waiting, in repair, ready
+W InspectionsDue: Track sections and bridges due for inspection
+P InspectionsDue.days: 7..90
+W SpareParts: Stock of rails, sleepers and spare parts
+P SpareParts.level: all, low, out
+W SignalFailures: Log of signal and switch failures
+T SignalFailures: Signals
+W RailTemperature: Rail temperature by measuring point
+N OpenDefects||the fault count
+N DefectList|severity=critical|the really dangerous ones
+N DefectList||list of broken bits of track
+N DefectMap||where the bad spots are
+N DefectMap||pins along the line
+N DefectTrend||are we keeping up with repairs
+N DefectTrend|period=year|a year of faults
+N SpeedLimits||places trains have to crawl
+N TrackClosures||possessions
+N TrackClosures|range=tonight|what's shut tonight
+N CrewRoster|shift=night|the night gang
+N CrewRoster||who's out on the track
+N TrainRepairs||units in the shed
+N TrainRepairs|status=ready|trains we can hand back
+N InspectionsDue||checks coming up
+N SpareParts|level=low|parts running out
+N SignalFailures||points and signal trouble
+N RailTemperature||hot rails
+R add|OpenDefects||how many faults total
+R add|OpenDefects||fault count
+R add|OpenDefects||the ministry asks for one number, how many things are still not repaired on the track
+R add|DefectList,DefectMap||what's broken
+R add|DefectList|severity=critical|show only the critical defects
+R add|DefectList|limit=10|10 track faults
+R add|DefectList||a driver said there was a nasty bump near Holmby, do we have that written down
+R add|DefectList||has nobody fixed the crack at km 41 yet?
+R add|DefectMap,DefectList||where on the line is it worst
+R add|DefectMap|severity=serious|serious ones on a map
+R add|DefectMap||I'm driving out with the van and want to do the faults that are close to each other
+R add|DefectTrend||are we falling behind
+R add|DefectTrend|period=year|found and fixed, last twelve months
+R add|DefectTrend||feels like we fix one and two more pop up, is that true or am I just tired
+R add|SpeedLimits||slow orders
+R add|SpeedLimits||why does the 7:15 lose four minutes before the tunnel, is there a go slow there
+R add|SpeedLimits||where must trains brake
+R add|TrackClosures|range=tonight|are we getting the track tonight
+R add|TrackClosures|range=month|closures this month
+R add|TrackClosures||which weekend can't trains run
+R add|CrewRoster||who can I send to a fallen tree
+R add|CrewRoster|shift=night|nightshift crews
+R add|CrewRoster||is Petersens team out today or did they swap again
+R add|TrainRepairs||workshop
+R add|TrainRepairs|status=ready|which trains can go back into service
+R add|TrainRepairs||operations keeps ringing me asking when they get unit 214 back
+R add|TrainRepairs|status=waiting|trains nobody started on
+R add|InspectionsDue||bridge checks
+R add|InspectionsDue|days=30|inspections in the next 30 days
+R add|InspectionsDue||the auditor comes in March and I'd hate for him to find something we forgot to look at
+R add|SpareParts||have we got enough sleepers for the weekend job
+R add|SpareParts|level=out|parts at zero
+R add|SignalFailures||signals acting up again?
+R add|SignalFailures||switch falures
+R add|RailTemperature||it's 35 degrees out, will the track buckle
+R add|?||passenger complaints
+R add|?||leaves on the line forecast
+R add|?||how late were the trains today
+R add|?||diesel use of the work vehicles
+R add|?||who has an expired safety certificate
+R add|?||what have we spent on contractors so far
+R add|?||live position of every train
+R remove|RailTemperature||it's december, rail heat can go
+R remove|SignalFailures||signals belong to another department, take them out
+R remove|SpareParts||no more parts stock here
+R remove|OpenDefects||the fault number only makes people nervous, drop it
+R remove|it||hide this
+R remove|it||nobody uses that so off it goes
+R bigger|DefectMap||i can't tell the stations apart on that little map
+R bigger|CrewRoster||roster needs more room
+R bigger|it||enlarge
+R bigger|DefectTrend||stretch the found vs fixed chart
+R smaller|TrainRepairs||workshop table is eating my screen
+R smaller|it||that could be half the size honestly
+R smaller|SpeedLimits||slow zones more compact
+R smaller|InspectionsDue||make inspections narrow, i only read the dates
+R first|TrackClosures||closures is the first thing i need when the phone starts
+R first|DefectList||faults list on top please
+R first|it||up it goes, right to the start
+R last|SpareParts||spare parts last
+R last|it||this one below the others
+R last|DefectTrend||the chart with faults over time is nice but only for meetings, bottom is fine
+R change|DefectList|severity=serious|narrow the faults down to serious
+R change|InspectionsDue|days=60|look 60 days ahead for inspections instead
+R other|-||order forty sleepers from the usual place
+R other|-||why do welds crack more in winter
+R other|-||hello is this working
+R other|-||send crew two to the level crossing
+R other|-||should we grind the rails ourselves or hire someone
+R other|-||print the closures for the noticeboard

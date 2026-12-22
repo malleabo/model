@@ -1,0 +1,116 @@
+# Moving company
+W MovePlanner: Moves per day with crew and truck
+T MovePlanner: Planning
+P MovePlanner.view: day, week, month
+W MoveList: Moves with customer, from, to and status
+T MoveList: Moves
+P MoveList.status: planned, loading, on_road, finished, cancelled
+P MoveList.limit: 5..50
+W MovesTotal: Number of moves in a period
+P MovesTotal.period: week, month, year
+W TruckMap: Live position of the trucks
+T TruckMap: Trucks on the road
+W TruckTable: Trucks with size, mileage and inspection date
+P TruckTable.size: small, medium, large
+W CrewRoster: Movers and their shifts
+T CrewRoster: Crew
+P CrewRoster.shift: early, late, off
+W DamageReports: Things broken or scratched during a move
+T DamageReports: Damage
+P DamageReports.status: reported, insurance, settled
+W QuoteRequests: Customers waiting for a price
+T QuoteRequests: Price requests
+W UnpaidMoves: Finished moves that haven't been paid
+P UnpaidMoves.limit: 3..30
+W BoxStock: Boxes, tape and blankets in the warehouse
+W FuelCosts: Fuel spending over time
+P FuelCosts.style: line, bar
+W ReviewScores: Customer ratings after a move
+N MovePlanner||the planning board
+N MovePlanner|view=week|moves for the week
+N MoveList||the jobs
+N MoveList|status=on_road|moves driving right now
+N MoveList|status=cancelled|customers who called it off
+N MovesTotal||how many moves we did
+N TruckMap||live truck locations
+N TruckTable||our trucks
+N TruckTable|size=large|the big lorries
+N CrewRoster||the guys
+N CrewRoster|shift=early|morning crew
+N DamageReports||broken furniture
+N DamageReports|status=insurance|cases with the insurer
+N QuoteRequests||people wanting a price
+N UnpaidMoves||customers who still owe for a move
+N BoxStock||packing materials
+N FuelCosts||diesel
+N ReviewScores||what customers think of us
+R add|MovePlanner||do we have a truck and people left for the 14th
+R add|MovePlanner|view=week|plan for this week
+R add|MovePlanner|view=month|the whole month planning, end of month is always crazy
+R add|MovePlanner||planing
+R add|MoveList|status=loading|who is loading now
+R add|MoveList||where was the Petrov family moving to
+R add|MoveList|limit=25|25 moves in a list
+R add|MoveList|status=cancelled|cancelled moves
+R add|MoveList|status=finished|moves that are done
+R add|MovesTotal|period=year|number of moves this year
+R add|MovesTotal|period=week|was this week more than normal or are the boys just moaning
+R add|TruckMap||customer is sitting on her floor waiting, how far away are they
+R add|TruckMap||trucks live
+R add|TruckMap||nobody picks up the phone in truck 3
+R add|TruckTable||inspection dates of the trucks
+R add|TruckTable|size=small|small vans
+R add|TruckTable||police stopped us because the sticker was old
+R add|CrewRoster||who can carry a piano tomorrow, i need four strong ones
+R add|CrewRoster|shift=off|whos off
+R add|CrewRoster||crew list
+R add|CrewRoster|shift=late|late shift people
+R add|DamageReports||they dropped a tv again didnt they
+R add|DamageReports|status=reported|newly reported damage
+R add|DamageReports||the lady with the antique mirror wants 900 euro
+R add|QuoteRequests||who's still waiting to hear what it costs
+R add|QuoteRequests||price requests
+R add|QuoteRequests||i promised to call someone back about a 3 room flat, cant remember who
+R add|UnpaidMoves||moved their whole house and then nothing on the bank account
+R add|UnpaidMoves|limit=10|10 unpaid moves
+R add|BoxStock||are we good for blankets
+R add|BoxStock||boxes left
+R add|FuelCosts||the trucks drink money
+R add|FuelCosts|style=bar|diesel costs in bars
+R add|ReviewScores||were people happy
+R add|ReviewScores||ratings
+R add|?||storage units we rent out
+R add|?||traffic jams on the A2
+R add|?||parking permits from the city
+R add|?||job applications
+R add|?||how heavy is each load
+R add|?||tachograph data
+R add|?||the lunch order for the crew
+R remove|FuelCosts||diesel graph no thanks
+R remove|TruckTable||i have the map, i dont need the table with trucks as well
+R remove|ReviewScores||ratings are fake anyway get them out of here
+R remove|BoxStock||warehouse guy counts the boxes, not me. take away
+R remove|it||throw it out
+R remove|it||do i really need this? no. remove
+R bigger|TruckMap||make the live map large so dispatch can see it from every desk
+R bigger|MovePlanner||planning board across the full screen
+R bigger|it||too small for my eyes
+R bigger|CrewRoster||crew wider, i only see first names
+R smaller|DamageReports||damage list down a size
+R smaller|MovesTotal||the total of moves is giant for no reason
+R smaller|it||can that be tighter
+R smaller|QuoteRequests||price requests cover up the whole phone
+R first|CrewRoster||at 6 in the morning i just want to know who's working, put it top
+R first|UnpaidMoves||who owes us goes above all
+R first|it||make it the first one
+R last|ReviewScores||what customers say can go to the end
+R last|TruckTable||truck details at the bottom please
+R last|it||down there, under the others
+R change|MovePlanner|view=day|planner per day please
+R change|it|style=line|a line would be better there
+R other|-||how do you get a sofa through a narrow stairwell
+R other|-||tell truck 3 to call me
+R other|-||why does everybody move on the 31st
+R other|-||hire two extra men for saturday
+R other|-||shall we buy or lease the next truck
+R other|-||wrong window sorry

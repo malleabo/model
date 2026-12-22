@@ -1,0 +1,116 @@
+# Offshore oil rig supply base
+W SupplyRequests: Items the rigs have asked for
+T SupplyRequests: Rig orders
+P SupplyRequests.status: all, open, packed, shipped, delivered
+P SupplyRequests.priority: all, normal, urgent
+W RequestCount: Number of open rig requests
+W RequestTrend: Rig requests per week over time
+T RequestTrend: Orders over time
+P RequestTrend.period: month, quarter, year
+W VesselSchedule: Supply boat sailings with cargo and rig
+T VesselSchedule: Boats
+P VesselSchedule.range: today, week, month
+W VesselMap: Current position of the supply boats
+W DeckSpace: Free deck space and weight per boat
+W HelicopterFlights: Crew flights to and from the rigs
+T HelicopterFlights: Chopper flights
+P HelicopterFlights.direction: all, out, back
+W WarehouseStock: Items in the shore warehouse
+T WarehouseStock: Warehouse
+P WarehouseStock.level: all, low, out
+W RigFuel: Diesel and water left on each rig
+P RigFuel.type: diesel, water
+W SeaForecast: Wave height and wind for the coming days
+T SeaForecast: Sea and wind
+P SeaForecast.days: 1..10
+W PeopleOnBoard: Number of people on each rig
+W HazmatPapers: Dangerous goods shipments and missing papers
+W ReturnCargo: Empty containers and waste coming back to shore
+N SupplyRequests||what the rigs want
+N SupplyRequests|priority=urgent|rush orders from offshore
+N SupplyRequests|status=packed|crates ready to go
+N RequestCount||how many asks are open
+N RequestTrend||demand from the rigs over time
+N RequestTrend|period=quarter|a quarter of orders
+N VesselSchedule||the sailing list
+N VesselSchedule|range=week|boats leaving this week
+N VesselMap||where the ships are
+N DeckSpace||room left on board
+N HelicopterFlights||the heli list
+N HelicopterFlights|direction=back|lads flying home
+N WarehouseStock|level=out|things we've got none of
+N RigFuel|type=water|drinking water out there
+N SeaForecast||the swell
+N PeopleOnBoard||heads per platform
+N HazmatPapers||chemicals paperwork
+N ReturnCargo||rubbish coming back
+R add|SupplyRequests||what do they need out there
+R add|SupplyRequests|priority=urgent|urgent stuff
+R add|SupplyRequests||the cook on Bravo says he asked for potatoes ten days ago and got nothing
+R add|SupplyRequests|status=open|unhandled rig orders
+R add|SupplyRequests|status=shipped|what's already on its way
+R add|RequestCount||how many requests are open, number only
+R add|RequestCount||open count
+R add|RequestCount||is my pile big today
+R add|RequestTrend||do the rigs ask for more than they used to
+R add|RequestTrend|period=year|requests per week, whole year
+R add|RequestTrend||we're drowning in orders and I need a curve to prove it to head office
+R add|VesselSchedule,VesselMap||next boat
+R add|VesselSchedule|range=today|sailings today
+R add|VesselSchedule||if I miss the one tonight when can I send the pump
+R add|VesselSchedule||boat plan
+R add|VesselMap||has the Stella reached the platform
+R add|VesselMap||boats on map
+R add|VesselMap||radio is quiet for two hours, just want to know they're still moving
+R add|DeckSpace||can I squeeze one more skid on
+R add|DeckSpace||deck space
+R add|DeckSpace||which ship could take 14 tons extra
+R add|HelicopterFlights||flights
+R add|HelicopterFlights|direction=out|who's flying out to the rigs
+R add|HelicopterFlights|direction=back|my husband is coming off Delta on friday, what time does he land
+R add|WarehouseStock||got any 3 inch valves
+R add|WarehouseStock|level=low|what's getting low on the shelves
+R add|WarehouseStock||warehous
+R add|RigFuel|type=diesel|will Charlie's generators run out before the weekend
+R add|RigFuel|type=water|rig water levels
+R add|SeaForecast|days=5|waves next 5 days
+R add|SeaForecast||too rough to sail?
+R add|PeopleOnBoard||how many mouths to feed on each rig
+R add|PeopleOnBoard||if the alarm goes, how many do we have to get off
+R add|HazmatPapers||customs stopped the acid drums again, what form did we forget this time
+R add|ReturnCargo||empties coming in
+R add|?||oil price
+R add|?||barrels produced yesterday
+R add|?||safety incidents
+R add|?||hotel rooms for the crew change
+R add|?||what did the boats cost us in charter fees
+R add|?||medical certificates expiring
+R add|?||which supplier delivers late
+R remove|ReturnCargo||waste and empties aren't my job, take that off
+R remove|RequestCount||lose the number of open requests, the list tells me already
+R remove|VesselMap||no boat map
+R remove|PeopleOnBoard||head count per rig away please
+R remove|it||that can disappear
+R remove|it||not relevant for shore staff
+R bigger|SeaForecast||wave forecast in big, my glasses are full of salt
+R bigger|it||expand
+R bigger|SupplyRequests||rig orders wider so i can read the item names
+R bigger|DeckSpace||give deck space more height
+R smaller|HazmatPapers||dangerous goods panel is bulky
+R smaller|it||reduce that a little if you would
+R smaller|WarehouseStock||warehouse smaller
+R smaller|RequestTrend||orders over time doesn't have to be that wide
+R first|SeaForecast||weather decides everything here so sea and wind go on top
+R first|it||number one spot please
+R first|VesselSchedule||boats first
+R last|HelicopterFlights||chopper flights to the very bottom
+R last|it||down below
+R last|RigFuel||diesel and water after all the other stuff
+R change|SupplyRequests|status=open|rig orders, only those still open
+R change|SeaForecast|days=7|make the sea forecast cover 7 days
+R other|-||radio the Stella to turn round
+R other|-||why does everything rust in a week
+R other|-||purchase 200 pairs of gloves
+R other|-||buy or charter, what would you do
+R other|-||morning all
+R other|-||sign off the acid shipment

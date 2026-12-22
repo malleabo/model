@@ -1,0 +1,115 @@
+# Pet grooming salon
+W TodaySchedule: Today's grooming appointments in time order
+T TodaySchedule: Today
+W WeekCalendar: Appointments for the week by groomer
+P WeekCalendar.week: this, next
+W BookingCount: Number of bookings in a period
+P BookingCount.period: today, week, month
+W PetProfiles: Pets with breed, coat notes and owner
+T PetProfiles: Our pets
+P PetProfiles.species: dog, cat, rabbit
+P PetProfiles.sort: name, last_visit, breed
+W BehaviourNotes: Pets that bite, panic or need a muzzle
+T BehaviourNotes: Handle with care
+P BehaviourNotes.level: mild, serious
+W VaccinationExpiry: Pets whose vaccinations have run out or soon will
+P VaccinationExpiry.days: 7..90
+W OverdueVisits: Pets that haven't been groomed for a long time
+T OverdueVisits: Time for a trim
+P OverdueVisits.weeks: 4..52
+W ServiceSales: Sales per service such as bath, clip and nails
+T ServiceSales: Sales by service
+P ServiceSales.period: week, month, year
+W DailyTakings: Money received per day
+W PickupQueue: Pets that are finished and waiting for their owner
+T PickupQueue: Ready for pickup
+W ShampooStock: Shampoo and other products left
+W GroomerTips: Tips received per groomer
+N TodaySchedule||who's coming in today
+N WeekCalendar||the weekly planner
+N WeekCalendar|week=next|next week's book
+N BookingCount|period=month|bookings this month
+N PetProfiles||the client cards
+N PetProfiles|species=cat|all our cats
+N PetProfiles|sort=breed|pets grouped by breed
+N BehaviourNotes||biters
+N BehaviourNotes|level=serious|the really nasty ones
+N VaccinationExpiry||expired jabs
+N OverdueVisits||dogs we haven't seen in ages
+N OverdueVisits|weeks=12|not been in for 12 weeks
+N ServiceSales||what services sell
+N DailyTakings||cash per day
+N PickupQueue||finished dogs
+N PickupQueue||waiting to go home
+N ShampooStock||bottles on the shelf
+N GroomerTips||tip jar
+R add|TodaySchedule||whos next
+R add|TodaySchedule||is bella the poodle this morning or this afternoon
+R add|TodaySchedule||todays dogs
+R add|WeekCalendar||week planner
+R add|WeekCalendar|week=next|can i take next friday off or is it packed
+R add|WeekCalendar|week=this|lady wants to bring two spaniels together sometime this week
+R add|BookingCount||how many bookings
+R add|BookingCount|period=month|is it a slow month or is it just me
+R add|BookingCount|period=week|number of appointments this week
+R add|PetProfiles||what clip did we do on Monty last time
+R add|PetProfiles|species=rabbit|rabbits we do
+R add|PetProfiles||pet list
+R add|PetProfiles|sort=last_visit|pets sorted by latest visit
+R add|PetProfiles|species=cat|cats only
+R add|BehaviourNotes||bruno got me good on the hand last time, who else do i need to watch out for
+R add|BehaviourNotes|level=serious|which ones need a muzzle for real, not just the grumpy ones
+R add|BehaviourNotes||nervous dogs
+R add|VaccinationExpiry||kennel cough is going round, is everyone covered
+R add|VaccinationExpiry|days=30|vaccines running out in the next 30 days
+R add|VaccinationExpiry||jabs out of date
+R add|OverdueVisits||that old english sheepdog must look like a carpet by now
+R add|OverdueVisits|weeks=8|anyone not in for 8 weeks
+R add|OverdueVisits||who should i ring to fill up the empty spots
+R add|ServiceSales||are nail trims worth doing
+R add|ServiceSales|period=year|baths vs full clips for the year
+R add|ServiceSales||sales by treatment
+R add|DailyTakings||what did we make yesterday
+R add|DailyTakings||takings
+R add|DailyTakings||my husband thinks this is a hobby, show him the money
+R add|PickupQueue||who is done
+R add|PickupQueue||its getting loud in the back, whose owners are late
+R add|PickupQueue||there's a gentleman at the desk asking if his westie is finished
+R add|ShampooStock||do we have oatmeal stuff left
+R add|ShampooStock||product stock
+R add|GroomerTips||did anna get tipped today
+R add|?||photos before and after
+R add|?||staff holidays
+R add|?||how many people opened our newsletter
+R add|?||the water bill
+R add|?||dog treats sold at the counter
+R add|?||lost pets in the area
+R add|?||when were the clippers last sharpened
+R remove|GroomerTips||tips are causing fights, take it off please
+R remove|ShampooStock||shelf stock isnt useful to me
+R remove|ServiceSales||bye bye sales by service
+R remove|BookingCount||why would i need a count of bookings, i can see how full it is. remove
+R remove|it||clear this one away
+R remove|it||that's just in the way
+R bigger|TodaySchedule||wet hands so i read it from the tub, today's list has to be massive
+R bigger|BehaviourNotes||more space for the biters pls
+R bigger|it||cant make out what it says
+R bigger|PetProfiles||pet cards wider, the coat notes dont fit
+R smaller|VaccinationExpiry||vaccinations could be smaller
+R smaller|DailyTakings||the money chart fills half my tablet
+R smaller|it||a little smaller, thanks
+R smaller|WeekCalendar||tone down the size of the week planner
+R first|PickupQueue||pickups on top so the front desk sees them
+R first|BehaviourNotes||i want to know who bites before i see anything else
+R first|it||up up up
+R last|OverdueVisits||time for a trim can wait, end of page
+R last|GroomerTips||move tips down below
+R last|it||i only look at that once a month, stick it at the back
+R change|OverdueVisits|weeks=10|only pets that havent been for 10 weeks in the trim list
+R change|WeekCalendar|week=next|flip the planner to next week
+R other|-||how do you get matted fur out without hurting them
+R other|-||ring brunos owner
+R other|-||why is my dog eating grass
+R other|-||put bella down for tuesday at ten
+R other|-||is 45 for a bath too much
+R other|-||hello is this thing on

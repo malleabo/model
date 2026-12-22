@@ -1,0 +1,120 @@
+# Escape room venue
+W GamesToday: Today's games with room, time and group
+T GamesToday: Today's games
+P GamesToday.state: upcoming, playing, finished
+W BookingCalendar: Bookings per room on a calendar
+P BookingCalendar.view: week, month
+W BookingTable: Bookings with group name, size and payment
+T BookingTable: Bookings
+P BookingTable.group: friends, family, company, birthday
+P BookingTable.limit: 5..40
+W LiveTimers: Time left for every group that is playing
+T LiveTimers: Clocks
+W EscapeRate: Share of groups that get out in time
+T EscapeRate: Success rate
+P EscapeRate.room: prison, lab, pyramid, haunted
+W Leaderboard: Fastest teams per room
+P Leaderboard.room: prison, lab, pyramid, haunted
+P Leaderboard.top: 3..25
+W HintStats: Hints asked per puzzle
+T HintStats: Hints
+W PropDamage: Locks and props that are broken or missing
+P PropDamage.status: broken, missing, replaced
+W GameMasterShifts: Which game master works when
+T GameMasterShifts: Game masters
+W TicketIncome: Income from tickets
+P TicketIncome.period: week, month, year
+P TicketIncome.style: line, bar
+W VoucherList: Gift vouchers sold and not yet used
+W PlayerReviews: Ratings and comments from players
+T PlayerReviews: Reviews
+P PlayerReviews.stars: 1..5
+N GamesToday||today's groups
+N GamesToday|state=upcoming|teams still to come today
+N BookingCalendar||reservations calendar
+N BookingCalendar|view=month|reservations for the month
+N BookingTable||all reservations
+N BookingTable|group=company|office outings
+N LiveTimers||countdown clocks
+N EscapeRate||how many get out
+N EscapeRate|room=lab|lab success percentage
+N Leaderboard||record times
+N Leaderboard|room=pyramid|best teams in the pyramid
+N HintStats||where players get stuck
+N PropDamage||broken props
+N PropDamage|status=missing|lost padlocks and keys
+N GameMasterShifts||staff rota
+N TicketIncome||ticket money
+N VoucherList||gift cards out there
+N PlayerReviews|stars=1|one star comments
+R add|GamesToday|state=upcoming|who's still coming
+R add|GamesToday||todays groups
+R add|GamesToday||there's six people in the lobby, which room are they
+R add|GamesToday|state=finished|games that are over for today
+R add|BookingCalendar||do we have space next saturday evening for eight
+R add|BookingCalendar|view=month|month calendar
+R add|BookingCalendar,BookingTable||reservations
+R add|BookingTable|group=birthday|bday parties
+R add|BookingTable|group=company|corporate bookings
+R add|BookingTable||did the scouts pay already
+R add|BookingTable|limit=30|list 30 bookings
+R add|LiveTimers||how long have they got in there
+R add|LiveTimers||clocks
+R add|LiveTimers||next team is already here, will the others be out soon
+R add|EscapeRate||are our rooms too hard
+R add|EscapeRate|room=haunted|how many teams make it out of the haunted one
+R add|EscapeRate||success percentage
+R add|Leaderboard||they reckon they broke the record
+R add|Leaderboard|room=prison;top=10|top 10 for prison
+R add|Leaderboard||fastest teams ever
+R add|HintStats||which puzzle makes everybody give up
+R add|HintStats||hints
+R add|HintStats||im on the walkie talkie nonstop, they all get stuck at the same bit i think
+R add|PropDamage||some drunk guy ripped the skull off the wall
+R add|PropDamage|status=broken|broken stuff
+R add|PropDamage||is there anything i need to fix before we open
+R add|GameMasterShifts||who is running the games tonight
+R add|GameMasterShifts||robin cant come in, who else is around
+R add|GameMasterShifts||gm schedule
+R add|TicketIncome|period=year|ticket income over the year
+R add|TicketIncome||can we afford a fifth room
+R add|TicketIncome|style=bar|bars with earnings
+R add|VoucherList||everybody got one for xmas and nobody comes to use it
+R add|VoucherList||vouchers
+R add|PlayerReviews|stars=1|the 1 star ones
+R add|PlayerReviews||what did they say about us afterwards
+R add|?||drinks sold at the bar
+R add|?||camera feed of the lab
+R add|?||team photos
+R add|?||fire inspection dates
+R add|?||tiktok views
+R add|?||ideas for a new room
+R add|?||costume laundry
+R remove|HintStats||hints are for the designers, not for the desk. remove
+R remove|TicketIncome||hide the ticket money before the staff meeting
+R remove|VoucherList||voucher list away, never touch it
+R remove|Leaderboard||records are on the wall already so we can lose that
+R remove|it||delete that one plz
+R remove|it||i keep skipping over this, take it away
+R bigger|LiveTimers||clocks HUGE, im running around the whole time
+R bigger|GamesToday||i cant see which team is where, todays games bigger
+R bigger|it||zoom that up
+R bigger|PlayerReviews||reviews wider so i can read whole sentences
+R smaller|EscapeRate||success rate is just a number, why is it so giant
+R smaller|PropDamage||broken props less space
+R smaller|it||dial the size down
+R smaller|BookingCalendar||calendar with reservations doesnt fit on my phone, make it small
+R first|LiveTimers||the countdowns are the only thing i look at during a shift, very top
+R first|PropDamage||what's broken should come first
+R first|it||above the rest please
+R last|PlayerReviews||comments from players go last
+R last|GameMasterShifts||move the staff rota to the bottom
+R last|it||have that at the end
+R change|EscapeRate|room=pyramid|success rate for the pyramid only
+R change|it|top=5|only the top 5 there
+R other|-||give the prison team five more minutes
+R other|-||how do i make a room scarier without it being unsafe
+R other|-||why do companies always cancel last minute
+R other|-||unlock the lab door
+R other|-||reply to that bad review
+R other|-||haha they are still stuck

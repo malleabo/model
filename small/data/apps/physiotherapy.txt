@@ -1,0 +1,115 @@
+# Physiotherapy practice
+W TodaySchedule: Today's appointments in order
+T TodaySchedule: Today
+P TodaySchedule.therapist: all, anna, ben, carla
+W WeekCalendar: Appointments and free slots across the week
+P WeekCalendar.show: all, booked, free
+W NoShowList: Patients who missed or cancelled late
+T NoShowList: Missed appointments
+P NoShowList.limit: 3..40
+W PatientTable: Patients with complaint and sessions left
+T PatientTable: Patients
+P PatientTable.area: all, back, knee, shoulder, neck, hip
+P PatientTable.status: active, discharged, waiting
+W PainScoreChart: Pain score of a patient across sessions
+T PainScoreChart: Pain over time
+W MobilityChart: Joint movement in degrees across sessions
+P MobilityChart.joint: knee, shoulder, hip, ankle
+W ExerciseAdherence: How often patients do their home exercises
+T ExerciseAdherence: Home exercises done
+W ReferralSources: Which doctors send us patients
+P ReferralSources.style: bar, pie
+W InvoiceTable: Invoices to patients and insurers
+P InvoiceTable.status: all, open, paid, rejected
+W RoomUsage: Use of treatment rooms per hour
+T RoomUsage: Treatment rooms
+W TherapistHours: Hours worked per therapist
+P TherapistHours.period: week, month
+N TodaySchedule||my list for today
+N TodaySchedule|therapist=ben|ben's patients today
+N WeekCalendar||the diary
+N WeekCalendar|show=free|gaps in the week
+N NoShowList||people who stood us up
+N NoShowList|limit=5|last five no shows
+N PatientTable||everyone on treatment
+N PatientTable|area=knee|the knees
+N PatientTable|status=waiting|folks still waiting for a first session
+N PainScoreChart||how much it hurts
+N MobilityChart||range of motion
+N MobilityChart|joint=shoulder|how high the arm goes
+N ExerciseAdherence||homework
+N ReferralSources||who sends us people
+N ReferralSources|style=pie|pie of referring doctors
+N InvoiceTable|status=rejected|bills the insurance bounced
+N RoomUsage||which room is taken when
+N TherapistHours||hours on the clock
+R add|TodaySchedule||who's next
+R add|TodaySchedule|therapist=carla|what has Carla got today
+R add|TodaySchedule||can I squeeze in lunch or am I back to back
+R add|TodaySchedule||todays appts
+R add|WeekCalendar|show=free|free slots
+R add|WeekCalendar|show=free|lady on the phone can barely walk, when could she come in
+R add|WeekCalendar||the week at a glance
+R add|WeekCalendar|show=booked|only booked times this week
+R add|NoShowList||who didn't turn up
+R add|NoShowList|limit=10|the last 10 who didnt show
+R add|NoShowList||i sat here twiddling my thumbs at three, again
+R add|PatientTable||patients
+R add|PatientTable|area=back|all back pain cases
+R add|PatientTable|status=waiting|how many people are we keeping waiting for a start
+R add|PatientTable||has Mr Tanaka used up his prescription
+R add|PatientTable|status=discharged;area=hip|hips we've finished with
+R add|PainScoreChart||is she actually feeling better or just being polite
+R add|PainScoreChart||pain graph
+R add|PainScoreChart||six sessions in and he says it still hurts like day one
+R add|MobilityChart|joint=knee|knee bend after the op, progress
+R add|MobilityChart|joint=shoulder|can he get his arm over his head yet
+R add|MobilityChart||degrees of movement per visit
+R add|PainScoreChart,MobilityChart||any improvement at all?
+R add|ExerciseAdherence||who's not doing their homework
+R add|ExerciseAdherence||they all tell me they stretch every day. sure they do
+R add|ReferralSources||where do our patients come from
+R add|ReferralSources|style=bar|referring doctors, bars
+R add|ReferralSources||who should get the christmas wine this year for sending us people
+R add|InvoiceTable|status=open|unpaid invoices
+R add|InvoiceTable|status=rejected|which ones did the health insurance refuse
+R add|InvoiceTable||rent is due and the account looks thin, who hasn't settled up with us
+R add|RoomUsage||is there a room empty at 4
+R add|RoomUsage||ben and anna are fighting over the big room again
+R add|TherapistHours|period=month|hours per therapist this month
+R add|TherapistHours||is anna doing too much
+R add|?||google reviews
+R add|?||do we still have kinesio tape
+R add|?||xray pictures
+R add|?||yoga class signups
+R add|?||profit last quarter
+R add|?||towel laundry pick up
+R add|?||who's got their licence renewal coming
+R remove|RoomUsage||we only have one room now, the room thing is silly
+R remove|ReferralSources||i dont care which doctor they come from
+R remove|InvoiceTable||billing goes through an agency these days so please take the bills out
+R remove|TherapistHours||hide hours
+R remove|it||that's in my way
+R remove|it||take off
+R bigger|TodaySchedule||today's list, bigger, i read it from the treatment table
+R bigger|MobilityChart||i show the movement curve to patients and they can't see a thing
+R bigger|it||expand it
+R bigger|WeekCalendar||diary needs the full width
+R smaller|PatientTable||patient table is a monster, cut it down
+R smaller|NoShowList||missed ones don't need so much room
+R smaller|it||tiny please
+R smaller|ReferralSources||make the doctors chart little
+R first|TodaySchedule||my day comes first
+R first|PainScoreChart||pain at the top, thats how i open every session
+R first|it||bring this up to number one
+R last|InvoiceTable||bills to the bottom, i do them on fridays
+R last|ExerciseAdherence||home exercise last
+R last|it||put it under the others
+R change|PatientTable|area=neck|just neck people in the patient list
+R change|it|joint=hip|now the hip instead
+R other|-||best exercise for frozen shoulder?
+R other|-||cancel my 4 o clock
+R other|-||why do people stop coming when it stops hurting
+R other|-||text Mr Tanaka his next date
+R other|-||my own back is killing me haha
+R other|-||should i hire a fourth therapist

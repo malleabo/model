@@ -1,0 +1,114 @@
+# Film production office
+W BudgetLeft: Money left in the total budget
+T BudgetLeft: Budget left
+W SpendChart: Spending over time against plan
+P SpendChart.period: week, month, whole_shoot
+W DepartmentCosts: Money spent by each department
+T DepartmentCosts: Costs by department
+P DepartmentCosts.department: all, camera, costume, art, catering, transport
+W ExpenseClaims: Receipts handed in by crew
+P ExpenseClaims.status: waiting, approved, rejected
+P ExpenseClaims.limit: 5..40
+W ShootingSchedule: Scenes by shooting day and location
+T ShootingSchedule: Shooting schedule
+P ShootingSchedule.view: day, week, whole_shoot
+W SceneProgress: Scenes shot and scenes left
+P SceneProgress.status: shot, to_shoot, reshoot
+W CallSheet: Who has to be on set and at what time
+T CallSheet: Call sheet
+W CastAvailability: Days each actor is free or away
+W LocationPermits: Permissions for filming places
+T LocationPermits: Permits
+P LocationPermits.status: granted, pending, refused
+W GearList: Cameras, lights and sound kit with who has it
+P GearList.status: here, out, damaged
+W DailyFootage: Clips from each day with director notes
+T DailyFootage: Dailies
+N BudgetLeft||what's left in the pot
+N SpendChart||are we over plan
+N SpendChart|period=whole_shoot|spending start to finish
+N DepartmentCosts||who spends what
+N DepartmentCosts|department=catering|what lunch costs us
+N DepartmentCosts|department=costume|frocks money
+N ExpenseClaims||receipts
+N ExpenseClaims|status=waiting|claims i still have to sign
+N ShootingSchedule||the plan
+N ShootingSchedule|view=day|today's scenes
+N SceneProgress|status=reshoot|scenes we have to do again
+N CallSheet||pickup times
+N CastAvailability||when the actors are around
+N LocationPermits||paperwork for the locations
+N LocationPermits|status=pending|places that haven't said yes
+N GearList||kit
+N GearList|status=damaged|broken lights and lenses
+N DailyFootage||yesterday's rushes
+R add|BudgetLeft||are we broke
+R add|BudgetLeft||money left
+R add|BudgetLeft,SpendChart||producer is calling in 5 and hes going to ask about money
+R add|SpendChart|period=week|did this week go over
+R add|SpendChart||spend vs plan
+R add|SpendChart||at what point did it all start running away from us
+R add|DepartmentCosts||who's blowing all the cash
+R add|DepartmentCosts|department=art|how much has the set building eaten
+R add|DepartmentCosts|department=transport|vans and drivers cost
+R add|DepartmentCosts||per department
+R add|ExpenseClaims|status=waiting|people keep asking when they get their taxi money back
+R add|ExpenseClaims||receipts
+R add|ExpenseClaims|status=rejected|which claims did we say no to
+R add|ExpenseClaims|limit=15|newest 15 expense claims
+R add|ShootingSchedule|view=day|what are we filming today
+R add|ShootingSchedule||if it rains thursday what do we lose
+R add|ShootingSchedule|view=whole_shoot|schedule, everything til wrap
+R add|SceneProgress||will we ever finish this film
+R add|SceneProgress|status=to_shoot|scenes left
+R add|SceneProgress|status=reshoot|reshoots
+R add|SceneProgress|status=shot|whats already in the can
+R add|CallSheet||what time do i have to get up tomorrow
+R add|CallSheet||call sheet
+R add|CallSheet||make up needs to know whos in the chair first
+R add|CastAvailability||can we get marianne back in june or is she doing that play
+R add|CastAvailability||cast dates
+R add|CastAvailability||lead actor says he is gone from friday, is that so
+R add|LocationPermits||are we allowed to film on the bridge
+R add|LocationPermits|status=refused|who turned us down
+R add|LocationPermits||permits
+R add|GearList|status=out|where is the second steadicam
+R add|GearList||equipment
+R add|GearList|status=damaged|something got dropped in the river yesterday i hear
+R add|DailyFootage||can i see what we got yesterday
+R add|DailyFootage||dailies
+R add|?||sunset time
+R add|?||festival deadlines
+R add|?||how many views the trailer has
+R add|?||extras we can ring up last minute
+R add|?||music rights
+R add|?||hotel rooms for the crew
+R add|?||script changes from the writer
+R remove|GearList||camera dept tracks their own kit, take ours down
+R remove|DepartmentCosts||department costs off please before they start fighting
+R remove|DailyFootage||the actors mustnt see the rushes on this screen
+R remove|SpendChart||no spending graph
+R remove|it||lose it
+R remove|it||that one's no use to me
+R bigger|CallSheet||call times massive, everyone reads it off the wall
+R bigger|ShootingSchedule||i need to see more days of the schedule in one go, stretch it
+R bigger|it||expand
+R bigger|SceneProgress||make scenes progress wider
+R smaller|LocationPermits||permits dont need so much room
+R smaller|BudgetLeft||put the budget number in a small corner size so visitors dont stare at it
+R smaller|it||scale that back
+R smaller|ExpenseClaims||expenses is too long, tighten it up
+R first|CallSheet||call sheet up front
+R first|BudgetLeft||i wake up worrying about the budget so let me see that before the rest
+R first|it||number one spot
+R last|GearList||kit list to the end
+R last|CastAvailability||actors dates arent urgent any more, all the way down
+R last|it||drop that below the others
+R change|ShootingSchedule|view=week|schedule by week pls
+R change|ExpenseClaims|status=approved|show the approved receipts there instead
+R other|-||aaaand cut
+R other|-||order 40 sandwiches for noon
+R other|-||which lens for a night scene in the woods
+R other|-||why does the director hate me
+R other|-||send tomorrows times to all crew
+R other|-||can we do it cheaper in hungary

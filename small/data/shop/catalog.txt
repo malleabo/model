@@ -1,0 +1,48 @@
+# Dashboard of an online shop
+W Kpi: One big number, compared with the time before
+T Kpi: Key number
+P Kpi.metric: revenue, orders, visits, refunds, aov, conversion
+M Kpi.metric=revenue: Money coming in, sales
+M Kpi.metric=orders: How many orders
+M Kpi.metric=visits: How many people visit the shop, traffic
+M Kpi.metric=refunds: How many orders are sent back, returns
+M Kpi.metric=aov: Average order: how much people spend per order
+M Kpi.metric=conversion: Conversion: the share of visitors who end up buying
+W TrendChart: A chart over time, day by day
+T TrendChart: Daily chart
+P TrendChart.metric: revenue, orders, visits, refunds
+M TrendChart.metric=revenue: Money coming in, sales
+M TrendChart.metric=orders: How many orders
+M TrendChart.metric=visits: How many people visit the shop, traffic
+M TrendChart.metric=refunds: How many orders are sent back, returns
+P TrendChart.style: line, bar
+W OrdersTable: A list of single orders, with customer and total
+T OrdersTable: Orders list
+P OrdersTable.status: all, unfulfilled, fulfilled, refunded
+M OrdersTable.status=all: The latest orders, whatever their status
+M OrdersTable.status=unfulfilled: Orders still to pack, ship or send out
+M OrdersTable.status=fulfilled: Orders that were sent
+M OrdersTable.status=refunded: Orders that were refunded
+W WorldMap: Where in the world the orders come from, by country and city
+T WorldMap: World map
+W LowStock: Products that are running out and need reordering
+T LowStock: Low stock
+W BusyHours: Which hours and weekdays people buy most
+T BusyHours: Busy hours
+W Channels: How visitors find the shop: search, email, social media or direct
+T Channels: Channels
+W Funnel: Steps from visiting to paying, and where people give up or leave their cart
+T Funnel: Checkout steps
+W Goal: How close sales are to this month's goal
+T Goal: Monthly goal
+W Reviews: What customers say: the latest reviews and star ratings
+T Reviews: Reviews
+W TopCustomers: The customers who spend the most
+T TopCustomers: Best customers
+W LiveNow: How many people are in the shop right now, and what they look at
+T LiveNow: Live visitors
+W TopProducts: Best sellers: which products sell most
+T TopProducts: Top products
+P TopProducts.by: revenue, units
+M TopProducts.by=revenue: Best sellers by money made
+M TopProducts.by=units: Best sellers by how many were sold

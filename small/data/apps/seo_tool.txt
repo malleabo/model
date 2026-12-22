@@ -1,0 +1,114 @@
+# Search engine ranking tool
+W RankTable: Keywords with our current position in the search results
+T RankTable: Keyword positions
+P RankTable.device: all, mobile, desktop
+P RankTable.limit: 10..200
+W RankChart: Position of our keywords over time
+T RankChart: Position history
+P RankChart.period: week, month, year
+W AveragePosition: Average position over all keywords
+W RankMovers: Keywords that climbed or dropped the most
+T RankMovers: Winners and losers
+P RankMovers.direction: up, down
+W SearchVisits: Visits from search engines per day
+T SearchVisits: Visitors from Google
+P SearchVisits.days: 7..365
+W KeywordIdeas: Keywords we do not rank for yet, with search volume
+P KeywordIdeas.difficulty: easy, medium, hard
+W BacklinkList: Other sites that link to us
+T BacklinkList: Links to us
+P BacklinkList.state: new, lost
+W SiteErrors: Broken links, missing titles and other faults on our pages
+P SiteErrors.severity: minor, major
+W PageSpeed: Load time per page
+T PageSpeed: How fast we load
+W CompetitorRanks: Our positions next to competitors
+W IndexedPages: Number of our pages in the search index
+N RankTable||our keywords
+N RankTable|device=mobile|where we stand on phones
+N RankChart||the ranking graph
+N RankChart|period=year|a year of positions
+N AveragePosition||our mean rank
+N RankMovers||what went up and down
+N RankMovers|direction=down|keywords that sank
+N SearchVisits||organic traffic
+N KeywordIdeas||words we could go for
+N KeywordIdeas|difficulty=easy|low hanging keywords
+N BacklinkList||sites linking here
+N BacklinkList|state=lost|links we no longer have
+N SiteErrors||things wrong with the site
+N SiteErrors||dead pages
+N PageSpeed||loading times
+N CompetitorRanks||us versus them on google
+N IndexedPages||pages google knows
+N IndexedPages||index count
+R add|RankTable||rankings
+R add|RankTable||what page are we on for plumber leeds
+R add|RankTable|device=mobile|positions on phones
+R add|RankTable|limit=50|first 50 keywords
+R add|RankTable||My nephew says we don't come up when he searches for us. Which words do we come up for?
+R add|RankChart,RankMovers||are we climbing
+R add|RankChart|period=month|position over the last month
+R add|RankChart|period=year|we paid that agency for a whole year, did our spot on google get any better
+R add|RankChart||ranking graph
+R add|AveragePosition||where are we on average
+R add|AveragePosition||avg position
+R add|RankMovers|direction=down|what dropped
+R add|RankMovers|direction=up|biggest climbers
+R add|RankMovers||google did some update last night, what got shaken up
+R add|RankMovers||movers
+R add|SearchVisits||how many people find us through google
+R add|SearchVisits|days=30|google visitors last 30 days
+R add|SearchVisits||phone hasn't rung all week, are people still finding the site
+R add|SearchVisits||organic visits
+R add|KeywordIdeas||what else could we write about
+R add|KeywordIdeas|difficulty=easy|words that are easy to win
+R add|KeywordIdeas||keyword ideas
+R add|BacklinkList||who links to us
+R add|BacklinkList|state=lost|did anyone take their link down
+R add|BacklinkList|state=new|new links
+R add|SiteErrors||anything broken on the website
+R add|SiteErrors|severity=major|only the serious faults
+R add|SiteErrors||someone mailed me they clicked something and got page not found
+R add|PageSpeed||site feels like treacle, which pages are so heavy
+R add|PageSpeed||page speed
+R add|CompetitorRanks||is smith and sons above us
+R add|CompetitorRanks||compare with competition
+R add|CompetitorRanks||i hate that the guy across the street always shows up before we do, how bad is it
+R add|IndexedPages||has google picked up all our pages
+R add|IndexedPages||pages indexed
+R add|?||cost per click of our ads
+R add|?||how many contact forms were filled in
+R add|?||our stars on google maps
+R add|?||which blog post is due next
+R add|?||instagram reach
+R add|?||sales from the web shop
+R add|?||hosting bill
+R remove|IndexedPages||index number off
+R remove|PageSpeed||speed is the developer's thing, don't bother me with it
+R remove|CompetitorRanks||stop showing me the competition
+R remove|KeywordIdeas||no ideas needed
+R remove|it||out
+R remove|it||that thing makes no sense to me, get rid of it
+R bigger|RankChart||position graph across the whole page
+R bigger|RankTable||cant read the keywords theyre so small
+R bigger|it||give that a bit more space
+R bigger|SiteErrors||faults list taller please
+R smaller|BacklinkList||the links list never ends, make it shorter
+R smaller|SearchVisits||visitor graph smaller
+R smaller|it||shrink it
+R smaller|AveragePosition||one average number shouldn't be half the page wide
+R first|RankTable||keywords are what my client asks about, so those go on top
+R first|SearchVisits||google visitors first
+R first|it||that should lead
+R last|PageSpeed||load times at the bottom
+R last|IndexedPages||how many pages are indexed is the least of my worries, end of the line
+R last|it||bottom please
+R change|RankTable|device=desktop|positions for desktop only
+R change|SearchVisits|days=90|make the visitors chart cover 90 days
+R other|-||how do i get to number one
+R other|-||is it bad to buy links
+R other|-||fix the broken links
+R other|-||why did we fall off page 1
+R other|-||write a blog about boilers
+R other|-||does google even matter now with all the ai

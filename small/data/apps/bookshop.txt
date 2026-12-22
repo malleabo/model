@@ -1,0 +1,114 @@
+# Independent bookshop
+W CopiesSold: Number of books sold
+P CopiesSold.period: today, week, month
+T CopiesSold: Books sold
+W BestsellerList: Titles ranked by copies sold
+P BestsellerList.genre: all, fiction, crime, children, history, cookery
+P BestsellerList.limit: 3..30
+W GenreShare: Share of sales per genre
+P GenreShare.style: pie, bar
+T GenreShare: What sells by genre
+W SlowTitles: Books that have not sold for a long time
+P SlowTitles.months: 3..24
+T SlowTitles: Gathering dust
+W ShelfFinder: Search for a title and see its shelf and copies left
+W SpecialOrders: Books ordered in for a customer
+P SpecialOrders.status: ordered, arrived, collected
+T SpecialOrders: Customer requests
+W PublisherDeliveries: Boxes expected from publishers and wholesalers
+W NewReleases: Upcoming titles by publication date
+T NewReleases: Out soon
+W EventList: Author evenings and readings with seats taken
+W BookClubMembers: Members of the shop's reading groups
+P BookClubMembers.group: all, monday, thursday, teens
+W StaffPicks: Recommendations written by the staff
+W GiftCardBalance: Gift cards sold and value still unspent
+T GiftCardBalance: Vouchers
+N CopiesSold||how many books left the shop
+N CopiesSold|period=today|today's count at the till
+N BestsellerList||the chart
+N BestsellerList|genre=crime|top murder mysteries
+N BestsellerList|genre=children|what the kids are reading
+N GenreShare|style=pie|the genre pie
+N GenreShare||fiction against the rest
+N SlowTitles||shelf warmers
+N SlowTitles|months=12|untouched for a year
+N ShelfFinder||the where is it box
+N SpecialOrders|status=arrived|books waiting behind the counter
+N SpecialOrders||things we got in for people
+N PublisherDeliveries||boxes on the way
+N NewReleases||forthcoming books
+N EventList||signings
+N BookClubMembers|group=teens|the young readers lot
+N StaffPicks||our little recommendation cards
+N GiftCardBalance||unspent book tokens
+R add|CopiesSold|period=today|quiet today isnt it, how many did we shift
+R add|CopiesSold||number of books sold
+R add|CopiesSold|period=week|this weeks count
+R add|BestsellerList||whats everybody buying
+R add|BestsellerList|genre=crime;limit=10|ten best selling crime novels please
+R add|BestsellerList|genre=cookery|any cookbook doing well
+R add|BestsellerList|limit=5|top 5 for the window display
+R add|BestsellerList|genre=children|A grandmother wants something popular for a nine year old, what goes well
+R add|GenreShare||do we live off novels or off history
+R add|GenreShare|style=bar|genres as bars
+R add|GenreShare||i think poetry is not even one percent of what we do
+R add|SlowTitles||what should go in the sale bin
+R add|SlowTitles|months=6|nobody has bought these in 6 months
+R add|SlowTitles||we have no shelf space left, some of these must be just sitting there for ages
+R add|SlowTitles||dead stock
+R add|ShelfFinder||wheres middlemarch
+R add|ShelfFinder||have we any copies of that lighthouse book left
+R add|ShelfFinder||find a book
+R add|ShelfFinder||new girl keeps asking me where everything lives
+R add|SpecialOrders|status=arrived|who do i need to ring to come pick up their book
+R add|SpecialOrders|status=ordered|still waiting on for customers
+R add|SpecialOrders||mr. okafor asked us to get something in for him last week, did anyone write it down
+R add|PublisherDeliveries||is the penguin box coming today
+R add|PublisherDeliveries||anything arriving
+R add|PublisherDeliveries||need to know if i should wait in for the courier
+R add|NewReleases||whats coming out before christmas
+R add|NewReleases||is there a new rankin this autumn
+R add|EventList||do we need more chairs for friday
+R add|EventList||author evenings
+R add|EventList||who's reading here next month and is it full
+R add|BookClubMembers|group=thursday|thursday group names
+R add|BookClubMembers||how many joined the reading circle
+R add|StaffPicks||what did sophie recomend
+R add|GiftCardBalance||how much do we still owe on tokens people never used
+R add|GiftCardBalance||voucher total
+R add|?||second hand books people brought in to sell
+R add|?||coffee corner takings
+R add|?||who is working saturday
+R add|?||instagram likes on our window
+R add|?||how many e-readers did we sell... or do we even track that
+R add|?||rent and electricity this year
+R add|?||shoplifting incidents
+R remove|StaffPicks||nobody writes the recommendations any more so drop them
+R remove|BookClubMembers||hide reading group people
+R remove|GenreShare||that pie of genres tells me nothing
+R remove|NewReleases||i get upcoming titles by email, dont need them here too
+R remove|it||away with it
+R remove|it||can you close this please dear
+R bigger|ShelfFinder||my eyes are bad, the search for shelves should be larger
+R bigger|BestsellerList||more room for the top sellers
+R bigger|it||a bit wider would be nice
+R bigger|it||enlarge
+R smaller|EventList||the readings box is eating half the page
+R smaller|GiftCardBalance||voucher thing only needs a corner
+R smaller|CopiesSold||shrink the book count
+R smaller|it||too big, that
+R first|SpecialOrders||customer requests is the first thing i do every day so start with it
+R first|ShelfFinder||wheres-that-book search up top
+R first|it||bring it to the top
+R last|SlowTitles||dusty titles can sit at the very bottom
+R last|PublisherDeliveries||deliveries from the wholesaler to the end of the page
+R last|it||put this one last
+R change|SlowTitles|months=18|make the not selling list go back 18 months
+R change|GenreShare|style=pie|i'd rather have the genres as a pie
+R other|-||what should we read next in book club
+R other|-||order 12 more copies of the lighthouse one
+R other|-||why don't young people come in
+R other|-||tell everyone on the waiting list the event is cancelled
+R other|-||is it worth opening on sundays
+R other|-||i love this shop

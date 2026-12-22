@@ -1,0 +1,116 @@
+# Taxi company with own cars and drivers
+W FareTotal: Total fares taken in the period
+T FareTotal: Takings
+P FareTotal.period: today, week, month
+W FareChart: Chart of fares over time
+P FareChart.period: week, month, year
+P FareChart.style: line, bar
+W FaresByDriver: Drivers ranked by fares taken
+T FaresByDriver: Earnings per driver
+P FaresByDriver.limit: 3..30
+P FaresByDriver.period: today, week, month
+W LiveMap: Map with the current position of every cab
+T LiveMap: Cars on the map
+P LiveMap.show: all, free, occupied
+W BookingQueue: Rides waiting for a car
+T BookingQueue: Waiting rides
+W PreBookings: Rides booked ahead of time
+P PreBookings.day: today, tomorrow, week
+W DriverShifts: Drivers on duty and when their shifts end
+P DriverShifts.shift: all, day, night
+W CarService: Cars due for service, inspection or repair
+T CarService: Garage
+W Complaints: Passenger complaints and their state
+P Complaints.status: open, closed
+W Ratings: Average passenger rating per driver
+W AccountDebts: Business customers with unpaid ride invoices
+T AccountDebts: Unpaid accounts
+W DemandHeatmap: Ride requests by area and hour
+N FareTotal||the till
+N FareTotal|period=today|what we've taken today
+N FareChart||income graph
+N FareChart|period=year|the year in fares
+N FaresByDriver||who earns the most
+N FaresByDriver|limit=5|top 5 drivers by money
+N LiveMap||where the cars are
+N LiveMap|show=free|empty cabs nearby
+N BookingQueue||people still waiting
+N PreBookings|day=tomorrow|tomorrow's airport runs
+N DriverShifts|shift=night|the night lads
+N DriverShifts||who's driving
+N CarService||cars off the road
+N Complaints|status=open|moaning passengers we haven't answered
+N Ratings||stars
+N AccountDebts||companies behind on their bill
+N DemandHeatmap||the hot spots
+N DemandHeatmap||busy streets
+R add|FareTotal|period=today|good day or bad day so far?
+R add|FareTotal|period=month|month total
+R add|FareTotal,FareChart||how much came in
+R add|FareChart||is business going down since that app came to town
+R add|FareChart|period=year|fares by month whole year
+R add|FareChart|style=bar|bar chart takings
+R add|FareChart|period=week;style=line|line of the weeks money
+R add|FaresByDriver||who is slacking
+R add|FaresByDriver|limit=10|ten best earners
+R add|FaresByDriver|period=week|drivers money this week
+R add|FaresByDriver||my brother in law says he works harder than everyone, I would like to see that
+R add|LiveMap||wheres everyone
+R add|LiveMap|show=free|nearest empty car to the hospital
+R add|LiveMap||Samir isn't picking up his phone and I want to know where he's got to
+R add|LiveMap||cabs
+R add|BookingQueue||anyone still waiting
+R add|BookingQueue||a lady called three times that nobody came, how many more are standing in the rain
+R add|BookingQueue||unasigned rides
+R add|PreBookings|day=tomorrow|early pickups tomorrow
+R add|PreBookings||did we take a booking for the wedding on saturday
+R add|PreBookings||reservations
+R add|LiveMap,DriverShifts|show=free|who can take one more
+R add|DriverShifts|shift=night|night drivers
+R add|DriverShifts||someone just called in sick and i need to see who is around and when they finish
+R add|CarService||car 12 makes a funny noise, is it booked in
+R add|CarService||mot dates
+R add|CarService||cars in repair
+R add|Complaints|status=open|unanswered complaints
+R add|Complaints||did anybody grumble about us
+R add|Ratings||which driver do passengers like best
+R add|Ratings||driver scores
+R add|AccountDebts||the hotel promised to pay in october, have they
+R add|AccountDebts||business clients who owe
+R add|DemandHeatmap||where should I tell the boys to park on friday night
+R add|DemandHeatmap||which neighbourhoods ring us most
+R add|?||fuel cost per car
+R add|?||speeding fines
+R add|?||lost property
+R add|?||how many people opened our app
+R add|?||what does uber charge right now
+R add|?||tips the drivers got by card
+R add|?||is there heavy traffic on the ring road
+R remove|Ratings||stars out, they only cause fights
+R remove|DemandHeatmap||coloured area thing is useless to me
+R remove|AccountDebts||my wife does the unpaid accounts so I don't need them
+R remove|FareChart||kill the fares graph
+R remove|it||away with it
+R remove|it||can we lose that, it just sits there
+R bigger|LiveMap||I'm squinting at the map trying to find a car
+R bigger|it||bit bigger pls
+R bigger|BookingQueue||more space for waiting rides
+R bigger|FaresByDriver||the names are cut off in the driver earnings, widen it
+R smaller|Complaints||complaints could be smaller
+R smaller|FareTotal||the takings number is shouting at me
+R smaller|it||too large, that
+R smaller|CarService||garage box is way too tall for three cars
+R first|BookingQueue||dispatch lives off the waiting rides, they have to be the first thing
+R first|it||put it where i see it straight away
+R first|LiveMap||map to the top
+R last|Ratings||ratings right down the bottom
+R last|CarService||I look at the garage once a week, it can sit at the end
+R last|it||move this lower than all the rest
+R change|FaresByDriver|period=month|driver earnings should cover the month not the day
+R change|LiveMap|show=occupied|on the map just the ones with passengers
+R other|-||ring Tomasz and tell him to go to the station
+R other|-||why are sundays so dead
+R other|-||should we put the night rate up
+R other|-||book me a car for five
+R other|-||haha ok
+R other|-||pay the drivers

@@ -1,0 +1,117 @@
+# Nursing home
+W ResidentList: Residents with room, age and care level
+T ResidentList: Our residents
+P ResidentList.care: all, low, medium, high
+P ResidentList.sort: name, room, care
+W BedOccupancy: Occupied and free beds per wing
+T BedOccupancy: Beds
+P BedOccupancy.wing: all, east, west, garden
+W MedicationRound: Medicines to hand out per round
+P MedicationRound.round: morning, noon, evening, night
+W MissedDoses: Medicines refused or not given
+T MissedDoses: Doses not taken
+W FallCount: Number of falls in a period
+P FallCount.period: week, month, year
+W FallChart: Falls per month
+T FallChart: Falls over time
+P FallChart.style: line, bar
+W FallReports: Each fall with place, time and injury
+P FallReports.limit: 3..30
+W VisitorLog: Visitors signed in with time and resident
+T VisitorLog: Visitors
+W StaffShifts: Nurses and carers on duty
+P StaffShifts.shift: day, evening, night
+W WeightWatch: Residents losing weight or eating little
+T WeightWatch: Eating and weight
+W DoctorVisits: Planned doctor visits
+P DoctorVisits.view: day, week, month
+W FamilyMessages: Messages from relatives
+W ActivityPlan: Bingo, music and outings for the week
+N ResidentList||everyone who lives here
+N ResidentList|care=high|the ones who need the most help
+N BedOccupancy||empty rooms
+N BedOccupancy|wing=garden|garden wing beds
+N MedicationRound||pills
+N MedicationRound|round=night|bedtime tablets
+N MissedDoses||refused medication
+N FallCount||how many tumbles
+N FallCount|period=month|slips this month
+N FallChart||the falls graph
+N FallReports||fall paperwork
+N FallReports|limit=5|the latest five falls
+N VisitorLog||who dropped by
+N StaffShifts||who's on
+N StaffShifts|shift=night|the night crew
+N WeightWatch||the thin ones
+N DoctorVisits||when the GP comes
+N FamilyMessages||notes from sons and daughters
+R add|ResidentList||residents
+R add|ResidentList|sort=room|list of people by room number
+R add|ResidentList|care=high|who cannot get out of bed on their own
+R add|ResidentList||what room is Mr Hargreaves in again
+R add|BedOccupancy||any free beds
+R add|BedOccupancy|wing=west|west wing occupancy
+R add|BedOccupancy||the hospital wants to send us somebody tonight, can we take her
+R add|MedicationRound|round=morning|morning meds
+R add|MedicationRound||who gets what pills
+R add|MedicationRound|round=evening|i start at five, what do i have to hand out
+R add|MissedDoses||Mrs Bell spits them out when nobody looks, does anyone write that down
+R add|MissedDoses||refused meds
+R add|MissedDoses||did everyone take their tablets?
+R add|FallCount|period=month|how many falls this month
+R add|FallCount|period=year|inspector will ask how often people fell in the whole year
+R add|FallChart||is it getting better since we put the rails in
+R add|FallChart|style=bar|falls in bars by month
+R add|FallReports||what happened to Edith last night, she has a bruise on the hip
+R add|FallReports|limit=10|last 10 falls with details
+R add|FallReports||where do they slip most, bathroom or corridor
+R add|VisitorLog||who came to visit
+R add|VisitorLog||has anybody been to see poor Walter lately
+R add|VisitorLog||there's a strange man in the lounge
+R add|StaffShifts||whos on duty
+R add|StaffShifts|shift=night|who is here tonight if something goes wrong
+R add|StaffShifts||we're run off our feet, how many are we today
+R add|WeightWatch||who isnt eating
+R add|WeightWatch||her clothes are hanging off her and no one noticed
+R add|WeightWatch||weights
+R add|DoctorVisits|view=week|doctor visits this week
+R add|DoctorVisits||when is dr. Meier coming, i have three people with a cough
+R add|FamilyMessages||anything from the families
+R add|FamilyMessages||a daughter complained nobody ever answers her
+R add|ActivityPlan||is there bingo today
+R add|ActivityPlan||they just sit in front of the telly all afternoon, what have we got for them
+R add|?||laundry, whose shirts are these
+R add|?||invoices that relatives still have to pay
+R add|?||kitchen menu
+R add|?||how many incontinence pads are left
+R add|?||call bell waiting times
+R add|?||power of attorney papers
+R add|?||when does the hairdresser come
+R remove|FamilyMessages||take the relatives' notes off this screen, its in the hallway
+R remove|FallChart||i've got the number, don't need the falls graph as well
+R remove|ActivityPlan||bingo and that can go
+R remove|WeightWatch||the dietician does the weights, not me. remove
+R remove|it||would you kindly take that away
+R remove|it||no thanks, gone
+R bigger|MedicationRound||pills list has to be bigger, i can't make a mistake here
+R bigger|StaffShifts||duty list wider please
+R bigger|it||I left my glasses at home, make this bigger
+R bigger|ResidentList||can hardly read the room numbers on the resident list
+R smaller|BedOccupancy||beds box a little smaller
+R smaller|FallCount||that falls number is far too prominent
+R smaller|it||make it less big
+R smaller|VisitorLog||visitors fill up the entire page!
+R first|MissedDoses||refused medication has to jump out at me, put it first
+R first|StaffShifts||who's on duty at the top
+R first|it||i want that right at the start
+R last|ActivityPlan||activities at the very bottom
+R last|VisitorLog||visitor book under all the rest
+R last|it||down it goes, to the bottom
+R change|DoctorVisits|view=month|doctor calendar for the whole month instead
+R change|it|shift=evening|switch that to evenings
+R other|-||how do i talk to someone with dementia who wants to go home
+R other|-||ring the ambulance
+R other|-||why do we lose so many good nurses
+R other|-||order wheelchairs
+R other|-||tell Mrs Bell's son she is fine
+R other|-||long night, i'm so tired

@@ -1,0 +1,117 @@
+# Tutoring center
+W SessionTimetable: Tutoring sessions by day, room and tutor
+T SessionTimetable: Timetable
+P SessionTimetable.day: today, tomorrow, week
+W AttendanceRate: Percentage of sessions students attended
+P AttendanceRate.period: week, month, term
+W AbsenceList: Students who missed a session, with reason
+T AbsenceList: Missed sessions
+P AbsenceList.reason: sick, unexcused, cancelled
+P AbsenceList.limit: 5..40
+W AttendanceChart: Attendance over the weeks of the term
+W GradeProgress: School grades before and after tutoring
+T GradeProgress: Progress
+P GradeProgress.subject: maths, english, science, french
+W StudentRoster: All students with level, subject and parent contact
+T StudentRoster: Students
+P StudentRoster.level: primary, secondary, exam_year
+W TutorHours: Hours worked per tutor
+P TutorHours.period: week, month
+W TutorAvailability: When each tutor can take more sessions
+W ParentInvoices: Monthly invoices to parents
+T ParentInvoices: Billing
+P ParentInvoices.status: open, paid, overdue
+W HomeworkTracker: Homework given and handed in
+T HomeworkTracker: Homework
+P HomeworkTracker.state: done, late, missing
+W TrialRequests: Families who asked for a trial lesson
+W WaitingList: Students waiting for a place
+P WaitingList.subject: maths, english, science, french
+N SessionTimetable||who sits where and when
+N SessionTimetable|day=tomorrow|tomorrow's sessions
+N AttendanceRate||turnout percentage
+N AbsenceList||kids who skipped
+N AbsenceList|reason=unexcused|no shows without a note
+N AttendanceChart||turnout week by week
+N GradeProgress||how marks have improved
+N GradeProgress|subject=maths|maths results
+N StudentRoster||the kids
+N StudentRoster|level=exam_year|pupils with finals this year
+N TutorHours||how long the tutors worked
+N TutorAvailability||tutors with room for more
+N ParentInvoices||money from the parents
+N ParentInvoices|status=overdue|parents behind on fees
+N HomeworkTracker||exercises handed in
+N HomeworkTracker|state=missing|homework nobody did
+N TrialRequests||new families trying us out
+N WaitingList||the queue for a place
+R add|SessionTimetable|day=today|which room is the maths group in now
+R add|SessionTimetable|day=tomorrow|tomorrow please
+R add|SessionTimetable||time table
+R add|SessionTimetable||double booked the blue room again i think
+R add|AttendanceRate||what percent actually turns up
+R add|AttendanceRate|period=term|attendance percentage this term
+R add|AbsenceList||a dad just called, his son said he was here on tuesday
+R add|AbsenceList|reason=sick|who's ill
+R add|AbsenceList|limit=20|last 20 missed sessions
+R add|AbsenceList|reason=unexcused|who's been bunking off without telling us
+R add|AbsenceList||absent kids
+R add|AttendanceChart||do they stop coming once exams are over
+R add|AttendanceChart||graph of attendance
+R add|GradeProgress||is any of this helping them
+R add|GradeProgress|subject=maths|did the maths kids get better marks
+R add|GradeProgress||a mother wants proof its worth 200 a month
+R add|GradeProgress|subject=french|french grades
+R add|StudentRoster||i need Noah's mums number
+R add|StudentRoster||all students
+R add|StudentRoster|level=primary|the little ones, primary school
+R add|TutorHours|period=month|hours per tutor for the month, have to do payroll
+R add|TutorHours||Emma says she did way more than Jonas
+R add|TutorAvailability||who could take on another student
+R add|TutorAvailability||leila called in sick can somebody cover
+R add|TutorAvailability||free tutors
+R add|ParentInvoices|status=overdue|parents who are late paying
+R add|ParentInvoices||billing
+R add|ParentInvoices||rent is due friday, has the money from the families come in
+R add|HomeworkTracker||they come here with nothing done every single week
+R add|HomeworkTracker|state=late|late homework
+R add|HomeworkTracker||did sam do his excercises
+R add|TrialRequests||anybody new interested in us
+R add|TrialRequests||trial lessons asked for
+R add|WaitingList||that family keeps asking when it's their turn
+R add|WaitingList|subject=science|waiting for science
+R add|?||bus times for the kids
+R add|?||which textbooks are running out
+R add|?||snack money
+R add|?||background checks on the tutors
+R add|?||how many people clicked our facebook ad
+R add|?||wifi passwords for the rooms
+R add|?||summer camp signups
+R remove|AttendanceChart||two attendance things is one too many, remove the graph
+R remove|HomeworkTracker||homework is between tutor and kid, take it out
+R remove|TrialRequests||trials are paused so hide those families
+R remove|TutorHours||i dont care how many hours they work
+R remove|it||get this off the page
+R remove|it||that is not for me, delete please
+R bigger|SessionTimetable||timetable goes on the hallway tv so really big
+R bigger|GradeProgress||progress is so small parents have to lean in
+R bigger|it||double the size
+R bigger|StudentRoster||phone numbers dont fit in the student list, widen it
+R smaller|AttendanceRate||one percentage shouldn't take up a third of my screen
+R smaller|ParentInvoices||billing a bit more modest please
+R smaller|it||make this little
+R smaller|WaitingList||shorten the queue box
+R first|AbsenceList||who's missing, before anything else
+R first|TrialRequests||new families at the top or i forget to answer them
+R first|it||i want to see that right when i open the page
+R last|TutorAvailability||free tutors can move to the bottom
+R last|GradeProgress||marks at the very end
+R last|it||send it to the back of the line
+R change|AttendanceRate|period=month|turnout percentage by month instead of week
+R change|it|subject=english|now do english
+R other|-||how do i motivate a teenager
+R other|-||email the parents about the holiday closing
+R other|-||what is 15 percent of 240
+R other|-||why do girls do better at french here
+R other|-||swap leila and jonas on thursday
+R other|-||have a nice weekend!

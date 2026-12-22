@@ -1,0 +1,114 @@
+# Exam grading for schools
+W UngradedCount: Number of papers still to mark
+T UngradedCount: Papers left
+W GradingProgress: Share of papers marked per exam
+T GradingProgress: Marking progress
+W PaperQueue: Papers waiting to be marked, one row each
+P PaperQueue.sort: oldest, student, exam
+P PaperQueue.limit: 5..60
+W GraderTable: Teachers with papers assigned and finished
+T GraderTable: Who's marking what
+W GradeDistribution: How many students got each grade
+T GradeDistribution: Spread of grades
+P GradeDistribution.style: bar, pie
+P GradeDistribution.subject: all, maths, english, science, history
+W ResultsTable: Final marks per student
+P ResultsTable.outcome: all, passed, failed
+P ResultsTable.sort: name, mark
+W QuestionStats: Average points per exam question
+W AppealsList: Students who contested their mark
+P AppealsList.status: open, accepted, rejected
+W SimilarityFlags: Papers that look copied from each other
+T SimilarityFlags: Possible copying
+W ExamCalendar: Exam dates and marking deadlines
+P ExamCalendar.view: week, month
+W AverageTrend: Average mark per exam session over the years
+P AverageTrend.years: 2..10
+N UngradedCount||how many are left
+N GradingProgress||how far along we are
+N PaperQueue||the pile
+N PaperQueue|sort=oldest|scripts that have waited longest
+N GraderTable||workload per teacher
+N GradeDistribution||the bell curve
+N GradeDistribution|subject=maths|maths grade spread
+N GradeDistribution|style=pie|grades as a pie
+N ResultsTable||final marks
+N ResultsTable|outcome=failed|kids who didn't make it
+N ResultsTable|sort=mark|the ranking
+N QuestionStats||which questions went badly
+N AppealsList||complaints about marks
+N AppealsList|status=open|disputes we haven't settled
+N SimilarityFlags||the cheaters
+N ExamCalendar||deadlines
+N AverageTrend||averages down the years
+N AverageTrend|years=5|last five years of averages
+R add|UngradedCount||how many to go
+R add|UngradedCount||will i be done by sunday or should i cancel my plans
+R add|UngradedCount||number of unmarked papers
+R add|GradingProgress||are we nearly there
+R add|GradingProgress||which exam is furthest behind with the marking
+R add|GradingProgress||head of department wants percentages finished
+R add|PaperQueue||my pile
+R add|PaperQueue|sort=oldest|some of these have been lying around since may, let me see those first
+R add|PaperQueue|limit=25|give me 25 papers to do tonight
+R add|PaperQueue|sort=student|papers to mark by student name
+R add|GraderTable||is everyone pulling their weight
+R add|GraderTable||mr Okafor says he has twice as many as the others
+R add|GraderTable||papers per teacher
+R add|GraderTable||who can take over the rest from Lena, she's off sick
+R add|GradeDistribution||grade spread
+R add|GradeDistribution|subject=science|how did the science grades fall
+R add|GradeDistribution|style=pie;subject=english|english grades in a pie
+R add|GradeDistribution||was i too strict this time?
+R add|ResultsTable||results
+R add|ResultsTable|outcome=failed|who has to resit
+R add|ResultsTable|sort=mark|who came top
+R add|ResultsTable||mrs Lindqvist is on the phone asking what her daughter got
+R add|ResultsTable|outcome=passed|everyone who passed
+R add|QuestionStats||nearly nobody got 7b, or am i imagining
+R add|QuestionStats||points per question
+R add|QuestionStats||what did we teach badly
+R add|AppealsList|status=open|appeals still open
+R add|AppealsList||a father wants to take us to court about a C minus
+R add|AppealsList|status=accepted|where did we have to correct our own mark in the end
+R add|SimilarityFlags||two essays with the same spelling mistakes in the same places, hmm
+R add|SimilarityFlags||plagiarsm
+R add|ExamCalendar||when do marks have to be in
+R add|ExamCalendar|view=month|exam dates this month
+R add|AverageTrend|years=10|are they getting worse compared to ten years ago
+R add|AverageTrend||average mark over the years
+R add|?||seating plan for the hall
+R add|?||who is supervising on thursday
+R add|?||past papers
+R add|?||students with extra time or a reader
+R add|?||how much do external examiners cost us
+R add|?||homework marks
+R add|?||scanner status, it jammed again
+R remove|AverageTrend||don't need the historical averages
+R remove|SimilarityFlags||that copying list makes the students nervous when i share my screen, hide it
+R remove|GraderTable||i'm the only one who marks so the teacher table is pointless
+R remove|AppealsList||clear away the disputes
+R remove|it||off with it
+R remove|it||I shall not be needing this, thank you
+R bigger|GradeDistribution||make the bell curve larger so the staff room can see
+R bigger|ResultsTable||can't see all the names in the marks table, stretch it
+R bigger|it||this is too tiny for my old eyes
+R bigger|QuestionStats||more space for the per question numbers
+R smaller|ExamCalendar||calendar is hogging the page
+R smaller|UngradedCount||shrink the papers left number, it stresses me out
+R smaller|it||squeeze that down a bit
+R smaller|GradingProgress||progress thing smaller
+R first|PaperQueue||the pile first, always
+R first|ExamCalendar||deadlines are what i forget, so they go on top
+R first|it||pull that to the front
+R last|QuestionStats||question averages at the bottom please
+R last|AverageTrend||old averages last
+R last|it||shove it down below
+R change|GradeDistribution|style=bar|bars instead of the pie for grades
+R change|it|view=week|only show a week on it
+R other|-||is 48 a pass or not, what do you think
+R other|-||send the results to parents
+R other|-||why do they all write so badly
+R other|-||round everybody up by two points
+R other|-||i need a coffee
+R other|-||how do you mark an essay fairly

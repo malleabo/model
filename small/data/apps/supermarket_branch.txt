@@ -1,0 +1,117 @@
+# Supermarket branch management
+W TillTakings: Takings per checkout lane
+P TillTakings.period: today, yesterday, week
+W BranchTurnover: Total turnover against the head office target
+P BranchTurnover.period: day, week, month
+T BranchTurnover: Against target
+W DepartmentSales: Turnover by department
+P DepartmentSales.department: all, bakery, produce, meat, dairy, frozen, drinks
+P DepartmentSales.style: bar, table
+T DepartmentSales: Departments
+W EmptyShelves: Gaps on the shelves reported by staff
+P EmptyShelves.aisle: 1..18
+T EmptyShelves: Gaps
+W ExpiryList: Products close to their use-by date
+P ExpiryList.days: 0..7
+W WasteLog: Food thrown away and its cost
+P WasteLog.period: today, week, month
+T WasteLog: Thrown out
+W QueueLength: People waiting at the checkouts now
+W StaffRota: Who works which shift
+P StaffRota.view: today, week
+T StaffRota: Shifts
+W AbsenceList: Staff who called in sick or are on leave
+W FridgeTemps: Temperature of each fridge and freezer
+T FridgeTemps: Cold chain
+W LorryArrivals: Depot deliveries and expected times
+W CustomerComplaints: Complaints made at the service desk
+P CustomerComplaints.status: open, solved
+W PromotionResults: How this week's offers are selling
+N TillTakings||money by checkout
+N TillTakings|period=yesterday|what the tills took yesterday
+N BranchTurnover||are we hitting target
+N BranchTurnover|period=month|monthly turnover number
+N DepartmentSales|department=bakery|bread and cake sales
+N DepartmentSales||which section earns what
+N EmptyShelves||holes on the shelf
+N EmptyShelves|aisle=7|gaps in aisle 7
+N ExpiryList|days=1|goes off tomorrow
+N ExpiryList||short dated stuff
+N WasteLog||what went in the bin
+N QueueLength||the lines at the front
+N StaffRota|view=today|who's on today
+N AbsenceList||off sick
+N FridgeTemps||freezer readings
+N LorryArrivals||truck times
+N CustomerComplaints|status=open|unhappy shoppers not dealt with
+N PromotionResults||how the 2 for 1s are doing
+R add|TillTakings||which checkout took the most
+R add|TillTakings|period=yesterday|yesterdays till money
+R add|TillTakings||lane 4 was short again, i want to see all of them next to each other
+R add|BranchTurnover||is head office going to shout at me
+R add|BranchTurnover|period=week|turnover this week vs target
+R add|BranchTurnover||how far off are we
+R add|DepartmentSales|department=meat|how is the butcher counter doing
+R add|DepartmentSales||departments
+R add|DepartmentSales|style=table|table of sales for every department
+R add|DepartmentSales|department=frozen|do people buy less ice cream now its cold
+R add|EmptyShelves||customers keep telling me there's no milk out
+R add|EmptyShelves|aisle=12|whats missing in aisle 12
+R add|EmptyShelves||where do i send the night crew to fill
+R add|ExpiryList|days=0|must be sold today
+R add|ExpiryList||yellow stickers, what needs one
+R add|ExpiryList|days=3|anything with 3 days or less on it
+R add|ExpiryList||a man just showed me a yogurt from last week and i nearly died of shame
+R add|WasteLog||how much good food are we chucking
+R add|WasteLog|period=month|waste cost for the month
+R add|WasteLog||bins were overflowing this morning, what was all that
+R add|QueueLength||should i open another till
+R add|QueueLength||why is everyone shouting at the front, how many are standing there
+R add|QueueLength||queue
+R add|StaffRota|view=today|who have i got on this afternoon
+R add|StaffRota|view=week|week schedule for personnel
+R add|StaffRota||is priya in tomorrow
+R add|AbsenceList||who called in sick
+R add|AbsenceList||we're so short handed today, who is missing
+R add|FridgeTemps||is the big freezer holding
+R add|FridgeTemps||fish counter smells funny, check the cooling
+R add|LorryArrivals||wheres the truck
+R add|LorryArrivals||what time do i need people on the dock
+R add|CustomerComplaints|status=open|complaints we havent answered
+R add|CustomerComplaints||what are folks moaning about at the desk
+R add|PromotionResults||did anyone buy the half price nappies
+R add|?||car park spaces
+R add|?||loyalty card sign ups
+R add|?||is the self scan theft getting worse
+R add|?||trolleys missing
+R add|?||home delivery slots left for tonight
+R add|?||when was the last fire drill
+R add|?||what does aldi charge for butter
+R remove|LorryArrivals||truck times off my screen, the dock has its own
+R remove|PromotionResults||i have no use for how the offers do
+R remove|AbsenceList||take away the sick people, thats private
+R remove|TillTakings||dont need money per checkout
+R remove|it||this isnt useful, get it out of here
+R remove|it||delete that one
+R bigger|StaffRota||the shifts are too small to read on this old monitor
+R bigger|QueueLength||queue number huge please so i see it from the office door
+R bigger|EmptyShelves||more space for the shelf gaps
+R bigger|it||make it full width
+R smaller|FridgeTemps||fridge readings take up loads of space for something thats always fine
+R smaller|DepartmentSales||make the departments chart smaller
+R smaller|it||can you shrink that
+R smaller|it||less big please
+R first|ExpiryList||short dates first, that's my 6am job
+R first|FridgeTemps||inspector comes tomorrow so cold chain on top
+R first|it||this one goes first
+R last|CustomerComplaints||put the moaning at the bottom
+R last|WasteLog||waste right down the end please
+R last|it||below everything else
+R change|ExpiryList|days=2|change the use by list to 2 days
+R change|it|period=week|switch it to the week
+R other|-||can i leave early today
+R other|-||phone the depot and ask where our milk is
+R other|-||why do we always run out of bananas on mondays
+R other|-||what's the best way to deal with a rude shopper
+R other|-||mark down all the bread
+R other|-||put sam on the late shift

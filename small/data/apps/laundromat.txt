@@ -1,0 +1,116 @@
+# Laundromat
+W MachineGrid: Every washer and dryer, free, running or broken
+T MachineGrid: Machines
+P MachineGrid.type: washers, dryers
+P MachineGrid.state: free, running, done, broken
+W FreeMachines: Number of machines free right now
+W MachineUsage: Cycles per machine
+T MachineUsage: Usage
+P MachineUsage.period: day, week, month
+W RepairTickets: Machine faults reported and the mechanic's progress
+T RepairTickets: Repairs
+P RepairTickets.status: open, waiting_parts, closed
+W CoinRevenue: Money from coins and cards per day
+T CoinRevenue: Income
+P CoinRevenue.source: all, coins, card
+P CoinRevenue.style: line, bar
+W WashAndFold: Laundry bags dropped off for us to wash and fold
+T WashAndFold: Drop-off laundry
+P WashAndFold.status: received, washing, folded, collected
+W HotelLinen: Sheets and towels for hotels and restaurants
+W UncollectedBags: Finished bags nobody has picked up
+P UncollectedBags.days: 1..60
+W UtilityBills: Water, gas and electricity costs
+P UtilityBills.kind: water, gas, electricity
+W DetergentSales: Soap and softener sold from the vending machine
+W LostAndFound: Items left behind in machines
+T LostAndFound: Left behind
+W BusyHours: How busy it is by hour and weekday
+N MachineGrid||washers and dryers
+N MachineGrid|type=dryers|the dryers
+N MachineGrid|state=done|finished loads still sitting in the drum
+N FreeMachines||how many are free
+N MachineUsage||loads per machine
+N RepairTickets||jobs for the mechanic
+N RepairTickets|status=waiting_parts|repairs stuck on a spare part
+N CoinRevenue||what the machines earn
+N CoinRevenue|source=card|card payments
+N WashAndFold||bags we wash for people
+N WashAndFold|status=folded|laundry that's folded
+N HotelLinen||the hotel sheets
+N UncollectedBags||forgotten laundry bags
+N UtilityBills||running costs
+N UtilityBills|kind=water|the water bill
+N DetergentSales||soap machine
+N LostAndFound||odd socks and forgotten things
+N BusyHours||peak times
+R add|MachineGrid|state=broken|which ones are bust
+R add|MachineGrid||machines
+R add|MachineGrid|type=dryers;state=free|any dryers free
+R add|MachineGrid||is number 7 finished, a lady is waiting with a pram
+R add|MachineGrid|type=washers|show all washers
+R add|FreeMachines||anything free
+R add|FreeMachines||is it worth coming down or is it all full
+R add|FreeMachines||count of empty machines
+R add|MachineUsage||which washer do people avoid
+R add|MachineUsage|period=week|cycles this week per machine
+R add|MachineUsage||are the big ones earning their keep or just sitting there
+R add|RepairTickets||is the mechanic coming or what
+R add|RepairTickets|status=waiting_parts|what are we still waiting for parts on
+R add|RepairTickets||repairs
+R add|RepairTickets||number 4 ate a mans two euros and flooded the floor
+R add|CoinRevenue|source=coins|how much in coins, i need to go to the bank
+R add|CoinRevenue||income
+R add|CoinRevenue|style=line|money per day as a line
+R add|CoinRevenue||did we make enough for the loan this month
+R add|WashAndFold|status=received|bags that came in and nobody started yet
+R add|WashAndFold||is Mr Santos his shirts ready
+R add|WashAndFold||drop offs
+R add|HotelLinen||the hotel says 12 pillowcases are missing
+R add|HotelLinen||restaurant tablecloths, where are we with that
+R add|HotelLinen||hotel linen
+R add|UncollectedBags||back room is full of other peoples clothes
+R add|UncollectedBags|days=14|bags sitting here longer than 14 days
+R add|UtilityBills||where does all the money go
+R add|UtilityBills|kind=gas|gas costs
+R add|UtilityBills||i nearly fainted when i opened the envelope from the power company
+R add|DetergentSales||does the soap vending thing sell
+R add|DetergentSales||softener sold
+R add|LostAndFound||girl is crying she left her necklace in the wash
+R add|LostAndFound||lost n found
+R add|BusyHours||when should i have someone here to help
+R add|?||wifi usage
+R add|?||security footage
+R add|?||loyalty cards
+R add|?||dry cleaning orders
+R add|?||how long till my own washing is done at home
+R add|?||what did we pay the cleaner
+R add|?||snack machine
+R remove|DetergentSales||soap sales dont matter, hide
+R remove|HotelLinen||we lost the hotel so their sheets can go off here
+R remove|BusyHours||peak times is just colours to me, take it out
+R remove|LostAndFound||i dont want to look at other peoples socks
+R remove|it||clear that
+R remove|it||enough of that one
+R bigger|MachineGrid||put machines bigger, customers look at it from the bench
+R bigger|UncollectedBags||forgotten bags needs more room, i cant see the phone numbers
+R bigger|it||make larger
+R bigger|CoinRevenue||earnings chart is so squeezed the days overlap
+R smaller|UtilityBills||bills small please, i get a headache
+R smaller|MachineUsage||usage takes the entire width for what
+R smaller|it||make it half
+R smaller|FreeMachines||number of free ones could be a lot smaller
+R first|RepairTickets||i check whats broken before i open the doors so repairs top
+R first|WashAndFold||customers bags first
+R first|it||highest place for this one
+R last|UtilityBills||water and gas at the very bottom
+R last|DetergentSales||vending machine stuff last
+R last|it||not important, move to the end
+R change|CoinRevenue|source=card|income chart, only the card payments
+R change|MachineUsage|period=month|usage per month not per day
+R other|-||how do you get red wine out of a white shirt
+R other|-||switch off dryer 5
+R other|-||why do socks disappear
+R other|-||call the mechanic now
+R other|-||can i raise the wash to 5 euro without losing people
+R other|-||ok good night

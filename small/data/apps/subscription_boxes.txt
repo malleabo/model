@@ -1,0 +1,113 @@
+# Monthly subscription box company
+W SubscriberCount: Number of current subscribers
+T SubscriberCount: Subscribers
+P SubscriberCount.box: all, snack, beauty, coffee
+W SubscriberChart: Subscribers over time
+P SubscriberChart.period: month, half year, year
+W SubscriberList: Subscribers with address, box and status
+T SubscriberList: Our customers
+P SubscriberList.status: active, paused, cancelled
+P SubscriberList.box: all, snack, beauty, coffee
+W CancelReasons: Why people cancelled, as shares
+T CancelReasons: Why they leave
+W PackingProgress: Boxes packed out of this month's total
+T PackingProgress: Packing
+W ShipmentTracker: Boxes sent and where they are
+P ShipmentTracker.status: in transit, delivered, returned
+W ItemStock: Items for the boxes and how many are left
+P ItemStock.level: all, low, out
+W NextBoxPlan: Items planned for the next box
+T NextBoxPlan: Coming up
+W FailedPayments: Renewals where the card was declined
+P FailedPayments.limit: 5..50
+W BoxRatings: How customers rated each past box
+T BoxRatings: Box scores
+W GiftOrders: Boxes bought as a gift, with start date
+N SubscriberCount||how many people get a box
+N SubscriberCount|box=coffee|coffee crowd size
+N SubscriberChart||subscriber growth
+N SubscriberChart|period=year|the year's sign up curve
+N SubscriberList||everyone who gets a box
+N SubscriberList|status=paused|people skipping a month
+N SubscriberList|status=cancelled|quitters
+N CancelReasons||reasons for leaving
+N PackingProgress||boxes done
+N ShipmentTracker||parcels
+N ShipmentTracker|status=returned|boxes that came back
+N ItemStock||what's on the shelves
+N ItemStock|level=low|things running out
+N NextBoxPlan||next month's goodies
+N FailedPayments||bounced cards
+N BoxRatings||which box they liked
+N GiftOrders||presents
+N GiftOrders||boxes for somebody else
+R add|SubscriberCount||subscriber total
+R add|SubscriberCount||how many boxes do we need to make
+R add|SubscriberCount|box=beauty|how many on the beauty one
+R add|SubscriberCount||did we get past a thousand people yet
+R add|SubscriberChart||are we growing
+R add|SubscriberChart|period=half year|subscribers past half year
+R add|SubscriberChart|period=year|whole year growth line
+R add|SubscriberList||customer list
+R add|SubscriberList|status=paused|who's taking a break
+R add|SubscriberList||mrs henderson moved house, i need to look up what address we have
+R add|SubscriberList|status=active;box=snack|everyone who's getting snacks
+R add|SubscriberList|status=cancelled|people that stopped
+R add|CancelReasons||is it the price or are they just bored
+R add|CancelReasons||why do they quit
+R add|CancelReasons||cancellation reasons
+R add|PackingProgress||how far are the girls in the back
+R add|PackingProgress||will we be done packing by friday?
+R add|PackingProgress||boxes packed
+R add|ShipmentTracker|status=in transit|whats still on the road
+R add|ShipmentTracker|status=returned|returned parcels
+R add|ShipmentTracker||a customer says hers never came
+R add|ShipmentTracker|status=delivered|which ones have arrived
+R add|ItemStock||stock
+R add|ItemStock|level=low|do we have to reorder anything
+R add|ItemStock|level=out|what did we run out of
+R add|ItemStock||have we got enough of those little candles
+R add|NextBoxPlan||what's going in the next one
+R add|NextBoxPlan||january box
+R add|NextBoxPlan||printer is asking me for the leaflet so i need to know what we're putting in
+R add|FailedPayments||declined cards
+R add|FailedPayments|limit=15|15 most recent failed payments
+R add|FailedPayments||somebody got a box and we never got the money i think
+R add|BoxRatings||did they like the last box
+R add|BoxRatings||box ratings
+R add|GiftOrders||gifts for christmas
+R add|?||what did we pay suppliers this month
+R add|?||instagram likes on the unboxing post
+R add|?||visits to our website
+R add|?||hours the packers worked
+R add|?||which discount codes got used
+R add|?||profit per box
+R add|?||unread customer emails
+R remove|GiftOrders||christmas is over so the gifts can go
+R remove|SubscriberChart||no growth graph
+R remove|BoxRatings||scores out please
+R remove|CancelReasons||i can't bear looking at why they leave, hide it
+R remove|it||throw it out
+R remove|it||away with this one thanks
+R bigger|PackingProgress||we hang this on the wall in the packing room, so that progress thing should be massive
+R bigger|SubscriberList||customer list wider
+R bigger|it||grow it
+R bigger|ItemStock||cant make out the item names in the stock
+R smaller|SubscriberCount||subscriber number much smaller
+R smaller|FailedPayments||declined cards uses up way too much space for what it is
+R smaller|it||a little smaller would be nice
+R smaller|ShipmentTracker||parcels list is too long, cut it down in size
+R first|ItemStock||shelves are the first thing i worry about, up top
+R first|PackingProgress||begin with the packing
+R first|it||start with that one
+R last|BoxRatings||ratings all the way down
+R last|SubscriberChart||growth line at the end, i look at it once a month tops
+R last|it||that goes under the rest
+R change|SubscriberList|status=cancelled|switch the customers to the ones who left
+R change|SubscriberCount|box=snack|the total should count snack only
+R other|-||what should we put in the valentines box
+R other|-||charge the failed cards again
+R other|-||order 500 more candles
+R other|-||why is shipping to ireland so dear
+R other|-||can you print the labels
+R other|-||hello, anyone there?

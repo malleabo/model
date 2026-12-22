@@ -1,0 +1,683 @@
+N Kpi|metric=revenue|sales total
+N Kpi|metric=revenue|the money figure
+N Kpi|metric=revenue|our takings
+N Kpi|metric=revenue|turnover
+N Kpi|metric=orders|order count
+N Kpi|metric=orders|number of purchases
+N Kpi|metric=orders|the orders tile
+N Kpi|metric=orders|total sales made
+N Kpi|metric=visits|visitor count
+N Kpi|metric=visits|the traffic number
+N Kpi|metric=visits|how many came by
+N Kpi|metric=visits|site hits
+N Kpi|metric=refunds|return count
+N Kpi|metric=refunds|number of things sent back
+N Kpi|metric=refunds|the refunds figure
+N Kpi|metric=refunds|total returns
+N Kpi|metric=aov|average basket
+N Kpi|metric=aov|typical order size
+N Kpi|metric=aov|spend per order
+N Kpi|metric=aov|the basket value thing
+N Kpi|metric=aov|average ticket
+N Kpi|metric=aov|what one customer leaves per purchase
+N Kpi|metric=conversion|conversion rate
+N Kpi|metric=conversion|the percentage who buy
+N Kpi|metric=conversion|visitors turned buyers
+N Kpi|metric=conversion|buy rate
+N Kpi|metric=conversion|the conversion percent
+N Kpi|metric=conversion|share of lookers that pay
+N TrendChart|metric=revenue|sales graph
+N TrendChart|metric=revenue|daily income curve
+N TrendChart|metric=revenue|the line with the money
+N TrendChart|metric=orders|orders per day
+N TrendChart|metric=orders|the order graph
+N TrendChart|metric=orders|day by day purchases
+N TrendChart|metric=visits|traffic graph
+N TrendChart|metric=visits|daily visitors
+N TrendChart|metric=visits|the visits curve
+N TrendChart|metric=refunds|returns over time
+N TrendChart|metric=refunds|refund graph
+N TrendChart|metric=refunds|daily returns chart
+N OrdersTable|status=all|recent orders
+N OrdersTable|status=all|the list of purchases
+N OrdersTable|status=all|every order
+N OrdersTable|status=all|latest buyers and totals
+N OrdersTable|status=all|order log
+N OrdersTable|status=all|the full order table
+N OrdersTable|status=unfulfilled|open orders
+N OrdersTable|status=unfulfilled|parcels to pack
+N OrdersTable|status=unfulfilled|the shipping backlog
+N OrdersTable|status=unfulfilled|things not sent yet
+N OrdersTable|status=unfulfilled|pending shipments
+N OrdersTable|status=unfulfilled|the packing list
+N OrdersTable|status=fulfilled|shipped orders
+N OrdersTable|status=fulfilled|parcels already gone
+N OrdersTable|status=fulfilled|completed orders
+N OrdersTable|status=fulfilled|what went out
+N OrdersTable|status=fulfilled|dispatched stuff
+N OrdersTable|status=fulfilled|the done pile
+N OrdersTable|status=refunded|refunded orders
+N OrdersTable|status=refunded|people who got their money back
+N OrdersTable|status=refunded|list of returns
+N OrdersTable|status=refunded|orders we paid back
+N OrdersTable|status=refunded|the reimbursed ones
+N OrdersTable|status=refunded|customers who returned something
+N WorldMap||the globe
+N WorldMap||countries we sell to
+N WorldMap||buyer locations
+N WorldMap||the geography thing
+N WorldMap||sales by country
+N WorldMap||cities on the map
+N LowStock||things running out
+N LowStock||the restock list
+N LowStock||inventory alerts
+N LowStock||nearly sold out items
+N LowStock||what to reorder
+N LowStock||the almost empty shelves
+N BusyHours||peak times
+N BusyHours||rush hours
+N BusyHours||the best time of day
+N BusyHours||busiest days of the week
+N BusyHours||the hour grid
+N BusyHours||when people shop
+N Channels||traffic sources
+N Channels||where visitors come from
+N Channels||the google and facebook breakdown
+N Channels||referral sources
+N Channels||marketing channels
+N Channels||how they found us
+N Funnel||abandoned carts
+N Funnel||the checkout funnel
+N Funnel||where buyers drop out
+N Funnel||steps to payment
+N Funnel||lost baskets
+N Funnel||the path from browsing to paying
+N Goal||sales target
+N Goal||the monthly goal
+N Goal||progress bar for this month
+N Goal||how far we are from target
+N Goal||our quota
+N Goal||the thermometer thing
+N Reviews||customer feedback
+N Reviews||star ratings
+N Reviews||what buyers wrote
+N Reviews||comments from customers
+N Reviews||our score
+N Reviews||complaints and compliments
+N TopCustomers||our regulars
+N TopCustomers||vip customers
+N TopCustomers||biggest spenders
+N TopCustomers||the most loyal buyers
+N TopCustomers||the whales
+N TopCustomers||best clients
+N LiveNow||who's online
+N LiveNow||people on the site right now
+N LiveNow||live visitors
+N LiveNow||current browsers
+N LiveNow||the realtime counter
+N LiveNow||shoppers in the store this minute
+N TopProducts|by=revenue|biggest earners
+N TopProducts|by=revenue|items that make the most money
+N TopProducts|by=revenue|top products by revenue
+N TopProducts|by=revenue|our cash cows
+N TopProducts|by=revenue|the highest grossing stuff
+N TopProducts|by=revenue|most lucrative articles
+N TopProducts|by=units|most sold items
+N TopProducts|by=units|top products by quantity
+N TopProducts|by=units|the ones flying off the shelf
+N TopProducts|by=units|most popular by pieces
+N TopProducts|by=units|bestsellers by count
+N TopProducts|by=units|what we sell the most copies of
+R add|WorldMap||which countries
+R add|WorldMap||anybody in canada?
+R add|WorldMap||foreign buyers
+R add|WorldMap||europe vs america
+R add|WorldMap||abroad
+R add|WorldMap||are we selling to germans at all
+R add|WorldMap||where r my parcels heading mostly
+R add|WorldMap||is it still mainly locals who buy
+R add|WorldMap||My husband says we have a lot of fans in Japan now, I'd like to see if he's right
+R add|WorldMap||we started shipping overseas in march and i have no clue if anyone outside the uk noticed
+R add|WorldMap||Could you kindly show me which cities our orders are coming from?
+R add|WorldMap||im thinking of printing the leaflet in french too, do we even have french buyers
+R add|WorldMap||dots on a globe like in the movies
+R add|WorldMap||in what places are we popular
+R add|WorldMap||a lady in Brazil wrote to me yesterday and it made me wonder how far our stuff travels
+R add|WorldMap||show the map
+R remove|WorldMap||hide the map
+R remove|WorldMap||we only sell in belgium so the globe is pointless
+R remove|WorldMap||dont need countries
+R remove|WorldMap||Would you take away the picture with all the cities, it confuses me
+R bigger|WorldMap||i can't make out the small countries, blow the map up a bit
+R smaller|WorldMap||map takes half my screen, shrink it
+R first|WorldMap||world map on top please
+R last|WorldMap||the geography stuff can sit at the very end
+R bigger|WorldMap||larger map
+R add|LowStock||what's almost gone
+R add|LowStock||restock list
+R add|LowStock||low stok
+R add|LowStock||empty shelves?
+R add|LowStock||inventory worries
+R add|LowStock||what do i have to buy in again
+R add|LowStock||are we running out of anything
+R add|LowStock||which sizes are nearly finished
+R add|LowStock||do we have enough of everything for the weekend
+R add|LowStock||the warehouse guy phoned, says we're down to a handful of some things, which ones
+R add|LowStock||Last Christmas we ran dry on candles in the middle of December and I don't want that again
+R add|LowStock||calling the factory this afternoon, what do i need to ask them for
+R add|LowStock||I keep getting mails that something is unavailable, can I see what is getting scarce
+R add|LowStock||would you mind showing me the items I ought to replenish
+R add|LowStock||only few pieces left, of what?
+R add|LowStock||products that need reordering
+R remove|LowStock||lose the stock warnings
+R remove|LowStock||my brother handles the inventory now so i dont have to look at it anymore
+R remove|LowStock||no more restock list
+R remove|LowStock||take the running out thing off
+R bigger|LowStock||make the low stock list longer, i want to see more of it
+R smaller|LowStock||stock box smaller
+R first|LowStock||What's running out matters most to me, so that should be the first thing I see
+R last|LowStock||move inventory all the way down
+R first|LowStock||reorder list to the top
+R add|BusyHours||when do people shop
+R add|BusyHours||rush hour
+R add|BusyHours||quietest day?
+R add|BusyHours||peak times pls
+R add|BusyHours||mornings or evenings
+R add|BusyHours||is monday always this dead
+R add|BusyHours||do folks buy from us at night
+R add|BusyHours||weekdays vs weekends
+R add|BusyHours||I need to know at what time of day it gets hectic so I can plan who sits at the phone
+R add|BusyHours||want to take the site down for an hour of maintenance, when would the fewest customers notice
+R add|BusyHours||friday feels crazy every single week, is it really or am i just tired
+R add|BusyHours||My daughter thinks everybody orders from bed after ten, let's see about that
+R add|BusyHours||which hours sell best
+R add|BusyHours||at what o'clock we have the most sales, lunch or after work?
+R add|BusyHours||when is it calm enough for me to do the bookkeeping
+R add|BusyHours||busiest day of the week
+R remove|BusyHours||busy hours can go
+R remove|BusyHours||i know by now that sundays are full, no need to show me the times anymore
+R remove|BusyHours||delete the peak time chart
+R remove|BusyHours||get rid of that grid with the weekdays
+R bigger|BusyHours||The hours are too tiny to read for my old eyes, could they be larger?
+R smaller|BusyHours||rush hours a bit more compact
+R first|BusyHours||put busy hours up top
+R last|BusyHours||weekday thing to the bottom
+R first|BusyHours||im making the staff plan so the busy times should come before everything else
+R add|Channels||how did they hear about us
+R add|Channels||google or instagram?
+R add|Channels||traffic sources
+R add|Channels||referrals
+R add|Channels||is facebook doing anything for us
+R add|Channels||who sends us people
+R add|Channels||where do visitors come from, search or social
+R add|Channels||do they type our address or do they google us
+R add|Channels||i spend two hours a day on tiktok posts and would like to know if a single soul comes through that
+R add|Channels||My nephew keeps telling me to drop Pinterest, but first I'd like to see whether it brings anybody
+R add|Channels||how are folks landing on our site
+R add|Channels||the email campaign went out tuesday, did it pull people in compared to google
+R add|Channels||marketing sources
+R add|Channels||from which side come the visitors, mail, search, insta
+R add|Channels||does word of mouth beat the ads
+R add|Channels||I wonder whether all that work on our Google ranking is paying off, do they arrive that way?
+R remove|Channels||channels away
+R remove|Channels||i stopped doing social media so take that breakdown out
+R remove|Channels||hide where the visitors come from
+R remove|Channels||Please remove the google versus facebook box, my marketing person looks after that
+R bigger|Channels||traffic sources wider pls
+R smaller|Channels||the channels block is way too big for four little bars
+R first|Channels||start with how people found us
+R last|Channels||referrals can go below everything
+R bigger|Channels||more room for the channels
+R add|Funnel||abandoned carts
+R add|Funnel||where do we lose them
+R add|Funnel||do they bail at shipping costs?
+R add|Funnel||drop off
+R add|Funnel||who leaves without paying
+R add|Funnel||how many get as far as the payment page
+R add|Funnel||people fill their basket and then poof, gone, at what point does it happen
+R add|Funnel||checkout funnel
+R add|Funnel||My sister tried to order and quit halfway because of the address form. Is she the only one?
+R add|Funnel||we changed the payment page last week and im scared its putting folks off, can i see how far they get
+R add|Funnel||at which step they give up
+R add|Funnel||so many add something to the cart and never finish, show me that
+R add|Funnel||browsing to buying, stage by stage
+R add|Funnel||is the payment screen scaring people away
+R add|Funnel||unfinished purchases
+R add|Funnel||I have a feeling that something breaks between the basket and the thank you page
+R remove|Funnel||drop the funnel
+R remove|Funnel||the abandoned cart thing only makes me sad, away with it
+R remove|Funnel||remove checkout steps
+R remove|Funnel||i no longer want to see where people quit
+R bigger|Funnel||checkout steps bigger, i cant read the percentages
+R smaller|Funnel||Could the lost baskets take up a little less space?
+R first|Funnel||funnel first
+R last|Funnel||put the cart steps under the rest
+R first|Funnel||we are fixing the checkout this week so keep those steps right at the top
+R add|Goal||are we on track
+R add|Goal||how far off target
+R add|Goal||will we make it this month?
+R add|Goal||monthly goal
+R add|Goal||still a lot to go?
+R add|Goal||did we hit the number yet
+R add|Goal||what percent of the plan is done
+R add|Goal||I promised my partner we would reach twenty thousand by the 31st, how close are we
+R add|Goal||am i behind or ahead of where i should be
+R add|Goal||the team gets pizza if we reach the target so everybody keeps asking me how it stands
+R add|Goal||progress
+R add|Goal||quota so far
+R add|Goal||one week left, is it going to be enough or are we short
+R add|Goal||Good morning, may I see how we are getting on against what we planned for December?
+R add|Goal||remaining until we reach our objective
+R add|Goal||how much more do we have to sell before the month ends
+R remove|Goal||the target stresses me out, hide it
+R remove|Goal||no goal please
+R remove|Goal||we never set a real target so that progress bar means nothing, remove it
+R remove|Goal||kill the monthly goal
+R bigger|Goal||Make the goal nice and big so the whole office sees it
+R smaller|Goal||goal smaller
+R first|Goal||i want to open this in the morning and see the target before anything else
+R last|Goal||monthly target down to the bottom
+R bigger|Goal||enlarge the progress bar
+R add|Reviews||are people happy
+R add|Reviews||any complaints?
+R add|Reviews||how many stars do we have
+R add|Reviews||feedback
+R add|Reviews||what r they saying about us
+R add|Reviews||did anyone write something nasty
+R add|Reviews||customer reviews
+R add|Reviews||do they like the new mugs
+R add|Reviews||A man on the phone was furious about his kettle and said he would put it on the internet, has he?
+R add|Reviews||had a bad night, read me something nice our buyers wrote
+R add|Reviews||our reputation
+R add|Reviews||I worry that the quality went down since we switched suppliers, are folks noticing
+R add|Reviews||latest ratings
+R add|Reviews||opinions of the clients please
+R add|Reviews||is our score still above four
+R add|Reviews||we asked everyone to leave a comment after delivery, i'm curious if they did
+R remove|Reviews||take the reviews down
+R remove|Reviews||i take every bad comment personally, better i dont see them
+R remove|Reviews||stars off the page
+R remove|Reviews||Kindly remove what the customers say, Eva reads those
+R bigger|Reviews||the reviews get cut off halfway, give them more space
+R smaller|Reviews||feedback box a bit tinier
+R first|Reviews||customer comments to the top
+R last|Reviews||reviews last
+R smaller|Reviews||star ratings dont need that much room
+R add|TopCustomers||who are our regulars
+R add|TopCustomers||vips
+R add|TopCustomers||big spenders
+R add|TopCustomers||loyal ones
+R add|TopCustomers||best customers
+R add|TopCustomers||who keeps coming back
+R add|TopCustomers||which people bring in the most money
+R add|TopCustomers||I'd like to post a handwritten card to the ten folks who have been the most generous to us
+R add|TopCustomers||who should get a christmas present from us, the ones that buy the most i mean
+R add|TopCustomers||is mrs jansen still our number one
+R add|TopCustomers||my accountant asked if we depend on a few large clients, i have no idea honestly
+R add|TopCustomers||names of the most faithful shoppers
+R add|TopCustomers||customers ranked by spending
+R add|TopCustomers||someone ordered for 900 euro again, is that person one of our biggest
+R add|TopCustomers||whales
+R add|TopCustomers||We're doing an evening for our favourite clients, whom do I invite?
+R remove|TopCustomers||remove best customers
+R remove|TopCustomers||names of clients shouldnt be visible when i share my screen, take the vip list off
+R remove|TopCustomers||dont show who spends most
+R remove|TopCustomers||regulars out
+R bigger|TopCustomers||can the vip list be a bit roomier, the names are chopped
+R smaller|TopCustomers||shrink best customers
+R first|TopCustomers||our loyal buyers deserve the first spot
+R last|TopCustomers||big spenders at the end pls
+R smaller|TopCustomers||less space for the regulars
+R add|LiveNow||anyone here?
+R add|LiveNow||who's online
+R add|LiveNow||live
+R add|LiveNow||right now
+R add|LiveNow||is somebody browsing at the moment
+R add|LiveNow||how many are looking around as we speak
+R add|LiveNow||what are they looking at this second
+R add|LiveNow||realtime
+R add|LiveNow||The radio just mentioned us!! are people coming in
+R add|LiveNow||i just posted the story, want to watch them arrive
+R add|LiveNow||is the place empty tonight or do we have company
+R add|LiveNow||live visitors please
+R add|LiveNow||It's three in the morning and I can't sleep, is there a soul in my shop?
+R add|LiveNow||which pages are open on peoples screens currently
+R add|LiveNow||I want to restart the server but not while someone is in the middle of something, is the site in use
+R add|LiveNow||people in the shop now
+R remove|LiveNow||i keep staring at who is online all day, please take it from me
+R remove|LiveNow||hide live
+R remove|LiveNow||turn off the realtime counter
+R remove|LiveNow||don't need to know who's in the shop this minute
+R bigger|LiveNow||live visitors larger, its hanging on the wall
+R smaller|LiveNow||The who's online part may be somewhat smaller
+R first|LiveNow||current visitors on top
+R last|LiveNow||live thing to the very bottom
+R first|LiveNow||sale starts at noon, i want to see whos on the site before all the other boxes
+R add|Kpi,TrendChart|metric=revenue|how's business
+R add|Kpi,TrendChart|metric=revenue|did we earn anything
+R add|Kpi|metric=revenue|total turnover
+R add|Kpi,TrendChart|metric=revenue|sales
+R add|Kpi|metric=revenue|what's in the till
+R add|Kpi,TrendChart|metric=revenue|Rent is due on Friday and I'm nervous, how much have we taken in?
+R add|Kpi|metric=revenue|just tell me in one figure how much cash came in
+R add|Kpi,TrendChart|metric=revenue|are we making more than before or less
+R add|TrendChart|metric=revenue|income day by day
+R add|TrendChart|metric=revenue|the bank wants to see that our takings are climbing, is there a graph for that
+R add|TrendChart|metric=revenue;style=bar|a bar for every day with what we earned
+R add|TrendChart|metric=revenue|was tuesday really that bad or did the money just come in later that week
+R add|Kpi,TrendChart|metric=orders|how many did we sell
+R add|Kpi|metric=orders|order count
+R add|Kpi|metric=orders|number of purchases so far
+R add|Kpi,TrendChart|metric=orders|are orders slowing down
+R add|Kpi,TrendChart|metric=orders|The phone hasn't made that ka-ching sound in ages, are we still getting orders?
+R add|Kpi|metric=orders|need to tell the packing crew how many orders there were, one number is fine
+R add|Kpi,TrendChart|metric=orders|is anybody buying
+R add|TrendChart|metric=orders|orders per day
+R add|TrendChart|metric=orders|did the number of purchases jump after the market on saturday
+R add|TrendChart|metric=orders;style=line|line with the orders of each day
+R add|TrendChart|metric=orders|feels like fewer folks check out every week, show me how that developed
+R add|Kpi,TrendChart|metric=orders|more buyers than last time?
+R add|Kpi,TrendChart|metric=visits|traffic
+R add|Kpi|metric=visits|how many ppl came by
+R add|Kpi,TrendChart|metric=visits|do people even find our little shop
+R add|Kpi|metric=visits|visitor count
+R add|Kpi,TrendChart|metric=visits|I paid a lot for that new homepage, is it getting more eyeballs than the old one did?
+R add|Kpi,TrendChart|metric=visits|are we getting any footfall
+R add|Kpi|metric=visits|a big number with the visits
+R add|TrendChart|metric=visits|visits over the last days
+R add|TrendChart|metric=visits|We were in the local paper on Thursday and I'm curious if you can see a bump in visitors
+R add|TrendChart|metric=visits;style=bar|daily site hits in bars
+R add|TrendChart|metric=visits|is our audience growing or shrinking over time
+R add|TrendChart|metric=visits|when did the traffic start to drop
+R add|Kpi,TrendChart|metric=refunds|returns
+R add|Kpi|metric=refunds|how much gets sent back
+R add|Kpi|metric=refunds|refund count
+R add|Kpi,TrendChart|metric=refunds|are a lot of folks unhappy and wanting their money back
+R add|Kpi,TrendChart|metric=refunds|too many returns lately?
+R add|Kpi,TrendChart|metric=refunds|the postman brought another sack of boxes coming home to us, is it worse than usual
+R add|Kpi|metric=refunds|Would you tell me the number of refunds, please?
+R add|TrendChart|metric=refunds|refunds by day
+R add|TrendChart|metric=refunds|since we changed the size chart fewer dresses should be coming back, can i see that over the weeks
+R add|TrendChart|metric=refunds;style=line|line graph of returns
+R add|TrendChart|metric=refunds|did refunds peak after the holidays
+R add|Kpi,TrendChart|metric=refunds|are we giving back more money than before
+R add|Kpi|metric=aov|average basket
+R add|Kpi|metric=aov|how much per order
+R add|Kpi|metric=aov|typical purchase size
+R add|Kpi|metric=aov|do they only buy one little thing each time
+R add|Kpi|metric=aov|aov
+R add|Kpi|metric=aov|We put free shipping at fifty euros so that carts get fuller, has it worked?
+R add|Kpi|metric=aov|what does somebody normally spend in one go
+R add|Kpi|metric=aov|are the baskets getting smaller, it feels like everyone takes just a keyring lately
+R add|Kpi|metric=aov|mean ticket
+R add|Kpi|metric=aov|average spend compared to last month
+R add|Kpi|metric=aov|my friend with the wine shop gets 80 a sale, i wonder what ours comes to
+R add|Kpi|metric=aov|how much one client leaves here on average
+R add|Kpi|metric=conversion|conversion
+R add|Kpi|metric=conversion|how many lookers actually buy
+R add|Kpi|metric=conversion|just window shopping?
+R add|Kpi|metric=conversion|percentage of visitors who purchase
+R add|Kpi|metric=conversion|Out of a hundred people who walk in, how many leave with something?
+R add|Kpi|metric=conversion|convertion rate
+R add|Kpi|metric=conversion|lots of traffic but my wallet doesn't notice, what part of them ends up paying
+R add|Kpi|metric=conversion|share that becomes a customer
+R add|Kpi|metric=conversion|are we any good at turning browsers into buyers
+R add|Kpi|metric=conversion|cvr
+R add|Kpi|metric=conversion|the agency promised two percent would buy, where are we now
+R add|Kpi|metric=conversion|do most of them come only to look
+R add|OrdersTable|status=all|recent orders
+R add|OrdersTable|status=all|who bought what
+R add|OrdersTable|status=all|last few sales with names
+R add|OrdersTable|status=all|order list
+R add|OrdersTable|status=all|did peter's order come through
+R add|OrdersTable|status=all|A customer is on the line asking about something she bought this morning, let me look her up
+R add|OrdersTable|status=all|everything that came in, sent or not
+R add|OrdersTable|status=all|i want to scroll through the purchases one by one like i did in my old notebook
+R add|OrdersTable|status=all|newest ones
+R add|OrdersTable|status=all|what did the last person buy
+R add|OrdersTable|status=all|my phone buzzed just now with a sale, who was it from
+R add|OrdersTable|status=all|all orders whatever state they are in
+R add|OrdersTable|status=unfulfilled|what do i still have to pack
+R add|OrdersTable|status=unfulfilled|open orders
+R add|OrdersTable|status=unfulfilled|not shipped yet
+R add|OrdersTable|status=unfulfilled|who is still waiting for their parcel
+R add|OrdersTable|status=unfulfilled|backlog
+R add|OrdersTable|status=unfulfilled|the courier picks up at four, what has to be in the van
+R add|OrdersTable|status=unfulfilled|I was ill for three days and I'm afraid the packages have piled up, which ones are left?
+R add|OrdersTable|status=unfulfilled|to do for the post office
+R add|OrdersTable|status=unfulfilled|did we forget to send anything
+R add|OrdersTable|status=unfulfilled|unfulfiled orders
+R add|OrdersTable|status=unfulfilled|my hands are free now, give me the next boxes to wrap
+R add|OrdersTable|status=unfulfilled|is there anybody whose stuff hasn't left the building
+R add|OrdersTable|status=fulfilled|already shipped
+R add|OrdersTable|status=fulfilled|what went out
+R add|OrdersTable|status=fulfilled|completed orders
+R add|OrdersTable|status=fulfilled|which packages have left
+R add|OrdersTable|status=fulfilled|A gentleman says his parcel never left our place, can I check the ones we did post?
+R add|OrdersTable|status=fulfilled|dispatched
+R add|OrdersTable|status=fulfilled|the ones that are done and on their way
+R add|OrdersTable|status=fulfilled|has the smith package been sent, show me those that are
+R add|OrdersTable|status=fulfilled|orders that were delivered to the carrier
+R add|OrdersTable|status=fulfilled|the courier's invoice looks too high so i need to compare it with what we handed over
+R add|OrdersTable|status=fulfilled|finished orders only
+R add|OrdersTable|status=fulfilled|what did lena manage to ship while i was gone
+R add|OrdersTable|status=refunded|who got their money back
+R add|OrdersTable|status=refunded|refunded orders
+R add|OrdersTable|status=refunded|list of people that returned something
+R add|OrdersTable|status=refunded|The bookkeeper needs to know exactly which customers we reimbursed, with the amounts
+R add|OrdersTable|status=refunded|which sales were reversed
+R add|OrdersTable|status=refunded|reimbursed ones
+R add|OrdersTable|status=refunded|mr okafor claims we never paid him back, can i check that
+R add|OrdersTable|status=refunded|names behind the refunds
+R add|OrdersTable|status=refunded|i think the same woman sends everything back each time, let me see who they are
+R add|OrdersTable|status=refunded|returned orders one by one
+R add|OrdersTable|status=refunded|to whom did we give the money back
+R add|OrdersTable|status=refunded|orders we had to undo and pay back
+R add|TopProducts|by=revenue|what makes us the most money
+R add|TopProducts|by=revenue|biggest earners
+R add|TopProducts|by=revenue|top products by revenue
+R add|TopProducts|by=revenue|cash cows
+R add|TopProducts|by=revenue|which article pays the rent here
+R add|TopProducts|by=revenue|I suspect the expensive lamps carry the whole shop, is there a ranking by income?
+R add|TopProducts|by=revenue|items by sales value
+R add|TopProducts|by=revenue|what are we actually living from, the soaps or the towels
+R add|TopProducts|by=revenue|highest grossing
+R add|TopProducts|by=revenue|if i had to keep five things in the catalogue, which bring in the most euros
+R add|TopProducts|by=revenue|best sellers in money terms, not in pieces
+R add|TopProducts|by=revenue|most valuable goods for our turnover
+R add|TopProducts|by=units|what flies off the shelf
+R add|TopProducts|by=units|most sold
+R add|TopProducts|by=units|top products by number sold
+R add|TopProducts|by=units|which thing do we sell the most pieces of
+R add|TopProducts|by=units|most popular by quantity
+R add|TopProducts|by=units|I'm printing new labels and want to begin with whatever we go through the fastest
+R add|TopProducts|by=units|is it the blue socks or the red ones that more people take home
+R add|TopProducts|by=units|bestsellers by count
+R add|TopProducts|by=units|what do we wrap up again and again all day
+R add|TopProducts|by=units|cheap stuff sells in huge amounts i guess, show me the volumes per item
+R add|TopProducts|by=units|units per product, highest first
+R add|TopProducts|by=units|which ones move the most copies
+R remove|Kpi|metric=revenue|hide the big sales number, my employees dont need to see it
+R remove|Kpi|metric=conversion|conversion rate can go
+R remove|Kpi|metric=aov|I never understood that average basket figure, take it away
+R remove|TrendChart|metric=visits|remove the traffic graph
+R remove|TrendChart||no more daily chart
+R bigger|Kpi|metric=orders|order count in huge digits
+R bigger|TrendChart|metric=revenue|The sales curve is so flat I can't see any ups and downs, stretch it please
+R bigger|TrendChart||wider chart
+R smaller|Kpi|metric=refunds|refund number smaller, it's shouting at me
+R smaller|TrendChart|metric=orders|shrink the orders graph
+R first|Kpi|metric=revenue|how much we earned should be the very first thing
+R first|TrendChart|metric=refunds|returns chart to the top, we have a problem there
+R last|Kpi|metric=visits|visitor number to the end
+R last|TrendChart||daily graph below the others
+R change|TrendChart|style=bar|i find lines hard to read, do the daily chart in bars
+R change|TrendChart|style=line|graph as a line instead
+R change|TrendChart|metric=orders|the chart should be about orders, not money
+R change|TrendChart|metric=visits|switch the graph over to visitors
+R change|Kpi|metric=aov|have the big number show the average basket instead
+R change|Kpi|metric=conversion|swap that key figure for the conversion percentage
+R remove|OrdersTable||hide the order list
+R remove|OrdersTable|status=refunded|I don't want to look at those refunded orders any longer, it only upsets me
+R bigger|OrdersTable||orders table bigger, i need to see more rows
+R bigger|OrdersTable|status=unfulfilled|the packing list hangs next to the boxes and nobody can read it, make it large
+R smaller|OrdersTable||make the list of orders less tall
+R first|OrdersTable|status=unfulfilled|what still has to go out goes on top
+R last|OrdersTable|status=fulfilled|shipped ones to the bottom
+R change|OrdersTable|status=unfulfilled|in the orders list leave only the ones i havent sent
+R change|OrdersTable|status=all|orders table back to showing everything
+R change|OrdersTable|status=refunded|filter the orders on refunded
+R change|OrdersTable|status=fulfilled|can the order list show the shipped ones instead, the open ones are done anyway
+R remove|TopProducts||bestsellers away
+R remove|TopProducts||It's always the same three products up there, you can take that ranking off
+R bigger|TopProducts||top products larger
+R smaller|TopProducts||the bestseller list could do with less space
+R first|TopProducts||begin with what sells best
+R last|TopProducts||popular items to the bottom please
+R change|TopProducts|by=units|rank the products by pieces sold instead of euros
+R change|TopProducts|by=revenue|sort bestsellers on money
+R add|?||what did we burn on ads
+R add|?||ad spend
+R add|?||shipping costs per month
+R add|?||My niece helps on Saturdays, how many hours has she done so far?
+R add|?||how much vat do i owe
+R add|?||newsletter subscribers
+R add|?||a list of our suppliers with phone numbers
+R add|?||did anybody use the summer coupon
+R add|?||is the site slow? show me loading times
+R add|?||profit after all costs
+R add|?||the bank balance
+R add|?||how many followers do we have on instagram
+R add|?||unpaid supplier invoices
+R add|?||staff schedule
+R add|?||who is off sick today
+R add|?||gift cards that havent been redeemed
+R add|?||The electricity bill went through the roof, can I see what we pay each month?
+R add|?||margin per product
+R add|?||weather
+R add|?||support tickets waiting for an answer
+R add|?||how long do we take to reply to emails
+R add|?||what are people typing in the search bar of the shop
+R add|?||My accountant wants the payroll totals and I'd rather look at them here
+R add|?||competitor prices
+R add|?||where is the delivery van at the moment
+R add|?||uptime
+R add|?||has the site been down this week
+R add|?||discount codes in use
+R add|?||how many people opened the last mailing
+R add|?||broken links
+R add|?||calendar with the bank holidays
+R add|?||loan repayments left
+R add|?||I lent the display cabinets to a friend's shop, is there somewhere I can see what equipment we own?
+R add|?||how old are our customers on average
+R add|?||men vs women
+R add|?||phone or computer, which one do they use to visit us
+R add|?||payment methods, paypal or card
+R add|?||how long does a parcel take to arrive
+R add|?||packaging material we used up
+R add|?||wishlists
+R add|?||what do the card companies charge us in fees
+R add|?||chargebacks and disputes
+R add|?||rent and other fixed costs
+R add|?||what was in the old webshop before we moved, those statistics
+R add|?||loyalty points given out
+R other|-||should i raise my prices
+R other|-||why did sales drop
+R other|-||fix it
+R other|-||clean this up
+R other|-||thanks!
+R other|-||hello
+R other|-||How will we do next year, you think?
+R other|-||refund the last order
+R other|-||send mrs jansen an apology
+R other|-||cancel order 2231
+R other|-||export to excel
+R other|-||email me this every monday
+R other|-||what should we sell for valentines
+R other|-||pay the supplier
+R other|-||why are people leaving without buying
+R other|-||I had such a long day, you wouldn't believe it
+R other|-||print
+R other|-||help
+R other|-||can you write a nicer text for the blue vase
+R other|-||order fifty more candles from the factory
+R other|-||is it worth advertising on tiktok
+R other|-||how do i get more reviews
+R other|-||dark mode please
+R other|-||change my password
+R other|-||log me out
+R other|-||make it better
+R other|-||something's wrong here
+R other|-||The colours on this page hurt my eyes, can they be softer?
+R other|-||will the red scarf sell out before christmas
+R other|-||put the mugs on sale, 20 percent off
+R other|-||reply to that angry review and say we are sorry
+R other|-||who are you
+R other|-||tell me a joke
+R other|-||what does conversion mean
+R other|-||hire someone for the weekend
+R other|-||download the orders as csv
+R other|-||My brother thinks I should close the shop and find a real job. What do you say?
+R other|-||add a new product
+R other|-||mark all of these as shipped
+R other|-||how can i get rid of old inventory
+R other|-||why is friday so quiet
+R other|-||hmm
+R other|-||ok
+R other|-||do your thing
+R other|-||not what i meant
+R other|-||share this with my accountant
+R other|-||block that customer, he is rude
+R other|-||can we afford a second employee
+R other|-||good job today
+R other|-||tidy up a little
+R other|-||switch the language to dutch
+R other|-||what would you do in my place
+R other|-||set the monthly goal to 30000
+R other|-||print shipping labels for everything thats open
+R other|-||why do germans return so much
+R other|-||asdfgh
+R other|-||remind me tomorrow to call the bank
+R other|-||is this software any good for a flower shop
+R other|-||give the vips a discount code
+R other|-||I'm not sure what I am looking for, to be honest
+R remove|it||get rid of that
+R remove|it||not this one
+R remove|it||I didn't ask for this, please put it away
+R remove|it||hide it again
+R remove|it||that last thing you added, off with it
+R remove|it||ok seen it, can go
+R remove|it||it's of no use to me anymore
+R bigger|it||bigger
+R bigger|it||cant read that without my glasses
+R bigger|it||stretch it across the page
+R bigger|it||I'm showing this to my team from across the room, so it has to be much larger
+R bigger|it||a bit more space for this
+R bigger|it||make taht wider
+R smaller|it||too big
+R smaller|it||it doesn't need to be that huge
+R smaller|it||shrink this one
+R smaller|it||Lovely, but could it take up less room?
+R smaller|it||half the size pls
+R smaller|it||thats eating my whole screen, more compact
+R first|it||move it up to the start
+R first|it||this one on top
+R first|it||i look at this ten times a day so it should come before the others
+R first|it||pin that at the top
+R first|it||put it in first place
+R last|it||down to the bottom with it
+R last|it||that can wait, put it at the end
+R last|it||It's nice to have but not important, so let it be the last one
+R last|it||below everything else
+R last|it||this under the rest
+R change|it|style=bar|bars instead
+R change|it|style=line|rather a line
+R change|it|style=bar|could you draw that with columns, my father understands those better
+R change|it|metric=revenue|same thing but with the money
+R change|it|metric=visits|no, i meant visitors
+R change|it|metric=refunds|now do that one for returns
+R change|it|metric=orders|make it count orders
+R change|it|status=unfulfilled|only the ones still to ship
+R change|it|status=all|don't filter it, show all statuses
+R change|it|by=units|rank it by how many we sold, not by price
+R change|it|by=revenue|sort that by earnings

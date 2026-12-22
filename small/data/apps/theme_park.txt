@@ -1,0 +1,116 @@
+# Theme park operations
+W VisitorsNow: Guests inside the park at this moment
+T VisitorsNow: In the park now
+W VisitorChart: Guests through the gate over time
+P VisitorChart.period: today, week, month, year
+P VisitorChart.style: line, bar
+W VisitorMap: Crowding by park area
+T VisitorMap: Crowd map
+W RideStatus: Rides open, down or under inspection
+T RideStatus: Rides
+P RideStatus.status: all, open, down, inspection
+W WaitTimes: Queue length in minutes per ride
+P WaitTimes.sort: longest, shortest
+P WaitTimes.limit: 3..30
+W MaintenanceJobs: Repair and safety work on rides
+P MaintenanceJobs.priority: low, normal, urgent
+W StaffRoster: Workers by area and shift
+T StaffRoster: Who's on
+P StaffRoster.shift: morning, afternoon, evening
+W FoodSales: Money per snack stand and restaurant
+W TicketTypes: Tickets sold by type
+T TicketTypes: Tickets by type
+P TicketTypes.type: day, family, annual, group
+W LostChildren: Children separated from parents and where they are
+W FirstAidLog: Guests treated by first aid
+W GuestComplaints: Complaints made at guest services
+T GuestComplaints: Complaints
+P GuestComplaints.status: open, solved
+N VisitorsNow||headcount in the park
+N VisitorChart||gate numbers
+N VisitorChart|period=year|visitors all year long
+N VisitorMap||where everybody is
+N RideStatus||which rides are going
+N RideStatus|status=down|broken rides
+N RideStatus|status=inspection|rides being checked
+N WaitTimes||the queues
+N WaitTimes|sort=shortest|rides you can walk straight on
+N MaintenanceJobs||work for the engineers
+N MaintenanceJobs|priority=urgent|repairs that can't wait
+N StaffRoster|shift=evening|the late crew
+N FoodSales||burger and ice cream money
+N TicketTypes|type=annual|yearly pass holders
+N TicketTypes|type=group|school trips
+N LostChildren||missing kids
+N FirstAidLog||bumps and scrapes
+N GuestComplaints|status=open|unhappy people we still owe an answer
+R add|VisitorsNow||how full are we
+R add|VisitorsNow||can i let more in or do we shut the gate
+R add|VisitorsNow,VisitorMap||its rammed in here
+R add|VisitorChart|period=week|are we down on visitors this week
+R add|VisitorChart||gate numbers
+R add|VisitorChart|period=year;style=bar|visitors for the year in bars
+R add|VisitorMap||where should i send the ice cream cart
+R add|VisitorMap||crowd map
+R add|VisitorMap||pirate land is so packed i cant move, is the other side empty
+R add|RideStatus|status=down|whats not running
+R add|RideStatus||rides
+R add|RideStatus||has the big coaster come back up yet
+R add|RideStatus|status=inspection|which are being checked by the safety man
+R add|WaitTimes||a father just shouted at me about standing 90 minutes
+R add|WaitTimes|sort=longest;limit=5|5 worst queues
+R add|WaitTimes|sort=shortest|whats quick to get on
+R add|WaitTimes||wait times
+R add|MaintenanceJobs||is anyone fixing the log flume
+R add|MaintenanceJobs|priority=urgent|urgent repairs
+R add|MaintenanceJobs||engineers to do
+R add|StaffRoster||theres nobody on the teacups
+R add|StaffRoster|shift=evening|who works tonight
+R add|StaffRoster||rota
+R add|FoodSales||which stand makes the most
+R add|FoodSales||food takings
+R add|FoodSales||do we really need two churros places
+R add|TicketTypes|type=family|family tickets sold
+R add|TicketTypes|type=group|any schools coming today
+R add|TicketTypes||what do most people buy at the entrance
+R add|LostChildren||ive got a crying mum here
+R add|LostChildren||a little boy in a red cap, was he found
+R add|FirstAidLog||did anybody throw up or faint today
+R add|FirstAidLog||first aid
+R add|GuestComplaints|status=open|who do we still need to say sorry to
+R add|GuestComplaints||what are they moaning about now
+R add|?||fireworks timetable
+R add|?||weather this afternoon
+R add|?||photos sold at the coaster exit
+R add|?||how are the animals in the petting zoo
+R add|?||car park
+R add|?||tripadvisor score
+R add|?||birthday parties booked in
+R remove|FoodSales||catering money has nothing to do with me
+R remove|VisitorChart||gate graph out
+R remove|TicketTypes||get rid of the ticket types, head office looks at that
+R remove|GuestComplaints||i cant handle more complaints today, hide them
+R remove|it||kill that
+R remove|it||that thing should not be there
+R bigger|LostChildren||missing kids has to be big enough that nobody overlooks it
+R bigger|VisitorMap||map bigger
+R bigger|it||larger pls
+R bigger|WaitTimes||i cant make out the queue minutes on my phone
+R smaller|RideStatus||rides list is endless, make it shorter
+R smaller|StaffRoster||rota could be a bit more modest
+R smaller|it||it covers everything, reduce it
+R smaller|VisitorsNow||why is that headcount number so gigantic
+R first|LostChildren||lost children on top
+R first|RideStatus||what's running and what isn't is the first thing i need at opening
+R first|it||pull it up to the start
+R last|FirstAidLog||first aid goes last
+R last|FoodSales||i never look at the snack money, put it somewhere at the bottom
+R last|it||send that to the bottom
+R change|WaitTimes|sort=longest|longest queues first in the wait list
+R change|VisitorChart|period=today|gate chart should be just today
+R other|-||shut the coaster now
+R other|-||is it too windy for the drop tower
+R other|-||announce that the parade is late
+R other|-||why do people skip the west side
+R other|-||what new ride should we buy
+R other|-||im so tired

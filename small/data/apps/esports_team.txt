@@ -1,0 +1,116 @@
+# Esports team management
+W WinRate: Share of official matches won
+T WinRate: Win rate
+P WinRate.game: all, valorant, league, rocket_league
+W ResultsChart: Wins and losses per week
+P ResultsChart.period: month, split, year
+W MatchHistory: Past matches with score and opponent
+T MatchHistory: Recent matches
+P MatchHistory.result: all, won, lost
+P MatchHistory.limit: 5..50
+W UpcomingMatches: Next official matches and start times
+W PlayerStats: Players with their in-game numbers
+T PlayerStats: Player performance
+P PlayerStats.sort: rating, kills, deaths
+P PlayerStats.limit: 3..15
+W ScrimCalendar: Practice matches and training blocks
+P ScrimCalendar.view: day, week
+W PlayerWellbeing: Sleep, screen hours and mood reported by players
+T PlayerWellbeing: Wellbeing check-ins
+W ContractList: Player and coach contracts with end dates
+P ContractList.status: active, expiring, ended
+W PrizeMoney: Winnings from tournaments and whether they arrived
+T PrizeMoney: Prize winnings
+P PrizeMoney.status: pending, received
+W StreamViewers: Viewers on team and player streams
+W SponsorTasks: Posts and appearances promised to sponsors
+T SponsorTasks: Sponsor to-dos
+P SponsorTasks.status: open, done, late
+N WinRate||win percentage
+N WinRate|game=league|how good our lol team is
+N ResultsChart||form graph
+N ResultsChart|period=split|how the split has gone
+N MatchHistory||past games
+N MatchHistory|result=lost|our Ls
+N MatchHistory|result=won|games we took
+N UpcomingMatches||who we play next
+N PlayerStats||the scoreboard
+N PlayerStats|sort=deaths|who's feeding
+N ScrimCalendar||practice blocks
+N ScrimCalendar|view=day|today's training
+N PlayerWellbeing||burnout watch
+N ContractList|status=expiring|deals running out
+N PrizeMoney||tournament cash
+N PrizeMoney|status=pending|winnings we never got
+N StreamViewers||twitch numbers
+N SponsorTasks|status=late|sponsor posts we forgot
+R add|WinRate||are we actually good
+R add|WinRate|game=valorant|valo winrate
+R add|WinRate|game=rocket_league|what percent does the car team win
+R add|ResultsChart||feels like we went downhill after the new coach came
+R add|ResultsChart|period=year|wins and losses all year
+R add|ResultsChart||form
+R add|MatchHistory|result=lost|last losses
+R add|MatchHistory||what was the score vs the danish guys
+R add|MatchHistory|limit=10|last ten games
+R add|MatchHistory,ResultsChart||how did we do lately
+R add|MatchHistory|result=won|need a few victories to put in the sponsor deck
+R add|UpcomingMatches||when do we play
+R add|UpcomingMatches||my mum wants to watch, what day should i tell her
+R add|UpcomingMatches||next opponents
+R add|PlayerStats|sort=kills|whos fragging the most
+R add|PlayerStats||thinking of benching someone, who deserves it
+R add|PlayerStats|sort=rating;limit=3|our 3 best players by rating
+R add|PlayerStats|sort=deaths|who keeps dying
+R add|PlayerStats||player numbers
+R add|ScrimCalendar||scrims
+R add|ScrimCalendar|view=week|did anyone set up practice for this week or are we just winging it again
+R add|ScrimCalendar|view=day|what time do the boys train today
+R add|PlayerWellbeing||jonas looked like a zombie on camera yesterday
+R add|PlayerWellbeing||is anyone getting enough sleep
+R add|PlayerWellbeing||moods
+R add|ContractList|status=expiring|who could walk away for free this summer
+R add|ContractList||contracts
+R add|ContractList|status=active|everybody currently signed with us
+R add|PrizeMoney|status=pending|the organiser in dubai still hasnt sent our money
+R add|PrizeMoney||how much have we won
+R add|StreamViewers||does anyone watch when our guys go live
+R add|StreamViewers||stream numbers pls
+R add|SponsorTasks|status=open|what did we promise the energy drink people
+R add|SponsorTasks|status=late|overdue sponsor stuff
+R add|SponsorTasks||red chair company is angry with me, did we skip something
+R add|?||jersey sales
+R add|?||discord member count
+R add|?||flights and hotels for the lan
+R add|?||which pcs need a new gpu
+R add|?||world ranking of all teams
+R add|?||tryout applicants
+R add|?||how much is everyones salary costing us
+R remove|StreamViewers||dont care about twitch viewers
+R remove|WinRate||the percentage is depressing the players, take it down
+R remove|PrizeMoney||no prize stuff on the shared screen please, parents come in here
+R remove|SponsorTasks||sponsor todos can go
+R remove|it||delete that one
+R remove|it||nope not this
+R bigger|MatchHistory||i can only see 3 games at a time, give the match list more height
+R bigger|PlayerStats||stats huge pls
+R bigger|it||can u scale it up
+R bigger|UpcomingMatches||next match should be readable from the back of the room
+R smaller|ResultsChart||win loss graph is way oversized
+R smaller|ContractList||contracts smaller
+R smaller|it||make this tiny
+R smaller|ScrimCalendar||practice calendar is eating half the monitor
+R first|UpcomingMatches||who we play next goes at the very top
+R first|PlayerWellbeing||before i even look at the results i want to know how the kids are feeling
+R first|it||top spot for that
+R last|PrizeMoney||winnings at the end
+R last|StreamViewers||viewers is nice to know but nothing more, bottom of the page
+R last|it||push that to the bottom
+R change|PlayerStats|sort=rating|sort players by rating not kills
+R change|MatchHistory|result=lost|recent matches but only the ones we lost
+R other|-||gg
+R other|-||which agent should our duelist play on ascent
+R other|-||message the team that practice is moved to 7
+R other|-||why do we choke in game 5 every time
+R other|-||sign the finnish guy for two years
+R other|-||is it smart to do a bootcamp in korea

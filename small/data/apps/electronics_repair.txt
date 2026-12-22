@@ -1,0 +1,114 @@
+# Phone and electronics repair shop
+W JobBoard: Devices in the shop grouped by repair stage
+P JobBoard.device: all, phone, laptop, tablet, console
+T JobBoard: Bench
+W JobsOpen: Count of repairs not finished yet
+T JobsOpen: Still to fix
+W OverdueJobs: Repairs past the date we promised
+P OverdueJobs.days: 1..30
+T OverdueJobs: Running late
+W ReadyForPickup: Finished devices the owner has not collected
+W TurnaroundTime: Average days from drop-off to finished
+P TurnaroundTime.period: week, month, quarter
+W PartsDrawer: Spare parts on hand
+P PartsDrawer.type: all, screens, batteries, ports, cameras, boards
+P PartsDrawer.level: all, low, none
+T PartsDrawer: Parts
+W PartsOnOrder: Spare parts ordered and when they arrive
+W FaultTypes: Most common faults brought in
+P FaultTypes.style: bar, pie
+W WarrantyReturns: Repairs that came back because they failed again
+T WarrantyReturns: Came back
+W RepairIncome: Money from repairs and from parts
+P RepairIncome.period: day, week, month
+W QuotesPending: Price quotes waiting for the customer's yes
+T QuotesPending: Waiting for a yes
+W TechnicianLoad: Open jobs per technician
+N JobBoard||devices on the bench
+N JobBoard|device=laptop|laptops in for repair
+N JobsOpen||how many left to fix
+N OverdueJobs||late repairs
+N OverdueJobs|days=7|a week past the promised date
+N ReadyForPickup||fixed but forgotten phones
+N TurnaroundTime||how long a repair takes us
+N TurnaroundTime|period=month|speed this month
+N PartsDrawer||spares
+N PartsDrawer|type=batteries|batteries in the drawer
+N PartsDrawer|level=none|parts we're out of
+N PartsOnOrder||screens in the post
+N FaultTypes||what usually breaks
+N WarrantyReturns||botched jobs
+N RepairIncome||repair money
+N RepairIncome|period=day|earned today
+N QuotesPending||people thinking about the price
+N TechnicianLoad||who has how many jobs
+R add|JobBoard||what am i working on next
+R add|JobBoard|device=console|playstations and stuff that are in
+R add|JobBoard|device=phone|phones on the bench
+R add|JobBoard||guy with the red hat asks how his macbook is doing
+R add|JobsOpen||how many left
+R add|JobsOpen||can i go home already or is there a lot waiting
+R add|OverdueJobs||who is going to be angry with me today
+R add|OverdueJobs|days=3|more than 3 days late
+R add|OverdueJobs||we promised a student her laptop for monday and its thursday, any others like that
+R add|OverdueJobs||late ones
+R add|ReadyForPickup||shelf is full of finished phones nobody comes for
+R add|ReadyForPickup||ready to collect
+R add|ReadyForPickup||whose tablet is this, it works fine
+R add|TurnaroundTime||are we getting slower
+R add|TurnaroundTime|period=quarter|avg repair days this quarter
+R add|TurnaroundTime||customer asks how long it normaly takes
+R add|PartsDrawer|type=screens|got an iphone 13 screen?
+R add|PartsDrawer|level=low|spare parts nearly gone
+R add|PartsDrawer||parts
+R add|PartsDrawer|type=ports|charging ports in stock
+R add|PartsOnOrder||when do the samsung displays land
+R add|PartsOnOrder||i cant finish this one until the board comes from shenzhen
+R add|PartsOnOrder||parts that are underway
+R add|FaultTypes||is it always cracked glass or what
+R add|FaultTypes|style=pie|pie of the faults
+R add|FaultTypes||what do people break most
+R add|WarrantyReturns||same phone, third time on my desk
+R add|WarrantyReturns||did any of our fixes not hold
+R add|WarrantyReturns||jobs that bounced
+R add|RepairIncome|period=week|made this week
+R add|RepairIncome||do we earn more on labour or on parts
+R add|QuotesPending||who hasnt said yes to the price yet
+R add|QuotesPending||i told her 140 for the motherboard and never heard back
+R add|TechnicianLoad||is ali drowning in work
+R add|TechnicianLoad||jobs per tech
+R add|?||refurbished phones for sale
+R add|?||data recovery success rate
+R add|?||google rating
+R add|?||how much e-waste we recycled
+R add|?||loaner phones that are out
+R add|?||phone case sales
+R add|?||shop wifi speed
+R remove|FaultTypes||common faults chart is no use to me
+R remove|RepairIncome||no money stuff on the screen at the counter pls
+R remove|TechnicianLoad||work per person off, it starts fights
+R remove|TurnaroundTime||i never check how long repairs take on average
+R remove|it||close it
+R remove|it||why is this here, remove
+R bigger|JobBoard||bench needs to fill the monitor
+R bigger|ReadyForPickup||pick up list bigger, names are squished
+R bigger|it||zoom this one
+R bigger|it||i can't see anything on this, make it larger
+R smaller|PartsOnOrder||ordered parts dont need half the page
+R smaller|JobsOpen||the still to fix number is comically large
+R smaller|QuotesPending||quotes box, smaller
+R smaller|it||minimise that a bit
+R first|OverdueJobs||anything running late goes on top so i stop forgetting
+R first|JobBoard||i open the shop and look at the bench, always, so first place
+R first|it||move to top
+R last|WarrantyReturns||came back jobs down at the bottom please
+R last|PartsDrawer||spares at the end
+R last|it||put it lower than all the rest
+R change|JobBoard|device=tablet|filter the bench to tablets
+R change|FaultTypes|style=bar|faults in bars not pie
+R other|-||my screen is flickering what could it be
+R other|-||text the owner that its ready
+R other|-||why does everyone drop their phone in the toilet
+R other|-||order 10 batteries for the s21
+R other|-||is it legal to sell phones nobody collected
+R other|-||assign this to ali

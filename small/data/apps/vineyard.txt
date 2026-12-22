@@ -1,0 +1,117 @@
+# Vineyard and winery
+W BottleStock: Bottles in the cellar per wine
+T BottleStock: Bottles in the cellar
+P BottleStock.colour: all, red, white, rose, sparkling
+P BottleStock.level: all, low, sold out
+W BottlesSold: Number of bottles sold in the period
+T BottlesSold: Sold
+P BottlesSold.period: week, month, year
+W SalesChart: Bottle sales over time
+P SalesChart.period: month, quarter, year
+P SalesChart.style: line, bar
+W BestSellers: Wines ranked by bottles sold
+P BestSellers.limit: 3..15
+W TankMonitor: Fermentation tanks with temperature and sugar
+T TankMonitor: Fermentation
+W BarrelList: Oak barrels with wine, fill date and age
+W PlotMap: Map of vineyard plots with grape and ripeness
+T PlotMap: Our plots
+P PlotMap.show: grape, ripeness, disease
+W HarvestLog: Kilos of grapes picked per plot and day
+T HarvestLog: Picking
+W FrostAlert: Expected night temperatures and frost warnings
+W SprayDiary: Treatments applied to the vines
+W TastingBookings: Booked cellar tours and wine tastings
+T TastingBookings: Tastings
+P TastingBookings.range: today, week, month
+W WineOrders: Customer orders to ship
+P WineOrders.status: new, packed, shipped
+W ClubMembers: Wine club members and next delivery
+N BottleStock||what's on the racks
+N BottleStock|colour=red|reds in the cellar
+N BottleStock|level=low|wines nearly gone
+N BottlesSold||how many bottles went out the door
+N SalesChart||how sales have been going
+N SalesChart|period=year|a year of bottle sales
+N BestSellers||what people buy most
+N TankMonitor||the bubbling tanks
+N BarrelList||the oak casks
+N PlotMap||the hillsides
+N PlotMap|show=ripeness|which grapes are ready
+N HarvestLog||grapes brought in
+N FrostAlert||cold nights ahead
+N SprayDiary||what we put on the vines
+N TastingBookings||visitors coming to taste
+N TastingBookings|range=today|groups in the tasting room today
+N WineOrders|status=new|parcels to pack
+N ClubMembers||our subscribers
+R add|BottleStock||do we still have any 2019 left
+R add|BottleStock|colour=white|whites in stock
+R add|BottleStock|level=sold out|what's all gone
+R add|BottleStock||cellar
+R add|BottleStock|colour=sparkling|new years is near, are there enough bubbles
+R add|BottlesSold|period=month|bottles sold this month
+R add|BottlesSold,SalesChart||how many did we shift
+R add|BottlesSold|period=year|the accountant needs our sold bottles for the year, a plain number is fine
+R add|SalesChart||is it only me or does nobody buy wine any more
+R add|SalesChart|style=bar|wine sales in bars
+R add|SalesChart|period=quarter|sales curve this quarter
+R add|SalesChart||sales graph
+R add|BestSellers||which wine should we make more of
+R add|BestSellers|limit=5|our 5 favourites with customers
+R add|BestSellers||best selers
+R add|BestSellers||nobody seems to like that orange wine my son insisted on
+R add|TankMonitor||is tank 4 too warm
+R add|TankMonitor||fermenting
+R add|TankMonitor||I smelled something odd in the hall last night, everything alright with the juice
+R add|BarrelList||barrels
+R add|BarrelList||which casks are old enough to bottle
+R add|PlotMap|show=ripeness|where can we begin picking
+R add|PlotMap|show=disease|any mildew on the slopes
+R add|PlotMap|show=grape|where did we plant the riesling
+R add|HarvestLog||kilos picked
+R add|HarvestLog||how far along are the pickers
+R add|HarvestLog||the lower field gave less than usual I think, my back says otherwise
+R add|FrostAlert||do I have to get up at 3 and light the candles
+R add|FrostAlert||frost
+R add|SprayDiary||when did we last do copper
+R add|SprayDiary||the organic inspector is at the gate and wants to see what we treated and when
+R add|TastingBookings|range=week|tastings this week
+R add|TastingBookings||how many glasses should I polish for the visitors
+R add|WineOrders|status=new|orders not packed yet
+R add|ClubMembers||who gets a box every quarter
+R add|?||tractor hours
+R add|?||medals we won
+R add|?||soil analysis
+R add|?||how many corks and labels are left
+R add|?||what the seasonal pickers earned
+R add|?||cheese platter sales
+R add|?||magazine write-ups about us
+R remove|SprayDiary||treatments I keep in a notebook, remove here
+R remove|ClubMembers||wine club off the page
+R remove|FrostAlert||frost is over till autumn so away with the warning
+R remove|SalesChart||the sales chart makes me sad, take it down
+R remove|it||pour it away
+R remove|it||no longer need this one thank you
+R bigger|PlotMap||I'd like to see each row on the plots map, much larger please
+R bigger|TankMonitor||fermentation bigger
+R bigger|it||can you zoom that up
+R bigger|WineOrders||customer addresses are cut in half on the orders
+R smaller|BarrelList||barrel list eats up the page
+R smaller|BestSellers||best sellers small
+R smaller|it||that needn't be so grand
+R smaller|TastingBookings||tasting bookings in a corner size box please
+R first|TankMonitor||during harvest I look at fermentation every hour, up top with it
+R first|it||this deserves the best place on the page
+R first|WineOrders||orders to the top
+R last|BottlesSold||sold number last
+R last|it||tuck that underneath
+R last|HarvestLog||picking is done for this year, move it down to the end
+R change|BottleStock|colour=rose|cellar stock, rosé only
+R change|SalesChart|style=line|I'd rather have a line in the sales chart
+R other|-||invite the club to dinner
+R other|-||why is the merlot so sour this year
+R other|-||what price for the reserve would you ask
+R other|-||cheers, santé
+R other|-||ship the Meyer order today
+R other|-||screw cap or cork

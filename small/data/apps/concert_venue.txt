@@ -1,0 +1,115 @@
+# Concert venue management
+W TicketTotal: Number of tickets sold across upcoming shows
+T TicketTotal: Tickets sold
+W TicketSalesChart: Tickets sold per day over time
+P TicketSalesChart.period: week, month, year
+P TicketSalesChart.style: line, bar
+W ShowSalesTable: Shows with tickets sold, held and left
+T ShowSalesTable: Sales by show
+P ShowSalesTable.status: on_sale, sold_out, cancelled
+P ShowSalesTable.limit: 3..40
+W ShowCalendar: Booked shows and free dates
+P ShowCalendar.view: week, month, season
+W DoorCounter: People inside right now against the legal capacity
+T DoorCounter: In the room
+W GuestList: Names on tonight's guest list and whether they arrived
+P GuestList.status: all, arrived, waiting
+W BarTakings: Bar and merch money per night
+T BarTakings: Bar & merch
+P BarTakings.source: all, bar, merch
+W CrewRota: Staff scheduled per show
+P CrewRota.role: security, bar, stagehand, sound
+W ArtistRiders: Food, drink and technical requests from artists
+T ArtistRiders: Artist requests
+W SettlementList: Money owed to artists and promoters after shows
+P SettlementList.status: open, paid
+P SettlementList.limit: 5..30
+W IncidentLog: Injuries, ejections and complaints recorded by security
+N TicketTotal||how many we've shifted
+N TicketSalesChart||sales curve
+N TicketSalesChart|style=bar|bars of daily tickets
+N ShowSalesTable||how each gig is selling
+N ShowSalesTable|status=sold_out|full houses
+N ShowSalesTable|status=cancelled|gigs that got pulled
+N ShowCalendar||the diary
+N ShowCalendar|view=season|the whole season's bookings
+N DoorCounter||clicker number
+N GuestList||names on the door
+N GuestList|status=waiting|plus ones who haven't turned up
+N BarTakings|source=bar|drinks money
+N BarTakings|source=merch|tshirt sales
+N CrewRota||who's working
+N CrewRota|role=security|bouncers on shift
+N ArtistRiders||backstage demands
+N SettlementList|status=open|bands we still have to pay
+N IncidentLog||trouble on the night
+R add|DoorCounter||are we over the limit yet
+R add|DoorCounter||fire officer is standing next to me asking for a number
+R add|DoorCounter||headcount inside
+R add|TicketTotal||tickets sold
+R add|TicketTotal||just one number, how many have we sold all together
+R add|TicketSalesChart|period=month|did the poster campaign do anything this past month, day by day
+R add|TicketSalesChart|style=line|sales as a line
+R add|TicketSalesChart,TicketTotal||is it picking up or are we in trouble
+R add|ShowSalesTable||which gigs are dying
+R add|ShowSalesTable|status=sold_out|sold out ones
+R add|ShowSalesTable|status=cancelled|what did we have to call off
+R add|ShowSalesTable|limit=10|ten shows with whats left on each
+R add|ShowSalesTable||a mate wants 4 for the jazz thing, any left?
+R add|ShowCalendar||an agent just rang wanting a saturday in march, have we got anything
+R add|ShowCalendar|view=week|whos playing this week
+R add|ShowCalendar||free nights
+R add|GuestList||theres a bloke at the door says hes with the band
+R add|GuestList|status=waiting|which vips are still not here
+R add|GuestList||guestlist pls
+R add|GuestList|status=arrived|did the label people show up already
+R add|BarTakings||did people drink last night
+R add|BarTakings|source=merch|merch
+R add|BarTakings|source=bar|how much went through the tills on beer
+R add|CrewRota||do we have enough bodies for friday
+R add|CrewRota|role=security|I worry we are light on the doors for the metal night, please show me who is coming
+R add|CrewRota|role=sound|who is on the desk mixing tonight
+R add|CrewRota||staffing
+R add|ArtistRiders||what do i need to buy before the tour bus gets here
+R add|ArtistRiders||last time the singer went mad because there was no oat milk
+R add|ArtistRiders||riders
+R add|SettlementList|status=open|the promoter is chasing me for his cut
+R add|SettlementList|status=paid|settled bands
+R add|SettlementList|status=open;limit=5|5 payouts we havent done
+R add|IncidentLog||someone says they got thrown out for nothing on saturday
+R add|IncidentLog||did anybody get hurt
+R add|?||spotify listeners for the headliners
+R add|?||is the lift for wheelchairs working
+R add|?||how many cars in the car park
+R add|?||reviews
+R add|?||beer left in the cellar
+R add|?||what will the weather do for the outdoor stage
+R add|?||coat check tickets
+R remove|IncidentLog||security keep their own book so i dont need the fights and injuries here
+R remove|TicketTotal||drop the big ticket number
+R remove|ArtistRiders||no riders
+R remove|BarTakings||the bar is run by another company now, take their money off my screen
+R remove|it||get it out of here
+R remove|it||dont want that
+R bigger|DoorCounter||im squinting at the capacity number from across the foyer
+R bigger|GuestList||guest names are tiny on this tablet
+R bigger|it||more room for that
+R bigger|ShowCalendar||stretch the diary out
+R smaller|TicketSalesChart||the sales graph takes over my whole screen
+R smaller|CrewRota||rota can be half that size
+R smaller|it||too big
+R smaller|SettlementList||squeeze the payouts list a bit would you
+R first|DoorCounter||on show nights the number of people inside matters more than anything else, so it goes above the rest
+R first|ShowSalesTable||sales by show is what i check every morning
+R first|it||up to the top with it
+R last|ArtistRiders||backstage requests at the bottom please
+R last|IncidentLog||i only look at the incidents once a month, stick them underneath everything
+R last|it||that can go down the end
+R change|TicketSalesChart|style=bar|ticket graph in bars not a line
+R change|it|view=month|make it show a whole month
+R other|-||email all ticket holders that doors are now at 8
+R other|-||why do tuesday shows never sell
+R other|-||book the support act for the 14th
+R other|-||should we put prices up for the new year show
+R other|-||refund order 5521
+R other|-||what a night!!

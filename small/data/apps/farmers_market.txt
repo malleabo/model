@@ -1,0 +1,117 @@
+# Farmers market organiser
+W StallMap: Map of the square with who stands where
+P StallMap.day: wednesday, saturday, sunday
+T StallMap: The square
+W StallholderList: All traders with what they sell and contact details
+P StallholderList.goods: all, vegetables, cheese, meat, bread, flowers, honey, crafts
+T StallholderList: Traders
+W EmptyPitches: Pitches nobody has booked for the coming markets
+W PitchFees: Pitch fees per trader and whether they are paid
+P PitchFees.status: all, paid, unpaid
+T PitchFees: Stall rent
+W FeeIncome: Total pitch fees received
+P FeeIncome.period: month, season, year
+W VisitorCount: Visitors counted at the gates
+P VisitorCount.weeks: 1..26
+P VisitorCount.style: line, bar
+T VisitorCount: Footfall
+W ProduceInSeason: Fruit and vegetables expected this week from the farms
+T ProduceInSeason: Fresh this week
+W TraderSales: Sales that traders reported per market day
+P TraderSales.sort: highest, lowest, name
+W WaitingList: Traders who want a pitch
+T WaitingList: Hoping for a stall
+W ShopperFeedback: Comments left by shoppers at the info stand
+P ShopperFeedback.mood: all, happy, unhappy
+W InspectionResults: Food hygiene and scale checks per stall
+P InspectionResults.result: passed, failed, due
+W MarketWeather: Forecast for the next market days
+W SetupCrew: Helpers for putting up and clearing the stalls
+N StallMap||where everybody stands
+N StallMap|day=sunday|the sunday layout
+N StallholderList||our farmers
+N StallholderList|goods=cheese|cheese people
+N EmptyPitches||holes in the row
+N PitchFees||who paid their spot
+N PitchFees|status=unpaid|farmers behind with the rent
+N FeeIncome||what the market brings in for us
+N VisitorCount||how many people came through
+N VisitorCount|weeks=10|ten weeks of crowds
+N ProduceInSeason||what's ripe
+N TraderSales||what the stalls earned
+N TraderSales|sort=lowest|stalls that hardly sold
+N WaitingList||people wanting in
+N ShopperFeedback|mood=unhappy|grumbles from the public
+N InspectionResults|result=failed|stalls with a bad check
+N MarketWeather||will it stay dry
+N SetupCrew||the folks who build it up
+R add|StallMap||a visitor asks where the honey man is
+R add|StallMap|day=saturday|saturday layout
+R add|StallMap||did i put two bakers next to each other again
+R add|StallMap||plan of the square
+R add|StallholderList|goods=flowers|who does flowers
+R add|StallholderList||i need the phone number of the goat lady
+R add|StallholderList|goods=meat|butchers on our market
+R add|StallholderList||list of traders
+R add|EmptyPitches||can i fit in one more next week
+R add|EmptyPitches||it looked so bare on the north side, how many places are open
+R add|PitchFees|status=unpaid|who hasnt paid for there spot
+R add|PitchFees||potato jan says he transferred it, can that be right
+R add|PitchFees|status=paid|settled stall rents
+R add|FeeIncome|period=season|total fees this season
+R add|FeeIncome||can the association afford new tents from what we got in
+R add|VisitorCount||is it getting emptier or is that just me
+R add|VisitorCount|weeks=12|visitors last 12 weeks
+R add|VisitorCount|style=bar|crowd numbers in bars
+R add|VisitorCount||footfall
+R add|ProduceInSeason||have the strawberries started
+R add|ProduceInSeason||what goes on the poster for this week, asparagus?
+R add|ProduceInSeason||whats fresh
+R add|TraderSales|sort=highest|best earning stalls
+R add|TraderSales||the fish guy keeps saying he goes home with nothing
+R add|TraderSales||reported sales
+R add|WaitingList||a young couple with sourdough asked again when it is their turn
+R add|WaitingList||who wants to join us
+R add|ShopperFeedback|mood=unhappy|what are shoppers complaining about
+R add|ShopperFeedback|mood=happy|nice words from the public
+R add|ShopperFeedback||do they like the new music or not
+R add|InspectionResults|result=due|who still needs a hygiene check
+R add|InspectionResults||heard somebody's scale was rigged
+R add|MarketWeather||should we tie the tents down on sunday
+R add|MarketWeather||weather for market day
+R add|SetupCrew||who is there at 5 am to help me with the poles
+R add|?||parking tickets on the square
+R add|?||toilets, are they clean
+R add|?||supermarket veg prices
+R add|?||bands that will play
+R add|?||facebook event replies
+R add|?||how much rubbish we left behind
+R add|?||power use per stall
+R remove|TraderSales||traders dont fill in their sales so that table is nonsense, away with it
+R remove|ShopperFeedback||hide what the shoppers wrote
+R remove|FeeIncome||treasurer looks after the fee total, not me, i can miss it
+R remove|SetupCrew||crew off
+R remove|it||we can do without this
+R remove|it||just remove it ok
+R bigger|StallMap||the square is too small to read the names on the pitches
+R bigger|MarketWeather||forecast bigger please
+R bigger|EmptyPitches||open places could use more room
+R bigger|it||expand
+R smaller|StallholderList||traders is a mile long, make that one smaller
+R smaller|InspectionResults||shrink the checks
+R smaller|ProduceInSeason||fresh this week eats up my whole tablet
+R smaller|it||would you make this a bit less wide
+R first|MarketWeather||first thing i do at 4 in the morning is look at the sky, so weather on top
+R first|PitchFees||stall rent all the way up
+R first|it||i want this before the others
+R last|WaitingList||hopefuls can go to the bottom
+R last|InspectionResults||hygiene checks after all the rest
+R last|it||right down at the foot please
+R change|StallMap|day=wednesday|show wednesday on the square map instead
+R change|it|status=unpaid|just the unpaid ones on that
+R other|-||how do i get more young farmers to join
+R other|-||cancel sunday, storm is coming
+R other|-||write to all traders about the new start time
+R other|-||why do shoppers leave before noon
+R other|-||give pitch 14 to the sourdough couple
+R other|-||lovely morning isn't it

@@ -1,0 +1,115 @@
+# Food delivery platform for local restaurants
+W OrderCount: Number of orders in the period
+T OrderCount: Orders
+P OrderCount.period: today, week, month
+W OrderChart: Chart of orders over time
+P OrderChart.period: day, week, month
+P OrderChart.style: line, bar, area
+W LiveOrders: Orders in progress with their current step
+T LiveOrders: Orders right now
+P LiveOrders.step: all, waiting, cooking, on the way
+W LateOrders: Orders past their promised delivery time
+T LateOrders: Running late
+W CourierMap: Map of couriers currently on the road
+W CourierList: Couriers with deliveries done and online state
+P CourierList.status: all, online, offline
+W RestaurantRanking: Restaurants ranked by number of orders
+T RestaurantRanking: Top restaurants
+P RestaurantRanking.limit: 3..25
+W PausedRestaurants: Restaurants that have paused or closed ordering
+W PrepTimes: Average cooking time per restaurant
+W Refunds: Refunds given with the reason
+T Refunds: Money back
+P Refunds.reason: all, missing item, cold food, never arrived
+W Reviews: Latest customer reviews
+T Reviews: What customers say
+P Reviews.stars: 1..5
+W PromoCodes: Discount codes and how often each was used
+N OrderCount|period=today|number of orders since this morning
+N OrderCount||how many we did
+N OrderChart||the order curve
+N OrderChart|style=bar|order bars
+N LiveOrders||everything that's in the air
+N LiveOrders|step=cooking|meals still in the kitchen
+N LateOrders||hungry people waiting too long
+N CourierMap||riders on the map
+N CourierList||our bike guys
+N CourierList|status=online|riders logged in
+N RestaurantRanking||best selling places
+N RestaurantRanking|limit=3|three busiest kitchens
+N PausedRestaurants||places that switched off
+N PrepTimes||slow kitchens
+N Refunds|reason=cold food|money back for cold meals
+N Refunds||what we gave back
+N Reviews|stars=1|one star rants
+N PromoCodes||vouchers
+R add|OrderCount|period=today|how we doing today
+R add|OrderCount|period=month|orders this month, just the figure
+R add|OrderCount||order total
+R add|OrderChart||when does the dinner rush kick in
+R add|OrderChart|period=week|graph of the week's orders
+R add|OrderChart|style=area|orders as an area chart
+R add|OrderChart||it feels quieter since the students went home, is it really
+R add|LiveOrders||whats going on now
+R add|LiveOrders|step=waiting|orders no one accepted yet
+R add|LiveOrders||woman on the phone wants to know where her sushi is
+R add|LiveOrders|step=on the way|food on the road
+R add|LateOrders||who's about to get angry with us
+R add|LateOrders||late ones
+R add|LateOrders||deliverys over time
+R add|CourierMap,CourierList||where are the riders
+R add|CourierMap||is anybody near the harbour who could grab one more bag
+R add|CourierMap||map
+R add|CourierList|status=online|how many riders are logged in
+R add|CourierList||who did the most drops
+R add|CourierList||it's pouring down, I bet half of them stayed at home
+R add|RestaurantRanking||which places bring in the most
+R add|RestaurantRanking|limit=10|top 10 restaurants
+R add|RestaurantRanking||we want to give a prize to our strongest partner at the christmas party
+R add|PausedRestaurants||why can't I find Luigi's in the app tonight, did he turn it off
+R add|PausedRestaurants||closed kitchens
+R add|PrepTimes||who takes forever to cook
+R add|PrepTimes||kitchen speed
+R add|PrepTimes||couriers complain they stand around for twenty minutes at the burger place
+R add|Refunds||how much are we handing back
+R add|Refunds|reason=missing item|refunds where something was forgotten
+R add|Refunds|reason=never arrived|people whose food never turned up
+R add|Reviews||feedback
+R add|Reviews|stars=1|1 star reviews
+R add|Reviews,Refunds||are customers happy with us or not really
+R add|PromoCodes||did anyone actually use the WINTER10 thing
+R add|?||what we owe each restaurant
+R add|?||allergy info per dish
+R add|?||weather tonight
+R add|?||how many new sign ups this week
+R add|?||courier accidents
+R add|?||which dishes sell best
+R add|?||average tip
+R remove|PromoCodes||campaign is over so the codes can go
+R remove|CourierMap||map makes my laptop crawl, off please
+R remove|PrepTimes||I don't need cooking times
+R remove|OrderChart||no graph of orders thanks
+R remove|it||scrap that
+R remove|it||please put this one away, I only wanted a quick look
+R bigger|LateOrders||running late should be impossible to miss, make it big
+R bigger|it||can hardly see it
+R bigger|Reviews||reviews get chopped after two words, give them more width
+R bigger|LiveOrders||bigger orders right now
+R smaller|RestaurantRanking||restaurant ranking a size down
+R smaller|Refunds||refund table is hogging everything
+R smaller|it||cut it down some
+R smaller|OrderCount||that giant order number, does it have to be so giant
+R first|LateOrders||late orders before anything else
+R first|it||pin that to the top
+R first|CourierList||I start every shift by checking the riders so have them up front
+R last|Reviews||customer opinions can go to the bottom
+R last|PausedRestaurants||paused places last
+R last|it||down the end with it
+R change|OrderChart|period=month|let the order graph run over a month
+R change|LiveOrders|step=cooking|only cooking ones in the live orders
+R other|-||give that lady a voucher
+R other|-||what commission do others take
+R other|-||why does nobody order on tuesdays
+R other|-||text all riders that it's icy
+R other|-||im so hungry myself lol
+R other|-||call the pizza place and say hurry up

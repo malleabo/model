@@ -1,0 +1,116 @@
+# Real estate agency
+W ListingsTable: Properties for sale or rent with price and status
+T ListingsTable: Our properties
+P ListingsTable.status: all, available, under_offer, sold, withdrawn
+P ListingsTable.type: all, house, apartment, land, commercial
+P ListingsTable.bedrooms: 1..8
+W ListingsMap: Properties shown on a map
+W ListingsCount: Number of properties currently on the market
+W StaleListings: Properties that have been for sale too long
+T StaleListings: Not moving
+P StaleListings.days: 30..365
+W SalesChart: Sales closed per month
+P SalesChart.style: line, bar
+P SalesChart.metric: count, value
+W ViewingCalendar: Planned viewings with buyers
+T ViewingCalendar: Showings
+P ViewingCalendar.view: day, week, month
+W OfferList: Offers made by buyers and their state
+T OfferList: Bids
+P OfferList.status: all, pending, accepted, rejected
+W BuyerList: People looking to buy and what they want
+T BuyerList: House hunters
+W AgentLeaderboard: Agents ranked by sales
+P AgentLeaderboard.period: month, quarter, year
+W ListingViews: How often each property is viewed online
+W PriceTrend: Average price per square metre by area over time
+T PriceTrend: Local prices
+W OpenHouseList: Open house days with visitors who signed in
+N ListingsTable||everything on our books
+N ListingsTable|type=land|building plots
+N ListingsTable|status=sold|homes we've sold
+N ListingsTable|bedrooms=3|three bed places
+N ListingsMap||where the houses are
+N ListingsCount||how many we have for sale
+N StaleListings||houses nobody wants
+N StaleListings|days=90|still unsold after 90 days
+N SalesChart||closings per month
+N SalesChart|metric=value|sales in money
+N ViewingCalendar||visits with buyers
+N ViewingCalendar|view=day|today's tours
+N OfferList||offers on the table
+N OfferList|status=pending|bids without an answer
+N BuyerList||people searching for a home
+N AgentLeaderboard||best sellers in the office
+N ListingViews||clicks per house
+N PriceTrend||square metre prices
+R add|ListingsTable||what do we have
+R add|ListingsTable|type=apartment;status=available|flats still available
+R add|ListingsTable|bedrooms=4;type=house|family with three kids, they'd want a house with 4 bedrooms
+R add|ListingsTable|status=under_offer|which ones are under offer
+R add|ListingsTable|type=commercial|shops and offices
+R add|ListingsTable|status=withdrawn|did any owners pull out
+R add|ListingsMap||map
+R add|ListingsMap||anything near the station
+R add|ListingsMap||I am driving out to the coast later and could drop by a few on the way
+R add|ListingsCount||how many on the market right now
+R add|ListingsCount||just the number of homes we're selling
+R add|StaleListings||what's been sitting there forever
+R add|StaleListings|days=180|not sold after 180 days
+R add|StaleListings||mr Doyle keeps ringing asking why his place hasn't gone, he can't be the only one
+R add|SalesChart||good month or bad month?
+R add|SalesChart|metric=value;style=bar|value of sales per month in bars
+R add|SalesChart|metric=count|number of closings each month
+R add|SalesChart||is it slowing down like everyone says
+R add|ViewingCalendar|view=day|where do i have to be today
+R add|ViewingCalendar|view=week|showings this week
+R add|ViewingCalendar||when is the young couple coming to see the cottage
+R add|OfferList||offers
+R add|OfferList|status=pending|has anybody bid that we didn't get back to
+R add|OfferList|status=accepted|accepted bids
+R add|OfferList||what did they say they'd pay for the villa
+R add|BuyerList||who's looking
+R add|BuyerList||got a new bungalow in, whom should i call first
+R add|BuyerList||buyers and what they're after
+R add|AgentLeaderboard||who sold the most
+R add|AgentLeaderboard|period=quarter|agent ranking for the quarter
+R add|ListingViews||is anyone even looking at the mill online
+R add|ListingViews||page views per property
+R add|PriceTrend||are we asking too much for the old town ones
+R add|PriceTrend||price per m2
+R add|OpenHouseList||who turned up on sunday
+R add|?||keys that are signed out
+R add|?||mortgage rates today
+R add|?||rent payments from tenants
+R add|?||commission i'll get this month
+R add|?||photographer bookings
+R add|?||what are the other agencies in town selling
+R add|?||energy certificates about to expire
+R remove|AgentLeaderboard||please get rid of the agent ranking, it makes everyone nasty
+R remove|ListingsMap||map loads forever, hide it
+R remove|ListingViews||clicks per property, who cares
+R remove|OpenHouseList||we stopped doing open houses
+R remove|it||that's not useful
+R remove|it||take that thing off the page
+R bigger|ListingsMap||cant see street names on the map
+R bigger|ViewingCalendar||showings need the full width of my tablet
+R bigger|it||larger
+R bigger|PriceTrend||can local prices be blown up so sellers believe me
+R smaller|ListingsTable||our properties goes on and on, cut it down
+R smaller|ListingsCount||that number of homes is enormous for no reason
+R smaller|it||smaller, i need the space
+R smaller|BuyerList||house hunters doesn't deserve such a big box
+R first|ViewingCalendar||i live by my viewings, top of page
+R first|OfferList||bids first always
+R first|it||pop it at the very top
+R last|SalesChart||monthly sales chart at the bottom, that's for the boss
+R last|StaleListings||put the not moving ones out of sight at the end
+R last|it||push it down
+R change|ListingsTable|status=available|show only whats still available in our properties
+R change|StaleListings|days=60|not moving should start at 60 days
+R other|-||what would you ask for a 2 bed with a leaky roof
+R other|-||put the mill on the market for 420000
+R other|-||why won't the villa sell
+R other|-||call the buyer and tell her she got it
+R other|-||write me a nice description for the cottage
+R other|-||hello anyone there

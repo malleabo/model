@@ -1,0 +1,114 @@
+# Research grants office
+W FundingTotal: Total grant money awarded to us
+T FundingTotal: Money won
+P FundingTotal.year: 2015..2030
+W FundingChart: Awarded money per year
+P FundingChart.style: bar, line
+P FundingChart.split: none, department, funder
+W GrantTable: Running grants with amount, lead and end date
+T GrantTable: Active grants
+P GrantTable.sort: amount, end_date, lead
+P GrantTable.limit: 5..100
+W ApplicationList: Proposals and what stage they are at
+T ApplicationList: Proposals
+P ApplicationList.stage: all, draft, submitted, awarded, rejected
+W SuccessRate: Percentage of proposals that were funded
+P SuccessRate.by: department, funder, year
+W DeadlineCalendar: Closing dates of funding calls
+P DeadlineCalendar.view: month, quarter
+W OpenCalls: Funding calls we could apply for
+T OpenCalls: Funding opportunities
+W BudgetBurn: Money spent against budget per grant
+T BudgetBurn: Spending vs budget
+W ReportsDue: Progress reports owed to funders
+P ReportsDue.status: upcoming, late, all
+W EthicsApprovals: Ethics applications and their decision
+W ResearcherList: Researchers with number of grants and proposals
+N FundingTotal||how much we've brought in
+N FundingTotal|year=2024|the 2024 award money
+N FundingChart||award money year on year
+N FundingChart|split=department|who brings in what, by faculty
+N GrantTable||projects we have money for
+N GrantTable|sort=end_date|grants about to run out
+N GrantTable|sort=amount|our biggest projects
+N ApplicationList||bids
+N ApplicationList|stage=draft|half-written proposals
+N ApplicationList|stage=rejected|the ones that got turned down
+N SuccessRate||our hit rate
+N DeadlineCalendar||closing dates
+N OpenCalls||pots of money we could go for
+N BudgetBurn||what's left in the pot
+N ReportsDue||paperwork for the funders
+N ReportsDue|status=late|overdue reports
+N EthicsApprovals||committee sign-offs
+N ResearcherList||the PIs
+R add|FundingTotal||how much did we win
+R add|FundingTotal|year=2025|award total for 2025
+R add|FundingTotal||the dean wants one number for his speech, all the money together
+R add|FundingChart||awards per year
+R add|FundingChart|split=department|I have a suspicion chemistry is carrying the rest of us
+R add|FundingChart|split=funder;style=bar|bar graph by funder please
+R add|FundingChart||are we bringing in less than we used to
+R add|GrantTable||active grants
+R add|GrantTable|sort=end_date|whose contract money dries up next
+R add|GrantTable|sort=amount;limit=10|ten largest grants
+R add|GrantTable||is Prof. Adeyemi's malaria project still running?
+R add|GrantTable|sort=lead|projects sorted by who leads them
+R add|ApplicationList||where are our bids at
+R add|ApplicationList|stage=submitted|what are we still waiting to hear back on
+R add|ApplicationList|stage=draft|unfinished applications
+R add|ApplicationList|stage=rejected|Everything seems to come back with a no lately, which ones were they
+R add|ApplicationList|stage=awarded|the good news list, proposals that got funded
+R add|SuccessRate||success rate
+R add|SuccessRate|by=funder|is it even worth writing to the EU, or do we do better elsewhere
+R add|SuccessRate|by=department|hit rate per dept
+R add|DeadlineCalendar||what closes soon
+R add|DeadlineCalendar|view=quarter|submission dates over the quarter
+R add|DeadlineCalendar||we missed the wellcome one by two hours last year, never again
+R add|OpenCalls||new calls
+R add|OpenCalls||a young postdoc with no money came to me, is there something for her
+R add|OpenCalls||anywhere we could get money for a microscope
+R add|BudgetBurn||who's overspending
+R add|BudgetBurn||spent so far
+R add|BudgetBurn||can the arctic team still afford another trip or is it all gone
+R add|ReportsDue|status=late|late reports
+R add|ReportsDue||funder sent an angry letter, what do we owe them
+R add|ReportsDue|status=upcoming|which progress reports are coming up
+R add|EthicsApprovals||has the committee said yes to the sleep study
+R add|EthicsApprovals||ethics
+R add|ResearcherList||who in the house applies the most and who never does
+R add|?||publications from last year
+R add|?||patent filings
+R add|?||which lab rooms are free
+R add|?||phd students and when they finish
+R add|?||how often do we get cited
+R add|?||travel expense claims
+R add|?||list of industry partners
+R remove|EthicsApprovals||ethics is handled by another office now, drop it
+R remove|ResearcherList||people keep comparing themselves on that researcher list. take it down
+R remove|SuccessRate||hide our hit rate, it's embarassing
+R remove|OpenCalls||not looking for new funding right now so that list can go
+R remove|it||kill that
+R remove|it||please remove this item from my view
+R bigger|DeadlineCalendar||closing dates should be much larger
+R bigger|GrantTable||the grants table cuts off the project titles, more width
+R bigger|it||make it larger
+R bigger|BudgetBurn||i can barely make out the budget lines
+R smaller|FundingTotal||total award figure can be smaller
+R smaller|ApplicationList||proposals take up all my space
+R smaller|it||half the size would do
+R smaller|FundingChart||yearly awards graph, small please
+R first|ReportsDue||what we owe the funders goes to the top, that's the thing that bites us
+R first|DeadlineCalendar||start the page with the deadlines
+R first|it||top spot for this one
+R last|ResearcherList||researchers to the bottom
+R last|EthicsApprovals||i look at approvals twice a year, bottom is fine
+R last|it||that can go last
+R change|SuccessRate|by=year|could the success rate go by year rather
+R change|it|split=funder|break it up by funder
+R other|-||write me an abstract about soil bacteria
+R other|-||why was our horizon bid refused
+R other|-||submit the biology proposal
+R other|-||how do i explain overheads to a new professor
+R other|-||remind everyone about their timesheets
+R other|-||hello, are you a person?

@@ -1,0 +1,115 @@
+# Homeowners association
+W DuesRoster: Every home with its yearly dues, paid or not
+T DuesRoster: Dues
+P DuesRoster.status: all, paid, unpaid, payment_plan
+W DuesProgress: Share of all dues collected so far
+W DuesChart: Dues collected per month
+P DuesChart.style: line, bar
+W ReserveFund: Money saved for big repairs
+T ReserveFund: Rainy day money
+W BudgetTable: Yearly budget against what was really spent
+P BudgetTable.year: 2022..2027
+W ViolationList: Reported breaches of the neighbourhood rules
+T ViolationList: Rule breaking
+P ViolationList.kind: all, parking, noise, lawn, trash, pets
+P ViolationList.status: open, warned, fined, closed
+W RequestList: Requests from owners to change their house
+T RequestList: Building requests
+P RequestList.status: pending, approved, denied
+W MaintenanceBoard: Work on shared areas such as pool, lifts and gardens
+T MaintenanceBoard: Shared areas
+P MaintenanceBoard.status: planned, busy, finished
+W ResidentDirectory: Homes with owner names and contact details
+W MeetingCalendar: Board meetings and community events
+T MeetingCalendar: Get-togethers
+W VoteResults: Votes held among owners and their outcome
+W AmenityBookings: Reservations of the pool, clubhouse and tennis court
+P AmenityBookings.place: all, pool, clubhouse, tennis
+N DuesRoster||which homes paid
+N DuesRoster|status=unpaid|neighbours who still owe
+N DuesProgress||percentage of fees in
+N DuesChart||fee income per month
+N ReserveFund||the savings pot
+N BudgetTable||plan versus actual spending
+N BudgetTable|year=2025|the 2025 budget
+N ViolationList||people breaking the rules
+N ViolationList|kind=lawn|overgrown yards
+N ViolationList|kind=noise|loud neighbours
+N RequestList||fence and shed applications
+N RequestList|status=pending|requests we haven't answered
+N MaintenanceBoard||pool and garden jobs
+N ResidentDirectory||who lives where
+N MeetingCalendar||board meeting dates
+N VoteResults||how people voted
+N AmenityBookings|place=clubhouse|clubhouse reservations
+N AmenityBookings||who has the court and when
+R add|DuesRoster|status=unpaid|which houses havent paid
+R add|DuesRoster||has number 14 sent their check
+R add|DuesRoster|status=payment_plan|who's paying in parts
+R add|DuesRoster|status=unpaid|same three families freeloading as every year I suppose
+R add|DuesProgress||how much of the dues is in, as a percentage
+R add|DuesProgress||are most folks paid up or not really
+R add|DuesProgress||collection progress
+R add|DuesChart||dues by month
+R add|DuesChart|style=bar|bar graph of money collected each month
+R add|DuesChart||do people pay in january or do they all leave it until summer
+R add|ReserveFund||could we afford a new roof on the clubhouse
+R add|ReserveFund||reserves
+R add|ReserveFund||if the elevator dies tomorrow, are we broke?
+R add|BudgetTable||did we go over budget
+R add|BudgetTable|year=2024|budget 2024
+R add|BudgetTable||someone will stand up at the meeting and ask what we do with all the money
+R add|ViolationList||violations
+R add|ViolationList|kind=parking|there's a camper blocking the street again, was that reported
+R add|ViolationList|kind=pets|dog poop complaints
+R add|ViolationList|status=fined|who did we fine
+R add|ViolationList|kind=trash;status=open|open cases about garbage cans
+R add|RequestList||can the Millers have their purple door or not
+R add|RequestList|status=pending|what do we still have to decide on
+R add|RequestList|status=denied|requests we turned down
+R add|MaintenanceBoard||when will the pool be usable again
+R add|MaintenanceBoard|status=planned|upcoming work on common areas
+R add|MaintenanceBoard||what is the gardener doing
+R add|ResidentDirectory||phone for the lady at 22
+R add|ResidentDirectory||owners list
+R add|MeetingCalendar||when do we meet next
+R add|MeetingCalendar||is there anything fun on for the kids this month
+R add|VoteResults||did the gate thing pass
+R add|VoteResults||voting outcomes
+R add|AmenityBookings|place=tennis|is the tennis court free sunday
+R add|AmenityBookings|place=clubhouse|my daughter turns 16, i'd like to see when the clubhouse is taken
+R add|?||houses for sale in the neighborhood
+R add|?||security camera at the gate
+R add|?||burglaries nearby
+R add|?||packages waiting at the front desk
+R add|?||minutes of the last board meeting
+R add|?||school bus times
+R add|?||water usage of the sprinklers
+R remove|VoteResults||old votes just start fights again, remove them
+R remove|AmenityBookings||hide the reservations
+R remove|ResidentDirectory||for privacy I would rather not have the residents listed here
+R remove|DuesProgress||percentage collected isn't needed
+R remove|it||zap it
+R remove|it||we can do without this
+R bigger|ViolationList||rule breaking needs more room, there's a lot of it
+R bigger|it||make it nice and big for the old folks
+R bigger|MeetingCalendar||can barely see the get-togethers
+R bigger|BudgetTable||spread the budget out so all the columns fit
+R smaller|MaintenanceBoard||shared areas should be smaller
+R smaller|ReserveFund||rainy day money is one number, why is it that big
+R smaller|it||reduce that a bit
+R smaller|it||half that size
+R first|DuesRoster||put the dues up top, i'm treasurer
+R first|RequestList||building requests before anything
+R first|it||top of the pile
+R last|DuesChart||monthly dues graph at the end
+R last|MeetingCalendar||events can be the last thing on the page
+R last|it||way down for this
+R change|ViolationList|status=open|only open ones in rule breaking
+R change|it|year=2026|make that 2026
+R other|-||are we allowed to forbid airbnb
+R other|-||fine number 14 fifty dollars
+R other|-||book the clubhouse for me on the 12th
+R other|-||why are our dues so high
+R other|-||how do i get people to come to meetings
+R other|-||lol my neighbour is nuts

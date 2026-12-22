@@ -1,0 +1,114 @@
+# Food truck
+W TicketRail: Food orders waiting to be cooked or handed out
+P TicketRail.state: all, waiting, cooking, ready
+T TicketRail: Tickets
+W PlatesServed: Number of meals served today
+T PlatesServed: Served
+W WaitMinutes: Average minutes between ordering and getting the food
+W SpotTakings: Money made at each parking spot
+P SpotTakings.sort: best first, worst first, name
+T SpotTakings: Takings by spot
+W DayTakings: Money made today, cash and card
+P DayTakings.payment: all, cash, card, app
+W WeekTakings: Money made per day of the week as a chart
+P WeekTakings.weeks: 1..12
+T WeekTakings: Week chart
+W DishRanking: Dishes ordered by number sold
+P DishRanking.limit: 3..15
+W IngredientsLeft: Portions left of each ingredient on the truck
+P IngredientsLeft.group: all, meat, veg, bread, sauces, drinks
+T IngredientsLeft: What's left on board
+W SpotPlanner: Which spot or festival the truck goes to on which day
+P SpotPlanner.view: week, month
+T SpotPlanner: Where next
+W RainForecast: Weather at the next spots
+W PermitDates: Street permits and hygiene papers with end dates
+W GasAndWater: Level of the gas bottles, water tank and generator fuel
+N TicketRail||orders on the rail
+N TicketRail|state=ready|food getting cold on the hatch
+N PlatesServed||mouths fed today
+N WaitMinutes||how long folks stand waiting
+N SpotTakings||which corner pays
+N SpotTakings|sort=worst first|our worst pitches
+N DayTakings||today's cash box
+N DayTakings|payment=app|paid by app
+N WeekTakings||money by weekday
+N WeekTakings|weeks=4|the last four weeks of income
+N DishRanking||most ordered food
+N IngredientsLeft|group=meat|how much brisket and chicken is left
+N IngredientsLeft||what's in the fridge
+N SpotPlanner||tour schedule
+N SpotPlanner|view=month|where we park this month
+N RainForecast||weather
+N PermitDates||licences
+N GasAndWater||propane and water tank
+R add|TicketRail||whats next on the grill
+R add|TicketRail|state=ready|done but not picked up
+R add|TicketRail||guy says he ordered two tacos ages ago and we forgot him
+R add|TicketRail|state=waiting|orders nobody has started on
+R add|PlatesServed||how many did we feed
+R add|PlatesServed||meals today
+R add|WaitMinutes||people are walking off, are we that slow
+R add|WaitMinutes||avg wait
+R add|SpotTakings|sort=best first|best paying spots
+R add|SpotTakings||is the harbour even worth the drive
+R add|SpotTakings||the council wants more money for the square and im wondering if that corner earns it back
+R add|DayTakings||did we cover the petrol yet
+R add|DayTakings|payment=cash|cash only today
+R add|DayTakings||todays money
+R add|WeekTakings||which day should we take off
+R add|WeekTakings|weeks=8|income chart, eight weeks
+R add|WeekTakings||mondays feel like a waste of onions
+R add|DishRanking||what can i drop from the menu
+R add|DishRanking|limit=3|three favourites
+R add|DishRanking||does anyone order the vegan one or is it just my sister
+R add|DishRanking||popular dishes
+R add|IngredientsLeft|group=bread|will the buns last till closing
+R add|IngredientsLeft||what do i shop for tonight
+R add|IngredientsLeft|group=drinks|cans of drink still on board
+R add|IngredientsLeft||are we out of guac
+R add|SpotPlanner||where are we tomorrow
+R add|SpotPlanner|view=week|spots this week
+R add|SpotPlanner||someone asked if we do the jazz festival again this year
+R add|RainForecast||do i pack the awning
+R add|RainForecast||nobody eats outside when its pouring, how does saturday look
+R add|RainForecast||wether
+R add|PermitDates||police man wants to see if we are allowed here
+R add|PermitDates||when does my hygiene certificate run out
+R add|GasAndWater||the burner is flickering, do we still have enough
+R add|GasAndWater||water tank level
+R add|?||what the burger van next to us sells
+R add|?||instagram story views
+R add|?||tips jar split between us
+R add|?||catering requests for weddings
+R add|?||allergy list per dish
+R add|?||when is the oil change on the truck
+R add|?||people with a full stamp card
+R remove|WaitMinutes||waiting minutes stress me out, kill that
+R remove|PermitDates||papers are fine till 2028 so i dont need them here
+R remove|WeekTakings||week chart off
+R remove|PlatesServed||dont need to know how many meals
+R remove|it||rip that off
+R remove|it||take this one off the screen por favor
+R bigger|TicketRail||tickets have to be huge i read them over the smoke
+R bigger|IngredientsLeft||whats left on board, make it wider
+R bigger|GasAndWater||gas level bigger so i dont miss it again
+R bigger|it||huge please
+R smaller|RainForecast||weather only needs to be a little thing in the corner
+R smaller|DishRanking||dish list down a size
+R smaller|SpotTakings||money per spot is pushing the tickets off the tablet, shrink it
+R smaller|it||tinier
+R first|TicketRail||tickets first always
+R first|SpotPlanner||every morning i ask myself where do i drive, put that plan on top
+R first|it||this needs to be the first one
+R last|PermitDates||licences at the bottom, i look once a year
+R last|DayTakings||move todays money to the end so customers dont see it at the hatch
+R last|it||last place for this
+R change|WeekTakings|weeks=2|only two weeks on the week chart
+R change|SpotPlanner|view=month|planner per month instead of week
+R other|-||how do i get chilli out of my eye
+R other|-||tell the festival we are coming
+R other|-||should tacos go up to 4.50
+R other|-||why are avocados so expensive now
+R other|-||pay the spot fee for sunday
+R other|-||man im tired

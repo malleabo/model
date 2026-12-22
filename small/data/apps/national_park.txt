@@ -1,0 +1,117 @@
+# National park
+W VisitorTotal: Number of people who entered the park
+T VisitorTotal: Visitors
+P VisitorTotal.period: today, week, month, year
+W VisitorTrend: Park visitors over time
+P VisitorTrend.period: month, year
+P VisitorTrend.style: line, bar, area
+W GateCounts: Cars and people per entrance
+T GateCounts: By entrance
+P GateCounts.gate: all, north, south, river
+W TrailStatus: Trails with open or closed state and reason
+T TrailStatus: Trails
+P TrailStatus.state: all, open, closed
+P TrailStatus.difficulty: easy, medium, hard
+W CampsiteBookings: Campsites booked and free per night
+T CampsiteBookings: Camping
+P CampsiteBookings.nights: 1..14
+W ParkingLots: Free spaces per car park
+W WildlifeSightings: Reported animals with place and time
+T WildlifeSightings: Animals spotted
+P WildlifeSightings.species: all, bear, wolf, elk, eagle
+W FireDanger: Current forest fire risk level
+W RangerPatrols: Rangers and the area they patrol
+T RangerPatrols: Rangers out
+W RescueLog: Searches and rescues with outcome
+P RescueLog.limit: 5..50
+W PermitTable: Permits for hiking, fishing and filming
+P PermitTable.kind: all, hiking, fishing, filming
+W WeatherAlerts: Storm, flood and snow warnings
+N VisitorTotal||how many came in
+N VisitorTotal|period=today|today's crowd
+N VisitorTrend||the visitor curve
+N VisitorTrend|period=year|busy and quiet months
+N GateCounts||cars through the gates
+N GateCounts|gate=river|river entrance numbers
+N TrailStatus||paths
+N TrailStatus|state=closed|routes that are shut
+N TrailStatus|difficulty=easy|walks for grandma
+N CampsiteBookings||tent spots
+N CampsiteBookings|nights=2|pitches for the next two nights
+N ParkingLots||where to leave the car
+N WildlifeSightings||critters people saw
+N WildlifeSightings|species=bear|bear encounters
+N FireDanger||how dry it is out there
+N RangerPatrols||who's out in the field
+N RescueLog||people we had to go and get
+N PermitTable|kind=fishing|fishing licences
+R add|VisitorTotal|period=today|how many people today
+R add|VisitorTotal||washington wants a figure, how many folks came through
+R add|VisitorTotal|period=year|yearly visitors
+R add|VisitorTrend||are we getting too popular
+R add|VisitorTrend|style=area|visitor area chart
+R add|VisitorTrend|period=year|which months are quiet enough to fix the road
+R add|GateCounts||which entrance is the busiest
+R add|GateCounts|gate=south|south gate traffic
+R add|GateCounts||line of cars back to the highway, is the other way in any better
+R add|TrailStatus|state=closed|whats closed
+R add|TrailStatus|difficulty=easy|family with a stroller, where can they walk
+R add|TrailStatus|state=open;difficulty=hard|hard trails that are open
+R add|TrailStatus||a tree came down by the falls, can people still get through
+R add|CampsiteBookings||any tent spots left
+R add|CampsiteBookings|nights=3|campsites next 3 nights
+R add|CampsiteBookings||couple here drove nine hours and has nowhere to sleep
+R add|CampsiteBookings||camping
+R add|ParkingLots||is the lake lot full
+R add|ParkingLots||they're leaving their cars on the grass again
+R add|WildlifeSightings||what animals got spotted
+R add|WildlifeSightings|species=bear|something ripped open a cooler at site 14 last night
+R add|WildlifeSightings|species=wolf|any wolves seen
+R add|WildlifeSightings|species=eagle|birdwatchers want to know where the eagles are
+R add|FireDanger||can they have a campfire tonight
+R add|FireDanger||fire risk
+R add|FireDanger||it hasn't rained in five weeks and i smell smoke
+R add|RangerPatrols||who's near the canyon
+R add|RangerPatrols||rangers on patrol
+R add|RangerPatrols||kids are spraying paint on the rocks, is any of ours close by
+R add|RescueLog||rescues
+R add|RescueLog|limit=20|last 20 rescues
+R add|RescueLog||did they ever find that hiker from monday
+R add|PermitTable|kind=filming|a guy with a drone crew says he is allowed to shoot here
+R add|PermitTable||permits
+R add|WeatherAlerts||sky is turning black over the ridge
+R add|?||gift shop takings
+R add|?||toilets that need cleaning
+R add|?||how many junior ranger badges we gave out
+R add|?||water quality in the lake
+R add|?||tripadvisor score
+R add|?||budget left for trail work
+R add|?||snowplow schedule
+R remove|PermitTable||permits are done in the office, get them off the gate screen
+R remove|WildlifeSightings||people chase the bears when they see that list. take it down
+R remove|GateCounts||only one entrance is open in winter so the per gate thing can go
+R remove|VisitorTrend||hide visitor curve
+R remove|it||chuck it
+R remove|it||i have no use for this
+R bigger|TrailStatus||trail list bigger, hikers read it through the window
+R bigger|FireDanger||fire risk ought to be huge
+R bigger|it||blow it up
+R bigger|ParkingLots||cannot read how many parking places are there
+R smaller|RescueLog||rescue history smaller
+R smaller|VisitorTotal||the visitors number is as big as a barn
+R smaller|it||tone the size down
+R smaller|CampsiteBookings||camping pushes everything else off my tablet
+R first|FireDanger||in summer nothing matters more than fire risk, it goes first
+R first|WeatherAlerts||storm warnings at the top
+R first|it||start with this one
+R last|RangerPatrols||patrols at the bottom of the page
+R last|VisitorTrend||that long term graph can go last, i only use it for the annual report
+R last|it||put this one last
+R change|WildlifeSightings|species=elk|just the elk in the animals list
+R change|it|gate=north|only the north gate on that
+R other|-||what do i do if i meet a bear
+R other|-||close the canyon trail
+R other|-||why do people feed the squirrels
+R other|-||reserve site 9 for the Millers
+R other|-||should we charge more in summer
+R other|-||beautiful morning out here

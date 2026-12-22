@@ -1,0 +1,116 @@
+# Kindergarten management
+W PresentToday: Number of children signed in right now
+T PresentToday: Children here now
+P PresentToday.group: all, bees, foxes, owls
+W AttendanceChart: Children present per day
+P AttendanceChart.period: week, month, year
+P AttendanceChart.style: line, bar
+W AbsenceList: Children not here today with the reason given
+T AbsenceList: Absent today
+P AbsenceList.reason: all, sick, holiday, unexplained
+W PickupList: Who may collect each child and at what time
+T PickupList: Going home
+W AllergyList: Children with allergies and food restrictions
+P AllergyList.type: all, nuts, dairy, gluten, eggs
+W LunchMenu: Meals planned per day
+T LunchMenu: What we're eating
+P LunchMenu.view: day, week
+W NapLog: Start and end of naps per child
+W WaitingList: Families waiting for a place
+P WaitingList.sort: date, age, name
+P WaitingList.limit: 5..40
+W StaffRota: Teachers and helpers on shift by room
+T StaffRota: Who's working
+P StaffRota.view: day, week
+W IncidentLog: Bumps, falls and other accidents with notes
+W FeesTable: Monthly fees per family with payment status
+T FeesTable: Parent payments
+P FeesTable.status: all, paid, unpaid
+N PresentToday||head count
+N PresentToday|group=foxes|how many foxes are in
+N AttendanceChart||the turnout graph
+N AttendanceChart|period=month|a month of comings and goings
+N AbsenceList||missing kids
+N AbsenceList|reason=sick|the poorly ones
+N AbsenceList|reason=unexplained|no-shows nobody rang about
+N PickupList||grans and nannies allowed to collect
+N AllergyList||who can't eat what
+N AllergyList|type=nuts|peanut kids
+N LunchMenu|view=week|this week's dinners
+N NapLog||sleep times
+N WaitingList||people hoping for a spot
+N WaitingList|sort=age|the queue, by how old they are
+N StaffRota||shifts
+N IncidentLog||the accident book
+N FeesTable||tuition money
+N FeesTable|status=unpaid|parents who are behind
+R add|PresentToday||how many little ones have we got in
+R add|PresentToday|group=bees|bees room count
+R add|PresentToday||fire drill in five minutes, i need the number
+R add|PresentToday,StaffRota||are we over our ratio right now
+R add|AttendanceChart|period=year|turnout over the year
+R add|AttendanceChart||it feels so empty lately, is it just me
+R add|AttendanceChart|period=week;style=bar|bars for how full we were each day this week
+R add|AttendanceChart|period=month|the council wants to know how full we've been this month
+R add|AbsenceList||whos not in
+R add|AbsenceList|reason=sick|there's a tummy bug going round, who's down with it
+R add|AbsenceList|reason=unexplained|didn't hear a word from some parents this morning
+R add|AbsenceList|reason=holiday|kids away on holidays
+R add|AbsenceList||Mila's peg is empty, did her mum ring?
+R add|PickupList||pickups
+R add|PickupList||a man at the gate says he is Leo's uncle, can he take him?
+R add|PickupList||who gets collected when
+R add|PickupList||last week we nearly handed a child to the wrong person, that can't happen again
+R add|AllergyList||allergies
+R add|AllergyList|type=nuts|somebody brought a hazelnut cake for a birthday, who has to stay away from it
+R add|AllergyList|type=dairy|which children cannot have milk please
+R add|AllergyList|type=gluten|glutn free kids
+R add|LunchMenu|view=day|whats for lunch today
+R add|LunchMenu||cook is asking what she needs to buy
+R add|LunchMenu|view=week|menu for the week
+R add|NapLog||naps
+R add|NapLog||Noah's dad says he won't go to bed at night, did he sleep a lot here
+R add|WaitingList||who's next in line if a place opens up
+R add|WaitingList|limit=10|first ten on the waitlist
+R add|WaitingList|sort=date|a mum swears she applied before everyone else
+R add|StaffRota||who's covering the owls room
+R add|StaffRota|view=week|rota for this week
+R add|StaffRota||Hannah just called in with a migraine and i have nobody
+R add|IncidentLog||Emil went home with a black eye and his mother is furious, what happened
+R add|IncidentLog||bumps and bruises
+R add|FeesTable|status=unpaid|which families havent paid
+R add|?||bus route for the farm trip
+R add|?||how are we doing on nappies and wipes
+R add|?||photos from the summer party
+R add|?||vaccination records
+R add|?||what did the inspector write about us last time
+R add|?||which kids are ready for school, milestones and so on
+R add|?||birthdays coming up
+R remove|NapLog||nobody naps anymore since the babies moved to the other building
+R remove|FeesTable||money stuff shouldn't be on here, parents can see this screen
+R remove|LunchMenu||hide the food plan
+R remove|AttendanceChart||i never look at that turnout graph
+R remove|it||get rid of this please dear
+R remove|it||dont want it
+R bigger|AllergyList||the allergy thing needs to be huge so the kitchen sees it
+R bigger|PickupList||can't read the collection times
+R bigger|it||bigger
+R bigger|StaffRota||i'm squinting at the shifts here
+R smaller|PresentToday||the head count doesn't need half the screen
+R smaller|WaitingList||waiting list a bit smaller pls
+R smaller|it||make this tiny
+R smaller|IncidentLog||the accident book takes over everything
+R first|AbsenceList||who's missing is what i check every morning before anything else
+R first|PickupList||pickup up top
+R first|it||put that at the very top would you
+R last|WaitingList||the families waiting can go to the bottom, i look maybe once a month
+R last|FeesTable||payments last
+R last|it||move it down to the end
+R change|LunchMenu|view=week|i want the whole week of meals not only today
+R change|it|style=line|a line would be nicer than bars
+R other|-||how do i tell a mum her son bites
+R other|-||email all parents that we close early friday
+R other|-||why do they always cry on mondays
+R other|-||good morning everybody
+R other|-||should we put our prices up next year
+R other|-||order more finger paint

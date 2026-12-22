@@ -1,0 +1,115 @@
+# Regional airport operations
+W DepartureBoard: Departing flights with gate and status
+T DepartureBoard: Departures
+P DepartureBoard.status: all, on time, delayed, boarding, cancelled
+W ArrivalBoard: Arriving flights with expected landing time
+T ArrivalBoard: Arrivals
+P ArrivalBoard.status: all, on time, delayed, landed, cancelled
+W DelayMinutes: Average delay of today's flights in minutes
+W DelayCauses: Chart of delays split by cause
+T DelayCauses: Reasons for delays
+P DelayCauses.style: pie, bar
+P DelayCauses.period: today, week, month
+W DelayTrend: Average delay per day over time
+P DelayTrend.period: week, month, year
+W SecurityQueue: Waiting time at the security checkpoint
+T SecurityQueue: Security wait
+W GateMap: Terminal map with gates and which aircraft is parked there
+W PassengerCount: Passengers expected in the terminal
+T PassengerCount: Passengers
+P PassengerCount.period: today, tomorrow, week
+W BaggageBelts: Baggage belts with assigned flight and faults
+W GroundCrew: Ground crews and the flight they are working on
+T GroundCrew: Ramp teams
+P GroundCrew.status: all, busy, free
+W RunwayStatus: Runway open or closed with surface condition
+W LostBags: Bags reported missing by passengers
+P LostBags.status: open, found
+N DepartureBoard||flights out
+N DepartureBoard|status=boarding|what's boarding now
+N ArrivalBoard||planes coming in
+N ArrivalBoard|status=landed|flights already down
+N DelayMinutes||average lateness
+N DelayMinutes||how late we are overall
+N DelayCauses||what's making us late
+N DelayCauses|style=pie|the delay pie
+N DelayTrend||punctuality over time
+N DelayTrend|period=year|lateness this year
+N SecurityQueue||the line at the scanners
+N GateMap||stands and gates
+N PassengerCount|period=tomorrow|travellers tomorrow
+N BaggageBelts||the carousels
+N GroundCrew|status=free|handlers with nothing to do
+N RunwayStatus||is the strip clear
+N LostBags||missing suitcases
+N LostBags|status=found|luggage that turned up
+R add|DepartureBoard||what's leaving
+R add|DepartureBoard|status=cancelled|outbound flights that got scrapped
+R add|DepartureBoard||has the Oslo one gone yet
+R add|DepartureBoard|status=delayed|delayed departures
+R add|ArrivalBoard||next one to land
+R add|ArrivalBoard||the taxi drivers outside keep asking me when the london plane gets in
+R add|ArrivalBoard|status=delayed|which incoming are late
+R add|ArrivalBoard||arivals
+R add|DelayMinutes||how bad is it today in minutes
+R add|DelayMinutes||avg delay
+R add|DelayMinutes||give me one number for the radio, how far behind are we
+R add|DelayCauses||whose fault are the delays
+R add|DelayCauses|style=bar|delay reasons in bars
+R add|DelayCauses|period=month|what caused delays this month
+R add|DelayCauses||airlines blame us, we blame the fog, who's actually right
+R add|DelayTrend||are we getting more punctual
+R add|DelayTrend|period=year|delays across the year
+R add|DelayTrend,DelayCauses||delay graph
+R add|SecurityQueue||line at the scanners
+R add|SecurityQueue||will people miss their flight standing there with their shoes off
+R add|SecurityQueue||do I need to open another lane
+R add|GateMap||where is the big Airbus parked
+R add|GateMap||gates
+R add|GateMap||any free stand for a private jet at two
+R add|PassengerCount|period=tomorrow|how crowded will it be tomorrow
+R add|PassengerCount|period=today|pax today
+R add|PassengerCount||the cafe wants to know how many sandwiches to make
+R add|BaggageBelts||belts
+R add|BaggageBelts||a whole planeload is staring at an empty carousel, is something jammed
+R add|GroundCrew|status=free|who can go push back the 14:20
+R add|GroundCrew||ramp crews
+R add|RunwayStatus||can we still land in this snow
+R add|RunwayStatus||runway
+R add|LostBags|status=open|suitcases still not found
+R add|LostBags||a gentleman is here about his golf clubs, they never showed up on tuesday
+R add|?||parking garage spaces
+R add|?||duty free sales
+R add|?||bird strikes
+R add|?||what do airlines owe us in landing fees
+R add|?||who's got the key to the VIP lounge
+R add|?||noise complaints from the village
+R add|?||how much jet fuel is in the tanks
+R remove|GateMap||terminal map is out of date, delete it
+R remove|PassengerCount||pax figure isn't needed
+R remove|LostBags||lost luggage has its own desk, off my screen please
+R remove|DelayCauses||take away the chart with the reasons, we argue about it all day
+R remove|it||this too, gone
+R remove|it||why is that here? remove
+R bigger|SecurityQueue||security wait has to be readable from the door
+R bigger|it||make that bigger so the whole room can follow
+R bigger|DepartureBoard||departures wider, gate column is missing
+R bigger|DelayTrend||the delay line is squashed flat
+R smaller|RunwayStatus||runway thing smaller, it only says open
+R smaller|BaggageBelts||belts are taking half the monitor
+R smaller|it||that's enormous, tone it down
+R smaller|ArrivalBoard||arrivals a bit slimmer
+R first|RunwayStatus||before anything I look whether the runway is open so that belongs at the start
+R first|it||top position
+R first|DepartureBoard||departures up top
+R last|DelayTrend||punctuality history all the way down
+R last|it||let it go to the end of the page
+R last|LostBags||missing bags last, nobody dies from it
+R change|DelayCauses|style=pie|make the delay causes a pie
+R change|ArrivalBoard|status=landed|arrivals should list only what's on the ground
+R other|-||announce that gate 4 is now gate 6
+R other|-||why does fog always come on fridays
+R other|-||rebook the family from seat 12
+R other|-||can we get by with one fire truck
+R other|-||cheers mate
+R other|-||save this as a pdf

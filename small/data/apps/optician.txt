@@ -1,0 +1,116 @@
+# Optician
+W ExamCalendar: Eye exams in a calendar
+T ExamCalendar: Eye test diary
+P ExamCalendar.view: day, week, month
+W ExamCount: Number of eye exams in a period
+P ExamCount.period: today, week, month, year
+W ExamResults: Patients' exam results and prescriptions
+T ExamResults: Prescriptions
+W RecallList: Patients who are due for a new eye exam
+T RecallList: Due for a check
+P RecallList.overdue_months: 1..36
+W GlassesOrders: Glasses ordered at the lab and their status
+T GlassesOrders: Lab orders
+P GlassesOrders.status: ordered, at_lab, ready, collected
+P GlassesOrders.limit: 5..40
+W LateOrders: Glasses the lab hasn't delivered on time
+W FrameStock: Frames in stock by brand
+T FrameStock: Frames
+P FrameStock.gender: women, men, kids
+P FrameStock.sort: brand, price, quantity
+W ContactLensSubs: Customers with a contact lens subscription
+P ContactLensSubs.type: daily, monthly
+W SalesChart: Sales per month, glasses and lenses
+P SalesChart.style: line, bar, area
+W InsuranceClaims: Claims sent to health insurers
+T InsuranceClaims: Insurance
+P InsuranceClaims.status: sent, approved, refused
+W RepairsList: Glasses in for repair
+N ExamCalendar||eye test appointments
+N ExamCalendar|view=day|today's patients
+N ExamCount||how many eyes we tested
+N ExamCount|period=year|exams this year
+N ExamResults||patients' numbers
+N RecallList||people who should come back
+N RecallList|overdue_months=12|a year overdue
+N GlassesOrders||specs on order
+N GlassesOrders|status=ready|glasses waiting to be collected
+N LateOrders||delayed glasses
+N FrameStock||the frames on the wall
+N FrameStock|gender=kids|children's frames
+N FrameStock|sort=price|frames ordered by price
+N ContactLensSubs||lens customers
+N ContactLensSubs|type=daily|dailies people
+N SalesChart||turnover
+N InsuranceClaims|status=refused|claims the insurer turned down
+N RepairsList||broken specs
+R add|ExamCalendar||is there a gap for a walk in
+R add|ExamCalendar|view=week|eye tests this week
+R add|ExamCalendar|view=day|who is the optometrist seeing today
+R add|ExamCalendar||appointments
+R add|ExamCount|period=month|how many eye exams this month
+R add|ExamCount||number of tests done
+R add|ExamCount|period=week|dr singh says he has no time for lunch, how many did he test this week
+R add|ExamResults||what strength is mr Bauer
+R add|ExamResults||she can't see with her new pair and i want to check what we measured
+R add|ExamResults||perscriptions
+R add|RecallList||who hasnt had their eyes looked at in a while
+R add|RecallList|overdue_months=24|patients 24 months overdue
+R add|RecallList||the book is half empty next week who could we invite
+R add|RecallList||check up reminders due
+R add|GlassesOrders|status=ready|whose glasses can be picked up
+R add|GlassesOrders||has the varifocal for Janssen been made yet
+R add|GlassesOrders|limit=10|the ten latest lab orders
+R add|GlassesOrders|status=at_lab|everything thats at the lab
+R add|LateOrders||he's been waiting three weeks and he is standing here red in the face
+R add|LateOrders||overdue from the lab
+R add|LateOrders,GlassesOrders||the lab is letting us down again
+R add|FrameStock||do we carry ray ban
+R add|FrameStock|gender=kids|kids frames
+R add|FrameStock|sort=quantity|which frames do we have the most of
+R add|FrameStock||what have we got on the shelves
+R add|FrameStock|gender=men;sort=price|mens frames by price
+R add|ContactLensSubs||who gets lenses sent home
+R add|ContactLensSubs|type=monthly|monthly lens people
+R add|SalesChart||are the online shops killing us
+R add|SalesChart|style=area|sales as an area chart
+R add|SalesChart||sales
+R add|InsuranceClaims||has the health fund paid out for mrs Koch
+R add|InsuranceClaims|status=refused|refused claims
+R add|RepairsList||somebody sat on his glasses last week, are they fixed
+R add|RepairsList||repairs
+R add|?||hearing aids
+R add|?||sunglasses window display plan
+R add|?||is the retina camera due for calibration
+R add|?||staff training certificates
+R add|?||reviews patients left us
+R add|?||cleaning spray sales
+R add|?||rent and utilities
+R remove|SalesChart||not in front of patients, take the sales down
+R remove|ContactLensSubs||lens subscriptions run by themselves, can go
+R remove|ExamCount||that exam number tells me nothing
+R remove|RepairsList||we send repairs away now. no list needed
+R remove|it||please remove this one
+R remove|it||gone with that thanks
+R bigger|ExamResults||ironic i know but i cant read the prescriptions, larger please
+R bigger|FrameStock||frames bigger
+R bigger|it||could you make that a size up
+R bigger|LateOrders||the late ones need to stand out a lot more
+R smaller|InsuranceClaims||insurance is far too wide
+R smaller|RecallList||check up list can be a small thing on the side
+R smaller|it||it dominates everything, tone it down
+R smaller|SalesChart||half size for turnover
+R first|ExamCalendar||diary first, thats how my day starts
+R first|LateOrders||delayed glasses to the very top so we call people before they call us
+R first|it||please have this one lead the page
+R last|FrameStock||frames after everything else
+R last|ContactLensSubs||shove the lens customers down to the end
+R last|it||i'd rather have that underneath
+R change|GlassesOrders|status=collected|lab orders, only what's been collected already
+R change|SalesChart|style=bar|sales graph to bars
+R other|-||are blue light glasses a scam
+R other|-||call mr bauer his glasses are in
+R other|-||what does astigmatism mean
+R other|-||reorder the tortoise frame in size 52
+R other|-||why do varifocals make people dizzy
+R other|-||good afternoon

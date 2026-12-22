@@ -1,0 +1,117 @@
+# Self storage facility
+W OccupancyRate: Percentage of units rented out
+T OccupancyRate: Occupancy
+W OccupancyChart: Occupancy over time
+P OccupancyChart.period: month, year
+P OccupancyChart.style: line, area
+W UnitMap: Floor plan with free and rented units
+T UnitMap: Floor plan
+P UnitMap.floor: 0..4
+W FreeUnits: Empty units with size and price
+T FreeUnits: Available units
+P FreeUnits.size: locker, small, medium, large
+P FreeUnits.sort: price, size, floor
+W TenantList: Tenants with unit, start date and contact
+T TenantList: Tenants
+W RentArrears: Tenants behind on rent and how many days
+T RentArrears: Late rent
+P RentArrears.days: 1..180
+P RentArrears.limit: 3..50
+W GateLog: Who opened the gate and when
+T GateLog: Gate activity
+P GateLog.period: today, week, month
+W MoveOuts: Tenants who gave notice and their last day
+W AuctionUnits: Abandoned units to be auctioned
+W ClimateReadings: Temperature and humidity per hall
+P ClimateReadings.measure: temperature, humidity
+W AlarmEvents: Door alarms and smoke detector events
+P AlarmEvents.state: active, resolved
+W InsurancePolicies: Tenants with insurance for their belongings
+N OccupancyRate||how full we are
+N OccupancyChart||occupancy trend
+N OccupancyChart|period=year|how full we've been all year
+N UnitMap||map of the building
+N UnitMap|floor=2|second floor layout
+N FreeUnits||empty boxes
+N FreeUnits|size=large|garage sized ones that are free
+N FreeUnits|sort=price|cheapest empties
+N TenantList||our renters
+N RentArrears||people behind on rent
+N RentArrears|days=30|a month late
+N GateLog||comings and goings at the gate
+N GateLog|period=today|who's been in today
+N MoveOuts||renters who are leaving
+N AuctionUnits||abandoned stuff
+N ClimateReadings|measure=humidity|how damp it is
+N AlarmEvents|state=active|alarms going off
+N InsurancePolicies||who is insured
+R add|OccupancyRate||how full are we
+R add|OccupancyRate||percent rented
+R add|OccupancyRate||investor is coming at two, whats the one number he always asks for, how much is let
+R add|OccupancyChart||are we filling up or emptying out
+R add|OccupancyChart|period=year;style=area|area graph of occupancy past year
+R add|OccupancyChart|period=month|has it dropped over the month, the rented percentage
+R add|UnitMap|floor=1|map of floor 1
+R add|UnitMap||he cant find his unit and to be honest neither can i
+R add|UnitMap||floorplan
+R add|FreeUnits||student at the desk needs somewhere for a bike and four boxes
+R add|FreeUnits|size=medium|medium units available
+R add|FreeUnits|sort=price|cheapest thing we have empty
+R add|FreeUnits||anything free
+R add|FreeUnits|size=locker|lockers left?
+R add|TenantList||who has 214
+R add|TenantList||tenants
+R add|TenantList||need a phone number, his door is wide open
+R add|RentArrears||who do i need to lock out
+R add|RentArrears|days=60|more than 60 days late with rent
+R add|RentArrears|limit=10|top ten for late rent
+R add|RentArrears||the usual suspects have not transferred anything again
+R add|GateLog||someone was in here at 3 am
+R add|GateLog|period=today|gate today
+R add|GateLog|period=week|entries through the gate this week
+R add|MoveOuts||whos leaving us
+R add|MoveOuts||which ones do i have to sweep out and check at the end of the month
+R add|MoveOuts||notices given
+R add|AuctionUnits||nobody has come for the stuff in 88 in a year, can we sell it
+R add|AuctionUnits||auctions
+R add|ClimateReadings||a woman says her mattress has mould
+R add|ClimateReadings|measure=temperature|how warm is hall b
+R add|ClimateReadings||climate
+R add|AlarmEvents||whats that beeping
+R add|AlarmEvents|state=active|active alarms
+R add|InsurancePolicies||if the roof leaks who is covered
+R add|?||padlock sales at the counter
+R add|?||security cameras
+R add|?||what does the place across the road ask per month
+R add|?||trolleys that went missing
+R add|?||cleaning rota
+R add|?||truck rental bookings
+R add|?||calls we got about the billboard
+R remove|OccupancyChart||trend graph isnt needed, the percentage is enough
+R remove|InsurancePolicies||insurance out please
+R remove|ClimateReadings||humidity and all that, i never check it
+R remove|AuctionUnits||we dont do auctions anymore
+R remove|it||vanish
+R remove|it||take that down would you
+R bigger|UnitMap||floor plan is unreadable, unit numbers are like ants
+R bigger|RentArrears||make late rent bigger so my boss notices
+R bigger|it||more width
+R bigger|GateLog||gate activity should be taller i keep scrolling
+R smaller|TenantList||renters list eats the whole page
+R smaller|AlarmEvents||alarms compact please, nothing ever happens
+R smaller|it||doesn't need to be this big
+R smaller|MoveOuts||the leavers thing, smaller
+R first|AlarmEvents||alarms above everything
+R first|FreeUnits||people walk in asking whats free so that list first
+R first|it||swap it to the top
+R last|InsurancePolicies||who is insured, bottom of the page
+R last|OccupancyRate||how full we are doesnt matter to me daily, put it low down
+R last|it||park that at the end
+R change|UnitMap|floor=3|floor plan to 3rd floor
+R change|FreeUnits|sort=size|empties ordered by size
+R other|-||can i legally cut someones lock off
+R other|-||send a reminder to unit 214
+R other|-||open the gate
+R other|-||why do people keep junk for ten years
+R other|-||should the first month be free
+R other|-||hey there

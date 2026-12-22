@@ -1,0 +1,115 @@
+# Art gallery
+W SalesTotal: Value of works sold
+T SalesTotal: Sold so far
+P SalesTotal.period: month, quarter, year
+W SalesChart: Money from sold works per month
+P SalesChart.style: line, bar
+W SoldWorks: Works sold with buyer and price
+T SoldWorks: Sold works
+P SoldWorks.payment: paid, deposit, unpaid
+P SoldWorks.limit: 5..50
+W Inventory: Works in stock with location and price
+P Inventory.kind: painting, sculpture, photo, print
+P Inventory.place: wall, storage, on_loan
+W ExhibitionCalendar: Exhibitions, openings and hanging days
+T ExhibitionCalendar: Exhibitions
+W Collectors: Buyers with interests and last purchase
+P Collectors.type: private, museum, company
+W Reservations: Works on hold for a buyer
+T Reservations: On hold
+W ArtistPayments: Money due to artists for sold works
+P ArtistPayments.status: due, paid
+W VisitorCount: Visitors per day
+T VisitorCount: Visitors
+W ShippingList: Works being packed or sent
+P ShippingList.status: packing, in_transit, delivered
+W ClimateReadings: Humidity and temperature per room
+T ClimateReadings: Room climate
+N SalesTotal||what we've taken
+N SalesTotal|period=year|this year's sales figure
+N SalesChart||sales by month
+N SoldWorks||red dots
+N SoldWorks|payment=unpaid|pictures sold but not paid for
+N Inventory||everything we have
+N Inventory|place=storage|the stuff in the basement
+N Inventory|kind=sculpture|bronzes
+N Inventory|place=on_loan|works lent out
+N ExhibitionCalendar||shows coming up
+N Collectors||our buyers
+N Collectors|type=museum|institutions that buy from us
+N Reservations||pieces somebody is thinking about
+N ArtistPayments|status=due|artists waiting for their share
+N VisitorCount||people through the door
+N ShippingList||crates
+N ShippingList|status=in_transit|art on the road
+N ClimateReadings||how damp it is
+R add|SalesTotal||have we made any money
+R add|SalesTotal|period=quarter|quarter total
+R add|SalesTotal|period=month|the figure for this month please
+R add|SalesChart||is summer always this quiet
+R add|SalesChart|style=bar|monthly sales bars
+R add|SalesChart,SalesTotal||how is business
+R add|SoldWorks||who bought the big blue one
+R add|SoldWorks|payment=unpaid|he took the painting home in march and we never saw the money
+R add|SoldWorks|limit=8|last 8 sold
+R add|SoldWorks||what went at the opening
+R add|SoldWorks|payment=deposit|sold with only a down payment
+R add|Inventory|place=storage|what's sitting in the cellar gathering dust
+R add|Inventory|kind=photo|photographs
+R add|Inventory||a client wants something about two metres wide for above a sofa
+R add|Inventory|place=on_loan|which pieces are at other museums at the moment
+R add|Inventory|kind=print;place=wall|prints hanging now
+R add|ExhibitionCalendar||when do we hang the danish group
+R add|ExhibitionCalendar||next openings
+R add|ExhibitionCalendar||journalist wants to know what's on after easter
+R add|Collectors||who might like this landscape
+R add|Collectors|type=company|firms that buy art from us
+R add|Collectors||buyers
+R add|Reservations||is the portrait spoken for or can i sell it
+R add|Reservations||holds
+R add|Reservations||mr brandt has been dithering for weeks over that bronze, what else is he blocking
+R add|ArtistPayments|status=due|which artist will be shouting at me next
+R add|ArtistPayments||artist shares
+R add|VisitorCount||does anyone come in on a wednesday
+R add|VisitorCount||footfall
+R add|ShippingList|status=in_transit|has the crate got to basel yet
+R add|ShippingList||shipping
+R add|ShippingList|status=packing|what needs bubble wrap today
+R add|ClimateReadings||the paper works are starting to curl
+R add|ClimateReadings||humidity
+R add|ClimateReadings||feels stuffy in room two, is that bad for the oils
+R add|?||auction prices for this painter elsewhere
+R add|?||wine left for the opening
+R add|?||instagram
+R add|?||insurance value per piece
+R add|?||alarm log from last night
+R add|?||framing jobs at the framers
+R add|?||postcards and catalogues sold at the desk
+R remove|SalesTotal||clients can see over my shoulder so the money total must go
+R remove|ClimateReadings||no climate
+R remove|VisitorCount||visitor numbers are pointless to us, delete
+R remove|ShippingList||Henk arranges the crates, I don't need to follow that
+R remove|it||out
+R remove|it||would you mind removing that
+R bigger|Inventory||the stock list should be roomy enough to see the pictures
+R bigger|ExhibitionCalendar||exhibitions bigger
+R bigger|it||stretch it a little
+R bigger|Reservations||cannot read whats on hold, too small letters
+R smaller|SalesChart||monthly graph is clumsy and big, reduce please
+R smaller|Collectors||buyers list smaller
+R smaller|it||make this less prominent
+R smaller|ArtistPayments||payments to artists is using half the page for three lines
+R first|Reservations||on hold first
+R first|ExhibitionCalendar||id like to begin my day with the exhibitions, so at the very top
+R first|it||above all the others
+R last|ClimateReadings||room climate bottom
+R last|VisitorCount||put visitors down there where i dont have to scroll past them
+R last|it||at the end is fine for that
+R change|Inventory|kind=painting|stock only paintings
+R change|it|payment=unpaid|limit that to the unpaid
+R other|-||is this one a fake
+R other|-||what should i ask for a small watercolour
+R other|-||invite the collectors to thursday
+R other|-||why dont young people buy art
+R other|-||mark the red one as sold
+R other|-||good evening

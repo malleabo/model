@@ -1,0 +1,113 @@
+# Ticket reselling desk
+W UnsoldTickets: Tickets we hold that have no buyer yet
+T UnsoldTickets: Still to sell
+P UnsoldTickets.kind: all, concert, sport, theatre
+P UnsoldTickets.limit: 5..100
+W StockValue: What we paid for all tickets still in stock
+T StockValue: Money tied up
+W StockByEvent: Number of tickets in stock per event
+P StockByEvent.style: bar, pie
+W SalesList: Tickets sold, with buyer and price
+T SalesList: Sold
+P SalesList.period: today, week, month
+W ProfitChart: Profit per week after fees
+P ProfitChart.weeks: 4..52
+W PriceTracker: Market price of an event over time
+T PriceTracker: Going rate
+W UpcomingEvents: Events coming up, soonest first
+P UpcomingEvents.days: 1..60
+W TransferQueue: Sold tickets not yet sent to the buyer
+T TransferQueue: To send
+W PayoutList: Money owed to us by the resale sites
+P PayoutList.status: pending, paid, held
+W BuyerComplaints: Complaints and refund claims from buyers
+T BuyerComplaints: Trouble
+W PresaleCalendar: Dates when new tickets go on sale
+N UnsoldTickets||what's left
+N UnsoldTickets|kind=sport|football seats nobody bought
+N UnsoldTickets|kind=concert|gig tickets we're stuck with
+N StockValue||cash sitting in tickets
+N StockByEvent||how many we hold for each show
+N StockByEvent|style=pie|the stock pie
+N SalesList||what went
+N SalesList|period=today|today's sales
+N ProfitChart||what we made
+N PriceTracker||market prices
+N PriceTracker||what they go for
+N UpcomingEvents||shows coming up
+N UpcomingEvents|days=7|gigs in the next 7 days
+N TransferQueue||tickets to hand over
+N PayoutList||stubhub money
+N PayoutList|status=held|frozen payouts
+N BuyerComplaints||angry customers
+N PresaleCalendar||onsale dates
+R add|UnsoldTickets||unsold
+R add|UnsoldTickets||what am i still stuck with
+R add|UnsoldTickets|kind=theatre|any musicals or plays left
+R add|UnsoldTickets|kind=concert;limit=30|30 concert tickets that havent sold
+R add|UnsoldTickets|kind=sport|match tickets still here
+R add|StockValue||how much money do i have sitting in the drawer
+R add|StockValue||my wife asks what we've sunk into all this
+R add|StockValue||stock value
+R add|StockByEvent||how many coldplay have we got
+R add|StockByEvent|style=bar|bars with tickets per show
+R add|StockByEvent||which concert did we overbuy
+R add|SalesList||what sold
+R add|SalesList|period=today|anything gone today?
+R add|SalesList|period=month|sales this month
+R add|SalesList||who bought the two front row seats
+R add|ProfitChart||are we actually making anything out of this
+R add|ProfitChart|weeks=12|profit last 12 weeks
+R add|ProfitChart||earnings after fees
+R add|PriceTracker||what's a wembley ticket going for
+R add|PriceTracker||Should be able to see if the price is dropping before I list mine
+R add|PriceTracker||market price
+R add|UpcomingEvents||whats on soon
+R add|UpcomingEvents|days=14|events in the next 14 days
+R add|UpcomingEvents|days=3|i need to dump whatever plays within 3 days
+R add|TransferQueue||which ones do i still have to send
+R add|TransferQueue||a lady called, she paid on sunday and has nothing in her inbox
+R add|TransferQueue||pending transfers
+R add|PayoutList|status=pending|where's my money
+R add|PayoutList|status=held|payouts on hold
+R add|PayoutList|status=paid|what have the sites already paid us
+R add|BuyerComplaints||complaints
+R add|BuyerComplaints||did anybody get turned away at the gate again
+R add|BuyerComplaints||refund claims
+R add|PresaleCalendar||when can i buy the next lot
+R add|PresaleCalendar||presales
+R add|?||weather for the festival saturday
+R add|?||hotel prices near the stadium
+R add|?||how many followers does our page have
+R add|?||vat i have to pay this quarter
+R add|?||which staff bought the most tickets
+R add|?||seat map of the o2
+R add|?||credit card limits left
+R remove|PresaleCalendar||presale dates out
+R remove|StockByEvent||dont want the per show counts
+R remove|BuyerComplaints||my partner deals with the unhappy people now, i dont want to see them
+R remove|PriceTracker||bye bye going rate
+R remove|it||take this off my screen
+R remove|it||not this
+R bigger|TransferQueue||to send list needs to be bigger, email addresses dont fit
+R bigger|ProfitChart||make profit wide
+R bigger|it||more room for this one
+R bigger|UnsoldTickets||im squinting at the unsold ones
+R smaller|StockValue||money tied up, smaller pls
+R smaller|UpcomingEvents||the shows list goes on for miles, cut its size
+R smaller|it||squeeze it a bit
+R smaller|PayoutList||payouts don't need that much space
+R first|TransferQueue||what has to be sent today comes before all the rest
+R first|UnsoldTickets||leftovers first
+R first|it||pin it to the top
+R last|SalesList||sold stuff is done with, put it at the end
+R last|StockValue||tied up money at the bottom
+R last|it||below the others
+R change|StockByEvent|style=pie|stock per event as a pie
+R change|ProfitChart|weeks=52|make the profit one go back 52 weeks
+R other|-||is it even legal to resell in france
+R other|-||drop all prices by ten percent
+R other|-||why wont anybody buy these oasis tickets
+R other|-||send the lady her tickets
+R other|-||should i get in on the f1 presale
+R other|-||long day today mate

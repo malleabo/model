@@ -1,0 +1,116 @@
+# Summer camp
+W CamperCount: Number of campers signed up per session
+T CamperCount: Campers signed up
+P CamperCount.session: all, june, july, august
+W SignupChart: New sign-ups per week
+P SignupChart.style: line, bar
+W CamperList: Campers with age, cabin and parent contact
+T CamperList: All campers
+P CamperList.session: june, july, august
+P CamperList.sort: name, age, cabin
+W CabinBoard: Which campers and counselor sleep in which cabin
+T CabinBoard: Who sleeps where
+W ActivitySchedule: Activities by time and place
+P ActivitySchedule.day: today, tomorrow, week
+P ActivitySchedule.kind: all, water, crafts, sports, hikes
+W MedicalNotes: Medicines, allergies and conditions per camper
+T MedicalNotes: Health notes
+W NurseVisits: Campers seen by the nurse with reason
+W FormsMissing: Campers whose waiver or health form is not in
+T FormsMissing: Missing paperwork
+P FormsMissing.form: all, waiver, health, photo
+W PaymentTable: Camp fees and balance per family
+P PaymentTable.status: all, paid, deposit, unpaid
+W CounselorList: Counselors with cabin and certificates
+T CounselorList: Our counselors
+W WeatherForecast: Forecast at the lake
+P WeatherForecast.days: 1..10
+W SwimLevels: Swimming level of each camper
+N CamperCount||how many kids
+N CamperCount|session=july|july numbers
+N SignupChart||registrations over time
+N CamperList||the roster
+N CamperList|sort=age|kids youngest to oldest
+N CamperList|session=august|the august crowd
+N CabinBoard||bunks
+N ActivitySchedule||the daily program
+N ActivitySchedule|kind=water|canoe and swim slots
+N ActivitySchedule|day=tomorrow|plan for tomorrow
+N MedicalNotes||epipens and inhalers
+N NurseVisits||scrapes and fevers
+N FormsMissing||parents who didn't sign
+N FormsMissing|form=photo|no picture permission
+N PaymentTable||camp fees
+N PaymentTable|status=deposit|only put the deposit down
+N CounselorList||the staff kids
+N WeatherForecast|days=3|next three days of weather
+R add|CamperCount||how many we got
+R add|CamperCount|session=august|is august full
+R add|CamperCount||have to order t-shirts, need to know for how many
+R add|CamperCount|session=june|june signups total
+R add|SignupChart||signups per week
+R add|SignupChart||did the school flyers bring anybody in?
+R add|SignupChart|style=line|registrations as a line
+R add|CamperList||roster
+R add|CamperList|session=july;sort=age|july campers by age
+R add|CamperList||i need to ring Jonah's parents
+R add|CamperList|sort=name|alphabetical list of the kids
+R add|CabinBoard||cabins
+R add|CabinBoard||the twins want to be together, where did we put them
+R add|CabinBoard||someone's crying in number 6 and i don't know who's supposed to be in there
+R add|CabinBoard||any beds free in the girls cabins
+R add|ActivitySchedule|day=today|whats happening today
+R add|ActivitySchedule|kind=hikes|when are the hikes
+R add|ActivitySchedule|day=tomorrow;kind=crafts|crafts tomorrow
+R add|ActivitySchedule||kids are bored and running around, what are they meant to be doing
+R add|MedicalNotes||who needs meds at bedtime
+R add|MedicalNotes||A boy got stung by a bee, is he one of those who swell up?
+R add|MedicalNotes||health info
+R add|NurseVisits||is something going round, half my cabin is coughing
+R add|NurseVisits||who went to the nurse
+R add|FormsMissing||missing forms
+R add|FormsMissing|form=waiver|who can't go on the climbing wall because mom never signed
+R add|FormsMissing|form=health|kids without a health form
+R add|PaymentTable|status=unpaid|who hasnt payed yet
+R add|PaymentTable|status=deposit|families that only gave the deposit
+R add|PaymentTable||Mrs. Romero says she sent the check in april
+R add|CounselorList||who has a lifeguard certificate
+R add|WeatherForecast||do i cancel the canoe trip
+R add|WeatherForecast|days=7|weather for 7 days
+R add|SwimLevels||who can go in the deep end
+R add|SwimLevels||i'm on dock duty and i don't trust half of them to stay afloat
+R add|?||what's for dinner
+R add|?||lost and found
+R add|?||bus times for sunday
+R add|?||how much is in each kid's candy store account
+R add|?||letters home that havent been mailed
+R add|?||which canoes have holes
+R add|?||firewood stock
+R remove|WeatherForecast||weather is always wrong up here, lose it
+R remove|SignupChart||registration is closed so that chart is no use
+R remove|PaymentTable||counselors shouldn't see who paid. hide the fees
+R remove|NurseVisits||nurse log away pls
+R remove|it||scrap it
+R remove|it||why is this here, i don't need that
+R bigger|ActivitySchedule||print on the program is too small, i'm holding my phone at arms length
+R bigger|CabinBoard||bunk board big
+R bigger|it||could you blow this up
+R bigger|MedicalNotes||health notes need more space, text gets cut
+R smaller|CamperCount||camper number is massive, dial it down
+R smaller|WeatherForecast||forecast smaller
+R smaller|it||too big!!
+R smaller|CamperList||i have to scroll for ages past the roster, make it shorter
+R first|MedicalNotes||medicine before everything
+R first|ActivitySchedule||program is the first thing the kids ask about so put it first
+R first|it||move this up to the top
+R last|CounselorList||counselors down the bottom
+R last|SignupChart||new registrations dont matter now, end of the page
+R last|it||to the end with it
+R change|ActivitySchedule|day=week|let the program show all week
+R change|it|sort=cabin|order it by cabin
+R other|-||good campfire song for 8 year olds?
+R other|-||tell all parents pickup is at noon
+R other|-||why does it always rain on parents day
+R other|-||what do i do about homesick kids
+R other|-||book the pontoon boat
+R other|-||lol the raccoons are back

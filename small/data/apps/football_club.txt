@@ -1,0 +1,117 @@
+# Football club
+W LeagueTable: Standings of all clubs in our league
+T LeagueTable: Standings
+W PointsChart: Our points and position over the season
+P PointsChart.show: points, position
+W ResultsList: Matches played with final scores
+T ResultsList: Results
+P ResultsList.team: first_team, women, youth
+P ResultsList.limit: 3..38
+W FixtureCalendar: Matches still to be played
+P FixtureCalendar.place: all, home, away
+W InjuryList: Players who are hurt and when they return
+T InjuryList: Treatment room
+P InjuryList.status: out, doubtful, back_soon
+W SquadList: Players with position, age and appearances
+P SquadList.position: keeper, defender, midfielder, forward
+W TopScorers: Players ranked by goals
+T TopScorers: Goals
+P TopScorers.limit: 3..15
+W MatchdayIncome: Gate, food and shop money per home match
+W SeasonTickets: Season ticket holders and renewals
+T SeasonTickets: Season tickets
+P SeasonTickets.status: renewed, not_renewed, new
+W MemberFees: Yearly subs from members and youth parents
+P MemberFees.status: paid, unpaid
+W PitchBookings: Who uses which pitch and when
+T PitchBookings: Pitches
+P PitchBookings.view: day, week
+W TransferTargets: Players the scouts are watching
+N LeagueTable||where everyone sits
+N PointsChart||our season as a line
+N PointsChart|show=position|up and down the table
+N ResultsList||scores
+N ResultsList|team=youth|how the kids got on
+N ResultsList|team=women|ladies' scores
+N FixtureCalendar||games coming up
+N FixtureCalendar|place=away|away days
+N InjuryList||the crocked list
+N InjuryList|status=doubtful|50/50 for saturday
+N SquadList|position=keeper|goalies
+N TopScorers||who's banging them in
+N MatchdayIncome||gate money
+N SeasonTickets|status=not_renewed|fans who haven't come back
+N MemberFees||subs
+N MemberFees|status=unpaid|parents behind on subs
+N PitchBookings||pitch rota
+N TransferTargets||the shortlist
+R add|LeagueTable||are we going down
+R add|LeagueTable||table
+R add|LeagueTable||how far off the playoffs is that then
+R add|PointsChart||have we got any better since october
+R add|PointsChart|show=position|position over the season
+R add|LeagueTable,PointsChart||hows our season going
+R add|ResultsList||what was the score saturday i was at a wedding
+R add|ResultsList|team=youth|how did the under 12s do
+R add|ResultsList|team=women|womens results
+R add|ResultsList|limit=5|last five games
+R add|FixtureCalendar|place=home|when do i need to have the burger van here
+R add|FixtureCalendar||who've we got next
+R add|FixtureCalendar|place=away|which weekends do we need the coach
+R add|FixtureCalendar||fixtures
+R add|InjuryList||who can't play saturday
+R add|InjuryList|status=back_soon|is big tom anywhere near ready again
+R add|InjuryList||physio list
+R add|SquadList|position=defender|who have we even got at the back
+R add|SquadList||all the players
+R add|SquadList|position=forward|strikers
+R add|TopScorers||nobody in this team can finish
+R add|TopScorers|limit=3|three top goal scorers
+R add|TopScorers||golden boot race
+R add|MatchdayIncome||did the derby make us any money
+R add|MatchdayIncome||pies and tickets takings
+R add|SeasonTickets|status=not_renewed|row f was half empty, have the regulars given up on us
+R add|SeasonTickets||season ticket holders
+R add|SeasonTickets|status=new|any first timers sign up for the full season
+R add|MemberFees|status=unpaid|some parents are taking the mick, their lad plays every week and we've not seen a penny
+R add|MemberFees||subs
+R add|PitchBookings||is the astro free tonight
+R add|PitchBookings|view=week|pitch use this week
+R add|PitchBookings||two teams turned up on the same grass again, who was meant to be there
+R add|TransferTargets||left back is a problem, who do the scouts like
+R add|TransferTargets||scouting
+R add|?||replica shirt stock
+R add|?||what are fans saying on twitter
+R add|?||referee contacts
+R add|?||minibus insurance dates
+R add|?||yellow and red cards per player
+R add|?||floodlight electricity cost
+R add|?||volunteers for the raffle
+R remove|TransferTargets||players walk past this screen, the scouting names must not be on it
+R remove|MatchdayIncome||take away gate money
+R remove|LeagueTable||i cant bear to look at the standings anymore
+R remove|PitchBookings||pitches off
+R remove|it||scrap it
+R remove|it||we wont be needing that one thanks
+R bigger|FixtureCalendar||coming matches need to be larger, my eyes arent what they were
+R bigger|LeagueTable||half the teams are cut off in the standings
+R bigger|it||widen that
+R bigger|InjuryList||treatment room bigger
+R smaller|SquadList||player list goes on for miles, make it more compact
+R smaller|TopScorers||goals chart can be small
+R smaller|it||shrink
+R smaller|MemberFees||that subs table is massive for what it is
+R first|InjuryList||gaffer wants to see who's hurt before owt else
+R first|FixtureCalendar||fixtures to the top
+R first|it||have it at the start
+R last|SeasonTickets||season tickets bottom
+R last|MemberFees||fees only matter in august so leave them at the end
+R last|it||under everything else
+R change|PitchBookings|view=day|pitches just for the day not the week
+R change|it|limit=10|only 10 on there
+R other|-||come on you reds
+R other|-||what formation against a 5-3-2
+R other|-||why cant we win away
+R other|-||tell the parents training is off, pitch is frozen
+R other|-||sell the number 9
+R other|-||should the kids get in free

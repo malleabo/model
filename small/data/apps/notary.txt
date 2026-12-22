@@ -1,0 +1,114 @@
+# Notary office
+W SigningAgenda: Appointments for signing deeds
+T SigningAgenda: Signings
+P SigningAgenda.view: day, week, month
+W NextSigning: The next signing with time, room and people
+W SigningsCount: Number of deeds signed per month
+P SigningsCount.months: 3..24
+W FileList: Open files with type and handler
+T FileList: Files
+P FileList.type: all, house_sale, will, marriage, company, inheritance
+P FileList.stage: intake, drafting, ready, signed, registered
+W DraftQueue: Deeds that still have to be drafted or checked
+T DraftQueue: To write
+W MissingPapers: Files where the client still has to bring documents
+T MissingPapers: Incomplete
+W IdentityChecks: Identity checks of clients and their result
+P IdentityChecks.result: all, passed, failed, waiting
+W EscrowAccount: Client money held by the office per file
+T EscrowAccount: Money in trust
+W FeeInvoices: Invoices for notary fees
+P FeeInvoices.status: all, open, paid, overdue
+W RegistryStatus: Deeds sent to the land registry and their confirmation
+T RegistryStatus: Land registry
+P RegistryStatus.status: sent, confirmed, returned
+W WillRegister: Wills kept in the safe
+W RoomPlanner: Which meeting rooms are in use
+N SigningAgenda||the signing diary
+N SigningAgenda|view=day|today's signatures
+N NextSigning||who's up next
+N SigningsCount||deeds per month
+N SigningsCount|months=12|a year of signed deeds
+N FileList||cases we have open
+N FileList|type=house_sale|property transfers
+N FileList|type=marriage|prenups
+N FileList|type=inheritance|estates of people who died
+N DraftQueue||deeds to be typed up
+N MissingPapers||files that aren't complete
+N IdentityChecks|result=failed|passports that didn't check out
+N EscrowAccount||clients' money we hold
+N FeeInvoices|status=overdue|unpaid notary bills
+N RegistryStatus||what the land registry has
+N RegistryStatus|status=returned|deeds the registry sent back
+N WillRegister||testaments in the vault
+N RoomPlanner||free rooms
+R add|SigningAgenda||signings
+R add|SigningAgenda|view=week|what does the week look like for signing
+R add|SigningAgenda|view=day|how many people are coming today to sign
+R add|SigningAgenda||the De Wit family says they were told thursday, is that right?
+R add|NextSigning||who is sitting in the waiting area for me
+R add|NextSigning||next appointment only
+R add|NextSigning||do i have ten minutes for a coffee before the following one
+R add|SigningsCount||have we been busier than in spring
+R add|SigningsCount|months=6|deeds signed last 6 months
+R add|SigningsCount||count of signed deeds each month
+R add|FileList|type=company|people starting a company
+R add|FileList||open files
+R add|FileList|type=marriage|couples who want a prenup
+R add|FileList|type=will;stage=drafting|wills being drafted
+R add|FileList|stage=ready|which files are ready to be signed
+R add|FileList||who in the office is handling the farm
+R add|DraftQueue||what do I still have to write
+R add|DraftQueue||my secretary is off and i fear the paperwork is stacking up
+R add|DraftQueue||deeds to draft
+R add|MissingPapers||which clients forgot something
+R add|MissingPapers||we had to send people home yesterday because the birth certificate wasnt there, never again
+R add|MissingPapers||missing documents per file
+R add|IdentityChecks||is this man really who he says he is
+R add|IdentityChecks|result=waiting|id checks not done yet
+R add|IdentityChecks|result=failed|did any passport fail
+R add|EscrowAccount||has the buyer's money arrived
+R add|EscrowAccount||escrow
+R add|EscrowAccount||how much of other people's cash are we sitting on
+R add|FeeInvoices|status=open|open invoices
+R add|FeeInvoices|status=overdue|clients who got their deed and then never paid us
+R add|RegistryStatus||is the house officially theirs now
+R add|RegistryStatus|status=confirmed|deeds confirmed by the registry
+R add|WillRegister||did my late uncle leave anything with you
+R add|WillRegister||wills in the safe
+R add|RoomPlanner||where can i put a family of nine
+R add|?||translators we can call
+R add|?||average house price in town
+R add|?||staff holidays
+R add|?||court rulings this month
+R add|?||stamps and seals in stock
+R add|?||client satisfaction scores
+R add|?||apostilles requested from abroad
+R remove|RoomPlanner||we only have the one room so scrap the room thing
+R remove|WillRegister||wills shouldn't be on a screen everybody walks past
+R remove|SigningsCount||deeds per month is not of interest
+R remove|FeeInvoices||bookkeeping does the invoices, i don't need them
+R remove|it||I would like this gone, thank you
+R remove|it||x that out
+R bigger|SigningAgenda||signings much larger, i read it standing up
+R bigger|it||a size up
+R bigger|EscrowAccount||the amounts in money in trust are too small to read
+R bigger|it||give this the whole width
+R smaller|IdentityChecks||id checks shouldn't fill the screen
+R smaller|NextSigning||next signing can be a small tile
+R smaller|it||bring this down in size
+R smaller|FileList||files less tall
+R first|NextSigning||whoever comes next should be at the top
+R first|MissingPapers||incomplete is the one i look at before my coat is off
+R first|it||this at number one
+R last|RegistryStatus||land registry down to the bottom, they take weeks anyway
+R last|DraftQueue||what's still to write can come last
+R last|it||below everything
+R change|SigningAgenda|view=month|signings by month please
+R change|it|status=paid|just the paid ones there
+R other|-||do i need a notary to sell a boat
+R other|-||move the De Wit signing to friday
+R other|-||what does a prenup cost
+R other|-||mail the draft to the buyers
+R other|-||why does the registry take so long
+R other|-||my pen just exploded

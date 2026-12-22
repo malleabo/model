@@ -1,0 +1,115 @@
+# Online furniture store
+W RevenueTotal: Money taken in the selected period
+P RevenueTotal.period: today, week, month, year
+T RevenueTotal: Takings
+W RevenueTrend: Revenue plotted over time
+P RevenueTrend.style: line, bar, area
+P RevenueTrend.period: week, month, year
+W RevenueByRoom: Revenue split by room category such as bedroom or kitchen
+T RevenueByRoom: Sales by room
+W OrderList: Customer orders with their current stage
+P OrderList.status: all, new, packed, shipped, cancelled
+P OrderList.limit: 5..50
+T OrderList: Orders
+W DeliveryCalendar: Two-man delivery slots booked per day
+P DeliveryCalendar.view: day, week, month
+W DeliveryMap: Map of delivery vans and their next stops
+W WarehouseStock: Units of each item in the warehouse
+P WarehouseStock.level: all, low, out
+T WarehouseStock: Warehouse
+W ReturnsList: Items customers are sending back and the reason
+P ReturnsList.reason: all, damaged, wrong size, changed mind
+T ReturnsList: Coming back to us
+W ReviewWall: Newest product reviews with photos
+P ReviewWall.stars: 1..5
+W AbandonedCarts: Baskets left without checkout and their value
+T AbandonedCarts: Left at checkout
+W SupplierLeadTimes: Weeks each maker needs to deliver new stock
+N RevenueTotal|period=today|what we took today
+N RevenueTotal||the big money number
+N RevenueTrend|style=area|filled in income graph
+N RevenueTrend|period=year|the yearly sales curve
+N RevenueByRoom||bedroom versus kitchen split
+N OrderList|status=new|orders nobody has touched yet
+N OrderList|status=cancelled|people who backed out
+N OrderList||what people bought
+N DeliveryCalendar||van bookings
+N DeliveryCalendar|view=day|today's drop offs
+N DeliveryMap||where the drivers are
+N WarehouseStock|level=out|sold out sofas and stuff
+N WarehouseStock||what we have in the shed
+N ReturnsList|reason=damaged|broken on arrival
+N ReturnsList||furniture on its way back
+N ReviewWall|stars=1|the one star rants
+N AbandonedCarts||almost buyers
+N SupplierLeadTimes||how slow the makers are
+R add|RevenueTotal|period=today|did we make any money today
+R add|RevenueTotal|period=month|this months total
+R add|RevenueTotal||takings
+R add|RevenueTrend||are we growing or shrinking
+R add|RevenueTrend|style=bar;period=year|bar chart of income for the whole year
+R add|RevenueTrend|period=week|i want to see how the money went up and down this week
+R add|RevenueByRoom||is it beds or dining tables that keep us alive
+R add|RevenueByRoom||which part of the house sells best
+R add|RevenueByRoom||my husband swears nobody buys office stuff from us and i want to prove him wrong
+R add|OrderList|status=new|anything come in overnight
+R add|OrderList|status=packed|whats boxed up but still sitting here
+R add|OrderList|limit=20|last 20 orders
+R add|OrderList|status=cancelled|who changed there mind before we sent it
+R add|OrderList||a lady is on the phone asking about her wardrobe and i need to look her up
+R add|OrderList|status=shipped|already sent out
+R add|DeliveryCalendar||have we got room for another drop on thursday
+R add|DeliveryCalendar|view=month|delivery planner full month please
+R add|DeliveryCalendar|view=day|what are the lads carrying up stairs today
+R add|DeliveryMap||where is dave with the van
+R add|DeliveryMap||customer says nobody turned up, how far away are they
+R add|DeliveryMap||live map
+R add|WarehouseStock|level=low|what are we about to run out of
+R add|WarehouseStock|level=out|nothing left of these
+R add|WarehouseStock||how many oslo armchairs do we still have in the back
+R add|WarehouseStock||warehouse count
+R add|ReturnsList||why is there a mattress in the loading bay again
+R add|ReturnsList|reason=damaged|legs snapped off in transit, how often does that happen
+R add|ReturnsList|reason=wrong size|people who didnt measure the doorway
+R add|ReviewWall||what do buyers think once its in their living room
+R add|ReviewWall|stars=1|show me the really angry one star ones
+R add|ReviewWall||customer fotos
+R add|AbandonedCarts||people get right to paying and then vanish
+R add|AbandonedCarts||unfinished baskets
+R add|SupplierLeadTimes||if i reorder the oak table now when would it get here
+R add|SupplierLeadTimes||which factory keeps us waiting longest
+R add|?||how many people opened the newsletter
+R add|?||assembly video views
+R add|?||which staff are off next week
+R add|?||what do we pay google for ads each day
+R add|?||fabric swatch requests
+R add|?||competitor prices for corner sofas
+R add|?||can i see who is in the live chat queue
+R remove|SupplierLeadTimes||i never look at the maker waiting times
+R remove|DeliveryMap||the van map can go, drivers text me anyway
+R remove|RevenueByRoom||no need for room split
+R remove|ReviewWall||please take the reviews away, they only upset me
+R remove|it||get rid of it
+R remove|it||don't want this one any more thanks
+R bigger|DeliveryCalendar||cant read the names in the delivery slots
+R bigger|OrderList||give the orders more space, i work in there all day
+R bigger|RevenueTrend||sales graph is tiny
+R bigger|it||stretch that out
+R smaller|WarehouseStock||the stock table takes over the whole screen
+R smaller|RevenueTotal||does the takings number need to be that huge
+R smaller|AbandonedCarts||squash the left baskets thing a bit
+R smaller|it||make it more compact
+R first|DeliveryCalendar||todays van bookings are what i check with my first coffee, so they belong at the top
+R first|OrderList||orders on top
+R first|it||move this above everything else
+R last|ReturnsList||put the sent back stuff down the bottom, it's depressing
+R last|SupplierLeadTimes||supplier weeks at the end
+R last|it||shove that to the bottom
+R change|RevenueTrend|style=line|turn the revenue graph into a simple line
+R change|it|status=shipped|only the shipped ones in there
+R other|-||should we offer free delivery over 500
+R other|-||why do people hate the grey sofa so much
+R other|-||email mrs hartley that her bed is delayed
+R other|-||refund order 20418
+R other|-||book a van for saturday
+R other|-||ok thanks thats all for today

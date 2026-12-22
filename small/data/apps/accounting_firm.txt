@@ -1,0 +1,114 @@
+# Accounting firm practice management
+W UnbilledTotal: Total value of hours worked but not yet invoiced
+T UnbilledTotal: Work in progress
+W UnbilledChart: Unbilled work per month
+P UnbilledChart.style: line, bar
+P UnbilledChart.months: 3..24
+W UnbilledList: Clients with hours not yet invoiced, largest first
+P UnbilledList.limit: 5..50
+W InvoiceTable: Invoices sent to clients with payment status
+T InvoiceTable: Our fees
+P InvoiceTable.status: all, draft, sent, paid, overdue
+W ClientDirectory: All clients with contact details and assigned accountant
+P ClientDirectory.type: all, company, sole_trader, partnership, charity
+W DeadlineCalendar: Filing deadlines for client accounts and returns
+T DeadlineCalendar: Due dates
+P DeadlineCalendar.view: week, month, quarter
+W MissingDocuments: Clients who have not sent the records we asked for
+T MissingDocuments: Waiting on client
+W JobBoard: Client jobs by stage
+P JobBoard.stage: all, not_started, in_progress, in_review, done
+W StaffUtilisation: Share of each person's hours that is billable
+T StaffUtilisation: Team workload
+P StaffUtilisation.period: week, month, year
+W TimesheetGrid: Hours logged per person per day
+W ClientProfitability: Fee earned against cost for each client
+P ClientProfitability.sort: best, worst
+N UnbilledTotal||WIP
+N UnbilledTotal||the figure for what we haven't charged yet
+N UnbilledChart||wip trend
+N UnbilledChart|months=12|a year of unbilled time
+N UnbilledList||who we still have to invoice
+N UnbilledList|limit=10|ten biggest jobs sitting unbilled
+N InvoiceTable|status=overdue|late payers
+N InvoiceTable|status=draft|bills that haven't gone out
+N ClientDirectory||the client book
+N ClientDirectory|type=charity|our charities
+N DeadlineCalendar||filing dates
+N DeadlineCalendar|view=week|what has to be filed this week
+N MissingDocuments||people who haven't sent their stuff
+N JobBoard|stage=in_review|accounts waiting for a partner to check
+N JobBoard||the job pipeline
+N StaffUtilisation||chargeable percentage
+N TimesheetGrid||clocked hours
+N ClientProfitability|sort=worst|clients we lose money on
+R add|UnbilledTotal||wip total
+R add|UnbilledTotal||how much have we done that nobody's been charged for, just the number
+R add|UnbilledTotal,UnbilledList||feels like we're working for free lately
+R add|UnbilledChart||is the pile of uninvoiced work growing or shrinking
+R add|UnbilledChart|months=6;style=bar|unbilled over the last 6 months in bars
+R add|UnbilledChart|style=line|wip as a line
+R add|UnbilledList||which clients should i be raising a bill for
+R add|UnbilledList|limit=20|top 20 clients with time not invoiced
+R add|UnbilledList||Sandra says there is work from the summer that never got billed, I would like to see for whom please
+R add|InvoiceTable||invoices
+R add|InvoiceTable|status=overdue|who's ignoring our bills
+R add|InvoiceTable|status=paid|has anyone actually paid us
+R add|InvoiceTable|status=draft|fees still in draft
+R add|InvoiceTable|status=overdue|cash is tight and i bet half of them are past 30 days
+R add|ClientDirectory||phone number for the bakery people
+R add|ClientDirectory|type=sole_trader|all our sole traders
+R add|ClientDirectory||who looks after Hendricks, is it me or Paul?
+R add|ClientDirectory|type=company|limited companies we act for
+R add|DeadlineCalendar||whats due
+R add|DeadlineCalendar||i do not want another penalty letter like last january
+R add|DeadlineCalendar|view=quarter|filings coming up this quarter
+R add|DeadlineCalendar|view=week|anything i have to get in before friday
+R add|MissingDocuments||who do i need to chase for bank statements
+R add|MissingDocuments||still wating on reciepts from who
+R add|MissingDocuments||we can't start half of these because nobody sends us anything
+R add|JobBoard||where are we with everyones accounts
+R add|JobBoard|stage=not_started|jobs nobody has touched yet
+R add|JobBoard|stage=in_review|what's sitting on my desk to sign off
+R add|StaffUtilisation||is anyone twiddling their thumbs
+R add|StaffUtilisation|period=month|billable % per person this month
+R add|TimesheetGrid||did everybody fill in their hours
+R add|TimesheetGrid||timesheets pls
+R add|ClientProfitability||are the small ones even worth keeping
+R add|ClientProfitability|sort=worst|which clients cost us more than they pay
+R add|ClientProfitability|sort=best|okay so I'm meeting the partners at four and I want to show them our most lucrative clients
+R add|?||cpd hours for the team
+R add|?||when does our own insurance run out
+R add|?||new enquiries from the website
+R add|?||who is on annual leave next week
+R add|?||software subscriptions we pay for
+R add|?||how many clients left us this year
+R add|?||meeting room bookings
+R remove|TimesheetGrid||nobody needs to see the timesheets here
+R remove|ClientProfitability||hide profit per client, the juniors can see my screen
+R remove|UnbilledChart||i never look at the wip graph
+R remove|JobBoard||get rid of job stages, we use trello for that
+R remove|it||no don't want that
+R remove|it||that can go
+R bigger|DeadlineCalendar||I can't make out the filing dates without my glasses
+R bigger|InvoiceTable||more room for the fees please
+R bigger|it||bit bigger
+R bigger|StaffUtilisation||names are cut off on the team workload
+R smaller|ClientDirectory||client list takes over the whole screen
+R smaller|UnbilledTotal||why is the wip figure so huge, tone it down
+R smaller|it||that doesn't need half the page
+R smaller|MissingDocuments||squeeze the missing paperwork thing a little
+R first|DeadlineCalendar||due dates are what I check every morning with my coffee
+R first|InvoiceTable||invoices above everything else
+R first|it||to the top with it
+R last|StaffUtilisation||workload can sit at the very bottom, i look once a month
+R last|ClientDirectory||put the contacts below the rest
+R last|it||move this down to the end
+R change|InvoiceTable|status=overdue|only show the late ones in the fees table
+R change|UnbilledChart|months=24|make the wip graph go back two years, 24 months
+R other|-||should we put our rates up in april
+R other|-||email everyone who hasn't sent their bank statements
+R other|-||why does Paul always log exactly 7.5 hours
+R other|-||raise an invoice to Hendricks for 450
+R other|-||what's the vat threshold these days
+R other|-||good morning dear

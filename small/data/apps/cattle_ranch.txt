@@ -1,0 +1,118 @@
+# Cattle ranch
+W HerdCount: Number of cattle on the ranch
+T HerdCount: Head of cattle
+P HerdCount.group: all, cows, calves, bulls, steers
+W HerdList: Every animal with tag, age, weight and pasture
+T HerdList: All animals
+P HerdList.group: all, cows, calves, bulls, steers
+P HerdList.sort: tag, age, weight
+W HerdGrowth: Herd size over time
+P HerdGrowth.period: year, five years, ten years
+W WeightGain: Average daily weight gain over time
+P WeightGain.group: all, calves, steers
+W PastureMap: Map of pastures with herds and grass condition
+T PastureMap: Pastures
+W SickAnimals: Animals that are ill or under treatment
+T SickAnimals: Sick pen
+W VaccineSchedule: Vaccinations and treatments due
+T VaccineSchedule: Shots due
+P VaccineSchedule.days: 7..120
+W CalvingList: Pregnant cows with due dates and recent births
+T CalvingList: Calving
+P CalvingList.status: due soon, overdue, born
+W FeedStock: Hay, silage and grain in store
+P FeedStock.feed: all, hay, silage, grain, minerals
+W WaterTroughs: Water level in troughs and wells
+W FenceIssues: Reported fence damage and gates left open
+T FenceIssues: Fences
+W CattleSales: Animals sold with buyer and price
+P CattleSales.period: month, quarter, year
+W MarketPrice: Current cattle price per kilo
+N HerdCount||how many head
+N HerdCount|group=bulls|number of bulls
+N HerdList||the full tag book
+N HerdList|sort=weight|animals by weight
+N HerdGrowth||herd size through the years
+N WeightGain||how fast they're fattening
+N WeightGain|group=calves|calves putting on kilos
+N PastureMap||the fields
+N PastureMap||where the cows are grazing
+N SickAnimals||poorly ones
+N VaccineSchedule||needles to give
+N CalvingList|status=due soon|cows about to pop
+N CalvingList|status=born|the newborns
+N FeedStock|feed=hay|bales in the barn
+N WaterTroughs||drinking water for the herd
+N FenceIssues||holes in the fence
+N CattleSales||beasts we sold
+N MarketPrice||what beef is going for
+R add|HerdCount,HerdList||how many have we got
+R add|HerdCount|group=calves|number of calves
+R add|HerdCount||the insurance lady wants to know how many animals, I say about four hundred but let's be sure
+R add|HerdCount||head count
+R add|HerdList||look up tag 2207
+R add|HerdList|group=bulls|list the bulls
+R add|HerdList|sort=weight|animals heaviest to lightest
+R add|HerdList|group=steers;sort=age|steers by age
+R add|HerdList||there is a brown one with a torn ear at the neighbours, is it ours
+R add|HerdGrowth|period=ten years|has the herd got bigger in the last ten years
+R add|HerdGrowth||herd size graph
+R add|HerdGrowth||I had to sell so many in the drought, did we ever recover from that
+R add|WeightGain||are they fattening up
+R add|WeightGain|group=steers|steer weight gain
+R add|WeightGain||I changed the feed in may and I can't tell if it did any good
+R add|PastureMap||which field needs a rest
+R add|PastureMap||pastures
+R add|PastureMap||new hand doesn't know where the heifers are, show him
+R add|SickAnimals||any of them poorly
+R add|SickAnimals||sick cows
+R add|SickAnimals||vet will be here at ten, which ones shall I bring into the shed
+R add|VaccineSchedule|days=30|shots within 30 days
+R add|VaccineSchedule||who's due a jab
+R add|VaccineSchedule||vacinations
+R add|CalvingList|status=due soon|do I need to sleep in the barn tonight
+R add|CalvingList|status=born|new calves
+R add|CalvingList|status=overdue|cows past their date
+R add|FeedStock|feed=hay|will the bales last until spring
+R add|FeedStock||feed left
+R add|FeedStock|feed=grain|how's grain
+R add|WaterTroughs||its hot and i worry they have nothing to drink up on the ridge
+R add|FenceIssues||how did they get out on the road again
+R add|FenceIssues||broken fences
+R add|CattleSales|period=year|what did we sell this year and to whom
+R add|MarketPrice||good time to sell?
+R add|?||wolf sightings
+R add|?||tractor maintenance
+R add|?||milk yield
+R add|?||rain since january
+R add|?||loan payments to the bank
+R add|?||which cowhands work sunday
+R add|?||horses
+R remove|MarketPrice||cattle price changes every minute and drives me nuts, take it away
+R remove|HerdGrowth||herd history out
+R remove|WaterTroughs||I drive past the troughs daily, needn't be on here
+R remove|CattleSales||my brother shouldn't see the sales, remove them
+R remove|it||put that one out to pasture
+R remove|it||cut this
+R bigger|HerdList||tag numbers are too small in the animal list
+R bigger|CalvingList||calving bigger please
+R bigger|it||make this fill the screen
+R bigger|PastureMap||can hardly find my own fields on that map
+R smaller|FeedStock||feed doesn't need such a big box
+R smaller|it||that's bigger than my barn, shrink it
+R smaller|FenceIssues||fences small
+R smaller|WeightGain||weight graph half as wide
+R first|SickAnimals||sick ones first, always
+R first|it||that goes at the front of the line
+R first|CalvingList||calving season so I want that at the top till april
+R last|VaccineSchedule||shots due at the end
+R last|it||leave it on but below everything
+R last|HerdCount||the total head doesn't change much, bottom of the page
+R change|HerdGrowth|period=five years|five years is plenty for the herd size chart
+R change|it|sort=age|sort that one by age
+R other|-||call the vet
+R other|-||why do they always calve at night
+R other|-||angus or hereford
+R other|-||sell the three oldest at friday's auction
+R other|-||howdy
+R other|-||what can I give a calf with a cough

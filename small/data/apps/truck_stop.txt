@@ -1,0 +1,114 @@
+# Truck stop with fuel, parking, diner and showers
+W FuelSold: Litres of fuel sold in the period
+T FuelSold: Fuel sold
+P FuelSold.period: today, week, month
+W FuelChart: Fuel sales over time
+P FuelChart.period: day, week, month, year
+P FuelChart.fuel: all, diesel, petrol, adblue
+W TankLevels: How much fuel is left in each underground tank
+T TankLevels: Tanks
+W FuelDeliveries: Planned and past tanker deliveries
+P FuelDeliveries.status: planned, delivered
+W PumpStatus: Pumps with their state
+P PumpStatus.status: all, in use, free, out of order
+W ParkingLot: Truck parking spaces taken and free
+T ParkingLot: Truck parking
+W ShowerQueue: Showers in use and drivers waiting
+T ShowerQueue: Showers
+W DinerSales: Diner takings by meal
+P DinerSales.meal: all, breakfast, lunch, dinner, night
+W ShopStock: Shop items with stock level
+T ShopStock: Shop shelves
+P ShopStock.level: all, low, empty
+W StaffOnDuty: Staff working now and next shift
+W UnpaidFuel: Cars and trucks that left without paying
+T UnpaidFuel: Drive-offs
+W FleetAccounts: Haulage firms that buy on account and their balance
+N FuelSold||litres through the pumps
+N FuelSold|period=today|what we pumped today
+N FuelChart||the fuel graph
+N FuelChart|fuel=diesel|diesel sales over time
+N TankLevels||what's left underground
+N TankLevels||fuel in the ground
+N FuelDeliveries|status=planned|when the tanker comes
+N PumpStatus||the pumps
+N PumpStatus|status=out of order|dead pumps
+N ParkingLot||spaces for lorries
+N ShowerQueue||who's waiting to wash
+N DinerSales||kitchen money
+N DinerSales|meal=breakfast|egg and bacon income
+N ShopStock|level=low|shelves going bare
+N StaffOnDuty||who's in
+N UnpaidFuel||people who did a runner
+N FleetAccounts||firms with a tab
+N FleetAccounts||the haulier accounts
+R add|FuelSold|period=today|litres today
+R add|FuelSold,FuelChart||how much did we sell at the pumps
+R add|FuelSold|period=week|total fuel this week, one number
+R add|FuelChart||when do most trucks fill up
+R add|FuelChart|fuel=adblue|adblue sales graph
+R add|FuelChart|period=year|the years fuel sales
+R add|FuelChart||since the motorway exit closed it feels dead, am I imagining it
+R add|TankLevels||are we going to run dry before monday
+R add|TankLevels||tank levels
+R add|TankLevels||is there enough diesel for tonight
+R add|TankLevels||how full are they
+R add|FuelDeliveries|status=planned|when is the next tanker due
+R add|FuelDeliveries||driver swears he dropped 20 thousand here last week, i don't remember that
+R add|FuelDeliveries||fuel deliverys
+R add|PumpStatus|status=out of order|somebody stuck a bag over the nozzle, which pumps are broken
+R add|PumpStatus|status=free|free pumps
+R add|PumpStatus||is number 6 working again
+R add|ParkingLot||any room for one more rig
+R add|ParkingLot||parking
+R add|ParkingLot||they are sleeping on the slip road again so I guess we must be full
+R add|ShowerQueue||how long til I can wash
+R add|ShowerQueue||showers free?
+R add|ShowerQueue||three guys with towels are standing at my till looking angry
+R add|DinerSales||did the kitchen make any money
+R add|DinerSales|meal=breakfast|breakfast takings
+R add|DinerSales|meal=night|is it worth keeping the grill on after midnight
+R add|ShopStock|level=empty|what have we run out of in the shop
+R add|ShopStock||energy drinks how many left
+R add|ShopStock|level=low|stuff to reorder
+R add|StaffOnDuty||who's here tonight
+R add|StaffOnDuty||I'm the only one behind the counter and my shift ended an hour ago, who takes over
+R add|UnpaidFuel||who drove off
+R add|UnpaidFuel||white van, no plates, 80 litres and gone, how often does that happen
+R add|FleetAccounts||which hauliers are running up a big tab
+R add|FleetAccounts||company accounts
+R add|?||what the station across the road charges
+R add|?||laundry machine income
+R add|?||cameras
+R add|?||loyalty points
+R add|?||how often were the toilets cleaned
+R add|?||lottery ticket sales
+R add|?||truck wash bookings
+R remove|DinerSales||my sister runs the diner, her takings don't belong here
+R remove|ShowerQueue||showers off
+R remove|FuelChart||get the fuel sales graph out of my way
+R remove|FleetAccounts||don't want accounts on a screen that customers can see
+R remove|it||dump it
+R remove|it||okay seen enough, close that one
+R bigger|TankLevels||tank gauges need to be larger, I nearly misread one
+R bigger|it||way too small this
+R bigger|ParkingLot||blow up the truck parking
+R bigger|PumpStatus||pumps full width
+R smaller|FuelSold||fuel sold can be a tiny box
+R smaller|ShopStock||shop list is a mile long
+R smaller|it||half that size will do
+R smaller|StaffOnDuty||staff box more modest please
+R first|TankLevels||i check the tanks before i even take my coat off, first spot
+R first|PumpStatus||pumps at the top
+R first|it||start with that one
+R last|DinerSales||diner numbers below everything
+R last|UnpaidFuel||drive-offs last
+R last|it||that can live at the bottom
+R change|FuelChart|fuel=petrol|just petrol in the fuel graph
+R change|DinerSales|meal=lunch|show lunch in the diner box rather than all meals
+R other|-||put diesel down two cents
+R other|-||call the police about the white van
+R other|-||why does the coffee taste burnt
+R other|-||would a second shower block bring more trucks
+R other|-||order more tyres
+R other|-||you there?

@@ -1,0 +1,115 @@
+# Locksmith business
+W JobBoard: Open jobs with address and urgency
+T JobBoard: Jobs
+P JobBoard.urgency: emergency, today, planned
+P JobBoard.type: lockout, lock_change, safe, car
+W JobMap: Jobs and vans on a city map
+W JobHistory: Finished jobs with date, price and notes
+T JobHistory: Past jobs
+P JobHistory.limit: 5..100
+W JobsPerMonth: Number of jobs per month
+P JobsPerMonth.style: line, bar
+W ResponseTime: Average time from call to arrival
+P ResponseTime.period: week, month, year
+W TechnicianStatus: Which technician is free, driving or working
+T TechnicianStatus: Team
+P TechnicianStatus.status: free, driving, on_job, off
+W InvoiceTable: Invoices with amount and status
+T InvoiceTable: Invoices
+P InvoiceTable.status: draft, sent, paid, late
+W KeyBlankStock: Key blanks, cylinders and locks in stock
+T KeyBlankStock: Van and shop stock
+P KeyBlankStock.place: shop, van1, van2
+W CodeVault: Key codes and master key systems per building
+W QuoteList: Quotes sent and not yet answered
+W CallLog: Incoming calls, answered and missed
+T CallLog: Phone calls
+P CallLog.result: answered, missed
+N JobBoard||what needs doing
+N JobBoard|urgency=emergency|urgent call outs
+N JobBoard|type=car|people locked out of cars
+N JobBoard|type=safe|safes to open
+N JobMap||where the vans are
+N JobHistory||finished work
+N JobsPerMonth||workload per month
+N ResponseTime||how fast we get there
+N ResponseTime|period=year|arrival times over the year
+N TechnicianStatus||the lads
+N TechnicianStatus|status=free|who's available
+N InvoiceTable||bills
+N InvoiceTable|status=late|customers not paying
+N KeyBlankStock||blanks and cylinders
+N KeyBlankStock|place=van1|what's in van one
+N CodeVault||master keys
+N QuoteList||offers waiting for an answer
+N CallLog|result=missed|calls we didn't pick up
+R add|JobBoard|urgency=emergency|anyone stuck outside right now
+R add|JobBoard||jobs
+R add|JobBoard|urgency=today|whats left for today
+R add|JobBoard|type=lock_change|lock changes to do
+R add|JobBoard|type=car|car openings
+R add|JobMap||which van is closest to the station
+R add|JobMap||map with all the jobs
+R add|JobMap||two of us drove to the same street this morning, stupid
+R add|JobHistory||have we been to this address before
+R add|JobHistory|limit=20|20 most recent finished jobs
+R add|JobHistory||she says the lock we fitted in spring is already stuck
+R add|JobsPerMonth||jobs a month
+R add|JobsPerMonth||do i need to hire another guy or is it just a busy patch
+R add|JobsPerMonth|style=line|line of how many jobs we do
+R add|ResponseTime||customer complained she stood in the cold for an hour and a half
+R add|ResponseTime|period=month|average arrival time this month
+R add|ResponseTime||how quick are we
+R add|TechnicianStatus|status=free|who can i send
+R add|TechnicianStatus||is Dave still at the bank
+R add|TechnicianStatus||team
+R add|TechnicianStatus|status=off|whos off
+R add|InvoiceTable|status=late|the landlord on elm street never pays, him and who else
+R add|InvoiceTable|status=draft|invoices i forgot to send
+R add|InvoiceTable||invoices
+R add|KeyBlankStock||have we got any of those euro cylinders
+R add|KeyBlankStock|place=van2|stock in van 2
+R add|KeyBlankStock||drove all the way back for one stupid blank
+R add|CodeVault||the school lost their master again
+R add|CodeVault||key codes for the office block
+R add|QuoteList||did the hotel ever say yes to the new doors
+R add|QuoteList||open quotes
+R add|CallLog|result=missed|missed calls
+R add|CallLog||someone rang while i was drilling
+R add|CallLog||phone log
+R add|InvoiceTable|status=paid|has the dentist's money come in yet
+R add|?||reviews on trustpilot
+R add|?||diesel spend
+R add|?||license and insurance expiry dates
+R add|?||break ins in the neighbourhood
+R add|?||tools signed out to each guy
+R add|?||webshop orders for padlocks
+R add|?||alarm systems we monitor
+R remove|CodeVault||key codes on an open screen is a security risk, get them off
+R remove|JobMap||i know the town, no map needed
+R remove|ResponseTime||that arrival time number stresses the guys out so ditch it
+R remove|QuoteList||quotes away please
+R remove|it||off
+R remove|it||we dont use that one
+R bigger|JobBoard||i read this while driving (i know), jobs way bigger
+R bigger|JobMap||map is like a stamp
+R bigger|it||expand it
+R bigger|InvoiceTable||can the bills have the full width
+R smaller|KeyBlankStock||stock doesnt deserve that much space
+R smaller|JobsPerMonth||make the monthly jobs graph small
+R smaller|it||reduce this a bit
+R smaller|CallLog||phone calls are pushing everything else off, narrower
+R first|TechnicianStatus||i always need to know who is free so team goes first
+R first|JobBoard||open jobs in the top spot
+R first|it||that should be the first thing
+R last|JobHistory||old jobs go under the rest
+R last|InvoiceTable||paperwork and bills last, i do that sundays
+R last|it||drop it to the bottom
+R change|CallLog|result=missed|phone log but only the ones we missed
+R change|it|style=bar|bars pls
+R other|-||how do you open a mul-t-lock without drilling
+R other|-||send dave to 14 mill road
+R other|-||call that number back
+R other|-||is 120 for a night call fair
+R other|-||why do people always lose keys on fridays
+R other|-||cheers mate

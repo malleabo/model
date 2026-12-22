@@ -1,0 +1,116 @@
+# Social media manager
+W FollowerCount: Current number of followers
+T FollowerCount: Followers
+P FollowerCount.network: all, instagram, tiktok, facebook, linkedin
+W FollowerChart: Followers gained and lost over time
+P FollowerChart.period: week, month, year
+W NewFollowers: Most recent people who followed us
+T NewFollowers: Just joined
+P NewFollowers.limit: 5..50
+W PostCalendar: Planned posts by date
+T PostCalendar: Content plan
+P PostCalendar.view: week, month
+W DraftList: Posts that are not finished or need approval
+P DraftList.state: unfinished, awaiting approval
+W TopPosts: Past posts ranked by likes
+T TopPosts: Greatest hits
+P TopPosts.network: all, instagram, tiktok, facebook, linkedin
+P TopPosts.limit: 3..20
+W EngagementChart: Likes, comments and shares per day
+W CommentInbox: Comments and messages to answer
+T CommentInbox: Inbox
+P CommentInbox.state: unread, answered
+W MentionFeed: Posts by others that mention us
+T MentionFeed: Who's talking about us
+W HashtagStats: Reach per hashtag
+W BestTimes: Hours when followers are online
+W AdSpend: Money spent on boosted posts
+P AdSpend.period: week, month
+N FollowerCount||fans
+N FollowerCount|network=tiktok|tiktok following
+N FollowerChart||follower growth
+N FollowerChart|period=month|fans gained this month
+N NewFollowers||newest fans
+N PostCalendar||the posting schedule
+N PostCalendar|view=week|this week's posts
+N DraftList||half written posts
+N DraftList|state=awaiting approval|stuff the client must ok
+N TopPosts||what did well
+N TopPosts|network=instagram|best insta pics
+N EngagementChart||likes and shares
+N CommentInbox||DMs
+N CommentInbox|state=unread|messages i haven't read
+N MentionFeed||tags
+N HashtagStats||which hashtags work
+N BestTimes||when to post
+N AdSpend||boost money
+R add|FollowerCount||followers
+R add|FollowerCount|network=instagram|how many on insta now
+R add|FollowerCount||are we at 10k yet
+R add|FollowerCount|network=linkedin|linkedin followers number
+R add|FollowerChart||are people unfollowing us
+R add|FollowerChart|period=year|followers over the year
+R add|FollowerChart||After that silly joke on Monday I'm afraid we lost a lot of people
+R add|NewFollowers||who followed us
+R add|NewFollowers|limit=20|latest 20 followers
+R add|NewFollowers||did anyone famous start following us lol
+R add|PostCalendar||whats going out tomorrow
+R add|PostCalendar|view=month|month plan
+R add|PostCalendar||have we got anything lined up for mothers day
+R add|PostCalendar||scheduled posts
+R add|DraftList||drafts
+R add|DraftList|state=awaiting approval|what is the boss still sitting on
+R add|DraftList|state=unfinished|i started writing something about the bakery last week and never finished, where did it go
+R add|TopPosts||our best post
+R add|TopPosts|network=tiktok;limit=5|5 best tiktoks
+R add|TopPosts||what got the most likes
+R add|TopPosts|network=facebook|what worked on fb
+R add|EngagementChart||likes per day
+R add|EngagementChart||does anybody react to what we post or are we shouting into the void
+R add|EngagementChart||engagement
+R add|CommentInbox|state=unread|did someone write to us
+R add|CommentInbox||messages
+R add|CommentInbox||a customer is furious that nobody answered her on facebook
+R add|CommentInbox|state=answered|comments we already replied to
+R add|MentionFeed||what are they saying about us out there
+R add|MentionFeed||mentions
+R add|HashtagStats||is #shoplocal doing anything for us
+R add|HashtagStats||hashtags
+R add|BestTimes||morning or evening, when is everybody on their phone
+R add|BestTimes||best time to post
+R add|AdSpend|period=month|boosting costs this month
+R add|?||website visitors coming from instagram
+R add|?||how many followers does our competitor have
+R add|?||email subscribers
+R add|?||orders from the tiktok shop
+R add|?||photo library
+R add|?||what do we owe the influencer
+R add|?||whos on shift for the live stream
+R remove|HashtagStats||hashtags gone please
+R remove|AdSpend||we've stopped boosting, that cost box can go
+R remove|NewFollowers||hide just joined
+R remove|MentionFeed||what others say about us only makes me sad, remove
+R remove|it||get this out of here
+R remove|it||don't want it
+R bigger|PostCalendar||content plan as large as possible, i drag things around on it
+R bigger|CommentInbox||bigger inbox
+R bigger|it||can u make it bigger
+R bigger|TopPosts||the pictures in the best posts are like stamps
+R smaller|FollowerCount||follower number is ridiculously big
+R smaller|EngagementChart||likes graph down to half
+R smaller|it||reduce it
+R smaller|BestTimes||posting times should take less room
+R first|CommentInbox||messages first thing
+R first|PostCalendar||every morning i open the plan, so make that the top one
+R first|it||move up to the top
+R last|FollowerChart||growth graph at the bottom, it just stresses me out
+R last|AdSpend||ad money last
+R last|it||right down the end with it
+R change|PostCalendar|view=week|plan per week instead of the month
+R change|TopPosts|network=linkedin|best posts but then for linkedin
+R other|-||write me a caption for the new shoes
+R other|-||post this now
+R other|-||is tiktok worth it for a plumber
+R other|-||why does instagram hide our posts
+R other|-||reply thank you to all of them
+R other|-||omg im so tired of reels
