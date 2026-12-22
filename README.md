@@ -54,6 +54,8 @@ uv run export.py out/shop.pt ../website/public/reader.bin ../website/test/reader
 
 ## Results
 
+`RESEARCH.md` has the full story: every experiment, the margins of error and what to try next.
+
 "Handled" means the right action on the right widget, with enough confidence to act. Cutoffs come from separate development data.
 
 Three apps kept out of base training (marina, auction house, wind farm), 120 test requests, 93 of them doable:

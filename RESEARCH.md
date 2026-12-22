@@ -1,0 +1,138 @@
+# Embedded request models: research so far
+
+21–22 December 2026. How well can a small model, running in the customer's frontend, turn "what do i need to ship" into the right change on a dashboard?
+
+## Summary
+
+- **Training a model for each app works best.** On three apps it had never seen, a 7 MB model trained for the app handled 50 of 93 doable requests with 1 mistake. A general model handled 33 with 8 mistakes.
+- **On the demo shop, which has the most training data, it handles 128 of 146 with 3 mistakes.** The original model managed 50 with 11.
+- **Data matters more than size.** Better phrases took the 72 KB model from 50 to 105. A network 3.6 times larger added 2 of 93.
+- **A manifest of about 60 phrases per app barely helped the general model** (33 to 35), within the noise.
+- **54% on a new customer is not ready to sell.** All text here, tests included, was written by AI. No real user has been measured.
+
+## How it is measured
+
+A model may act, or decline when its confidence is under a cutoff.
+
+- **Handled:** it acted, with the right action on the right widget. Counted against requests the app can do.
+- **Wrong:** it acted, and shouldn't have or did the wrong thing. This is what users would notice most.
+- **Best guess:** how often its first choice is right, ignoring confidence.
+
+Cutoffs are chosen on separate development data, to keep mistakes on it near 2% for the shop, 3% for a customer and 4% for the general model. Ranges below are 95% intervals.
+
+Test sets:
+
+| Set | Requests | Doable |
+| --- | --- | --- |
+| Shop test | 170 | 146 |
+| Three new apps: marina, auction house, wind farm | 120 | 93 |
+| The original shop test | 60 | 47 |
+| Off-topic requests written by people (CLINC150) | 2,000 | 0 |
+
+## Data
+
+AI agents wrote the text, several at a time. Writers of training text could not see the tests, and test writers could not see the training text or templates.
+
+| Data | Amount |
+| --- | --- |
+| Shop, hand-written style | 1,364 requests, after removing 41 that also appeared in a dev or test set |
+| Shop, templated | about 10,000 requests from the original script |
+| 60 made-up apps | 507 widgets, 2,533 requests, 1,508 noun phrases |
+| Each of the three test customers | about 450 requests and 60 noun phrases; 90 of the requests only set the cutoff |
+
+## Experiments
+
+### 1. Is the original model too small?
+
+We kept the original training data and swapped in pretrained sentence models, with the same simple classifier on top. Scored on the original 60:
+
+| Encoder | Best guess right |
+| --- | --- |
+| Original, hashed words (72 KB) | 45 |
+| MiniLM-L6 | 47 |
+| BGE-small | 53 |
+
+Allowed one mistake, they handled 32, 25 and 34 of 47. A stronger encoder alone was not the answer.
+
+### 2. Better data, same tiny model
+
+| Shop test | Handled | Range | Wrong |
+| --- | --- | --- | --- |
+| Original data | 50 of 146 (34%) | 27–42% | 11 |
+| Plus hand-written phrases | 105 of 146 (72%) | 64–79% | 9 |
+
+The largest single gain in the project.
+
+### 3. A small transformer that reads the catalog
+
+Three layers cut from BGE-small, 7.1 million weights, 7 MB at 8 bits. It matches a request against the text of each widget and prop value, so no app is hard-coded.
+
+The first version did well on the shop (120 of 146, 4 wrong) and badly on new apps: 66 of 186 (35%), 5 wrong, over six apps. It had memorized its training apps, scoring 100% on them. Two causes:
+
+- It judged "this app doesn't have that" from the request's words, not from how well the catalog matched. On the development apps it refused 60 of 165 valid requests.
+- Cutting to three layers lost general language knowledge. It picked the right widget for 73% of those requests. Full BGE-small managed 78% with no training at all.
+
+For the general model, refusing now depends only on how well the catalog matches.
+
+### 4. General, manifest or custom?
+
+Three new apps, 93 doable requests:
+
+| Model | Size | Handled | Range | Wrong |
+| --- | --- | --- | --- | --- |
+| General, bare catalog | 7 MB | 33 (35%) | 27–46% | 8 |
+| General, with manifest | 7 MB | 35 (38%) | 28–48% | 7 |
+| General, with manifest, 12 layers | 26 MB | 40 (43%) | 33–53% | 4 |
+| Tiny, trained for the app | about 72 KB | 22 (24%) | 16–33% | 0 |
+| **Transformer, trained for the app** | 7 MB | **50 (54%)** | 44–64% | **1** |
+| Transformer, trained for the app, 12 layers | 26 MB | 52 (56%) | 46–66% | 0 |
+
+By app, the 7 MB custom model handled 15 of 31 (marina), 19 (auction) and 16 (wind). Training took about 160 seconds each on a GTX 1060.
+
+Two things stand out:
+
+- **The custom transformer's edge is knowing when it is right.** Its best guess was correct on 85 of 120 requests. The tiny model's was correct on 84, but its confidence was too unreliable to act on.
+- **The cutoff leaves a lot on the table.** Best guesses were right about 71% of the time, yet only 54% of doable requests were handled. With 90 development requests, one or two mistakes move the cutoff a long way.
+
+### 5. The shop model that shipped
+
+The general model, trained further on the shop. Two problems turned up by typing at it, not in the test scores:
+
+- "add sales too" removed a widget. "Too" had mostly been seen in phrases like "too big".
+- "tidy" cleared the whole page.
+
+More phrases fixed both, and each has a test in the website repo.
+
+| Shop | Handled | Wrong |
+| --- | --- | --- |
+| Test | 128 of 146 (88%, range 81–92%) | 3 |
+| Original 60 | 41 of 47 (87%) | 3 |
+| People's off-topic requests | – | 39 of 2,000 (2%) |
+
+It answers in roughly 10–55 ms in a desktop browser. Phones have not been measured. The JavaScript version gives the same answers as the training code on the sample checked by the website's tests.
+
+## Why to be careful with these numbers
+
+- **No real users.** The same family of AI wrote training and test text, which probably flatters every trained model here.
+- **Small tests.** Many of the ranges in experiment 4 overlap. The manifest result could be a small gain or none.
+- **The shop test was scored for several versions.** Choices were made on development data, but repeated looks still make a result a little optimistic.
+- **One run each.** We have not repeated training with other random seeds.
+- **Props are not in the headline.** Requiring every prop to be exact, the three custom models handled 49 of 93 with 2 mistakes.
+- **The manifest was only tested one way:** each phrase as an extra line to match. Other designs may do better.
+
+## Mistakes worth remembering
+
+- A library update silently ignored our word list, so every word became "unknown". Training still ran.
+- An early manifest test scored exactly the same as no manifest, because the scoring code never used it. Identical numbers usually mean a bug.
+- 25 of 170 development phrases and 5 of 170 test phrases also appeared in training by coincidence. They are now removed from training automatically.
+
+## Open questions, in order
+
+1. **Real requests.** Collect a few hundred from people, for the shop and one real app.
+2. **How much data does a customer need?** Train one app on 450, 900 and 1,500 phrases and plot the result. This decides what the service costs to deliver.
+3. **A better cutoff.** Use more development requests, or cross-validation, to close the gap between 71% and 54%.
+4. **Repeat runs** with several seeds, to learn how much results vary.
+5. **The manifest as an open standard** that also feeds custom training.
+6. **Licensing.** Check Anthropic's terms on selling models trained on Claude-written text, or generate the data with an openly licensed model.
+
+The README has the commands to reproduce this. Training is random, so expect small differences.
