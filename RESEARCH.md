@@ -128,6 +128,19 @@ The one it acted on, it misread as a different, allowed widget. In the first fiv
 
 The first version had a flaw: asked for a "revenue chart" with revenue off limits, it offered a chart of something else. The model now also works out what was asked for in full, and refuses if any part isn't allowed.
 
+### 7. A hosted decision model instead
+
+Decision models ("System One" models, such as TypeSafe's Jev, Google's Gemini Decision and Cloudflare's Clef) answer typed questions with probabilities and write no text. We turned each catalog into questions and gave the same hidden tests to Clef-flash, with no training. `decide.py` is the test.
+
+| Three new apps, 93 doable requests | Handled | Wrong | Time |
+| --- | --- | --- | --- |
+| Our general model, with manifest | 35 (38%) | 7 | about 20 ms |
+| Our model trained for the app | 50 (54%) | 1 | about 20 ms |
+| Clef-flash | 66 (71%) | 11 | 296 ms median, 506 ms at the 95th percentile |
+| Clef-flash, with manifest | 65 (70%) | 11 | 289 ms median |
+
+It handles more than a model trained for the app, but makes more mistakes at the cutoff chosen for it. The manifest did not help. A request used about 1,400 tokens, or $0.05 per 1,000 requests. These were first-draft questions.
+
 ## Why to be careful with these numbers
 
 - **No real users.** The same family of AI wrote training and test text, which probably flatters every trained model here.
