@@ -1,20 +1,20 @@
 /* The last check before a release: runs what ships, end to end, and compares it with a bar set beforehand.
 
-     node final.js         needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and uses about 6,000 neurons
+     node final.js         needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and uses about 7,500 neurons
      node final.js --dry   checks the scoring itself, with made-up perfect answers
 
    It calls `interpret` with the shipped limits and the website's own shop catalog, applies the result, and
    looks at what changed on the screen. */
 import { readFileSync } from 'node:fs';
 import { interpret } from '../malleabo/packages/ai/dist/index.js';
-import { propose, resolve } from '../malleabo/packages/core/dist/index.js';
+import { openPage, propose, resolve } from '../malleabo/packages/core/dist/index.js';
 import { catalogs } from '../website/public/shop.js';
 import { catalog as oldShop } from './data/shop/catalog.js';
 import { app, asker, shop, times, tokens, used } from './tests.js';
 
-const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 7500), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
+const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 8500), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
 /* Set on 22 December 2026, before any of these numbers were known. */
-const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 }, demo: { right: .80, wrong: 7 }, followups: { right: .85, wrong: 2 } };
+const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 }, demo: { right: .80, wrong: 7 }, followups: { right: .85, wrong: 2 }, pages: { right: .80, wrong: 3 } };
 
 /** What an outcome did, as a list of { action, type, props }. */
 function changes(out, { catalog, tree }) {
@@ -26,6 +26,8 @@ function changes(out, { catalog, tree }) {
   }
   if (out.kind !== 'do') return [];
   if (out.undo) return [{ action: 'undo' }];
+  if (out.go) return [{ action: 'go', type: out.go }];
+  if (out.ops.some(op => ['pin', 'unpin', 'dock'].includes(op.op))) return out.ops.map(op => ({ action: op.op, type: op.page ?? op.side }));
   if (out.ops.every(op => op.op === 'setting')) return out.ops.map(op => ({ action: 'set', type: op.name, props: { value: op.value } }));
   const after = propose(catalog, [], out.ops, tree), done = new Map(), size = n => 'sml'.indexOf(n.size);
   if (!after.nodes.length) return [{ action: 'clear' }];
@@ -87,7 +89,8 @@ passed.push(report('several changes at once', await pool(lines, async ([name, li
   return { name, text, can: true, want: want.join(' + '), got: got.join(' + ') || out.kind, verdict: extra.length ? 'wrong' : got.length === want.length ? 'right' : got.length ? 'partly' : out.kind === 'ask' ? 'asked' : 'declined' };
 }), BAR.several));
 /* The website's dashboard as it is now, with requests written by someone who hadn't seen how it works. */
-const site = { catalog: catalogs[1], tree: resolve(catalogs[1], []).tree, about: 'Dashboard of an online shop' };
+const shopPage = page => { const catalog = openPage(catalogs[1], page); return { catalog, tree: resolve(catalog, []).tree }; };
+const site = { ...shopPage('overview'), about: 'Dashboard of an online shop' };
 passed.push(report('the new demo', await pool(readFileSync('data/demo/test.txt', 'utf8').trim().split('\n').map(l => l.split('|')), async ([action, widget, value, text]) => {
   const types = widget.split('/'), want = { show: 'add', none: 'other' }[action] ?? action, can = action !== 'none', key = { Kpi: 'metric', TrendChart: 'metric', OrdersTable: 'status', TopProducts: 'by' };
   const out = dry ? null : await interpret({ text, ...site, place: 'start' }, decide), did = dry ? [] : changes(out, site), on = types.some(t => site.tree.nodes.some(n => n.type === t));
@@ -105,6 +108,12 @@ passed.push(report('follow-up requests', await pool(readFileSync('data/demo/foll
   const verdict = dry ? 'right' : out.kind === 'do' ? out.ops.every(op => op.id === want) ? 'right' : 'wrong' : out.kind === 'same' ? out.label.endsWith(changesName(tree, want)) ? 'right' : 'wrong' : out.kind === 'ask' ? 'asked' : 'declined';
   return { name: 'follow-up', text, can: true, want, got: out?.label ?? out?.kind, verdict };
 }), BAR.followups));
+/* Pages and the sidebar, with requests written by someone who hadn't seen how it works. */
+passed.push(report('pages and the sidebar', await pool(readFileSync('data/demo/pages.txt', 'utf8').trim().split('\n').map(l => l.split('|')), async ([on, action, what, text]) => {
+  const here = shopPage(on), out = dry ? null : await interpret({ text, ...here, about: site.about, place: 'start' }, decide), did = dry || out.kind === 'same' ? [] : changes(out, here), [d] = did;
+  const right = action === 'locked' ? out?.kind === 'cant' && out.reason === 'locked' : did.length === 1 && (action === 'theme' ? d.type === 'theme' && d.props.value === what : action === 'widget' ? !['go', 'pin', 'unpin', 'dock'].includes(d.action) : d.action === action && d.type === what) || action === 'widget' && out?.kind === 'same';
+  return { name: 'pages', text, can: true, want: `${action} ${what} on ${on}`, got: out?.label ?? out?.reason ?? out?.kind, verdict: dry || right ? 'right' : did.length ? 'wrong' : out.kind === 'ask' ? 'asked' : 'declined' };
+}), BAR.pages));
 const old = await singles(shop('test', oldShop), 'shop'); report('for information: shop, seen before', old, BAR.shop);
 if (times.length) { times.sort((x, y) => x - y); console.log(`${times[times.length >> 1].toFixed()} ms median a call, ${times[Math.floor(times.length * .95)].toFixed()} ms 95th; ${(tokens.reduce((x, y) => x + y, 0) / tokens.length).toFixed()} tokens; ${used().toFixed()} neurons used today`); }
 console.log(passed.every(Boolean) ? 'RESULT: good enough to release' : 'RESULT: not good enough to release');

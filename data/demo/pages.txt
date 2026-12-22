@@ -1,0 +1,48 @@
+overview|go|orders|take me to orders
+stock|go|orders|where do i go to pack and send stuff
+month-end|go|orders|orders page pls
+marketing|go|orders|need to get to the page where i do refunds for ppl
+overview|go|stock|stock
+orders|go|stock|wheres my stock page gone
+marketing|go|stock|open the page with all my products on it
+month-end|go|stock|can u switch over to the stock page
+overview|go|marketing|where are my marketing pages
+orders|go|marketing|go to marketting
+stock|go|marketing|take me to the page about visitors and reviews
+overview|go|month-end|month end
+orders|go|month-end|open up the figures page i send my accountant
+stock|go|month-end|I need the month-end page, please.
+marketing|go|month-end|bring up that monthly page for the accountant
+orders|go|overview|back to the main screen
+stock|go|overview|overveiw
+month-end|go|overview|ok done here, take me back to the first page with the map
+overview|pin|marketing|add marketing to the sidebar
+orders|pin|marketing|can i have the marketing page in the menu on the left
+stock|pin|marketing|stick marketing in the side bar for me
+marketing|pin|marketing|keep this page in my sidebar
+overview|pin|marketing|why isnt marketing in the menu, put it there
+month-end|pin|marketing|pin marketing to the side menu plz
+overview|unpin|stock|take stock out of the sidebar
+stock|unpin|orders|i dont need the orders tab in the menu, get rid of it
+marketing|unpin|overview|remove overview from the side bar
+orders|unpin|stock|hide the stock page from my menu
+overview|unpin|orders|lose the orders tab on the left
+orders|unpin|overview|Please remove the overview page from the menu.
+month-end|locked|-|hide the revenue chart
+month-end|locked|-|bump the monthly goal up a bit
+month-end|locked|-|make revenue bigger
+month-end|locked|-|can you add reviews on here
+month-end|locked|-|get rid of refunds, dont want my accountant seeing that lol
+month-end|locked|-|move the goal to the top
+month-end|locked|-|swap average order and refunds round
+month-end|locked|-|turn the chart into bars insted of a line
+month-end|theme|dark|dark mode
+month-end|theme|forest|can we go with the forest colours
+month-end|theme|light|too dark cant read this, make it light
+month-end|theme|candy|gimme the candy look
+overview|widget|-|put my best sellers on this page
+overview|widget|-|add a list of orders waiting to be packed under the map
+overview|widget|-|can i see whats running low on here as well
+overview|widget|-|stick the latest reviews next to the sales number
+overview|widget|-|make the orders box bigger
+overview|widget|-|i want the monthly goal on this screen too
