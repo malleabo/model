@@ -114,6 +114,7 @@ It answers in roughly 10–55 ms in a desktop browser. Phones have not been meas
 ## Why to be careful with these numbers
 
 - **No real users.** The same family of AI wrote training and test text, which probably flatters every trained model here.
+- **New-app scores depend on who wrote the phrases.** With every prop exact, the custom models handled 49 of 93 test requests (53%), but only 99 of 250 (40%, 6 wrong) of the development requests, which came from the same writers as their training text. Those lean harder on trade slang. Real use could land at either end, or below.
 - **Small tests.** Many of the ranges in experiment 4 overlap. The manifest result could be a small gain or none.
 - **The shop test was scored for several versions.** Choices were made on development data, but repeated looks still make a result a little optimistic.
 - **One run each.** We have not repeated training with other random seeds.
