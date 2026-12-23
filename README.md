@@ -9,16 +9,23 @@ It reads a request and the options that `questions()` in `@malleabo/ai` writes, 
 ```sh
 uv sync
 P=.venv/bin/python
-$P small/train.py --base sentence-transformers/all-MiniLM-L6-v2 --steps 1500 --every 500 --lr 8e-5 --out out/small/general.pt
-$P small/train.py --start out/small/general.pt --main shop --shape 3 10 70 --steps 700 --every 100 --lr 5e-5 --seed 2 --out out/small/shop.pt
+# The general model: a small one, a large one, then the small one learns from the large one
+$P small/train.py --base sentence-transformers/all-MiniLM-L6-v2 --steps 1500 --every 500 --lr 8e-5 --out out/small/new-minilm.pt
+$P small/train.py --base BAAI/bge-small-en-v1.5 --steps 1500 --every 500 --lr 8e-5 --out out/small/new-bge12.pt
+$P small/train.py --start out/small/new-bge12.pt --steps 2600 --every 650 --lr 6e-5 --seed 1 --out out/small/teacher.pt
+$P small/train.py --start out/small/new-minilm.pt --teacher out/small/teacher.pt --steps 4000 --every 500 --lr 6e-5 --seed 3 --out out/small/general2.pt
+$P small/export.py out/small/general2.pt out/small/general2.bin 0.82
+
+# The shop's model. A teacher didn't help here.
+$P small/train.py --start out/small/new-minilm.pt --main shop --shape 3 10 70 --steps 700 --every 100 --lr 5e-5 --seed 2 --out out/small/shop.pt
 $P small/export.py out/small/shop.pt out/small/shop.bin
 node small/score.mjs out/small/shop.bin shop dev          # suggests cutoffs
 $P small/export.py out/small/shop.pt out/small/shop.bin 0.9
 ```
 
-The first step took 8 minutes on a GTX 1060. The second took 18 on four CPU threads: set `CUDA_VISIBLE_DEVICES=` to leave the GPU alone. Training needs up to 4.5 GB of its memory, which can crash a game.
+On a GTX 1060, the last two general steps took 25 and 33 minutes. The shop's took 18 on four CPU threads: set `CUDA_VISIBLE_DEVICES=` to leave the GPU alone. Training needs up to 4.5 GB of its memory, which can crash a game.
 
-**When the shop's widgets change**, run `node small/shop.mjs`, add requests for the new ones to `small/data/shop/train_a.txt`, and repeat from the second step.
+**When the shop's widgets change**, run `node small/shop.mjs`, add requests for the new ones to `small/data/shop/train_a.txt`, and repeat the shop's steps.
 
 | File | What it does |
 | --- | --- |

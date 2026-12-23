@@ -181,13 +181,21 @@ First guesses on nine development apps it never trained on, after 1,500 steps:
 | **MiniLM, 6 layers** | 13 MB | 80% | 64% |
 | BGE-small, 12 layers | 24 MB | 84% | 72% |
 
-A 12-layer teacher was handling 70% at 2% wrong after 1,300 more steps, when it was stopped to free the GPU. Teaching MiniLM with it is the next thing to try.
+**Learning from a larger model helped the general model, not the shop's.** BGE-small was trained 2,600 steps further as the teacher, then MiniLM learned from it for 4,000. The shop's model was trained the same way, from a teacher that knew the shop. Handled on development data through the real package, at most 2% wrong:
+
+| | Before | With a teacher |
+| --- | --- | --- |
+| General model, new apps | 164 of 279 (59%) | 192 of 279 (69%) |
+| Shop model, shop requests | 124 of 186 (67%) | 126 of 186 (68%) |
+
+The new general model shipped. The shop's didn't: two more is within the noise, so its hidden test wasn't run and the site keeps the earlier one.
 
 Hidden tests, each looked at once with a cutoff chosen on development data, through the real package:
 
 | Test | Handled alone | Wrong |
 | --- | --- | --- |
-| Marina, auction house and wind farm, never trained on them | 54 of 93 (58%) | 2 of 120 |
+| Marina, auction house and wind farm, never trained on them | 65 of 93 (70%) | 2 of 120 |
+| The same, before learning from a teacher | 54 of 93 (58%) | 2 of 120 |
 | The same, old general model | 33 of 93 | 8 |
 | The same, old models trained for each app | 50 of 93 | 1 |
 | Demo shop, trained on it, every kind of request | 138 of 224 (62%) | 9 of 240 |
@@ -199,7 +207,7 @@ What a visitor of the demo shop gets, on the same 240 requests:
 | Clef-flash alone | 167 of 224 | 29 | 240 |
 | Small model, then Clef-flash | 188 of 224 | 28 | 93 |
 
-Of the 9 that the small model got wrong, Clef got 3 right. The shop's training and test requests were written by different agents of the same AI family, which flatters the small model. The three hidden apps had been scored once before with the older models, but nothing was tuned on them.
+Of the 9 that the small model got wrong, Clef got 3 right. The shop's training and test requests were written by different agents of the same AI family, which flatters the small model. The three hidden apps have now been scored with each generation of models, but nothing was tuned on them.
 
 A request takes about 45 ms on a desktop. With the processor slowed down 6 times it takes 0.3 to 1 second, after more than 14 seconds of getting ready in the background.
 
