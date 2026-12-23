@@ -13,8 +13,8 @@ import { catalog as oldShop } from './data/shop/catalog.js';
 import { app, asker, shop, times, tokens, used } from './tests.js';
 
 const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 9300), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
-/* Set on 22 December 2026, before any of these numbers were known. */
-const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .60, wrong: 6 }, demo: { right: .80, wrong: 7 }, followups: { right: .85, wrong: 2 }, pages: { right: .80, wrong: 3 }, layout: { right: .80, wrong: 5 } };
+/* Set on 22 December 2026, before any of these numbers were known. The one for several changes is from the 23rd, for a new set of requests. */
+const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .75, wrong: 7 }, demo: { right: .80, wrong: 7 }, followups: { right: .85, wrong: 2 }, pages: { right: .80, wrong: 3 }, layout: { right: .80, wrong: 5 } };
 
 /** What an outcome did, as a list of { action, type, props }. */
 function changes(out, { catalog, tree }) {
@@ -84,7 +84,8 @@ passed.push(report('three hidden apps', (await Promise.all(APPS.map(n => singles
 passed.push(report('shop, requests never used here', await singles(shop('dev', oldShop), 'shop'), BAR.shop));
 const lines = readFileSync('data/several/test.txt', 'utf8').trim().split('\n').map(l => l.split('|'));
 passed.push(report('several changes at once', await pool(lines, async ([name, list, text]) => {
-  const a = apps[name], want = list.split(' + ').sort(), out = dry ? null : await interpret({ text, catalog: a.catalog, tree: a.tree, about: a.about }, decide);
+  // What they ask to see isn't on the screen yet.
+  const full = apps[name] ??= app(`data/heldout/test_${name}.txt`), want = list.split(' + ').sort(), a = { ...full, tree: { ...full.tree, nodes: full.tree.nodes.filter(n => !want.includes('add:' + n.type)) } }, out = dry ? null : await interpret({ text, catalog: a.catalog, tree: a.tree, about: a.about }, decide);
   const got = dry ? want : [...new Set(changes(out, a).map(c => `${c.action}:${c.type}`))].sort(), extra = got.filter(g => !want.includes(g));
   return { name, text, can: true, want: want.join(' + '), got: got.join(' + ') || out.kind, verdict: extra.length ? 'wrong' : got.length === want.length ? 'right' : got.length ? 'partly' : out.kind === 'ask' ? 'asked' : 'declined' };
 }), BAR.several));

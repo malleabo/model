@@ -1,0 +1,90 @@
+ferry|bigger:VesselMap + remove:TideTable|make the map of the boats bigger and get rid of the tide times
+ferry|remove:CrewCalendar + remove:KeyFigure|The crew shifts and the headline number can both go.
+ferry|first:SailingsBoard + smaller:PassengerChart|todays departures at the top pls, and shrink the passenger graph
+ferry|last:TideTable + last:CrewCalendar + last:IncidentFeed|Put the tides, the crew rota and the incident reports at the bottom.
+ferry|add:DeckSpace + remove:PassengerChart|can i see how many car spaces are left on the next boat? dont need the passenger numbers chart anymore
+ferry|bigger:SailingsBoard + bigger:DeckSpace + remove:KeyFigure|Departures and vehicle spaces both need to be larger, and lose that single big number, nobody looks at it
+ferry|first:IncidentFeed + smaller:VesselMap|Safety reports should be the very first thing on the page. Also the vessel map is too big, make it smaller.
+ferry|add:TideTable + add:CrewCalendar|I'd like to see high and low water and also who's on shift, please.
+ferry|smaller:KeyFigure + bigger:PassengerChart + last:CrewCalendar|headline figure smaller, passengers over time bigger, crew calendar right down the bottom
+ferry|remove:IncidentFeed + first:VesselMap|take the fault reports off my screen then move the live boat positions to the top
+ferry|smaller:TideTable + smaller:CrewCalendar|tide table n crew calender are both taking up way too much room, shrink them
+ferry|first:DeckSpace + last:PassengerChart|Morning! Could you pop the remaining vehicle spaces up at the top for me, and drop the passenger chart to the bottom? Thanks so much
+ferry|remove:TideTable + remove:PassengerChart + bigger:SailingsBoard|lose the tides and the passenger graph, then blow up the sailings list so i can read it from across the room
+ferry|add:IncidentFeed + bigger:VesselMap + remove:CrewCalendar + last:KeyFigure|Right, a few things. I want to see what faults the crews have been reporting. The map with the ferries on it needs to be larger. The shift calendar can go, HR handles that now. And stick the headline number at the bottom.
+ferry|bigger:TideTable + smaller:SailingsBoard|cant read the high water times, make that bigger but make the departures board a bit smaller
+ferry|remove:DeckSpace + add:KeyFigure|Remove the car deck spaces. Show me the one big business number instead.
+ferry|first:SailingsBoard + first:DeckSpace|departures and deck space up top please
+ferry|last:VesselMap + remove:IncidentFeed + bigger:CrewCalendar|move the boat map to the bottom, bin the incident feed, and make the crew shifts bigger
+ferry|smaller:IncidentFeed + first:TideTable|Why is the list of crew safety reports so huge? Shrink it. And tides go at the top of the page.
+ferry|add:PassengerChart + last:SailingsBoard|show me how many passengers weve been carrying over time and put the list of todays sailings at the bottom
+ferry|remove:VesselMap + remove:TideTable + remove:CrewCalendar|I only do ticketing so I have no use for the vessel map, the tide times or the crew schedule. Please take all three away.
+ferry|bigger:KeyFigure + first:CrewCalendar|headline number bigger. staff shifts to the top
+ferry|bigger:IncidentFeed + bigger:DeckSpace|could the fault reports and the space left for vehicles both be made larger please
+ferry|last:DeckSpace + smaller:PassengerChart + remove:KeyFigure|vehicle spaces to the bottom, passenger chart smaller, headline number gone
+ferry|first:VesselMap + remove:SailingsBoard|i want where the boats are right now at the top plus get rid of the departures list, its on the wall screen anyway
+ferry|add:CrewCalendar + smaller:DeckSpace|Is there any way to see who is working which shift? And the vehicle space thing could be a lot smaller.
+ferry|bigger:PassengerChart + last:TideTable|make passenger trend graph biger and tides go at the botom
+ferry|add:VesselMap + add:SailingsBoard + remove:PassengerChart|I need to see where every boat is and whats leaving today, passenger graph can go
+ferry|smaller:KeyFigure + smaller:VesselMap + first:IncidentFeed|The big number and the map are both hogging the page so make them smaller, then put the crew incident reports at the very top.
+ferry|remove:CrewCalendar + bigger:TideTable + first:KeyFigure + last:IncidentFeed|bin the crew calendar, bigger tide times, headline figure at the top, safety reports at the bottom
+bakery|first:BakeList + remove:WasteNumber|put what we need to bake at the top and get rid of the waste figure
+bakery|bigger:OrderTable + smaller:VanMap|Orders bigger, van map smaller.
+bakery|remove:ProductChart + remove:StandingOrders|the product sales chart and the repeat orders calendar can both go
+bakery|add:FlourGauge + last:VanMap|how much flour have we got left? id like that on here. and move the delivery vans to the bottom
+bakery|first:OrderTable + first:BakeList + remove:ProductChart|Could you put the customer orders and the baking list at the top, please? I also don't need the chart of what sells anymore.
+bakery|smaller:FlourGauge + bigger:StandingOrders|shrink the flour thing and make the regulars calendar bigger
+bakery|last:WasteNumber + last:ProductChart + last:FlourGauge|Waste, units sold and flour can all sit at the bottom of the page.
+bakery|remove:VanMap + bigger:BakeList|no more van map, Dave does deliveries now. make the bake list bigger tho, my eyes arent what they were
+bakery|add:WasteNumber + smaller:OrderTable|I would like to see how much money we are throwing away in unsold goods. The orders table should be smaller.
+bakery|bigger:VanMap + remove:FlourGauge|I can barely see the drops on the delivery map. Make it bigger, and take the flour reading away.
+bakery|first:StandingOrders + smaller:ProductChart + remove:VanMap|repeat orders to the top, product graph smaller, and ditch the map of the vans
+bakery|bigger:FlourGauge + bigger:WasteNumber|make flour left and the binned goods number bigger both of them
+bakery|add:VanMap + add:StandingOrders|Can you show me where the vans are and also the calendar with our regular customers' orders on it?
+bakery|remove:BakeList + first:ProductChart|im in sales so take off the list of what the bakers have to make, and put units sold by product right at the top
+bakery|last:OrderTable + bigger:ProductChart + remove:WasteNumber|wholesale orders down the bottom, bigger sales by product chart, waste value off
+bakery|smaller:StandingOrders + smaller:VanMap|The standing orders and the delivery map are far too large. Please shrink both.
+bakery|first:FlourGauge + remove:OrderTable|flour at the top!! and i dont want the orders list
+bakery|add:BakeList + bigger:OrderTable + last:StandingOrders|need to see whats being baked and how many, order table wants to be larger, regular orders calendar at the end of the page
+bakery|smaller:BakeList + first:VanMap|Hiya, could the baking list be a bit smaller, and could the map with the drops on it go right to the top? Cheers
+bakery|remove:FlourGauge + remove:WasteNumber + first:OrderTable|get rid of flour and waste then orders up to the top
+bakery|add:ProductChart + remove:StandingOrders|What are our best selling products? I want to see that. Take the repeat orders calendar away though.
+bakery|bigger:BakeList + bigger:VanMap + smaller:WasteNumber|bake list and vans bigger, waste number smaller
+bakery|last:BakeList + first:WasteNumber|move the bakers list to the bottom but the cost of what we bin should be the first thing i see on the page
+bakery|remove:VanMap + remove:ProductChart + remove:FlourGauge + bigger:StandingOrders|So I've been thinking about this screen and honestly it's too busy. The vans, the product chart and the flour can all go. What I really use is the calendar of regular orders, so make that bigger.
+bakery|smaller:ProductChart + last:FlourGauge|units sold chart is massive make it smaller also flour gauge to the bottom
+bakery|add:OrderTable + first:StandingOrders|Please show the wholesale orders, and move the regular customers' calendar to the top.
+bakery|remove:BakeList + remove:StandingOrders|dont need the baking list or the repeat orders, remove both
+bakery|bigger:WasteNumber + last:VanMap + remove:OrderTable|make the unsold goods value bigger, stick delivery vans at the bottom, take out the order table
+bakery|first:ProductChart + smaller:OrderTable + smaller:FlourGauge|Product sales go to the top. The orders and the flour level can both be smaller.
+bakery|add:FlourGauge + remove:ProductChart + bigger:BakeList + last:WasteNumber|show flour stock, drop the product chart, bigger list of what to bake, wastage at the bottom
+printshop|first:DueCalendar + remove:SalesFigure|deadlines at the top and take the sales total off
+printshop|bigger:JobBoard + smaller:InkLevels|Please make the job board bigger and the ink levels smaller.
+printshop|remove:PressUptime + remove:ReprintList|press hours and the reprints can both go
+printshop|add:PaperStock + last:QuoteTable|what paper have we got on the shelves? show me that, and move quotes to the bottom
+printshop|first:JobBoard + first:DueCalendar + remove:QuoteTable|Jobs by stage and the deadline calendar should be at the top. I never send quotes so that table can go.
+printshop|bigger:InkLevels + last:SalesFigure|cant see the toner levels make them bigger, sales number at the bottom
+printshop|smaller:PaperStock + smaller:PressUptime|the paper stock and the press running time are too big, shrink em both
+printshop|remove:InkLevels + first:ReprintList|get rid of ink. put the jobs we had to redo at the top
+printshop|add:QuoteTable + bigger:SalesFigure|Could I see which quotes customers have accepted? And could the total sales number be larger, please?
+printshop|last:InkLevels + last:PaperStock + last:PressUptime|put ink, paper and press uptime at the bottom
+printshop|remove:DueCalendar + bigger:ReprintList + first:SalesFigure|lose the deadlines calendar, make the reprints list bigger, sales to the top
+printshop|smaller:QuoteTable + first:PaperStock|quotes smaller, paper and card stock at the top of the page
+printshop|add:PressUptime + add:ReprintList + remove:SalesFigure|I'd like to see how long each press sat idle and which jobs had to be run again. The sales total isn't my concern so remove it.
+printshop|bigger:DueCalendar + remove:PaperStock|bigger calender for when jobs are due and no more paper stock
+printshop|last:JobBoard + smaller:SalesFigure|move the board with all the jobs in their stages to the bottom then make the sales number smaller
+printshop|bigger:PaperStock + bigger:InkLevels|make paper and ink bigger, i keep missing when we run low
+printshop|remove:QuoteTable + remove:SalesFigure + first:PressUptime|I run the presses, so quotes and sales are no use to me. Take them off, and put the press hours at the top.
+printshop|add:InkLevels + smaller:DueCalendar + last:ReprintList|show how much toner is left in the machines plus shrink the due dates calendar plus reprints to the bottom
+printshop|first:QuoteTable + remove:JobBoard|can the quotes go up top? and get the job stages board off here
+printshop|smaller:ReprintList + bigger:PressUptime|the list of reruns could be smaller but the chart of press run time should be bigger
+printshop|add:SalesFigure + add:DueCalendar|hi, i want to see what weve sold in total and when everything is due, thanks
+printshop|remove:PaperStock + remove:InkLevels + remove:PressUptime + bigger:QuoteTable|Hello, I've just moved over to the front desk, so paper, ink and press uptime can all come off my page. I'm chasing customers all day, so please make the quotes bigger.
+printshop|last:DueCalendar + bigger:JobBoard|deadlines calendar to the bottom, jobs by stage bigger
+printshop|first:InkLevels + smaller:JobBoard + remove:ReprintList|ink n toner to the top, smaller job board, bin the reprints
+printshop|smaller:SalesFigure + smaller:QuoteTable + first:DueCalendar|Sales and quotes can both be smaller. Job deadlines need to be at the very top.
+printshop|add:ReprintList + remove:PressUptime|why do we keep having to redo jobs? show me the ones we reran and the reasons, and drop the press idle time
+printshop|last:SalesFigure + last:QuoteTable|sales total and quotes down to the bottom pls
+printshop|bigger:ReprintList + remove:DueCalendar|reprints needs more room so make it bigger and just take the calendar off
+printshop|add:JobBoard + first:PaperStock + smaller:InkLevels|I need to see where each job has got to, paper on the shelves goes at the top, and make the ink a bit smaller
+printshop|first:JobBoard + bigger:DueCalendar + last:PressUptime + remove:SalesFigure|job stages at the top, deadlines bigger, press hours at the bottom, sales gone
