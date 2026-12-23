@@ -1,0 +1,90 @@
+ferry|SailingsBoard|why is there a queue of angry people at the gate, is the 10.40 late or something
+ferry|SailingsBoard|did we end up cancelling anything today?
+ferry|SailingsBoard|Someone on the phone wants to book the last boat home tonight, what time does it go
+ferry|PassengerChart|I keep telling the board we're carrying fewer people than we did in spring and nobody believes me. Am I right?
+ferry|PassengerChart|has foot traffic on the boats picked up over the season
+ferry|VesselMap|where the hell is the Morven, she should be round the headland by now
+ferry|VesselMap|can i send a customer down to the pier yet or is the boat still miles out
+ferry|DeckSpace|bloke here with a camper van wants on the next one, should I tell him yes or no room?
+ferry|DeckSpace|how many more cars can we squeeze on
+ferry|KeyFigure|are we actually making any money
+ferry|KeyFigure|People keep booking and then just not turning up, its driving me mad. how bad is it
+ferry|CrewCalendar|whos on next week
+ferry|CrewCalendar|Hi, Tom's asked me to swap his Saturday and I need to know who is already down to work that day before I say anything to him
+ferry|TideTable|will there be enough water at the slip around 3 or are we at low by then
+ferry|IncidentFeed|Has anyone reported that dodgy ramp hinge yet? I worry these things get mentioned in the tearoom and never written down
+ferry|job|text everyone booked on the 4pm and tell them its cancelled
+ferry|job|put Marie on the early shift thursday instead of Callum
+ferry|job|Could you get two car spaces held on the next sailing for the doctor please, name of Reid
+ferry|job|log a fault for the Morven, bow door sensor is playing up again
+ferry|job|export the passenger numbers to excel and email them to the council
+ferry|why|why do passenger numbers always drop off in the second week of august
+ferry|why|Should we put on an extra sailing on Fridays, do you think it would pay for itself?
+ferry|why|is it going to be too rough to sail tomorrow afternoon
+ferry|why|punctuality has gone to pot since we changed the timetable. what would you do to fix it
+ferry|why|how many people will we carry next summer if we put fares up 5%
+ferry|missing|how much fuel has each boat got left
+ferry|missing|what did customers say about us in their reviews this month
+ferry|missing|wind speed and wave height out in the sound right now pls
+ferry|missing|I need to see when each crew member's safety certificate runs out, the inspector is coming
+ferry|missing|what are we charging for a motorbike and one adult these days
+bakery|OrderTable|who still owes us money??
+bakery|OrderTable|The Copper Kettle just rang moaning that nothing has turned up. Has their order even been sent out?
+bakery|OrderTable|what did harbour cafe order
+bakery|BakeList|how many sourdoughs should we be making tonight
+bakery|BakeList|I'm in at 4 tomorrow and I've no idea what I'm meant to be baking, help
+bakery|BakeList|wekend bake, wots on it and how many of each
+bakery|ProductChart|is anybody actually buying the rye or are we just making it for fun
+bakery|ProductChart|My husband thinks we should drop the cinnamon buns. Before I argue with him, how have they sold this year next to everything else?
+bakery|VanMap|why isnt dave back yet, where's he got to
+bakery|VanMap|which drops has the north van still got in front of it
+bakery|FlourGauge|do I need to order flour or have we got plenty in
+bakery|FlourGauge|worried we'll run out of flour, how many kilos are there
+bakery|StandingOrders|what do the regulars have booked in for next week
+bakery|StandingOrders|Remind me which days the primary school gets its usual rolls, I can never remember if it's Tuesday and Thursday or what
+bakery|WasteNumber|I saw three full bins going out the back again. How much money are we chucking away this month?
+bakery|job|order another 20 sacks of flour from the mill
+bakery|job|send a reminder to everyone who hasn't paid
+bakery|job|add 12 extra baguettes to tonights bake for the hotel
+bakery|job|Mrs Okafor is away for a fortnight, please pause her repeat order until she gets back
+bakery|job|tell dave to go to the station cafe first
+bakery|why|why are we binning so much bread on mondays
+bakery|why|should i stop doing the seeded loaf
+bakery|why|Do you reckon the Copper Kettle will ever pay up or am I wasting my time with them?
+bakery|why|how many hot cross buns will we sell at easter
+bakery|why|What's the best way to get more cafes signed up to a regular order? We seem to be stuck with the same handful.
+bakery|missing|how much butter and yeast is left
+bakery|missing|what temperature is oven 2 at
+bakery|missing|whos working the night shift tonight, names please
+bakery|missing|Which loaves have sesame or nuts in them? A customer with an allergy is asking and I need the list
+bakery|missing|how much are we spending on diesel for the vans
+printshop|JobBoard|Mr Patel is stood at the counter asking if his leaflets are done. are they ready to collect?
+printshop|JobBoard|whats stuck in proofing
+printshop|JobBoard|I've got ten minutes free, what's waiting to be folded and trimmed
+printshop|DueCalendar|what has to be out the door by friday
+printshop|DueCalendar|A lady wants 500 wedding invites turned round next week and I'm scared of saying yes. What deadlines have we already got then?
+printshop|PaperStock|should i be ordering more 300gsm card or is there still some on the shelf
+printshop|PaperStock|what paper are we nearly out of
+printshop|InkLevels|Colours looking washed out on the big machine, is it low on magenta?
+printshop|InkLevels|do any of the printers need a new toner soon
+printshop|SalesFigure|please tell me we took more than yesterday's rubbish, what's today's total
+printshop|QuoteTable|did the football club ever say yes to that price we sent them
+printshop|QuoteTable|who hasnt got back to us, I sent loads of prices out and its gone very quiet
+printshop|PressUptime|I'm paying for two presses and I swear one of them just sits there doing nothing all week. Is that true?
+printshop|ReprintList|why did we have to do the menu job twice
+printshop|ReprintList|so much stuff getting redone lately!! what was it and what went wrong each time
+printshop|job|print 200 more of the estate agent flyers
+printshop|job|email the football club and ask if they want to go ahead with the quote
+printshop|job|Move the wedding invites to finishing would you, I've just taken them off the press
+printshop|job|get some more cyan ordered asap
+printshop|job|knock 10% off the quote for the brewery and send it again
+printshop|why|Why do customers keep turning our quotes down? Is it the price or are we too slow
+printshop|why|is it worth buying a second hand press or should we keep limping on with the old one
+printshop|why|will we hit 20k in sales by the end of next month
+printshop|why|how do we stop having to reprint so many jobs, any ideas
+printshop|why|which paper would look nicest for a posh restaurant menu
+printshop|missing|when was the big press last serviced and who did it
+printshop|missing|how many hours has each of the lads worked this week
+printshop|missing|Which courier has the brewery's parcel and where is it now? They're on the phone
+printshop|missing|what do we pay per ream from each paper supplier
+printshop|missing|who's not paid their invoice yet

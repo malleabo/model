@@ -1,0 +1,90 @@
+blood|StockLevels|should i be worried about o neg?? how much have we actually got in the fridge
+blood|StockLevels|Someone upstairs keeps asking if we're running out of AB. Are we?
+blood|DonationChart|did we collect more in november than we did in the summer
+blood|DonationChart|it feels like donations have been sliding all year, is that true or am i imagining it
+blood|SessionCalendar|whens the next mobile drive
+blood|SessionCalendar|I need to tell my sister which days she could book in next week, what sessions have we got coming up?
+blood|VenueMap|Where on earth is the mobile unit parked today
+blood|VenueMap|a lady on the phone lives out past the ring road and wants to know which donor centre is closest to her
+blood|DonorList|who can we call back in to give again now that their waiting time is up
+blood|DonorList|which donors have we lost, the ones who just stopped coming
+blood|DailyFigure|how many people didnt turn up today
+blood|DailyFigure|Please tell me we haven't had to throw much blood away today.
+blood|HospitalRequests|has any hospital put in an emergency order while i was at lunch
+blood|HospitalRequests|What do the hospitals want us to send them?
+blood|ExpiryList|I hate wasting blood. What do we have to use up before the weekend or it goes off?
+blood|job|send 6 units of o neg to the general hospital right now
+blood|job|can you text all the lapsed donors and ask them to come back in january
+blood|job|Cancel Thursday's session at the town hall please, the heating has packed up
+blood|job|book mrs okafor in for the 10am slot on tuesday
+blood|job|mark the expired bags as discarded and print new labels for the rest
+blood|why|why do so many people book and then not show up
+blood|why|Will we have enough O positive to get through the new year bank holiday, do you think?
+blood|why|whats the best way to get lapsed donors to come back
+blood|why|Two hospitals both want the last of the B neg and I can't decide, which one should get it first?
+blood|why|how come donations always drop off in december, is it the weather or what
+blood|missing|which nurses are on shift at the city centre tomorrow
+blood|missing|What temperature is fridge 3 sitting at?
+blood|missing|how long are donors having to wait in the queue this morning
+blood|missing|i want to see the lab screening results for yesterdays donations
+blood|missing|show me what donors said about us in the feedback survey
+freelance|InvoiceList|who still owes me money
+freelance|InvoiceList|Ugh, did I ever actually send that invoice to Brightwater or is it still sitting there as a draft?
+freelance|IncomeChart|was this year any better than last year moneywise
+freelance|IncomeChart|im sure i used to earn more than this. how have my earnings gone month by month
+freelance|TimeLog|how long have i spent on the bakery website this week, feels like forever
+freelance|TimeLog|Why do I feel like I've done nothing today? Show me where my hours went.
+freelance|TaxPot|how much of this should i not be spending because the taxman wants it
+freelance|TaxPot|January is coming and I'm scared of the tax bill, what do I need to have put by
+freelance|ExpenseTable|what am I paying for all these software subscriptions
+freelance|ExpenseTable|cant remember if i logged the train ticket to leeds, can you check my costs
+freelance|ClientChart|Am I leaning too much on one client? What proportion of my money comes from each of them?
+freelance|ClientChart|whos my biggest client by income
+freelance|DeadlineCalendar|whats due next week
+freelance|DeadlineCalendar|My mum wants me to book a few days away, are there any project deadlines around the 14th?
+freelance|PaymentFeed|has anything landed in the bank this morning, i'm waiting on a transfer
+freelance|job|chase halden studio for that overdue invoice, be polite but firm
+freelance|job|pay my tax bill
+freelance|job|Export all my receipts from this year to a spreadsheet and email it to my accountant.
+freelance|job|start the timer for the logo project
+freelance|job|make a new invoice for Priya, 3 days at 350 a day, due in two weeks
+freelance|why|should i put my day rate up in the new year or will i scare people off
+freelance|why|Why does Marcus always pay late? He's got the money, I know he has.
+freelance|why|do you reckon ill earn more next year than this year
+freelance|why|is it worth going limited or should i stay a sole trader
+freelance|why|I've got a client who has ignored three reminders now, would you drop them or give them one more chance?
+freelance|missing|what's my credit card balance
+freelance|missing|pull up the contract i signed with halden so i can check the notice period
+freelance|missing|Has anyone emailed me about new work today?
+freelance|missing|how many people visited my portfolio site this month
+freelance|missing|show me the phone number and address for each of my clients
+newsroom|StoryBoard|what is politics working on rn
+newsroom|StoryBoard|Nobody ever tells me anything. Which pieces are still stuck with the editors?
+newsroom|ReaderChart|is anyone even reading us at the moment, how's traffic over the past hour
+newsroom|ReaderChart|Did we get a bump in visitors on the site after the weekend?
+newsroom|TopStories|whats everyone clicking on
+newsroom|TopStories|I bet the cat story beat the budget story again. Which articles got read the most?
+newsroom|WireFeed|anything new from the agencies
+newsroom|WireFeed|have reuters or ap sent anything over in the last few mins? feels like something big is breaking
+newsroom|EventDiary|when is the mayors press conference
+newsroom|EventDiary|what should we be covering next week, any court hearings or pressers lined up?
+newsroom|SubscriberCount|how many people actually pay for us
+newsroom|SubscriberCount|The boss is going to ask me if we've passed 50,000 paying subscribers yet, have we?
+newsroom|ReporterMap|who have we got near the harbour, theres a fire. need to see where everyone is
+newsroom|CorrectionsLog|are there complaints we still havent dealt with
+newsroom|CorrectionsLog|Oh god, what did we get wrong this time? Someone says we had to correct the hospital piece.
+newsroom|job|publish the harbour fire story now
+newsroom|job|Send Dana to the courthouse, the verdict is due any minute.
+newsroom|job|write me a 200 word version of the budget piece for the homepage
+newsroom|job|can you ring the council press office and get a quote on the bin strike
+newsroom|job|email a grumpy subscriber an apology and refund his last month
+newsroom|why|why did the election piece flop, we worked on it for weeks
+newsroom|why|which of these two headlines is better, "City on the brink" or "Council runs out of cash"
+newsroom|why|Do you think we'll lose subscribers if we put the price up in spring?
+newsroom|why|should we lead with the strike or the football tomorrow
+newsroom|why|how do we stop making so many mistakes in the business pages, honestly it's getting embarrassing
+newsroom|missing|how much did we make from ads last week
+newsroom|missing|what are people saying about us on social media today
+newsroom|missing|Who's off sick or on holiday this week?
+newsroom|missing|i need to see the photos the photographer took at the match
+newsroom|missing|how much of the freelance budget is left for december
