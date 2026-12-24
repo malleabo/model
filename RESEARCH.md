@@ -211,6 +211,29 @@ Of the 9 that the small model got wrong, Clef got 3 right. The shop's training a
 
 A request takes about 45 ms on a desktop. With the processor slowed down 6 times it takes 0.3 to 1 second, after more than 14 seconds of getting ready in the background.
 
+## 10. Several changes at once, and saying no (23 December)
+
+The release test of 22 December failed 5 of 7 parts. The weakest were several changes in one message (45%) and requests that no screen can answer.
+
+**Several changes: code cuts the message, the model hears one request at a time.** `clauses.ts` in the framework turns "wind and tides are too tiny, make em bigger" into "make wind bigger" and "make tides bigger". Fully right, with Clef-flash:
+
+| Set | Before | After |
+| --- | --- | --- |
+| Practice, tuned on this | 42 of 90 | 82 of 90, 2 wrong |
+| Hidden exam, first look | 42 of 90, 17 wrong | 78 of 90, 8 wrong |
+| Hidden exam, the version that shipped | | 77 of 90, 9 wrong |
+
+The bar, set beforehand, was 75% right and at most 7 wrong, so it failed on the wrong ones.
+
+**Saying no: ask whether any widget answers the question.** Word rules for jobs and reasons came first. They cost too many real requests: 40 of 45 went down to 33. One yes/no question does better, but only asked by itself. Together with the other questions it kept 39 of 45 and declined 34, alone 43 and 40. **Clef's questions influence each other when they are asked together.** Others may gain from being asked apart too, at a higher price.
+
+| Hidden exam, 45 real requests and 45 others | Before | First look | Shipped |
+| --- | --- | --- | --- |
+| Real ones right | 43 | 43 | 43 |
+| Others wrongly acted on | 13 | 3 | 6 |
+
+The release test (`final.js`) still fails, on wrong answers for the shop (9, at most 8), the demo (13, at most 7) and several changes, and on the pages (73%, needs 80%). No part is worse than on the 22nd. All requests were written by AI.
+
 ### Where that left us before experiment 9
 
 | | Hosted decision model | Model trained for the app |

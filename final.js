@@ -12,7 +12,7 @@ import { catalogs } from '../website/public/shop.js';
 import { catalog as oldShop } from './data/shop/catalog.js';
 import { app, asker, shop, times, tokens, used } from './tests.js';
 
-const dry = process.argv.includes('--dry'), decide = asker('clef-flash', 9300), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
+const dry = process.argv.includes('--dry'), decide = asker('clef-flash', Number(process.env.NEURONS ?? 9300)), APPS = ['marina', 'auction', 'wind'], words = s => s.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase();
 /* Set on 22 December 2026, before any of these numbers were known. The one for several changes is from the 23rd, for a new set of requests. */
 const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, several: { right: .75, wrong: 7 }, demo: { right: .80, wrong: 7 }, followups: { right: .85, wrong: 2 }, pages: { right: .80, wrong: 3 }, layout: { right: .80, wrong: 5 } };
 
