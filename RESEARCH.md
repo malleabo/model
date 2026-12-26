@@ -255,6 +255,27 @@ The last one shipped. Its misses are nearly all "this page" or a page called by 
 
 The bar, set beforehand, was 80% right and at most 6 wrong. In the release test pages now pass (46 of 48), and the other parts did not change. It still fails on wrong answers for the shop (9, at most 8), the demo (13, at most 7) and several changes (9, at most 7). `node pages.mjs dev` and `test` repeat this. With the small model first, as on the website (`--small`), the exam score is the same, 97 right and 2 wrong. That took a fix: the small model used to answer "where do i go to pack and send stuff" by showing the orders list, so it now passes on everything that may be about pages. All requests were written by AI.
 
+## 12. The demo (26 December)
+
+The release test had the demo at 94 of 119, 13 wrong. Six of those 13 were mistakes in the test: "wipe the whole page" did wipe it, and "past 30 days" on a page that shows 30 days needs no change. `demo.mjs` scores what the screen looks like afterwards, on three screens, one of them empty as on the website. `final.js` now scores the demo the same way for those cases.
+
+What helped, all in code:
+
+- **Undo and emptying the page are exact.** After a change to the map, "scratch that" and "i liked it before" used to delete the map. 38 of 38 phrases I made up now go right, from 22, and none of 4,170 other requests is taken for one.
+- **A widget that answers the question settles it.** Clef spreads its odds over 17 actions, so "is saturday or sunday better for sales" came out as nothing. If the separate question says a widget helps (0.7 or more), and Clef isn't sure of something else, it is shown.
+- **Votes for the same thing count together:** a number and a chart of refunds, or two readings that change the same thing.
+- **A sidebar only goes if they mention it,** and enlarging something that isn't there no longer enlarges something else.
+
+| 120 requests each, small model first as on the website | Before | After |
+| --- | --- | --- |
+| Practice, tuned on this | not scored | 120 right |
+| Hidden exam | 111 right, 3 wrong | 115 right, 2 wrong |
+| Hidden exam, Clef alone | 103 right, 4 wrong | 112 right, 3 wrong |
+
+The bar, set beforehand, was 80% right and at most 6% wrong, so the old version would have passed as well. The gain with the small model in front is small enough to be luck. Undo is the weakest part of the exam: 3 of 5, before and after. The exam was run three times, with the same score, and its lines were never read.
+
+The release test still fails on the old shop requests (9 wrong, at most 8) and on several changes at once (9, at most 7).
+
 ### Where that left us before experiment 9
 
 | | Hosted decision model | Model trained for the app |

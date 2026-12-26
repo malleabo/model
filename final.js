@@ -19,6 +19,8 @@ const BAR = { apps: { right: .90, wrong: 5 }, shop: { right: .80, wrong: 8 }, se
 /** What an outcome did, as a list of { action, type, props }. */
 function changes(out, { catalog, tree }) {
   if (out.kind === 'same') { // nothing to apply, so go by the words
+    const set = Object.entries(catalog.settings ?? {}).flatMap(([name, { values }]) => values.filter(v => out.label.split('. ').includes(`Set ${name} to ${v}`)).map(value => ({ action: 'set', type: name, props: { value } })));
+    if (set.length) return set;
     const head = [['Show ', 'add'], ['Change ', 'add'], ['Make bigger: ', 'bigger'], ['Make smaller: ', 'smaller'], ['Move to the top: ', 'first'], ['Move to the bottom: ', 'last']].find(([h]) => out.label.startsWith(h));
     if (!head) return [{ action: out.label === 'Make everything more compact' ? 'compact' : 'roomy' }];
     const rest = out.label.slice(head[0].length), type = Object.keys(catalog.widgets).filter(t => rest.startsWith(catalog.widgets[t].name ?? words(t))).sort((a, b) => b.length - a.length)[0], said = rest.split(', ').slice(1);
@@ -30,7 +32,7 @@ function changes(out, { catalog, tree }) {
   if (out.ops.some(op => ['pin', 'unpin', 'dock'].includes(op.op))) return out.ops.map(op => ({ action: op.op, type: op.page ?? op.side }));
   if (out.ops.every(op => op.op === 'setting')) return out.ops.map(op => ({ action: 'set', type: op.name, props: { value: op.value } }));
   const after = propose(catalog, [], out.ops, tree), done = new Map(), size = n => 'sml'.indexOf(n.size);
-  if (!after.nodes.length) return [{ action: 'clear' }];
+  if (!after.nodes.some(n => !n.side)) return [{ action: 'clear' }];
   for (const op of out.ops) {
     if (op.op === 'setting') { done.set('page' + op.name, { action: 'set', type: op.name, props: { value: op.value } }); continue; }
     if (op.op === 'density') { done.set('screen', { action: op.value === 'compact' ? 'compact' : 'roomy' }); continue; }
@@ -101,7 +103,7 @@ passed.push(report('the new demo', await pool(readFileSync('data/demo/test.txt',
   else if (!did.length) verdict = can ? out.kind === 'ask' ? 'asked' : 'declined' : 'right';
   else if (!can || did.length > 1) verdict = 'wrong';
   else if (action === 'theme' || action === 'period') verdict = did[0].action === 'set' && did[0].type === action && did[0].props.value === value ? 'right' : 'wrong';
-  else verdict = (did[0].action === want || !on && did[0].action === 'add') && (widget === '-' || types.includes(did[0].type)) && (value === '-' || did[0].props[key[did[0].type]] === value) ? 'right' : 'wrong';
+  else verdict = (did[0].action === want || !on && did[0].action === 'add') && (widget === '-' || types.includes(did[0].type)) && (value === '-' || (did[0].props[key[did[0].type]] ?? (did[0].type === 'OrdersTable' ? 'all' : undefined)) === value) ? 'right' : 'wrong';
   return { name: 'demo', text, can, want: `${action} ${widget} ${value}`, got: out?.label ?? out?.kind, verdict };
 }), BAR.demo));
 /* A second request, right after something was added. These were used to fix a mistake, so they only guard against it coming back. */

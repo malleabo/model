@@ -1,0 +1,120 @@
+empty|show|Kpi|revenue|just one figure for the money we took in, nothing fancy
+empty|show|Kpi|orders|total nr of orders as a single number pls
+empty|show|Kpi|aov|When somebody buys from us, how much do they typically spend in one go?
+empty|show|Kpi|conversion|what % of visitors acutally buy somthing
+empty|show|Kpi/TrendChart|revenue|how r sales doing
+empty|show|Kpi/TrendChart|visits|I'd like to keep an eye on our traffic.
+empty|show|Kpi/TrendChart|orders|My partner keeps asking whether we're getting plenty of orders, so I want to be able to check that
+empty|show|TrendChart|revenue|Can you draw me a graph of our income for each day?
+empty|show|TrendChart|visits|did more ppl come to the shop day by day or less, want to see the curve
+empty|show|TrendChart|orders|I have a feeling the number of orders has been creeping up lately and I'd love to see that as a line
+empty|show|TrendChart|refunds|Plot the returns per day so I can see if they're going up.
+empty|show|OrdersTable|-|orders list
+empty|show|OrdersTable|unfulfilled|I'm heading to the packing table, which parcels do I still have to get ready?
+empty|show|OrdersTable|refunded|list the orders where we gave the money back
+empty|show|OrdersTable|all|show me the newest orders with names, doesnt matter if shipped or not
+empty|show|WorldMap|-|Which countries do our orders come from?
+empty|show|WorldMap|-|I wonder how far our parcels travel, it would be lovely to see all the places people order from
+empty|show|LowStock|-|wats almost sold out
+empty|show|LowStock|-|I have my supplier on the phone in ten minutes and need to know what to reorder
+empty|show|BusyHours|-|what time of day do ppl buy the most
+empty|show|BusyHours|-|I'm trying to work out which weekday afternoons are quiet enough for me to take off, sales-wise
+empty|show|Channels|-|how do ppl find us, google or insta or what
+empty|show|Channels|-|I'd like to know whether our newsletter brings in more visitors than social media does.
+empty|show|Funnel|-|Where in the checkout do we lose people?
+empty|show|Funnel|-|so many folks fill their cart and then just vanish, help me see at which point that happens
+empty|show|Goal|-|are we gonna hit this months target
+empty|show|Goal|-|How far along are we towards what we wanted to sell this month?
+empty|show|Reviews|-|what are customers sayin about us
+empty|show|Reviews|-|I could use some kind words today, let me read what buyers wrote about our stuff
+empty|show|TopCustomers|-|Who are our biggest spenders?
+empty|show|TopCustomers|-|I want to send a christmas card to the people who have been most loyal with their wallets, who would that be
+empty|show|LiveNow|-|anyone in the shop rn?
+empty|show|TopProducts|revenue|Which products bring in the most money?
+empty|show|TopProducts|units|what item do we sell the most pieces of, dont care about price
+empty|show|TopProducts|-|best selers
+empty|bigger|WorldMap|-|I want a huge map of where our orders come from
+empty|bigger|LiveNow|-|who is on the site right this second, make it really big so i can read it from across the room
+empty|first|LowStock|-|Put the products that are running out right at the top of the page.
+empty|first|Reviews|-|customer reviews at the very top pls
+empty|theme|-|dark|my eyes hurt, less bright please
+empty|theme|-|candy|Make it all pink and sugary, like a sweet shop
+empty|period|-|7 days|just this past week
+empty|period|-|90 days|Use the last three months for everything.
+empty|none|-|-|send an email to all my customers about the sale
+empty|none|-|-|Could you pay the invoice from our packaging supplier?
+few|show|Kpi|aov|avg spend per order?
+few|show|Kpi/TrendChart|refunds|I'm a bit worried about how much is being sent back to us
+few|show|TrendChart|revenue|Can I see how our takings changed from one day to the next?
+few|show|OrdersTable|fulfilled|which orders alredy went out
+few|show|WorldMap|-|Someone told me we're big in Portugal, is there a way to see which places our buyers are in?
+few|show|Channels|-|Where do our visitors come from, search engines, emails or social media?
+few|show|Funnel|-|ppl abandon there cart, at what step
+few|show|LowStock|-|Last time we ran out of candles without noticing, I'd like to be warned before a product is gone
+few|show|BusyHours|-|Which hours of the week are the busiest for sales?
+few|show|LiveNow|-|I just posted a video and I'm curious whether people are browsing the shop at this very moment
+few|remove|Reviews|-|get rid of the reviws
+few|remove|Goal|-|That monthly target only stresses me out, I don't want to see it anymore
+few|remove|TrendChart|visits|Please take away the graph with the visitors.
+few|bigger|TopProducts|-|make the best sellers bigger
+few|bigger|TrendChart|visits|I can hardly make out the daily ups and downs in our traffic, could that graph have more room?
+few|bigger|TopCustomers|-|i want to see who spends the most with us, nice and large
+few|first|Goal|-|How close we are to the monthly goal should be the first thing I see.
+few|first|Reviews|-|move what customers say to the top
+few|smaller|Reviews|-|The star ratings don't need that much space, shrink them a little.
+few|smaller|TopProducts|-|top sellers thing is too big
+few|last|TrendChart|visits|Move the visitor chart all the way down.
+few|compact|-|-|squeeze everything closer together
+few|roomy|-|-|It all feels a bit crammed, let the page breathe
+few|roomy|-|-|more space between evrything pls
+few|undo|-|-|oops no, put it back how it was
+few|undo|-|-|Please undo that last change.
+few|clear|-|-|Take everything off the page, I want to start from scratch.
+few|theme|-|forest|I'd love something green and woodsy for the colors, like a walk among the trees
+few|period|-|90 days|show the last 90 days insted
+few|none|-|-|book me a table for two tonight
+full|show|Kpi|refunds|how many orders came back, just the number
+full|show|Kpi|aov|I'd like to know what the average basket is worth.
+full|show|Kpi/TrendChart|refunds|Lately I feel like we get an awful lot of returns, can you put something up about that
+full|show|TrendChart|orders|orders per day as a grapf
+full|show|TrendChart|visits|I can see how many visitors we had in total, but I'd like to follow it day by day.
+full|show|OrdersTable|refunded|My accountant wants to go through every order we paid back, one by one
+full|show|OrdersTable|unfulfilled|only the orders that still need shippin
+full|show|LowStock|-|Which products will we have to restock soon?
+full|show|BusyHours|-|I want to plan our posts for when people are most in the mood to buy, so which days and times are those?
+full|show|Funnel|-|at what point do ppl drop out before paying
+full|show|Goal|-|Are we on track for our sales target this month?
+full|show|Reviews|-|how many stars r we getting
+full|show|TopCustomers|-|I'd like to thank our most valuable shoppers personally, can you tell me who they are
+full|show|LiveNow|-|What are people looking at in the shop right now?
+full|show|TopProducts|units|most sold items by quantity not by money
+full|remove|WorldMap|-|dont need the map
+full|remove|Channels|-|I don't care how people found us, you can drop that part.
+full|remove|Kpi|conversion|The percentage of visitors who end up buying means nothing to me, take that number away
+full|remove|Kpi|visits|delete the visitor count
+full|remove|OrdersTable|-|Please remove the list with all the individual orders.
+full|remove|TopProducts|-|I know by heart what sells best, so that ranking can go
+full|bigger|WorldMap|-|map bigger plz
+full|bigger|TrendChart|revenue|Could you enlarge the graph of our daily sales?
+full|bigger|OrdersTable|-|I keep squinting at the customer names in the orders, give that list more room
+full|first|OrdersTable|-|Put the latest orders at the top of the page.
+full|first|Channels|-|I spend all day on marketing, so where our visitors come from should be up top before anything else
+full|smaller|WorldMap|-|the map takes up way to much space
+full|smaller|TopProducts|-|Can you make the best sellers a bit smaller?
+full|smaller|Channels|-|The bit about search, email and social is hogging the page, tone its size down
+full|smaller|TrendChart|revenue|shrink the sales graph
+full|last|WorldMap|-|Move the map to the very bottom.
+full|last|TopProducts|-|best sellers can go at the end
+full|last|Channels|-|I only rarely check how people discover us, so stick that underneath all the rest
+full|compact|-|-|I have a tiny laptop and scroll forever, can everything sit tighter together
+full|compact|-|-|less gaps everywhere
+full|roomy|-|-|Give everything a bit more breathing space.
+full|undo|-|-|undo
+full|undo|-|-|Hmm, I liked it better a moment ago, go back one step
+full|undo|-|-|That wasn't what I meant, please reverse what you just did.
+full|clear|-|-|wipe the hole page
+full|clear|-|-|This is all too much for me, I want nothing but a blank page in front of me
+full|theme|-|sunset|Can we have warm evening colors, like the sun going down?
+full|theme|-|dark|dark mode
+full|period|-|7 days|A whole month is too long for me, I only care about the last seven days
+full|none|-|-|Transfer this month's wages to my staff.
