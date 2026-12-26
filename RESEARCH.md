@@ -253,7 +253,7 @@ The last one shipped. Its misses are nearly all "this page" or a page called by 
 | Practice, tuned on this | 79 right, 1 wrong | 97 right, 0 wrong |
 | Hidden exam: the shop, and two apps never tried with pages | 79 right, 5 wrong | 97 right, 2 wrong |
 
-The bar, set beforehand, was 80% right and at most 6 wrong. In the release test pages now pass (46 of 48), and the other parts did not change. It still fails on wrong answers for the shop (9, at most 8), the demo (13, at most 7) and several changes (9, at most 7). `node pages.mjs dev` and `test` repeat this. All requests were written by AI.
+The bar, set beforehand, was 80% right and at most 6 wrong. In the release test pages now pass (46 of 48), and the other parts did not change. It still fails on wrong answers for the shop (9, at most 8), the demo (13, at most 7) and several changes (9, at most 7). `node pages.mjs dev` and `test` repeat this. With the small model first, as on the website (`--small`), the exam score is the same, 97 right and 2 wrong. That took a fix: the small model used to answer "where do i go to pack and send stuff" by showing the orders list, so it now passes on everything that may be about pages. All requests were written by AI.
 
 ### Where that left us before experiment 9
 
