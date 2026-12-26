@@ -47,5 +47,6 @@ Answers are cached in `out/bench`. **Don't train on them**: Cloudflare's rules f
 
 ## Credits
 
-- The small model starts from [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache 2.0).
-- `data/public/clinc150.json` is [CLINC150](https://github.com/clinc/oos-eval) by Larson et al. (CC BY 3.0), used as examples of off-topic requests.
+- The current browser models start from [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache 2.0). We fine-tune, quantize and repack the weights; the general model also learns from a [BGE-small](https://huggingface.co/BAAI/bge-small-en-v1.5) teacher.
+- The older packed shop weights in Git history derive from BGE-small ([FlagEmbedding MIT notice](LICENSE-BGE)).
+- `data/public/clinc150.json` is [CLINC150](https://github.com/clinc/oos-eval) from *An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction* by Larson et al. ([CC BY 3.0](data/public/LICENSE-CLINC150)), used as examples of off-topic requests.
