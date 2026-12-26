@@ -55,7 +55,7 @@ function judge(row, out, a, last) {
 
 /** Answers that are right by construction, to test the scoring. */
 const perfect = (row, a, last) => async (state, qs) => {
-  if (qs.menu) return {}; // these apps have no pages, or the main answers say it all
+  if (!qs.intent) return {}; // the main answers say it all
   const pick = { intent: 'other' }, act = row.action === 'change' ? 'add' : row.action, node = a.tree.nodes.find(n => n.id === last[0]) ?? a.tree.nodes.find(n => row.names.includes(n.type) && Object.entries(row.want ?? {}).every(([k, v]) => String(n.props[k]) === v));
   if (['compact', 'roomy', 'undo', 'clear'].includes(act)) Object.assign(pick, { intent: 'screen', screen: act });
   else if (row.names[0] === '?') pick.intent = 'show';
