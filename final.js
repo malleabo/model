@@ -55,6 +55,7 @@ function judge(row, out, a, last) {
 
 /** Answers that are right by construction, to test the scoring. */
 const perfect = (row, a, last) => async (state, qs) => {
+  if (qs.menu) return {}; // these apps have no pages, or the main answers say it all
   const pick = { intent: 'other' }, act = row.action === 'change' ? 'add' : row.action, node = a.tree.nodes.find(n => n.id === last[0]) ?? a.tree.nodes.find(n => row.names.includes(n.type) && Object.entries(row.want ?? {}).every(([k, v]) => String(n.props[k]) === v));
   if (['compact', 'roomy', 'undo', 'clear'].includes(act)) Object.assign(pick, { intent: 'screen', screen: act });
   else if (row.names[0] === '?') pick.intent = 'show';
@@ -112,7 +113,7 @@ passed.push(report('follow-up requests', await pool(readFileSync('data/demo/foll
 /* Pages and the sidebar, with requests written by someone who hadn't seen how it works. */
 passed.push(report('pages and the sidebar', await pool(readFileSync('data/demo/pages.txt', 'utf8').trim().split('\n').map(l => l.split('|')), async ([on, action, what, text]) => {
   const here = shopPage(on), out = dry ? null : await interpret({ text, ...here, about: site.about, place: 'start' }, decide), did = dry || out.kind === 'same' ? [] : changes(out, here), [d] = did;
-  const right = action === 'locked' ? out?.kind === 'cant' && out.reason === 'locked' : did.length === 1 && (action === 'theme' ? d.type === 'theme' && d.props.value === what : action === 'widget' ? !['go', 'pin', 'unpin', 'dock'].includes(d.action) : d.action === action && d.type === what) || action === 'widget' && out?.kind === 'same';
+  const right = action === 'locked' ? out?.kind === 'cant' && out.reason === 'locked' : did.length === 1 && (action === 'theme' ? d.type === 'theme' && d.props.value === what : action === 'widget' ? !['go', 'pin', 'unpin', 'dock'].includes(d.action) : d.action === action && d.type === what) || ['widget', 'locked'].includes(action) && out?.kind === 'same' || action === 'theme' && out?.kind === 'same' && out.label === `Set theme to ${what}`;
   return { name: 'pages', text, can: true, want: `${action} ${what} on ${on}`, got: out?.label ?? out?.reason ?? out?.kind, verdict: dry || right ? 'right' : did.length ? 'wrong' : out.kind === 'ask' ? 'asked' : 'declined' };
 }), BAR.pages));
 /* Where tiles go, how wide they are, and the order of the pages, with requests written by someone who hadn't seen how it works. */

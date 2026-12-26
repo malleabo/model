@@ -1,0 +1,100 @@
+shop|overview|go|orders|i need to send out some parcels, where do i do that
+shop|stock|go|overview|back to the main screen pls
+shop|marketing|go|stock|Can you show me the page where I see what's running low?
+shop|orders|go|month-end|take me to the figures for the accountant
+shop|overview|go|marketing|open marketting
+shop|month-end|go|orders|A customer wants her money back, so get me to the place where I handle refunds.
+shop|stock|go|marketing|I'd like to look at the page about where our visitors come from.
+shop|orders|go|stock|stock
+shop|marketing|go|month-end|My accountant is on the phone and she's asking for the monthly numbers, could you bring those up for me?
+shop|month-end|go|overview|ok done here, back to the overveiw
+shop|overview|go|stock|jump to the products page
+shop|stock|go|orders|Switch to Orders, please.
+shop|orders|go|overview|Let's go back to that first screen with everything at a glance, sales and visitors and so on.
+shop|overview|go|month-end|monthend pls
+shop|overview|pin|marketing|add marketing to the sidebar
+shop|orders|pin|marketing|I keep having to hunt for the marketing page, can it just live in the list on the left from now on?
+shop|marketing|pin|marketing|keep this page in the menu
+shop|stock|pin|marketing|why isnt marketing in my tabs, put it there
+shop|month-end|pin|marketing|Please give the page about visitors and where they come from its own spot in the side panel.
+shop|overview|unpin|stock|take stock out of the menu
+shop|orders|unpin|month-end|My accountant does all the monthly stuff herself, so I really don't need that page sitting in my sidebar.
+shop|stock|unpin|stock|hide this page from the nav
+shop|marketing|unpin|orders|Remove Orders from the list on the left, please.
+shop|month-end|unpin|overview|get rid of the overview tab on the left i never use it
+shop|overview|first|orders|Put Orders at the very top of the menu.
+shop|stock|first|stock|I'm in here all day long, so could this page be the top one in the sidebar?
+shop|orders|last|overview|move overview to the bottom of the side menu
+shop|overview|widget|Reviews|Put the customer reviews on this page, please.
+shop|orders|widget|LowStock|can i see here which stock is running out, next to my orders
+shop|marketing|widget|Goal|add how close we are to this months goal to this page
+shop|month-end|locked|-|make the sales chart bigger
+shop|month-end|locked|-|Could you take the list of our best customers off this page?
+shop|stock|none|-|rename the stock page to warehouse
+shop|overview|none|-|I was hoping to find a page for staff holidays, can you open that one?
+newsroom|desk|go|planning|whos covering what this week, open that page
+newsroom|planning|go|desk|back to the desk
+newsroom|audience|go|legal|Somebody has complained about yesterday's article, take me to where the complaints are kept.
+newsroom|legal|go|audience|I want to go and see how many people are reading us.
+newsroom|desk|go|audience|open audiance
+newsroom|planning|go|legal|go to the page for the lawyers
+newsroom|audience|go|desk|Take me back to the page with the stories we're writing.
+newsroom|legal|go|planning|plannning pls
+newsroom|desk|go|legal|Open Legal, please.
+newsroom|planning|go|audience|The boss is asking about subscribers and popular articles, so could we hop over to the page that covers all that?
+newsroom|audience|go|planning|Show me the page with the upcoming events.
+newsroom|legal|go|desk|right, enough of the lawyers, lets get back to where the headlines come in
+newsroom|desk|go|planning|switch to planning
+newsroom|desk|pin|audience|put audience in the sidebar
+newsroom|planning|pin|audience|I check our traffic every morning, so it would be lovely to have that page in the menu on the left.
+newsroom|audience|pin|audience|pin this one to the side pls
+newsroom|legal|pin|audience|Can the Audience page be added to the navigation?
+newsroom|desk|pin|audience|theres a page about who reads us but its not in the tabs, add it
+newsroom|desk|unpin|legal|remove legal from the menu
+newsroom|audience|unpin|planning|We do our planning on a whiteboard these days, so that tab on the left can go.
+newsroom|legal|unpin|legal|I don't want this page in my sidebar any more.
+newsroom|planning|unpin|desk|take desk off the side panel
+newsroom|planning|unpin|legal|The corrections and complaints page is only for the lawyers, could you drop it from my list on the left?
+newsroom|desk|first|planning|planning should be top of the sidebar
+newsroom|audience|first|legal|Please move Legal up so it's the first thing in the menu.
+newsroom|legal|last|desk|put desk right at the end of the nav
+newsroom|planning|last|planning|I hardly ever come here, so this page can sit at the very bottom of the list on the left.
+newsroom|desk|widget|EventDiary|Add the calendar of upcoming events to this page.
+newsroom|audience|widget|TopStories|make the most read stories bigger on this page
+newsroom|planning|widget|WireFeed|id like the agency headlines on here too, under the events
+newsroom|legal|locked|-|sort the corrections by date
+newsroom|legal|locked|-|This complaints list is awfully cramped, can you make it wider for me?
+newsroom|audience|none|-|make me a new page just for sports
+marina|harbour|go|accounts|who still owes mooring fees, open the page for that
+marina|accounts|go|harbour|back to the harbor
+marina|boatyard|go|security|I think an alarm went off last night, take me to the page where I can check.
+marina|security|go|boatyard|Open the page for the hoist.
+marina|harbour|go|boatyard|boat yard pls
+marina|accounts|go|security|go to securty
+marina|security|go|harbour|Could we go back to the page with the pontoons and today's boats?
+marina|boatyard|go|accounts|Open Accounts.
+marina|harbour|go|security|show me the guard companys page
+marina|accounts|go|boatyard|There's a chap here who wants his boat lifted out next week, so I need to get to wherever we deal with that.
+marina|security|go|accounts|Take me to the page about the money, the fuel takings and all that.
+marina|boatyard|go|harbour|harbour page
+marina|harbour|go|accounts|acounts
+marina|harbour|pin|boatyard|add the boatyard to the menu
+marina|accounts|pin|boatyard|We're lifting boats nearly every day now, so it'd be handy to have the hoist page in the sidebar.
+marina|boatyard|pin|boatyard|can this page stay in the list on the left
+marina|security|pin|boatyard|Please put Boatyard in the side panel with the others.
+marina|harbour|pin|boatyard|boatyrd isnt in the nav, stick it in there pls
+marina|accounts|pin|boatyard|I'd like a tab on the left for the boatyard so I don't have to go looking for it each time.
+marina|harbour|unpin|security|take security out of the sidebar
+marina|boatyard|unpin|accounts|My wife does the mooring fees and the fuel money, so that page needn't be in my menu at all.
+marina|accounts|unpin|harbour|Remove Harbour from the tabs on the left.
+marina|security|unpin|security|dont need this page in the side menu, take it out
+marina|harbour|first|accounts|accounts first in the menu pls
+marina|boatyard|last|harbour|Could the Harbour page go at the bottom of the sidebar?
+marina|accounts|last|accounts|I only look at this page once a month, so just move it down to the end of the menu.
+marina|harbour|widget|WindGauge|Put the wind on this page, please.
+marina|accounts|widget|OccupancyNumber|show what percent of the berths are taken on this page
+marina|boatyard|widget|TideCard|I'd find it useful to see the next high tide here as well, like on the harbour page.
+marina|harbour|widget|ArrivalsBoard|move the boats due in and out to the top of the page
+marina|security|locked|-|get rid of the gate entries on here
+marina|boatyard|none|-|print this page for me
+marina|accounts|none|-|Can you share the accounts page with my bookkeeper by email?

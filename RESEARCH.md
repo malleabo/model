@@ -234,6 +234,27 @@ The bar, set beforehand, was 75% right and at most 7 wrong, so it failed on the 
 
 The release test (`final.js`) still fails, on wrong answers for the shop (9, at most 8), the demo (13, at most 7) and several changes, and on the pages (73%, needs 80%). No part is worse than on the 22nd. All requests were written by AI.
 
+## 11. Pages and the sidebar (26 December)
+
+The release test had pages at 35 of 48. Two of the misses were mistakes in the test: "make it light" on a page that is light already changes nothing, and counted as a miss. So the real start was 37.
+
+**Ask about the menu apart, and don't say which page is open.** With 143 practice requests about pages:
+
+| Asked | What to do | Which page |
+| --- | --- | --- |
+| With the open page mentioned | 133 of 143 | 102 of 110 |
+| What and which in separate calls | 135 of 143 | 93 of 110 |
+| Together, open page not mentioned | 133 of 143 | 102 of 110 |
+
+The last one shipped. Its misses are nearly all "this page" or a page called by its name, and code handles both exactly, typos included. Asking it for every request made "how are people finding us" open the Marketing page, so it is only asked when a page, the menu or going somewhere comes up.
+
+| Set, 100 requests each | Before | After |
+| --- | --- | --- |
+| Practice, tuned on this | 79 right, 1 wrong | 97 right, 0 wrong |
+| Hidden exam: the shop, and two apps never tried with pages | 79 right, 5 wrong | 97 right, 2 wrong |
+
+The bar, set beforehand, was 80% right and at most 6 wrong. In the release test pages now pass (46 of 48), and the other parts did not change. It still fails on wrong answers for the shop (9, at most 8), the demo (13, at most 7) and several changes (9, at most 7). `node pages.mjs dev` and `test` repeat this. All requests were written by AI.
+
 ### Where that left us before experiment 9
 
 | | Hosted decision model | Model trained for the app |

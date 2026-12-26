@@ -1,0 +1,100 @@
+shop|overview|go|orders|take me to where i pack and send stuff
+shop|stock|go|orders|I need to give somebody a refund, can you bring up the right page for that?
+shop|marketing|go|orders|go to oders
+shop|month-end|go|overview|back to the main screen pls
+shop|orders|go|overview|Okay I'm finished packing for now, let's go back to the page with everything at a glance.
+shop|stock|go|overview|overveiw
+shop|overview|go|stock|open the page about products running low
+shop|orders|go|stock|Could you switch to the Stock page?
+shop|marketing|go|stock|So I'm about to ring our supplier and I should really be on the products page for that, can you get me there
+shop|overview|go|marketing|Where's the page about where our visitors come from? Open that one.
+shop|month-end|go|marketing|jump to marketting
+shop|orders|go|month-end|My accountant is on the phone, bring up the page with her figures.
+shop|stock|go|month-end|go to month end
+shop|marketing|go|month-end|get me over to the monthly numbers page
+shop|overview|pin|marketing|add marketing to the sidebar
+shop|marketing|pin|marketing|I keep losing this page, could you keep it in the menu on the left for me?
+shop|stock|pin|marketing|put the marketing page in my tabs pls
+shop|orders|pin|marketing|You know the page about visitors and where they come from? It'd be handy to have that in the side panel.
+shop|month-end|pin|marketing|why isnt marketing in the nav, stick it in there
+shop|overview|unpin|stock|remove stock from menu
+shop|orders|unpin|month-end|I only look at Month end once in a blue moon, so it doesn't need to sit in the sidebar.
+shop|stock|unpin|stock|Please take this page off the list on the left.
+shop|marketing|unpin|orders|get rid of the orders tab on the left
+shop|month-end|unpin|month-end|hide the accountant page from the side bar
+shop|overview|first|orders|Put Orders at the very top of the menu.
+shop|marketing|first|stock|stock shud be the first thing in the sidebar
+shop|orders|last|month-end|move month end to the bottom of the nav
+shop|month-end|last|overview|Honestly I never start with Overview, so let it sit right at the end of the list on the left.
+shop|overview|widget|LowStock|Can you put the stock that's running low on this page?
+shop|marketing|widget|Reviews|make the reviews bigger on this page
+shop|stock|widget|OrdersTable|I'd like a list of the latest orders here too, underneath the best sellers.
+shop|month-end|locked|-|get rid of the top customers list
+shop|month-end|locked|-|Could you make the sales chart on this page a bit wider?
+shop|overview|none|-|rename the stock page to Products
+bakery|wholesale|go|today|what are we baking today, take me to that page
+bakery|figures|go|today|back to today
+bakery|inspection|go|today|Right, the inspector has left, so let's get back to the page for this morning's baking and deliveries.
+bakery|wholesale|go|today|opne todya
+bakery|today|go|wholesale|I want to check which cafes still owe us money, open the page for that.
+bakery|figures|go|wholesale|go to the page with the hotel and cafe orders
+bakery|inspection|go|wholesale|wholesail page pls
+bakery|today|go|wholesale|Please open Wholesale.
+bakery|today|go|figures|Somewhere there's a page on what sells and what ends up in the bin. Can we go there?
+bakery|wholesale|go|figures|show me the figures page
+bakery|inspection|go|figures|figurs
+bakery|today|go|inspection|The food inspector just walked in, quick, get her page up!
+bakery|figures|go|inspection|open hygeine records
+bakery|today|pin|figures|pin figures to the side menu
+bakery|figures|pin|figures|Add this page to the sidebar, please.
+bakery|wholesale|pin|figures|I'd love to be able to get to the page about sales and waste straight from the menu, could you add it there?
+bakery|inspection|pin|figures|figures in the list on the left pls
+bakery|figures|pin|figures|can this one have its own spot in the nav so i dont have to go hunting for it every time
+bakery|today|unpin|inspection|Take Inspection out of the menu.
+bakery|wholesale|unpin|inspection|dont need the hygiene page in the sidebar
+bakery|figures|unpin|wholesale|My sister does all the cafe and hotel orders now, so that page can go from my side panel.
+bakery|inspection|unpin|today|remove today from the tabs
+bakery|wholesale|unpin|wholesale|drop this page from the left hand menu
+bakery|today|first|wholesale|Could Wholesale come before everything else in the sidebar?
+bakery|wholesale|last|inspection|inspection to the bottom of the menu pls
+bakery|figures|last|today|I'd rather have Today as the very last tab on the left.
+bakery|today|widget|OrderTable|put the wholesale orders on this page as well
+bakery|wholesale|widget|StandingOrders|Move the calendar with the repeat orders to the top of the page.
+bakery|figures|widget|BakeList|It would help me to see what needs baking today right here, next to the sales chart.
+bakery|today|widget|FlourGauge|flour thing is too big make it smaller
+bakery|inspection|locked|-|Can you add the delivery vans to this page?
+bakery|today|none|-|make a new page for recipes
+bakery|inspection|none|-|I have to hand this to the inspector on paper, so could you print the page for me?
+campground|bookings|go|front-desk|Who's arriving today? Take me to the page for that.
+campground|upkeep|go|front-desk|back to frontdesk
+campground|owners|go|front-desk|There's a family at the counter asking for a free pitch tonight, get me to the right page please.
+campground|front-desk|go|bookings|open reservations
+campground|upkeep|go|bookings|Can you go to the Bookings page?
+campground|owners|go|bookings|bokings
+campground|front-desk|go|bookings|Someone's calling about a week in August, so I need to be on the page for the coming months.
+campground|front-desk|go|upkeep|the tap by the showers is broken again, open the page where repairs are
+campground|bookings|go|upkeep|Go to Upkeep, please.
+campground|owners|go|upkeep|up keep page
+campground|front-desk|go|owners|Let me see the page we made for the owners.
+campground|bookings|go|owners|goto owners
+campground|upkeep|go|owners|The people who own this place are coming by at three, can you pull up their summary?
+campground|front-desk|pin|upkeep|add upkeep to menu
+campground|upkeep|pin|upkeep|Can you make this page show up in the list on the left?
+campground|bookings|pin|upkeep|I want the repairs page in the sidebar.
+campground|owners|pin|upkeep|put up-keep in the side nav
+campground|front-desk|pin|upkeep|Now that it's storm season I'm forever looking for the page with the repairs and the weather, so give it a place in my side panel.
+campground|upkeep|pin|upkeep|keep this in my tabs
+campground|front-desk|unpin|owners|take owners off the sidebar
+campground|bookings|unpin|owners|The new girl at reception shouldn't really be clicking on the owners' summary, can it come out of the menu?
+campground|upkeep|unpin|bookings|I don't want Bookings in the navigation any more.
+campground|owners|unpin|front-desk|frontdesk can go from the left menu, dont use it
+campground|bookings|first|bookings|Make this page the first one in the menu.
+campground|owners|first|owners|owners on top in the side bar pls
+campground|upkeep|last|front-desk|Would you mind shifting Front desk down to the very end of the sidebar?
+campground|front-desk|widget|BookingCalendar|add the bookings calendar to this page
+campground|bookings|widget|OccupancyChart|Could the chart of how full we are go above the calendar?
+campground|upkeep|widget|ForecastCard|I look at the weather before anything else, so on this page I'd like it to be nice and big.
+campground|owners|locked|-|take the reviews off this page
+campground|owners|locked|-|I think the shop takings would look better at the bottom, can you move them down there?
+campground|bookings|none|-|share this page with my husband
+campground|front-desk|none|-|Please open the staff rota page.
